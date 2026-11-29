@@ -1,0 +1,461 @@
+% 高一167_天山中学_期中.tex
+%   —— 高一上数学"2026-2027 年天山中学高一上期中"（试卷版/答案版/紧凑版）
+% 试卷版：xelatex 高一167_天山中学_期中.tex
+% 答案版：xelatex "\def\isanswer{1}\input{高一167_天山中学_期中.tex}"
+% 紧凑版：xelatex "\def\iscompact{1}\input{高一167_天山中学_期中.tex}"
+%
+% ① 原始材料：微信公众号"魔都数学加油站"连载试卷（本地编号 167，与连载号一致），
+% 原卷卷面标题"2026-2027 年天山中学高一上期中"（卷面未印副标题、未印连载号）。
+% 正文为 7 张 PNG 页（01/03/05/07 为 2560×3620，02/04/06 为 4762×6735，
+% 同一篇各页分辨率混排，逐页按各自分辨率裁图核对）。
+% 体例：讲评版——填空 3—12（10 题）、选择 13—16（4 题）、解答 17—20（4 题），
+% 共 18 题，自第 3 题起编（1、2 未印在本篇）；Q4 只印【答案】、无【解析】，
+% 其余 17 题逐题印【解析】（Q13—Q16 四道选择题答案在解析末句
+% "故选 B/C/C/A"，括号留空、不另提 \ans{}），逐题核实，见 ②。
+% 题目、答案、解析均据原图转录；卷面粉红色水印"魔都数学加油站"及
+% 公众号页脚未录入。
+% 全卷插图清单（逐页通读 7 页网格放大确认）：仅 1 幅，为题目配图、三版都出——
+%   · Q6 韦恩图（01 页右侧：两圆 A/B 相交、交集区灰色阴影，无矩形全集框），
+%     题干写"如图所示"，裁 figures/gao167_q6.png；
+%   图取原卷截图去粉红水印、去色、4× LANCZOS 放大；左上角题干残字"的"
+%   已裁白，两圆与 A/B 字母、灰色阴影完整。02—07 页逐页放大确认无其它
+%   题目配图、无解析内配图、无表格、无"如图"处；Q12 三个同学解题思路、
+%   Q16 取整函数材料、Q20 二次函数两条件均排为题干文字、不裁图、不另做
+%   边框；Q13/Q15/Q17/Q20 的 cases 与公式是排版数学、不是图片。
+%
+% 卷首标题：原卷印作"2026-2027 年天山中学高一上期中"，年份区间按全稿惯例排 en dash；
+% 原卷卷面未印副标题，本稿按同期中卷知识模块口径补出"集合与常用逻辑用语、不等式、函数"。
+%
+% ② 与原卷的排版差异／照录项清单：
+%   ① 原文从第 3 题起，本稿保留原题号；共 18 题三节（填空 3—12、选择 13—16、
+%      解答 17—20），末题 20、无附加题节；三节各自一个 enumerate +
+%      \setcounter{enumi}{2}/{12}/{16}（不贯穿），用 \examtitlest[3] 起手；
+%   ② 混合体例：Q4 只印【答案】"存在 x∈R，x²−2x+a≥0"、无【解析】，按
+%      高一162 第 3 题／高一161 第 13 题成例另提 \ans{}、不补造解析；
+%      其余 17 题印【解析】、用 \solbegin…\solend；Q13/Q14/Q15/Q16 四道
+%      选择题答案在解析末句"故选 B""故选 C""故选 C""故选 A"（逐个放大复核）、
+%      括号 \mbox{（\quad）} 留空、不另提 \ans{}；答案版【答案】/【解析】
+%      标记数 = 18 = 全卷题数（1 个 \ans ＋ 17 个 \solbegin）；
+%   ③ 原卷卷面未印副标题，本稿按知识模块口径补出；
+%   ④ 原卷填空横线按全稿惯例排 \blankline[4.4em]（Q3—Q12 及 Q12
+%      "当 x=___时"的待填横线同此）；选择题括号 \mbox{（\quad）}（原卷印
+%      半角 (  )、按全稿惯例排全角）、四选项段前按惯例各加 \keepwithprev；
+%      解答题不留作答区、不加 \anspace（讲评版）；
+%   ⑤ 数集归一：Q4"任意 x∈R""存在 x∈R"、Q12"m,n∈R^+"、Q14"x∈R"、
+%      Q15"x∈R"、Q16"设 x∈R""对于任意 x∈R"、Q19"全集为 R"、
+%      Q20"a,b,c∈R" 原卷印斜体／正体粗体 R／R^+，按全稿惯例归一
+%      \R／\R^+（高一132／136 成例）；集合描述竖线排 \mid（Q5、Q6、Q7、
+%      Q12、Q19），绝对值排 \lvert…\rvert（Q3、Q7、Q10、Q14、Q17 等），
+%      空集 \varnothing（Q19 题干与解析），补集上划线 \overline{A}
+%      （Q19 (3) 题干与解析），不等号一律 \leqslant／\geqslant；
+%   ⑥ 子集符号：Q5 题干"满足 A⊆B"与解析"因此 A⊆B⇔a≥3"两处放大 01 页
+%      确认均印带下划线 ⊆、照录 \subseteq；本卷无单线 \subset 用例；
+%   ⑦ 判别式：Q20 (2) 解析"Δ=(b−1)²−4ac"、(3) 解析"① Δ<0"与
+%      "② cases 首行 Δ≥0"三处放大 07 页并排比对，形状一致、均为等腰
+%      偏高 \Delta，照录 \Delta；本卷无扁三角 \triangle 用例；
+%   ⑧ 红字：逐页扫描 7 页纯红像素无横带（橙色像素均为粉红水印与黑字
+%      交界的抗锯齿），全卷无红色加粗小标题，故无 \stepm、无红字定义；
+%   ⑨ 圈数字 ①②③④ 是印刷字符（文本模式），照录、不用 \textcircled、
+%      不塞进数学模式：Q9 四个命题与解析、Q15 解析①②、Q16 两个命题与
+%      四个选项、Q20 两条件①②与 (3) 解析①②；Q12 甲／乙／丙用汉字；
+%   ⑩ "充分非必要条件"／"充分不必要条件"／"必要非充分条件"三种用词
+%      逐处照录不统一：Q3 解析"因此是充分非必要条件"、Q14 四选项
+%      "充分不必要条件""必要不充分条件""充分必要条件""既不充分也不必要条件"、
+%      Q19 (3) 题干与解析"必要非充分条件"，逐处放大确认；
+%   ⑪ 中文弯引号照录：Q3""a>5""与""|a|≥4""、Q4 命题引文、Q12 问题
+%      引文、Q14 两处命题引文、Q16"取整函数"、Q19 (3) 两处引文，正文
+%      一律用弯引号（U+201C/U+201D）；注释里一律 ASCII 引号；
+%   ⑫ 半角逗号在数学组之间是全稿惯例、非笔误，逐处照录（Q6 两集合间
+%      与"如图所示"前的逗号、Q8"$x_1,x_2$""$x_1+x_2=2m,x_1x_2=m-1$"、
+%      Q11 解析",2=(−1+5)/2…=8,"、Q16 命题①"=0,−2<x<1"、
+%      Q19"$A\cap B=\varnothing$,$A\cup B=[-2,7)$""实数 $b$,$c$ 的值"
+%      "$b=12$,$-c=35$"、Q20"$a,b,c\in\R$""$b=\frac12$,$4a+c=1$"）；
+%      Q13 四选项"−8、−10""−4、−9""−1、9""−1、2"用顿号照录；
+%      行末西文句点 ASCII `.`；行末分号与部分行末逗号原卷印半角 ; / ,
+%      （Q9 四命题、Q12 甲乙丙、Q15 解析、Q18—Q20 子问与解析），
+%      逐处放大 01—07 页确认、照录，不并成全角；行中全角逗号／顿号照录；
+%   ⑬ 子题标号 (1)(2)(3) 半角（Q17、Q18、Q19、Q20 逐处放大 05—07 页
+%      确认原卷即印半角圆括号）；Q18 解析"x=−1（舍）"的括号放大 05 页
+%      确认为全角，按全稿惯例照录（高一46／49／155 成例）；Q20 题干
+%      "（$a,b,c\in\R$）"放大 06 页确认为全角括号、照录；子标签原卷
+%      写全、本稿未去重；
+%   ⑭ 复杂式照录别简化：Q8"$4m^2-2m+2=4$"、Q11"$3x-2y=\frac12(x+y)+
+%      \frac52(x-y)$,$2=\frac{-1+5}{2}$"、Q12"$\sqrt{a^2}$"保留未化简、
+%      "$\sqrt{\frac{100a}{a+1}}$"、Q18"$\frac{\frac m2+\frac1n}{1+\frac1n}
+%      =\frac{mn+2}{2n+2}$"、Q20"$(4a-\frac12)^2\leqslant0$"等；
+%      \left…\right 不得拆到不同 $…$ 组；
+%   ⑮ 配图：Q6 题目配图（三版都出）放 \item 内题干之后 \begin{center}；
+%      用 \needvspace{8cm} 守卫把整块推走，**守卫放在 \item 之前**
+%      （见 高一160 第 4 题成例）；原卷韦恩图仅两圆相交、无矩形全集框
+%      （与任务预扫线索"矩形/两圆"不同），裁图照实、不补画矩形；
+%   ⑯ Q12 材料阅读题（三个同学解题思路）按全稿材料阅读题成例
+%      （高一136 三林中学第 12 题逐字同源）排为题干文字、不裁图、
+%      不另做边框，框内文字逐字照录；Q16 取整函数材料、Q20 二次函数
+%      两条件同此；
+%   ⑰ Q13 解析两个 cases、Q15 解析 cases、Q17 (2) 题干 cases、
+%      Q20 (2)(3) 解析 cases 均整体算一个印刷行；
+%   ⑱ 一条 \step = 原卷解析的一个印刷行；跨上下半页的重叠行只算一次
+%      （Q5 解析、Q6 题干、Q8 解析、Q10 题干、Q12 解析末行、Q14 解析
+%      首行、Q16 命题①行与解析首行、Q17 解析"第二个不等式…"一行、
+%      Q19 解析"则由韦达定理得…"一行、Q20 解析"所以 16a²…"一行）；
+%      原卷折行别合并；跨页续印按题合并（Q8 的 01—02 页、Q10 的
+%      02 页上下、Q12 的 02—03 页、Q16 的 04—05 页、Q18 的 05—06 页、
+%      Q19 的 06 页上下、Q20 的 06—07 页）；
+%
+% ③ 行数复核：一条 \step = 原卷解析的一个印刷行，cases 块作一个印刷行计。
+%   逐题数（逐页核对定稿）：Q3：2；Q4：0（只印【答案】、提 \ans{}）；
+%   Q5：1；Q6：1；Q7：4；Q8：2；Q9：5；Q10：2；Q11：3；Q12：4；
+%   Q13：2；Q14：2；Q15：3；Q16：6；Q17：5；Q18：6；Q19：8；Q20：14。
+%   合计 70 行（70 条 \step ＋ 0 条 \stepm），与原卷逐题印刷行相等。
+%   全卷 18 题：1 处 \ans{}（Q4）＋ 其余 17 题设 \solbegin…\solend，
+%   答案版【答案】/【解析】标记数 = 18 = 全卷题数。
+%
+% ④ 页码分布（供回原图复核）：
+%   卷首标题＋"一、填空题"＋Q3 题干＋解析 2 行＋Q4 题干＋【答案】＋
+%   Q5 题干 2 行＋解析 1 行＋Q6 题干首行在 01 页上半；
+%   Q6 题干续行＋韦恩图＋解析 1 行＋Q7 题干＋解析 4 行＋Q8 题干 2 行＋
+%   解析首行在 01 页下半；Q8 解析末行＋Q9 题干＋四命题 2 行＋解析 5 行＋
+%   Q10 题干在 02 页上半；Q10 题干（重叠）＋解析 2 行＋Q11 题干＋
+%   解析 3 行＋Q12 题干 2 行在 02 页下半；Q12 甲乙丙三行＋"可求得"行＋
+%   解析 4 行＋"二、选择题"标题在 03 页上半；Q12 解析末行（重叠）＋
+%   "二、选择题"标题（重叠）＋Q13 题干 2 行＋四选项＋解析 2 行＋
+%   Q14 题干＋四选项在 03 页下半；Q14 解析 2 行＋Q15 题干＋四选项＋
+%   解析 3 行＋Q16 题干 3 行在 04 页上半；Q16 命题①行（重叠）＋
+%   命题②行＋"则以下说法正确的是"＋四选项＋解析 4 行在 04 页下半；
+%   Q16 解析末 2 行＋"三、解答题"＋Q17 (1)(2)＋解析前 3 行在 05 页上半；
+%   Q17 解析后 2 行＋Q18 题干＋(1)(2)＋解析 5 行在 05 页下半；
+%   Q18 解析末行＋Q19 题干＋(1)(2)(3)＋解析前 4 行在 06 页上半；
+%   Q19 解析 (2) 末行（重叠）＋(3) 4 行＋Q20 题干＋①②＋(1)(2) 在
+%   06 页下半；Q20 (3)＋解析 (1)(2) 8 行在 07 页上半；Q20 解析 (2) 末行
+%   （重叠）＋(3) 6 行在 07 页下半。本稿按题连排，不丢行、不并折行；
+%   全卷末题为第 20 题，无附加题节。
+%
+% ⑤ 存疑照录（放大原图确认，照录未改、正文对应处另有 % 注）：
+%   1. Q12 乙的前一分母印 $\frac{m+n}{mm}$（应为 $mn$），放大 03 页确认；
+%      且与同源卷 高一136 三林中学第 12 题同源（题干、甲乙丙三行、
+%      解析逐行对应；该卷头注亦记"原卷前一分母印作 $mm$，照录"），
+%      照录未改；
+%   2. Q12 解析第二行 $\sqrt{a^2}$ 保留未化简（未写成 $a$），放大 03 页
+%      确认，同源卷 高一136 亦照录，照录未化简；
+%   3. Q11 解析首行"$3x-2y=\frac12(x+y)+\frac52(x-y)$,$2=\frac{-1+5}{2}
+%      \leqslant3x-2y\leqslant\frac{1+15}{2}=8$,"中"$2=$"系下界值、
+%      两处逗号原卷印半角，放大 02 页确认，照录未改；
+%   4. Q13 解析第一个 cases 第二行"$-2\times(-\frac14)=-\frac2a$"右端
+%      印 $-\frac2a$（负号在分数前、非 $\frac{-2}{a}$），放大 03 页
+%      确认，照录未改；
+%   5. Q6 韦恩图原卷仅两圆 A/B 相交、交集区灰色阴影，无矩形全集框
+%      （与任务预扫线索"矩形/两圆"不同），放大 01 页确认，裁图照实、
+%      不补画矩形；
+%   6. Q19 题干"$A\cap B=\varnothing$,$A\cup B=[-2,7)$"、(2)"实数
+%      $b$,$c$ 的值"、解析"$b=12$,$-c=35$"三处逗号原卷印半角，
+%      放大 06 页确认，照录未改；
+%   7. Q20 (3) 题干"在 (2) 条件下"的子题标号与全卷一致印半角圆括号，
+%      放大 07 页确认，照录未并成全角；
+%   全卷除此 7 类外未发现其它笔误／自相矛盾处。
+%
+\documentclass[a4paper,11pt]{article}
+\usepackage{common}
+
+\begin{document}
+
+\examtitlest[3]{2026--2027 年天山中学高一上期中}{集合与常用逻辑用语、不等式、函数}
+
+\bigsec{一、填空题}
+
+\begin{enumerate}
+\setcounter{enumi}{2}
+
+% === Q3 === 充分非必要条件；中文弯引号；\lvert…\rvert；解析 2 行
+\item “$a>5$”是“$\lvert a\rvert\geqslant4$”的\blankline[4.4em]条件.
+
+\ifanswer
+\solbegin
+\step{$a>5\Rightarrow\lvert a\rvert\geqslant4$，而 $a=4$ 时满足 $\lvert a\rvert\geqslant4$ 但不满足 $a>5$，}
+\step{因此是充分非必要条件.}
+\solend
+\fi
+
+% === Q4 === 只印【答案】、无【解析】；命题否定；\R；中文弯引号
+\item 命题“任意 $x\in\R$，$x^2-2x+a<0$”的否定是\blankline[4.4em].
+
+\ifanswer
+\ans{存在 $x\in\R$，$x^2-2x+a\geqslant0$.}
+\fi
+
+% === Q5 === 子集 \subseteq（带下划线）；\mid；\Leftrightarrow；解析 1 行
+\item 已知集合 $A=\{-2,0,1,3\}$，若集合 $B=\{x\mid x\leqslant a\}$ 满足 $A\subseteq B$，则实数 $a$ 的取值范围为\blankline[4.4em].
+
+\ifanswer
+\solbegin
+\step{$A$ 中的最大元素为 3，因此 $A\subseteq B\Leftrightarrow a\geqslant3$，则实数 $a$ 的取值范围为 $[3,+\infty)$.}
+\solend
+\fi
+
+% === Q6 === 题目配图（三版都出）；\needvspace 守卫放 \item 之前；集合间半角逗号；\max；解析 1 行
+\needvspace{8cm}
+\item 已知集合 $A=\{x\mid 2<x<4\}$,$B=\{x\mid a<x<5\}$，如图所示的阴影部分表示的集合为 $\{x\mid 3<x<4\}$，则 $a$ 的值为\blankline[4.4em].
+
+\begin{center}
+% Q6 韦恩图（两圆 A/B 相交、交集区灰色阴影，无矩形全集框）取 01 页右侧，去粉色水印、去色、4× LANCZOS 放大；三版都出
+\includegraphics[width=0.34\textwidth]{figures/gao167_q6.png}
+\end{center}
+
+\ifanswer
+\solbegin
+\step{阴影表示 $A\cap B=(3,4)$，其左端点为 $\max\{2,a\}=3$，所以 $a=3$.}
+\solend
+\fi
+
+% === Q7 === 绝对值不等式；\lvert…\rvert；解析 4 行
+\item 不等式 $\lvert x+3\rvert-\lvert x-2\rvert\geqslant3$ 的解集为\blankline[4.4em].
+
+\ifanswer
+\solbegin
+\step{当 $x<-3$ 时，得 $-(x+3)+(x-2)\geqslant3$ 可推出 $-5\geqslant3$，这显然不可能，}
+\step{当 $-3\leqslant x\leqslant2$ 时，得 $(x+3)+(x-2)\geqslant3$ 可推出 $x\geqslant1$，故当 $1\leqslant x\leqslant2$ 不等式成立.}
+\step{当 $x>2$ 时，得 $(x+3)-(x-2)\geqslant3$ 可推出 $5\geqslant3$，这显然恒成立.}
+\step{综上所述，不等式的解集为 $\{x\mid x\geqslant1\}$.}
+\solend
+\fi
+
+% === Q8 === 韦达定理；$x_1,x_2$ 半角逗号；解析 2 行，跨 01—02 页
+\item 已知一元二次方程 $x^2-2mx+m-1=0$ 的两实根为 $x_1$,$x_2$，且 $x_1^2+x_2^2=4$，则实数 $m$ 的值是\blankline[4.4em].
+
+\ifanswer
+\solbegin
+\step{由题意得 $x_1+x_2=2m$,$x_1x_2=m-1$，}
+\step{所以 $x_1^2+x_2^2=(x_1+x_2)^2-2x_1x_2=4m^2-2m+2=4$，解得 $m=1$ 或 $m=-\dfrac12$.}
+\solend
+\fi
+
+% === Q9 === 四个命题；圈数字①②③④；分号；解析 5 行
+\item 下列四个命题中，正确命题的个数是\blankline[4.4em]个.
+
+① 若 $a>b$ 且 $\dfrac1a>\dfrac1b$，则 $ab<0$;② 若 $a>b$，则 $\dfrac{a}{c^2}>\dfrac{b}{c^2}$;
+
+③ 若 $a>b>0>c>d$，则 $ab>cd$;④ 若 $a>b$，$c<d$，则 $a-c>b-d$ .
+
+\ifanswer
+\solbegin
+\step{① $\dfrac1a-\dfrac1b=\dfrac{b-a}{ab}>0$，而 $b-a<0$，所以 $ab<0$，正确.}
+\step{②未限定 $c\ne0$，当 $c=0$ 时分式无意义，错误.}
+\step{③取 $a=2,b=1,c=-2,d=-3$，满足条件，但 $ab=2<6=cd$，错误.}
+\step{④ $(a-c)-(b-d)=(a-b)+(d-c)>0$，正确.}
+\step{正确命题为①④，共 2 个.}
+\solend
+\fi
+
+% === Q10 === 三角不等式恒成立；解析 2 行
+\item 已知 $\lvert 2x+1\rvert+\lvert 2x-3\rvert\geqslant3a^2-a$ 对一切实数 $x$ 都成立，则实数 $a$ 的取值范围是\blankline[4.4em].
+
+\ifanswer
+\solbegin
+\step{由三角不等式得 $\lvert 2x+1\rvert+\lvert 2x-3\rvert\geqslant\lvert 2x+1-2x+3\rvert=4$，所以 $3a^2-a\leqslant4$，}
+\step{所以 $-1\leqslant a\leqslant\dfrac43$.}
+\solend
+\fi
+
+% === Q11 === 取值范围；",2=" 与行末半角逗号照录；解析 3 行
+\item 已知 $-1\leqslant x+y\leqslant1$，$1\leqslant x-y\leqslant3$，则 $3x-2y$ 的取值范围是\blankline[4.4em].
+
+\ifanswer
+\solbegin
+\step{$3x-2y=\dfrac12(x+y)+\dfrac52(x-y)$,$2=\dfrac{-1+5}{2}\leqslant3x-2y\leqslant\dfrac{1+15}{2}=8$,}
+\step{取 $y=-1$，$x\in[0,2]$，原不等式均成立，且 $3x-2y=3x+2$ 取遍 $[2,8]$，}
+\step{所求范围为 $[2,8]$.}
+\solend
+\fi
+
+% === Q12 === 材料阅读题（三个同学解题思路，与 高一136 第 12 题逐字同源）；\R^+；\sqrt{a^2} 未化简；解析 4 行
+\item 三个同学对问题“已知 $m,n\in\R^+$，且 $m+n=1$，求 $\dfrac1m+\dfrac1n$ 的最小值”提出各自的解题思路：
+
+思路：
+
+甲：$\dfrac1m+\dfrac1n=\dfrac{m+n}{m}+\dfrac{m+n}{n}=2+\dfrac nm+\dfrac mn$，可用基本不等式求解;
+
+乙：$\dfrac1m+\dfrac1n=\dfrac{m+n}{mm}=\dfrac1{mn}=\dfrac1{m(1-m)}$，可用二次函数配方法求解;% 原卷前一分母印作 $mm$，照录，见头注 ⑤ 1
+
+丙：$\dfrac1m+\dfrac1n=\left(\dfrac1m+\dfrac1n\right)(m+n)=2+\dfrac nm+\dfrac mn$，可用基本不等式求解;参考上述解题思路，
+
+可求得当 $x=$\blankline[4.4em]时，$y=\dfrac{a^2}{x^2}+\dfrac1{100-x^2}$（$0<x<10$，$a>0$）有最小值.
+
+\ifanswer
+\solbegin
+\step{$y=\dfrac{a^2}{x^2}+\dfrac1{100-x^2}=\left(\dfrac{a^2}{x^2}+\dfrac1{100-x^2}\right)[x^2+(100-x^2)]\times\dfrac1{100}$}
+\step{$=\dfrac1{100}\left[a^2+1+\dfrac{x^2}{100-x^2}+\dfrac{a^2(100-x^2)}{x^2}\right]\geqslant\dfrac1{100}\left[a^2+1+2\sqrt{a^2}\right]$}% 原卷保留 $\sqrt{a^2}$ 未化简，照录，见头注 ⑤ 2
+\step{当且仅当 $\dfrac{x^2}{100-x^2}=\dfrac{a^2(100-x^2)}{x^2}$，即 $x=\sqrt{\dfrac{100a}{a+1}}$ 时，}
+\step{$y=\dfrac{a^2}{x^2}+\dfrac1{100-x^2}(0<x<10,a>0)$ 有最小值.}
+\solend
+\fi
+
+\end{enumerate}
+
+\bigsec{二、选择题}
+
+\begin{enumerate}
+\setcounter{enumi}{12}
+
+% === Q13 === 韦达定理两个 cases；选项顿号；解析 2 行，故选 $B$
+\item 已知不等式 $\lvert 8x+9\rvert<7$ 和不等式 $ax^2+bx>2$ 的解集相同，则实数 $a$、$b$ 的值分别为\mbox{（\quad）}
+
+\keepwithprev
+A. $-8$、$-10$\qquad B. $-4$、$-9$\qquad C. $-1$、$9$\qquad D. $-1$、$2$
+
+\ifanswer
+\solbegin
+\step{$\lvert 8x+9\rvert<7$ 的解集为 $-2<x<-\dfrac14$，故 $ax^2+bx=2$ 的两根为 $-2$ 和 $-\dfrac14$，且 $a<0$，}
+\step{由韦达定理得 $\begin{cases}-2-\dfrac14=-\dfrac{b}{a}\\-2\times\left(-\dfrac14\right)=-\dfrac2a\end{cases}$，解得 $\begin{cases}a=-4\\b=-9\end{cases}$，故选 $B$.}
+\solend
+\fi
+
+% === Q14 === "充分不必要条件"用词（与 Q3/Q19 不同）；中文弯引号；\R；解析 2 行，故选 $C$
+\item 已知 $x\in\R$，则“$(x-2)(x-3)\leqslant0$ 成立”是“$\lvert x-2\rvert+\lvert x-3\rvert=1$ 成立”的\mbox{（\quad）}
+
+\keepwithprev
+A. 充分不必要条件\qquad B. 必要不充分条件
+
+C. 充分必要条件\qquad D. 既不充分也不必要条件
+
+\ifanswer
+\solbegin
+\step{由 $(x-2)(x-3)\leqslant0$ 得 $2\leqslant x\leqslant3$，由 $\lvert x-2\rvert+\lvert x-3\rvert=1$ 得 $2\leqslant x\leqslant3$，}
+\step{故选 $C$.}
+\solend
+\fi
+
+% === Q15 === ①②圈数字 + cases；区间 $(-2,2]$；解析 3 行，故选 $C$
+\item 不等式 $(a-2)x^2+2(a-2)x-4<0$ 对 $x\in\R$ 恒成立，则实数 $a$ 的取值范围是\mbox{（\quad）}
+
+\keepwithprev
+A. $(-\infty,2)$\qquad B. $(-2,2)$\qquad C. $(-2,2]$\qquad D. $(-\infty,-2)$
+
+\ifanswer
+\solbegin
+\step{①当 $a=2$ 时，不等式恒成立. 故 $a=2$ 成立,}
+\step{②当 $a\ne2$ 时，要求 $\begin{cases}a-2<0\\4(a-2)^2+16(a-2)<0\end{cases}$，解得 $a\in(-2,2)$,}
+\step{综合①②得 $a\in(-2,2]$，故选 $C$.}
+\solend
+\fi
+
+% === Q16 === 取整函数材料题；\left[x+\frac12\right]；①②两个命题；解析 6 行，故选 $A$
+\item 已知集合 $M$ 为非空数集，且同时满足下列条件：设 $x\in\R$，用 $[x]$ 表示不超过 $x$ 的最大整数，则 $y=[x]$ 称为“取整函数”，如：$[1.7]=1$，$[-1.7]=-2$. 现有关于“取整函数”的两个命题：
+
+① 集合 $A=\{x\mid x^2+2[x]+1=0,-2<x<1\}$ 是单元素集；
+
+② 对于任意 $x\in\R$，$[x]+\left[x+\dfrac12\right]=2[x]$ 成立.
+
+则以下说法正确的是\mbox{（\quad）}
+
+\keepwithprev
+A. ①②都是假命题\qquad B. ①是假命题，②是真命题
+
+C. ①是真命题，②是假命题\qquad D. ①②都是真命题
+
+\ifanswer
+\solbegin
+\step{当 $-2<x<-1$ 时，$[x]=-2$，方程为 $x^2-3=0$，得 $x=-\sqrt3$.}
+\step{当 $-1\leqslant x<0$ 时，$[x]=-1$，方程为 $x^2-1=0$，得 $x=-1$.}
+\step{当 $0\leqslant x<1$ 时，$[x]=0$，方程为 $x^2+1=0$，无实数解.}
+\step{因此 $A=\{-\sqrt3,-1\}$，命题①为假命题.}
+\step{取 $x=\dfrac12$，则 $[x]+\left[x+\dfrac12\right]=0+1=1\ne0=2[x]$，命题②为假命题.}
+\step{故选 $A$.}
+\solend
+\fi
+
+\end{enumerate}
+
+\bigsec{三、解答题}
+
+\begin{enumerate}
+\setcounter{enumi}{16}
+
+% === Q17 === 两问；cases 不等式组；解析 5 行
+\item (1) 已知 $x$、$y$ 都是实数，比较 $x^2+y^2$ 与 $4x-2y-5$ 的大小.
+
+(2) 求不等式组 $\begin{cases}x^2-4x+3>0\\\dfrac{x+3}{2x-1}\geqslant2\end{cases}$ 的解集.
+
+\ifanswer
+\solbegin
+\step{(1) 两式作差，得 $x^2+y^2-(4x-2y-5)=(x-2)^2+(y+1)^2\geqslant0$，}
+\step{因此 $x^2+y^2\geqslant4x-2y-5$，当且仅当 $x=2$ 且 $y=-1$ 时取等号.}
+\step{(2) 第一个不等式为 $(x-1)(x-3)>0$，解得 $x<1$ 或 $x>3$.}
+\step{第二个不等式等价于 $\dfrac{x+3}{2x-1}-2=\dfrac{5-3x}{2x-1}\geqslant0$，解得 $\dfrac12<x\leqslant\dfrac53$.}
+\step{取两者的公共部分，原不等式组的解集为 $\left(\dfrac12,1\right)$.}
+\solend
+\fi
+
+% === Q18 === 对数换底；大分式；"（舍）"全角括号；解析 6 行，跨 05—06 页
+\item 已知 $m=2\log_3 x$，$n=\log_5(x-1)$.
+
+(1) 当 $3^m-5^n=3$，求 $x$ 的值;
+
+(2) 当 $x=4$ 时，用 $m$、$n$ 表示 $\log_{15}20$.
+
+\ifanswer
+\solbegin
+\step{(1) 因为 $m=2\log_3 x$，$n=\log_5(x-1)$，所以 $x>0$ 且 $x-1>0$，解得 $x>1$，}
+\step{则 $3^m-5^n=3^{2\log_3 x}-5^{\log_5(x-1)}=x^2-x+1=3$，解得 $x=-1$（舍），$x=2$，}
+\step{所以 $x$ 的值为 2;}
+\step{(2) 当 $x=4$ 时，$m=2\log_3 4=4\log_3 2$，$n=\log_5(4-1)=\log_5 3$，}
+\step{所以 $\dfrac{m}{4}=\log_3 2$,$\dfrac1n=\log_3 5$，}
+\step{则 $\log_{15}20=\dfrac{\log_3 20}{\log_3 15}=\dfrac{2\log_3 2+\log_3 5}{1+\log_3 5}=\dfrac{\dfrac m2+\dfrac1n}{1+\dfrac1n}=\dfrac{mn+2}{2n+2}$.}
+\solend
+\fi
+
+% === Q19 === 三问集合题；\varnothing；\overline{A}；"必要非充分条件"；解析 8 行
+\item 已知集合 $A=\{x\mid (x+2)(5-x)\geqslant0\}$，若集合 $B$ 满足 $A\cap B=\varnothing$,$A\cup B=[-2,7)$.
+
+(1) 用区间表示集合 $B$;
+
+(2) 若集合 $B$ 是不等式 $-x^2+bx+c>0$ 的解集，求实数 $b$,$c$ 的值;
+
+(3) 已知全集为 $\R$，若关于 $x$ 的不等式 $-1<x-a\leqslant2$ 的解集为 $M$，且“$x\in\overline{A}$”是“$x\in M$”的必要非充分条件，求实数 $a$ 的取值范围.
+
+\ifanswer
+\solbegin
+\step{(1) 由题意得 $(x+2)(5-x)\geqslant0\Leftrightarrow(x+2)(x-5)\leqslant0\Rightarrow-2\leqslant x\leqslant5$，}
+\step{则 $A=[-2,5]$，又 $A\cap B=\varnothing$,$A\cup B=[-2,7)$，则 $B=(5,7)$;}
+\step{(2) $-x^2+bx+c>0\Leftrightarrow x^2-bx-c<0$，则 $x^2-bx-c=0$ 两根为 $5$,$7$，}
+\step{则由韦达定理得 $b=12$,$-c=35\Rightarrow c=-35$;}
+\step{(3) 由题意得 $M=(a-1,a+2]$,$\overline{A}=(-\infty,-2)\cup(5,+\infty)$，}
+\step{且“$x\in\overline{A}$”是“$x\in M$”的必要非充分条件，则 $M$ 是 $\overline{A}$ 的真子集，}
+\step{从而 $a+2<-2$ 或 $a-1\geqslant5$，解得 $a<-4$ 或 $a\geqslant6$，}
+\step{所以实数 $a$ 的取值范围为 $(-\infty,-4)\cup[6,+\infty)$.}
+\solend
+\fi
+
+% === Q20 === 压轴：二次函数两条件①②；(1)(2)(3)三问；判别式 \Delta；cases；解析 14 行
+\item 已知二次函数 $y=ax^2+bx+c$（$a,b,c\in\R$）同时满足以下两个条件：
+
+① 对任意实数 $x$，都有 $y\geqslant x$;
+
+② 当 $x\in(1,3)$ 时，有 $y\leqslant\dfrac18(x+2)^2$ 恒成立;
+
+(1) 求证：当 $x=2$ 时，$y=2$;
+
+(2) 若函数经过点 $(-2,0)$，求该二次函数的表达式;
+
+(3) 在 (2) 条件下，对任意 $x\in[0,+\infty)$ 都有 $y>\dfrac12 mx+\dfrac14$ 成立，求实数 $m$ 的取值范围.
+
+\ifanswer
+\solbegin
+\step{(1) 由条件①，当 $x=2$ 时，$y\geqslant2$，}
+\step{由条件②，当 $x=2$ 时，$y\leqslant\dfrac18(2+2)^2=2$，}
+\step{所以当 $x=2$ 时，$y=2$;}
+\step{(2) 因为当 $x=2$ 时，$y=2$，且函数经过点 $(-2,0)$，}
+\step{所以 $\begin{cases}4a+2b+c=2\\4a-2b+c=0\end{cases}$，解得 $b=\dfrac12$,$4a+c=1$，}
+\step{又对任意实数 $x$，都有 $y\geqslant x$，即 $ax^2+(b-1)x+c\geqslant0$ 恒成立，}
+\step{所以 $a>0$ 且 $\Delta=(b-1)^2-4ac=\left(\dfrac12-1\right)^2-4a(1-4a)\leqslant0$，}
+\step{所以 $16a^2-4a+\dfrac14\leqslant0$，即 $\left(4a-\dfrac12\right)^2\leqslant0$，所以 $a=\dfrac18$，所以 $c=\dfrac12$，}
+\step{所以 $y=\dfrac18 x^2+\dfrac12 x+\dfrac12$;}
+\step{(3) 令 $g(x)=y-\dfrac12 mx-\dfrac14$，则对任意 $x\in[0,+\infty)$，都有 $g(x)>0$ 恒成立，}
+\step{即 $x^2+4(1-m)x+2>0$ 恒成立，}
+\step{① $\Delta<0$，即 $16(1-m)^2-8<0$，解得 $1-\dfrac{\sqrt2}{2}<m<1+\dfrac{\sqrt2}{2}$;}
+\step{② $\begin{cases}\Delta\geqslant0\\-2(1-m)\leqslant0\\2>0\end{cases}$，解得 $m\leqslant1-\dfrac{\sqrt2}{2}$;}
+\step{综上所述，$m\in\left(-\infty,1+\dfrac{\sqrt2}{2}\right)$.}
+\solend
+\fi
+
+\end{enumerate}
+
+\end{document}
