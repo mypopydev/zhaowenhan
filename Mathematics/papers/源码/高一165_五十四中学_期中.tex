@@ -1,0 +1,452 @@
+% 高一165_五十四中学_期中.tex
+%   —— 高一上数学"2026-2027 年五十四中学高一上期中"（试卷版/答案版/紧凑版）
+% 试卷版：xelatex 高一165_五十四中学_期中.tex
+% 答案版：xelatex "\def\isanswer{1}\input{高一165_五十四中学_期中.tex}"
+% 紧凑版：xelatex "\def\iscompact{1}\input{高一165_五十四中学_期中.tex}"
+%
+% ① 原始材料：微信公众号"魔都数学加油站"连载试卷（本地编号 165，与连载号一致），
+% 原卷卷面标题"2026-2027 年五十四中学高一上期中"（卷面未印副标题、未印连载号）。
+% 正文为 8 张 PNG 页（01/03/04/08 为 2560×3620，02/05/06/07 为 4762×6735，
+% 同一篇各页分辨率混排，逐页按各自分辨率裁图核对）。
+% 体例：讲评版——填空 3—12（10 题）、选择 13—16（4 题）、解答 17—21（5 题），
+% 共 19 题，自第 3 题起编（1、2 未印在本篇）；Q4、Q10 只印【答案】、无【解析】，
+% Q13、Q14 把答案直接印在题干括号内、无【解析】，其余 15 题逐题印【解析】
+% （逐题核实，见 ②）。题目、答案、解析均据原图转录；卷面粉红色水印
+% "魔都数学加油站"及公众号页脚未录入。
+% 全卷插图清单（逐页通读 8 页确认）：2 幅，均为题目配图、三版都出——
+%   · Q8 四个幂函数 $y=x^n$ 部分图像（01 页右下：四条曲线 $C_1$—$C_4$、
+%     坐标 $(1,1)$、x/y 轴、原点 $O$），题干写"如图"，裁 figures/gao165_q8.png；
+%   · Q15 韦恩图（03 页右侧：矩形全集 R、两圆 A/B、阴影为 $A\cup B$ 的补集区），
+%     题干写"图中阴影部分"，裁 figures/gao165_q15.png；
+%   两图均取原卷截图去粉红水印、去色、4× LANCZOS 放大；Q8 图左上角题干残字
+%   "与"、Q15 图左侧残字均已裁白。Q21 韦达定理阅读材料（06 页）原卷印在矩形
+%   边框内，本稿按全稿材料阅读题成例（高一155 第 20 题）排为题干文字、不裁图、
+%   不另做边框，框内文字逐字照录；其余各页无题目配图、无解析内配图、无其它
+%   表格、无"如图"处。第 08 页下半仅水印、无正文。
+%
+% 卷首标题：原卷印作"2026-2027 年五十四中学高一上期中"，年份区间按全稿惯例排 en dash；
+% 原卷卷面未印副标题，本稿按同期中卷知识模块口径补出"集合与常用逻辑用语、不等式、函数"。
+%
+% ② 与原卷的排版差异／照录项清单：
+%   ① 原文从第 3 题起，本稿保留原题号；共 19 题三节，解答题 5 题到 21；
+%      三节各自一个 enumerate + \setcounter{enumi}{2}/{12}/{16}（不贯穿），
+%      用 \examtitlest[3] 起手；
+%   ② 混合体例：Q4、Q10 只印【答案】"$a=\log_2 b$""$\{x\mid -1\leqslant x\leqslant1\}$"、
+%      无【解析】，按 高一162 第 3 题／高一161 第 13 题成例另提 \ans{}、不补造解析；
+%      Q13、Q14 原卷把答案直接印在题干括号内"应假设( C )""的( A )"、全卷无
+%      这两题的【解析】，本稿括号 \mbox{（\quad）} 留空并另提 \ans{$C$}／\ans{$A$}；
+%      其余 15 题印【解析】、用 \solbegin…\solend；Q15／Q16 两道选择题答案在
+%      解析末句"故选 $B$""故选 $D$"（逐个放大复核）、括号留空、不另提 \ans{}；
+%      答案版【答案】/【解析】标记数 = 19 = 全卷题数（4 个 \ans ＋ 15 个 \solbegin）；
+%   ③ 原卷卷面未印副标题，本稿按知识模块口径补出；
+%   ④ 原卷填空横线按全稿惯例排 \blankline[4.4em]（Q3—Q12 及 Q21 (1)(2) 的
+%      待填横线同此）；选择题选项段前按惯例各加 \keepwithprev；解答题不留作答区、
+%      不加 \anspace（原卷为讲评版，109—113 起全稿不用 \anspace）；
+%   ⑤ 数集：Q6"又 $x\in\R$""$Q=\R$"、Q9"（$m\in\R$）"、Q12"（$m\in\R,n>0$）"、
+%      Q14"$a\in\R$"、Q15"$U=\R$"、Q16 解析"$x\in\Z$""$x\notin\Z$"
+%      原卷正体粗体／斜体 R／Z 混排，按全稿惯例归一 \R／\Z；绝对值排
+%      \lvert…\rvert（Q9、Q10、Q11、Q12、Q17、Q20 等），集合描述竖线排 \mid
+%      （Q6、Q10、Q15、Q20），空集 \varnothing（Q20 解析 (2) 两处），
+%      补集上划线 \overline{A\cup B}（Q15 解析），不等号按全稿惯例排
+%      \leqslant／\geqslant；
+%   ⑥ 判别式：Q21 (3) 解析 cases 块"$\Delta=(1-k)^2-4\geqslant0$"仅此一处三角符号，
+%      放大 08 页确认为等腰偏高 \Delta，照录 \Delta；本卷无扁三角 \triangle 用例；
+%      本卷无单线 \subset／带下划线 \subseteq 子集用例；
+%   ⑦ 红字：逐页扫描 8 页纯红像素无横带（橙色像素均为粉红水印与黑字交界的
+%      抗锯齿），全卷无红色加粗小标题，故无 \stepm、无红字定义；
+%   ⑧ "图像"／"图象"逐处照录不统一：Q8 题干"部分图像"、Q19 题干"的图像经过点"
+%      印"像"（有亻），Q8 解析"图象在第一象限严格增""比 $y=x$ 的图象低"两处
+%      印"象"（无亻），逐处放大确认、分别照录、不统一；
+%   ⑨ 中文弯引号照录：Q13 命题引文"若 $x+y>2$，则 $x>1$ 或 $y>1$"、
+%      Q14"$a>2$""$\frac1a<\frac12$"、Q21 (2) 引文"若一元三次方程…的三个实根为…"，
+%      正文一律用弯引号（U+201C/U+201D）；注释里一律 ASCII 引号；
+%      书名号《韦达定理的证明》照录；
+%   ⑩ 半角逗号在数学组之间是全稿惯例、非笔误，逐处照录（Q6 集合间
+%      "$P=\{y\mid y=x^2+1\}$,$Q=\{y\mid y=x+1\}$"、Q12"（$m\in\R,n>0$）"、
+%      Q15 题干与解析"$A=\{x\mid x\geqslant2\}$,$B=\{x\mid x<-2$ 或 $x>3\}$"、
+%      Q18"$a,b$""$a>0,b>0$，所以 $a+b>0,(a-b)^2\geqslant0$"与解析
+%      "$a=\log_2 m,b=\log_5 m$""$\frac1a=\log_m2,\frac1b=\log_m5$"、
+%      Q21 阅读框与证明段"$x_1+x_2=-\frac ba,x_1x_2=\frac ca$"）；
+%      行末西文句点 ASCII `.`；行中全角逗号／顿号照录（Q5"实数 $x$、$y$"、
+%      Q9"$\alpha$、$\beta$"、Q11"$x>0$，$y>0$"、Q21 (1)"1，2，3"与
+%      (2)"$x_1$，$x_2$，$x_3$"、Q21 (3)"设长方体的长、宽、高分别为 $a$、$b$、$c$"）；
+%   ⑪ 复杂式照录别简化：Q3 $\sqrt{a\sqrt a}=(a\cdot a^{\frac12})^{\frac12}$
+%      与 $a^{\frac32\times\frac12}=a^{\frac34}$、Q11 $\sqrt{\frac{4y}{x}\times\frac{x}{y}}$
+%      （乘号 ×）、Q16 $2022\times(-1)$（乘号 ×）、Q18 $\log_m2+\log_m5=\log_m10=2$、
+%      Q19 $\left(4,\frac12\right)$ 与 $x^{-\frac12}=\frac{1}{\sqrt x}$、
+%      Q21 $x^3-kx^2+kx-1=0$ 与
+%      $(x-1)(x^2+x+1)-kx(x-1)=(x-1)[x^2+(1-k)x+1]=0$ 等；
+%      \left…\right 不得拆到不同 $…$ 组；
+%   ⑫ 子题标号 (1)(2)(3) 半角；Q19 解析行末评分档"…………1/3/4/5/7/8 分"
+%      原卷印一串点线，本稿照 高一54／64／126／148 成例排 \dots\dots N 分，
+%      分值逐处照录、位置不变；cases／方程组块整体算一个印刷行；
+%   ⑬ 一条 \step = 原卷解析的一个印刷行；别并折行、别拆行（Q15 解析末句
+%      "故选 $B$."原卷折成"故"／"选 $B$."两行，照录未并）；跨页续印按题合并
+%      （Q8 的 01—02 页、Q11 的 02 页上下、Q12 的 02—03 页、Q16 的 03—04 页、
+%      Q18 的 04—05 页、Q20 的 05—06 页、Q21 的 06—08 页）；跨半页重叠行
+%      （各 hi 裁片上下半页交界处重复出现的行）只算一个印刷行；
+%   ⑭ 配图：Q8／Q15 题目配图（三版都出）放 \item 内题干之后 \begin{center}；
+%      题干+图+选项的结构（Q15）用 \needvspace{8cm} 守卫把整块推走，
+%      **守卫放在 \item 之前**（见 高一160 第 4／16 题成例）；
+%   ⑮ Q21 韦达定理阅读材料原卷印在矩形边框内（06 页），本稿按全稿材料阅读题
+%      成例排为题干文字、不裁图、不另做边框（框内文字逐字照录，见 ⑤ 存疑）；
+%      "高中数学必修第一册 29 页""由例 5 知"数字与汉字间空一格照录；
+%   ⑯ Q8"（从 $C_1$、$C_2$、$C_3$、$C_4$ 中选择一个填写）"、Q21 (1)"（整理成
+%      …的形式）"、Q21 (3)"（需要用到的公式提示：…）"全角括号／顿号照录；
+%      Q16 取整记号 $[x]$、$[\pi]=3$，$[-1.6]=-2$ 方括号照录；
+%
+% ③ 行数复核：一条 \step = 原卷解析的一个印刷行，cases 块作一个印刷行计。
+%   逐题数（逐页核对定稿）：Q3：1；Q4：0（只印【答案】、提 \ans{}）；Q5：2；
+%   Q6：2；Q7：1；Q8：3；Q9：2；Q10：0（只印【答案】、提 \ans{}）；
+%   Q11：6；Q12：7；Q13：0（答案印括号内、提 \ans{}）；
+%   Q14：0（答案印括号内、提 \ans{}）；Q15：3；Q16：4；Q17：3；Q18：8；
+%   Q19：7；Q20：13；Q21：13。
+%   合计 75 行（75 条 \step ＋ 0 条 \stepm），与原卷逐题印刷行相等。
+%   全卷 19 题：4 处 \ans{}（Q4、Q10、Q13、Q14）＋ 其余 15 题设
+%   \solbegin…\solend，答案版【答案】/【解析】标记数 = 19 = 全卷题数。
+%
+% ④ 页码分布（供回原图复核）：
+%   卷首标题＋"一、填空题"＋Q3 题干＋解析 1 行、Q4 题干＋【答案】、
+%   Q5 题干＋解析 2 行、Q6 题干＋解析 2 行在 01 页上半；
+%   Q7 题干＋解析 1 行、Q8 题干＋配图＋解析 2 行在 01 页下半；
+%   Q8 解析末行＋Q9 题干＋解析 2 行＋Q10 题干＋【答案】＋Q11 题干＋
+%   解析前 2 行在 02 页上半；Q11 解析后 4 行＋Q12 题干＋解析首行在 02 页下半；
+%   Q12 解析后 6 行＋"二、选择题"标题＋Q13 题干＋四选项在 03 页上半；
+%   Q14 题干＋四选项＋Q15 题干＋韦恩图＋四选项＋解析 3 行＋Q16 题干首行
+%   在 03 页下半；Q16 题干续行＋四选项＋解析 4 行＋"三、解答题"＋
+%   Q17 题干＋解析 3 行在 04 页上半；Q18 题干＋两问＋解析前 2 行在 04 页下半；
+%   Q18 解析后 6 行＋Q19 题干＋两问＋解析 7 行＋Q20 题干首行在 05 页；
+%   Q20 (1)(2) 两问＋解析 13 行＋Q21 阅读题干＋韦达定理框在 06 页；
+%   Q21 证明段＋(1)(2)(3) 三问＋解析 (1)(2) 与 (3) 前 1 行在 07 页；
+%   Q21 解析 (3) 后 6 行（末行含 cases 与 \Delta）在 08 页上半；
+%   08 页下半仅水印、无正文。本稿按题连排，不丢行、不并折行；
+%   全卷末题为第 21 题，无附加题节。
+%
+% ⑤ 存疑照录（放大原图确认，照录未改、正文对应处另有 % 注）：
+%   1. Q21 (2) 题干三项和印"$x_1x_2+x_2x_3+x_3x_4=$___"（末项下标 4，
+%      疑为 $x_3x_1$ 之误），8× 放大 07 页确认是 4；同题解析却印正确的
+%      "$x_1x_2+x_1x_3+x_2x_3$"，照录未改；
+%   2. Q21 韦达定理阅读框"的两个根为 $x_1$、$x_2$. 则"在 $x_2$ 后印一个
+%      西文句点再接"则"（按文义应为逗号），放大 06 页确认原卷如此，照录未改；
+%   3. Q21 (3) 题干"（需要用到的公式提示：$a^3-b^3=(a-b)(a^2+ab+b^2)$"
+%      全角左括号未见另印配对的右全角括号（句末仅公式自身的右圆括号），
+%      逐处放大 07 页确认原卷如此，照录未补；
+%   4. Q16 题干 $S$ 的两串和里"$[\lg 1]$"各出现一次（第二串以 $[\lg 1]$
+%      起头），照录未去重；
+%   5. Q3 解析中间一步印 $a^{\frac32\times\frac12}$（未并成 $a^{\frac34}$ 前的
+%      最简指数形式），照录未化简；
+%   6. Q15 解析末句"故选 $B$."原卷折印成两行（"故"在行末、"选 $B$."另起一行），
+%      照录未并成一行；
+%   7. Q12 解析"当 $a=2$ 时，区间为 $(2,5)$，恰含整数 3,4；"两整数间印
+%      半角逗号，照录未改。
+%   全卷除此 7 类外未发现其它笔误／自相矛盾处。
+%
+\documentclass[a4paper,11pt]{article}
+\usepackage{common}
+
+\begin{document}
+
+\examtitlest[3]{2026--2027 年五十四中学高一上期中}{集合与常用逻辑用语、不等式、函数}
+
+\bigsec{一、填空题}
+
+\begin{enumerate}
+\setcounter{enumi}{2}
+
+% === Q3 === 根式化指数幂；解析 1 行
+\item 根式 $\sqrt{a\sqrt{a}}$ 写成指数幂的形式为\blankline[4.4em].
+
+\ifanswer
+\solbegin
+\step{$\sqrt{a\sqrt{a}}=\left(a\cdot a^{\frac{1}{2}}\right)^{\frac{1}{2}}=a^{\frac{3}{2}\times\frac{1}{2}}=a^{\frac{3}{4}}$.}
+\solend
+\fi
+
+% === Q4 === 只印【答案】、无【解析】；指数式化对数式
+\item 指数式 $2^a=b$ 化成对数式为\blankline[4.4em].
+
+\ifanswer
+\ans{$a=\log_2 b$}
+\fi
+
+% === Q5 === 解析 2 行；"实数 x、y" 顿号照录
+\item 实数 $x$、$y$ 满足 $x^2+y^2=1$，则 $xy$ 的最大值为\blankline[4.4em].
+
+\ifanswer
+\solbegin
+\step{由 $x^2+y^2=1\geqslant 2xy$ 得 $xy\leqslant\dfrac12$，}
+\step{当且仅当 $x=y=\dfrac{\sqrt2}{2}$ 或 $x=y=-\dfrac{\sqrt2}{2}$ 时取等号，故 $xy$ 的最大值为 $\dfrac12$.}
+\solend
+\fi
+
+% === Q6 === 集合间半角逗号照录；\R；解析 2 行
+\item 已知集合 $P=\{y\mid y=x^2+1\}$,$Q=\{y\mid y=x+1\}$，则 $P\cap Q=$\blankline[4.4em].
+
+\ifanswer
+\solbegin
+\step{因为 $x^2\geqslant0$，所以 $x^2+1\geqslant1$，所以 $P=\{y\mid y\geqslant1\}$，}
+\step{又 $x\in\R$，故 $y=x+1$ 可以取全体实数，所以 $Q=\R$，得 $P\cap Q=\{y\mid y\geqslant1\}$.}
+\solend
+\fi
+
+% === Q7 === 充分条件；解析 1 行；$[3,+\infty)$
+\item 设 $\alpha:1\leqslant x<3$，$\beta:x<m$，若 $\alpha$ 是 $\beta$ 的充分条件，则实数 $m$ 的取值范围是\blankline[4.4em].
+
+\ifanswer
+\solbegin
+\step{因为 $\alpha$ 是 $\beta$ 的充分条件，所以 $m\geqslant3$，则实数 $m$ 的取值范围是 $[3,+\infty)$.}
+\solend
+\fi
+
+% === Q8 === 题目配图（三版都出）；\needvspace 守卫放 \item 之前；题干"图像"、解析"图象"；解析 3 行，跨 01—02 页
+\needvspace{8cm}
+\item 如图是四个幂函数 $y=x^n$ 的部分图像，已知 $n$ 取 $\dfrac12$、2、$-2$、$-\dfrac12$ 这四个值，则与 $n=\dfrac12$ 对应的曲线为\blankline[4.4em]（从 $C_1$、$C_2$、$C_3$、$C_4$ 中选择一个填写）.
+
+\begin{center}
+% Q8 四个幂函数 y=x^n 部分图像（四条曲线 C_1—C_4、坐标 (1,1)、x/y 轴、原点 O）取 01 页右下，去粉色水印、去色、4× LANCZOS 放大；三版都出
+\includegraphics[width=0.38\textwidth]{figures/gao165_q8.png}
+\end{center}
+
+\ifanswer
+\solbegin
+\step{当 $n=\dfrac12$ 时，$f(x)=x^{\frac12}$，幂指数大于 0，图象在第一象限严格增，}
+\step{又 $\dfrac12<1$，图象在 $(1,1)$ 点的右侧比 $y=x$ 的图象低，}
+\step{由此可得，与 $n=\dfrac12$ 对应的曲线为 $C_2$.}
+\solend
+\fi
+
+% === Q9 === 韦达定理；\lvert…\rvert；$(m\in\R)$；解析 2 行
+\item 已知 $\alpha$、$\beta$ 是关于 $x$ 的方程 $x^2-2mx+m^2-4=0(m\in\R)$ 的两个根，则 $\lvert\alpha-\beta\rvert=$\blankline[4.4em].
+
+\ifanswer
+\solbegin
+\step{$\alpha$、$\beta$ 是关于 $x$ 的方程 $x^2-2mx+m^2-4=0(m\in\R)$ 的两个根，}
+\step{则 $\alpha+\beta=2m$，$\alpha\beta=m^2-4$，则 $\lvert\alpha-\beta\rvert^2=(\alpha+\beta)^2-4\alpha\beta=16$，故 $\lvert\alpha-\beta\rvert=4$.}
+\solend
+\fi
+
+% === Q10 === 只印【答案】、无【解析】；绝对值 \lvert…\rvert；\mid
+\item 已知不等式 $\lvert x+1\rvert+\lvert x-1\rvert\geqslant 2$ 对所有实数 $x$ 恒成立，等号成立时 $x$ 的取值范围是\blankline[4.4em].
+
+\ifanswer
+\ans{$\{x\mid -1\leqslant x\leqslant 1\}$}
+\fi
+
+% === Q11 === 解析 6 行；× 乘号；cases 块算一行；\Leftrightarrow
+\item 已知 $\dfrac{2}{x}+\dfrac{1}{y}=1$，若对任意的 $x>0$，$y>0$，不等式 $x+2y>m^2-7m$ 恒成立，则实数 $m$ 的取值范围是\blankline[4.4em].
+
+\ifanswer
+\solbegin
+\step{由 $\dfrac{2}{x}+\dfrac{1}{y}=1$，$x>0$，$y>0$，}
+\step{所以 $\left(\dfrac{2}{x}+\dfrac{1}{y}\right)(x+2y)=2+\dfrac{4y}{x}+\dfrac{x}{y}+2\geqslant 4+2\sqrt{\dfrac{4y}{x}\times\dfrac{x}{y}}=8$，}
+\step{当且仅当 $\begin{cases}\dfrac{4y}{x}=\dfrac{x}{y}\\\dfrac{2}{x}+\dfrac{1}{y}=1\end{cases}$，即 $\begin{cases}y=2\\x=4\end{cases}$ 等式成立，}
+\step{对任意的 $x>0$，$y>0$，不等式 $x+2y>m^2-7m$ 恒成立，}
+\step{所以有 $8>m^2-7m\Leftrightarrow m^2-7m-8<0$，解得 $-1<m<8$，}
+\step{所以实数 $m$ 的取值范围是 $(-1,8)$.}
+\solend
+\fi
+
+% === Q12 === "n 邻域" 自定义定义；\R；解析 7 行，跨 02—03 页
+\item 对于实数 $m$ 和正数 $n$，称满足不等式 $\lvert x-m\rvert<n$ ($m\in\R,n>0$) 的实数 $x$ 的集合叫做 $m$ 的 $n$ 邻域. 已知 $a>\dfrac12$，若 $2a-\dfrac12$ 的 $a-\dfrac12$ 邻域中恰有 2 个整数，则 $a$ 的取值范围是\blankline[4.4em].
+
+\ifanswer
+\solbegin
+\step{所求邻域为 $\left(2a-\dfrac12-a+\dfrac12,2a-\dfrac12+a-\dfrac12\right)=(a,3a-1)$.}
+\step{当 $\dfrac12<a\leqslant1$ 时至多含 1 个整数；}
+\step{当 $a>2$ 时，区间长度 $2a-1>3$，至少含 3 个整数.}
+\step{当 $1<a<2$ 时，区间必含 2，恰有两个整数等价于 $3<3a-1\leqslant4$，}
+\step{即 $\dfrac43<a\leqslant\dfrac53$.}
+\step{当 $a=2$ 时，区间为 $(2,5)$，恰含整数 3,4；}% 半角逗号照录，见头注 ⑤ 7
+\step{所以 $a\in\left(\dfrac43,\dfrac53\right]\cup\{2\}$.}
+\solend
+\fi
+
+\end{enumerate}
+
+\bigsec{二、选择题}
+
+\begin{enumerate}
+\setcounter{enumi}{12}
+
+% === Q13 === 反证法；答案直接印在题干括号内（C）、无【解析】；中文弯引号；\ans{$C$}
+\item 用反证法证明命题：“若 $x+y>2$，则 $x>1$ 或 $y>1$”时，应假设\mbox{（\quad）}
+
+\keepwithprev
+A. $x\leqslant1$ 或 $y\leqslant1$\qquad B. 若 $x>1$ 或 $y>1$
+
+C. $x\leqslant1$ 且 $y\leqslant1$\qquad D. 若 $x>1$ 且 $y>1$
+
+\ifanswer
+\ans{$C$}
+\fi
+
+% === Q14 === 答案直接印在题干括号内（A）、无【解析】；\R；中文弯引号；\ans{$A$}
+\item 已知 $a\in\R$，则“$a>2$”是“$\dfrac1a<\dfrac12$”的\mbox{（\quad）}
+
+\keepwithprev
+A. 充分非必要条件\qquad B. 必要非充分条件
+
+C. 充要条件\qquad D. 既非充分又非必要条件
+
+\ifanswer
+\ans{$A$}
+\fi
+
+% === Q15 === 题目配图（三版都出）；\needvspace 守卫放 \item 之前；补集上划线 \overline{A\cup B}；解析 3 行，故选 $B$
+\needvspace{8cm}
+\item 若全集 $U=\R$，集合 $A=\{x\mid x\geqslant2\}$,$B=\{x\mid x<-2$ 或 $x>3\}$，则图中阴影部分所表示的集合为\mbox{（\quad）}
+
+\begin{center}
+% Q15 韦恩图（矩形全集 R、两圆 A/B、阴影为 A∪B 的补集区）取 03 页右侧，去粉色水印、去色、4× LANCZOS 放大；三版都出
+\includegraphics[width=0.32\textwidth]{figures/gao165_q15.png}
+\end{center}
+
+\keepwithprev
+A. $\{x\mid -2<x\leqslant2\}$\qquad B. $\{x\mid -2\leqslant x<2\}$\qquad C. $\{x\mid x<-2$ 或 $x\geqslant2\}$\qquad D. $\{x\mid x<2\}$
+
+\ifanswer
+\solbegin
+\step{由集合 $A=\{x\mid x\geqslant2\}$,$B=\{x\mid x<-2$ 或 $x>3\}$，得 $A\cup B=\{x\mid x<-2$ 或}
+\step{$x\geqslant2\}$，由韦恩图得图中阴影部分所表示的集合为 $\overline{A\cup B}=\{x\mid -2\leqslant x<2\}$. 故}
+\step{选 $B$.}
+\solend
+\fi
+
+% === Q16 === 取整函数材料题；\Z；cases 块算一行；\sum；× 乘号；解析 4 行，故选 $D$
+\item 对任意实数 $x$，$[x]$ 表示不超过 $x$ 的最大整数，例如 $[\pi]=3$，$[1]=1$，$[-1.6]=-2$. 已知：$S=[\lg 1]+[\lg 2]+[\lg 3]+\cdots+[\lg 2025]+[\lg 2026]$\\%
+$+[\lg 1]+\left[\lg\dfrac12\right]+\left[\lg\dfrac13\right]+\cdots+\left[\lg\dfrac{1}{2025}\right]+\left[\lg\dfrac{1}{2026}\right]$，则 $S$ 为\mbox{（\quad）}
+
+\keepwithprev
+A. 0\qquad B. 1\qquad C. $-2021$\qquad D. $-2022$
+
+\ifanswer
+\solbegin
+\step{$[x]+[-x]=\begin{cases}0,x\in\Z\\-1,x\notin\Z\end{cases}$，$\lg\dfrac1k=-\lg k$，$\lg k\in\Z$，则 $k=10^m$，}
+\step{范围内 $k$ 的可能取值为 1，10，100，1000，共 4 个，每项和为 0，}
+\step{剩余项为 $2026-4=2022$ 项，每项和为 $-1$，}
+\step{所以 $S=\sum\limits_{k=1}^{2026}([\lg k]+[-\lg k])=2022\times(-1)=-2022$. 故选 $D$.}
+\solend
+\fi
+
+\end{enumerate}
+
+\bigsec{三、解答题}
+
+\begin{enumerate}
+\setcounter{enumi}{16}
+
+% === Q17 === cases 不等式组；\lvert…\rvert；解析 3 行
+\item 解不等式组 $\begin{cases}\dfrac{1}{2x-3}>1\\\lvert x+1\rvert<3\end{cases}$.
+
+\ifanswer
+\solbegin
+\step{由 $\dfrac1{2x-3}>1$ 得 $\dfrac{2x-4}{2x-3}<0$，解得 $\dfrac32<x<2$，}
+\step{由 $\lvert x+1\rvert<3$ 得 $-3<x+1<3$，解得 $-4<x<2$，}
+\step{所以原不等式组的解集为 $\left(\dfrac32,2\right)$.}
+\solend
+\fi
+
+% === Q18 === 比较大小 + 换底公式；$a,b$ 半角逗号；解析 8 行，跨 04—05 页
+\item 已知 $a,b$ 均为正实数.
+
+(1) 比较 $a^3+b^3$ 与 $ab^2+a^2b$ 的大小并说明理由；
+
+(2) 若 $2^a=5^b=m$，且 $\dfrac1a+\dfrac1b=2$，求实数 $m$ 的值.
+
+\ifanswer
+\solbegin
+\step{(1) $a^3+b^3-(ab^2+a^2b)=a(a^2-b^2)-b(a^2-b^2)=(a-b)^2(a+b)$，}
+\step{因为 $a>0,b>0$，所以 $a+b>0,(a-b)^2\geqslant0$，}
+\step{所以 $a^3+b^3-(ab^2+a^2b)\geqslant0$，故 $a^3+b^3\geqslant ab^2+a^2b$，}
+\step{当且仅当 $a=b$ 时取等号.}
+\step{(2) 因为 $2^a=5^b=m>0$，所以 $a=\log_2 m,b=\log_5 m$，}
+\step{由换底公式得 $\dfrac1a=\log_m2,\dfrac1b=\log_m5$，因为 $\dfrac1a+\dfrac1b=2$，}
+\step{所以 $\log_m2+\log_m5=\log_m10=2$，则 $m^2=10$，且 $m>0$，}
+\step{所以 $m=\sqrt{10}$.}
+\solend
+\fi
+
+% === Q19 === 幂函数；"图像"照录；评分档 \dots\dots N 分；解析 7 行
+\item 已知幂函数 $y=f(x)$ 的图像经过点 $\left(4,\dfrac12\right)$.
+
+(1) 求此幂函数的表达式和定义域；
+
+(2) 若 $f(a+1)\leqslant f(4-2a)$，求实数 $a$ 的取值范围.
+
+\ifanswer
+\solbegin
+\step{(1) 设 $f(x)=x^m$，\dots\dots1 分}
+\step{则 $f(4)=4^m=2^{2m}=\dfrac12$，得 $2m=-1$，解得 $m=-\dfrac12$，}
+\step{所以 $f(x)=x^{-\frac12}$，\dots\dots3 分}
+\step{由 $x^{-\frac12}=\dfrac{1}{\sqrt{x}}$ 得 $x>0$，所以函数 $f(x)=x^{-\frac12}$ 的定义域为 $(0,+\infty)$\dots\dots4 分}
+\step{(2) 由幂函数的性质得 $f(x)=x^{-\frac12}$ 在定义域 $(0,+\infty)$ 上为减函数，\dots\dots5 分}
+\step{由 $f(a+1)\leqslant f(4-2a)$ 得 $\begin{cases}a+1\geqslant4-2a\\4-2a>0\\a+1>0\end{cases}$ \dots\dots7 分}
+\step{解得 $a\in[1,2)$. \dots\dots8 分}
+\solend
+\fi
+
+% === Q20 === 二次函数含参；\varnothing；解析 13 行，跨 05—06 页
+\item 已知函数 $f(x)=ax^2-ax+1$.
+
+(1) 若 $f(x)>0$ 的解集为 $\{x\mid b<x<2\}$，求 $a+b$ 的值.
+
+(2) 若 $a>0$，解关于 $x$ 的不等式 $f(x)<x$.
+
+\ifanswer
+\solbegin
+\step{(1) 由题意得 $x=2$ 是方程 $ax^2-ax+1=0$ 的解，}
+\step{将 $x=2$ 代入得 $4a-2a+1=0$，解得 $a=-\dfrac12$；}
+\step{原不等式为 $-\dfrac12x^2+\dfrac12x+1>0$，化简为 $x^2-x-2<0$，$-1<x<2$，}
+\step{所以不等式的解集为 $\{x\mid -1<x<2\}$，$b=-1$；}
+\step{所以 $a+b=-\dfrac12-1=-\dfrac32$.}
+\step{(2) 由不等式 $f(x)<x$，得 $ax^2-(a+1)x+1<0$，即 $(x-1)(ax-1)<0$，}
+\step{则方程 $(x-1)(ax-1)=0$ 的两根分别是 $x=1$ 或 $x=\dfrac1a$；}
+\step{当 $0<a<1$ 时，$\dfrac1a>1$，不等式的解集为 $\{x\mid 1<x<\dfrac1a\}$；}
+\step{当 $a=1$ 时，$\dfrac1a=1$，不等式的解集为 $\varnothing$；}
+\step{当 $a>1$ 时，$\dfrac1a<1$，不等式的解集为 $\{x\mid \dfrac1a<x<1\}$；}
+\step{综上，$0<a<1$ 时，解集为 $\{x\mid 1<x<\dfrac1a\}$；}
+\step{$a=1$ 时，解集为 $\varnothing$；}
+\step{$a>1$ 时，解集为 $\{x\mid \dfrac1a<x<1\}$.}
+\solend
+\fi
+
+% === Q21 === 材料阅读题（韦达定理证明）；阅读框排为题干文字；cases；\Delta；解析 13 行，跨 07—08 页
+\item 阅读：高中数学必修第一册 29 页——《韦达定理的证明》.
+
+韦达定理 若一元二次方程 $ax^2+bx+c=0(a\ne0)$ 的两个根为 $x_1$、$x_2$. 则 $x_1+x_2=-\dfrac{b}{a},x_1x_2=\dfrac{c}{a}$.% 阅读框文字照录；"$x_2$. 则"行中点号见头注 ⑤ 2
+
+证明 因为一元二次方程 $ax^2+bx+c=0$ 的两个根为 $x_1$、$x_2$，所以二次三项式 $ax^2+bx+c$ 可以因式分解为 $ax^2+bx+c=a(x-x_1)(x-x_2)$.
+
+由于 $a(x-x_1)(x-x_2)=ax^2-a(x_1+x_2)x+ax_1x_2$.
+
+从而等式 $ax^2+bx+c=ax^2-a(x_1+x_2)x+ax_1x_2$ 恒成立. 由例 5 知，该等式两边的对应项系数应相等. 因此 $x_1+x_2=-\dfrac{b}{a},x_1x_2=\dfrac{c}{a}$.
+
+深刻阅读，类比思考，仔细计算，完成以下问题：
+
+(1) 写出一个满足三个根分别为 1，2，3 的一元三次方程\blankline[4.4em]（整理成 $ax^3+bx^2+cx+d=0(a\ne0)$ 的形式）；
+
+(2) “若一元三次方程 $ax^3+bx^2+cx+d=0(a\ne0)$ 的三个实根为 $x_1$，$x_2$，$x_3$”，则 $x_1+x_2+x_3=$\blankline[4.4em]，$x_1x_2+x_2x_3+x_3x_4=$\blankline[4.4em]，$x_1x_2x_3=$\blankline[4.4em].% 末项原卷印 $x_3x_4$（下标 4），疑为 $x_3x_1$ 之误，照录未改，见头注 ⑤ 1
+
+(3) 已知长方体体积为 1，长宽高之和为 $k$，表面积为 $2k$，求实数 $k$ 的取值范围.（需要用到的公式提示：$a^3-b^3=(a-b)(a^2+ab+b^2)$% 原卷全角左括号无另印配对右括号（句末仅公式自身右圆括号），照录未补，见头注 ⑤ 3
+
+\ifanswer
+\solbegin
+\step{(1) 设此一元三次方程为 $a(x-1)(x-2)(x-3)=0(a\ne0)$，}
+\step{令 $a=1$，得 $(x-1)(x-2)(x-3)=0$，即 $x^3-6x^2+11x-6=0$；}
+\step{(2) 由题意得 $ax^3+bx^2+cx+d=a(x-x_1)(x-x_2)(x-x_3)$}
+\step{$=ax^3-a(x_1+x_2+x_3)x^2+a(x_1x_2+x_1x_3+x_2x_3)x-ax_1x_2x_3$，}
+\step{所以 $x_1+x_2+x_3=-\dfrac{b}{a}$，$x_1x_2+x_1x_3+x_2x_3=\dfrac{c}{a}$，$x_1x_2x_3=-\dfrac{d}{a}$；}
+\step{(3) 设长方体的长、宽、高分别为 $a$、$b$、$c$，}
+\step{则有 $\begin{cases}abc=1\\a+b+c=k\\2(ab+ac+bc)=2k\end{cases}$，所以 $\begin{cases}abc=1\\a+b+c=k\\ab+ac+bc=k\end{cases}$，}
+\step{即 $a$、$b$、$c$ 为一元三次方程 $x^3-kx^2+kx-1=0$ 的三个正根，}
+\step{由 $x^3-kx^2+kx-1=0$，}
+\step{得 $(x-1)(x^2+x+1)-kx(x-1)=(x-1)[x^2+(1-k)x+1]=0$，}
+\step{解得 $x=1$ 或 $x^2+(1-k)x+1=0$，}
+\step{由题意得 $x^2+(1-k)x+1=0$ 有两个正根，}
+\step{所以 $\begin{cases}\Delta=(1-k)^2-4\geqslant0\\k-1>0\\1>0\end{cases}$，解得 $k\geqslant3$，所以实数 $k$ 的取值范围为 $[3,+\infty)$.}
+\solend
+\fi
+
+\end{enumerate}
+
+\end{document}
