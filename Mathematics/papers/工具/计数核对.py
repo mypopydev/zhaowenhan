@@ -715,7 +715,7 @@ def _nohit_batch(key):
         return 'X'
     if n == 68:
         return 'Y'
-    if 69 <= n <= 162:
+    if 69 <= n <= 165:
         return 'Z'
     return None
 
