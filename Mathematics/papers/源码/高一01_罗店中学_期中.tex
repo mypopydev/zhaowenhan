@@ -1,0 +1,505 @@
+% 高一01_罗店中学_期中.tex
+%   —— 高一上数学"2026-2027 年罗店中学高一上期中"（试卷版/答案版/紧凑版）
+% 试卷版：xelatex 高一01_罗店中学_期中.tex
+% 答案版：xelatex "\def\isanswer{1}\input{高一01_罗店中学_期中.tex}"
+% 紧凑版：xelatex "\def\iscompact{1}\input{高一01_罗店中学_期中.tex}"
+%
+% ① 原始材料：微信公众号"魔都数学加油站"连载试卷，原卷公众号连载号 159
+% （文章标题"27学年高一159——2026-2027年上海市罗店中学高一上期中"），
+% 本地编号定为 01：此前该篇按用户指定未转录，现按用户指定补录并编号为
+% "高一01"（本地编号 01 与原卷连载号 159 不一致，列为体例差异之一，见 ② ①）。
+% 原卷卷面标题"2026-2027 年罗店中学高一上期中"（卷面未印副标题、未印连载号）。
+% 正文为 10 张 PNG 页（01/03/04/06/08/10 为 2560×3620，02/05/07/09 为
+% 4762×6735，同一篇各页分辨率混排，逐页按各自分辨率裁图核对）。
+% 体例：讲评版——填空 3—12（10 题）、选择 13—16（4 题）、解答 17—21（5 题），
+% 共 19 题，自第 3 题起编（1、2 未印在本篇）。
+% 答案／解析分布：Q6 只印【答案】"$a^2b$"、无【解析】；Q13 把答案"( B )"
+% 直接印在题干括号内、题下无【答案】/【解析】段；其余 17 题逐题印【解析】
+% （逐题核实，见 ②）。题目、答案、解析均据原图转录；卷面粉红色
+% 斜水印"魔都数学加油站"及公众号页脚未录入。
+% 全卷插图清单（逐页通读 10 页确认）：仅 1 组——Q14 四幅坐标图选项
+% （A/B 两幅在 03 页下半、C/D 两幅在 04 页上半；指数函数 y=a^x 与一次函数
+% y=a(x+1) 在同一坐标系中的图像），本稿按 高一161 Q14 成例把四幅合并成
+% 一张 2×2 图 figures/gao01_q14.png，三版都出；四幅图均含 A.／B.／C.／D.
+% 选项字母、坐标轴、y 轴"1"、x 轴"1"／"−1"、原点 O，去粉红水印、去色、
+% 4× LANCZOS 放大。其余各页逐页确认无其它题目配图、无解析内配图、无表格、
+% 无"如图"处（Q21 的"曼哈顿距离"公式、各题 cases 块、区间式均为排版数学，
+% 不是图片）；10 页下半仅粉红水印、无正文。
+%
+% 卷首标题：原卷印作"2026-2027 年罗店中学高一上期中"，年份区间按全稿惯例排 en dash；
+% 原卷卷面未印副标题，本稿按同期中卷知识模块口径补出"集合与常用逻辑用语、不等式、函数"。
+%
+% ② 与原卷的排版差异／照录项清单：
+%   ① 编号口径（本卷特有）：原卷公众号连载号为 159，本地编号定为 01；此前
+%      该篇按用户指定未转录，现按用户指定补录并编号为"高一01"。本稿除此处
+%      说明外，原题号 3—21、连载号引用一律照原卷，不改动任何题号或连载号；
+%   ② 原文从第 3 题起，本稿保留原题号；共 19 题三节，解答题 5 题到 21；
+%      三节各自一个 enumerate + \setcounter{enumi}{2}/{12}/{16}（不贯穿），
+%      用 \examtitlest[3] 起手；
+%   ③ 混合体例：Q6 只印【答案】"$a^2b$"、无【解析】，按 高一162 Q3／
+%      高一161 Q13 成例另提 \ans{}、不补造解析；Q13 把答案"( B )"直接印在
+%      题干括号内、题下无【答案】/【解析】段，按 高一37／57／84／152／161
+%      第 13 题成例把括号留空、另提 \ans{$B$}；其余 17 题印【解析】、用
+%      \solbegin…\solend；四道选择题中 Q14/Q15/Q16 的答案在解析末句
+%      "故选 $C$／$D$／$D$"（逐个放大复核）、Q13 用 \ans{$B$}；括号
+%      \mbox{（\quad）} 留空；答案版【答案】/【解析】标记数 = 19 = 全卷题数
+%      （2 个 \ans ＋ 17 个 \solbegin）；
+%   ④ 原卷卷面未印副标题，本稿按知识模块口径补出；
+%   ⑤ 原卷填空横线按全稿惯例排 \blankline[4.4em]，且 10 道填空题题干
+%      末尾原卷均印 ASCII 句点"."（Q3—Q12 逐题核实，Q7 在括注后、
+%      Q10 在"对"字后），照录不删；选择题选项段前
+%      按惯例各加 \keepwithprev；Q14 四幅选项图整块用 \needvspace{9cm} 守卫
+%      （守卫放 \item 之前，见 高一161 Q14／高一132 Q14 成例），另在
+%      \bigsec{二、选择题} 之前按 高一161 成例加 \needvspace{7cm} 连节标题
+%      一起量（守卫放 \bigsec 之前）；解答题不留作答区、不加 \anspace
+%      （原卷为讲评版）；
+%   ⑥ 数集归一：Q10 解析"$m$、$n\in Z$"印斜体 Z、Q20 题干与解析"解集为 R"
+%      "解集不是 R"印正体粗体 R，按全稿惯例归一 \Z／\R；绝对值排
+%      \lvert…\rvert（Q11、Q15、Q16、Q21 全题），集合描述竖线排 \mid
+%      （Q5、Q12、Q16、Q17、Q20、Q21），空集 \varnothing（Q15、Q17），
+%      补集上划线无用例；不等号按全稿惯例排 \leqslant／\geqslant；
+%   ⑦ 子集符号逐处放大确认：Q12 解析"$B\subseteq A$""$A\subseteq B$"
+%      两处均印带下划线 ⊆，照录 \subseteq；本卷无单线 \subset 用例；
+%   ⑧ 判别式：Q20 解析"$\Delta=(m+4)^2-4(5-m)=m^2+12m-4$"、
+%      "$\Delta=-4<0$""$\Delta=9>0$"共 3 处，逐处放大确认印等腰偏高
+%      \Delta（高>宽、右斜边粗），照录 \Delta；本卷无扁三角 \triangle 用例；
+%   ⑨ 中文弯引号照录：Q13 两个引文命题、Q16 "t 阶集"自定义名词、
+%      Q21 "曼哈顿距离"共三处，正文一律用弯引号（U+201C/U+201D）；
+%      注释里一律 ASCII 引号；
+%   ⑩ "图像"／"图象"：Q4 题干"图像恒过定点"及解析"故图像恒过定点"、
+%      Q14 题干"图像关系可能是"、Q14 解析各"图像"、Q20 题干"图像上"
+%      均印"图像"（有亻），全卷无"图象"用例，逐处照录；
+%   ⑪ 文本模式圈数字 ①②③④ 与罗马数字 Ⅰ Ⅱ Ⅲ：全卷逐页确认无用例，
+%      故无 \textcircled、无相关字符类处理；
+%   ⑫ 半角逗号在数学组之间是全稿惯例、非笔误，逐处照录（Q5
+%      "$\{a,a^2-2a\}$"、Q6"$a>0,b>0$"、Q10"$m=1,2,3$，$n=5,6$"、
+%      Q17"$A\cap B=\varnothing,A\cup B=(-2,4)\cup(4,7)$"、Q21
+%      "$P(x,2x+1)$""$A(a,0)$"等）；行末西文句点 ASCII `.`；中文语境
+%      行中全角逗号／顿号照录；原卷行中句点（Q12 题干"其中 $t>0$. 若"、
+%      Q19 题干"进行义卖. 已知""元. 假设""为 9. 记 $O$"、Q21 题干
+%      "两点之间的 “曼哈顿距离”. 如："）按全稿惯例一律排 ASCII `.`；
+%   ⑬ 单位标注照录：Q8 题干"$12$ cm"、解析"$a$ cm、$b$ cm"
+%      "$36$ (cm^2)"、"最大值为 $36$ (cm^2)"；
+%      Q19 "200 元""12 元""472 元""8 元""$12(x-10)$ 元"，数字与
+%      单位间空一格照录、不统一；
+%   ⑭ 复杂式照录别简化：Q3 $\left(\dfrac45\right)^4$ 与 $x=\pm\dfrac45$；
+%      Q6 $\dfrac{a^{\frac52}b^{\frac32}}{\sqrt{ab}}$；Q9
+%      $\log_m 9+4\log_m 4$ 与 $\log_m 4^4$ 与 $\log_m(9\times4^4)$；
+%      Q10 三组 cases 不等式组；Q12 $\dfrac{\lambda}{\lambda/a}=a$
+%      与 $\left[\dfrac{\lambda}{t+8},\dfrac{\lambda}{t+2}\right]\cup
+%      \left[\dfrac{\lambda}{t+1},\dfrac{\lambda}{t}\right]$ 与
+%      $\lambda=t(t+8)=(t+1)(t+2)\Rightarrow5t=2\Rightarrow t=\dfrac25$；
+%      Q16 四个集合 $M$ 的定义；Q18 $(a+1)^{\frac1m}<(3-2a)^{\frac1m}$
+%      与 cases 块；Q19 $\dfrac{200+4x+\dfrac{x^2}{50}}{x}$ 与
+%      $\sqrt{\dfrac{200}{x}\cdot\dfrac{x}{50}}$（居中点 ·）；
+%      Q20 $P(2^t+1,0)$ 与 $2^t(2^t-3)=0$；Q21 cases 三段与
+%      $P_1\left(-\dfrac2{k+1},\dfrac{1-k}{k+1}\right)$；
+%      \left…\right 不得拆到不同 $…$ 组；cases 块整体算一个印刷行；
+%   ⑮ 选项字母体例照录不统一：Q14 解析"$A$ 中""所以 $A$ 错"
+%      "排除 $B$""$C$ 中""所以 $C$ 对""$D$ 中""所以 $D$ 错"
+%      "故选 $C$"、Q16 解析"对于 $A$""故 $A$ 正确""对于 $B$"
+%      "故 $B$ 正确""对于 $C$""故 $C$ 正确""对于 $D$""故 $D$ 错误"
+%      "故选 $D$"均印斜体（数学模式）；Q15 解析"A 项""B 项""C 项"
+%      "D 项"印正体（文本模式）、"故选 $D$"印斜体；逐处照录、不统一；
+%   ⑯ 红字：逐页扫描 10 页无红色加粗小标题（纯红像素全为粉红斜水印与
+%      黑字交界处的抗锯齿），全卷无 \stepm、无红字定义，不改 common.sty；
+%   ⑰ 自定义名词照录：Q16 "t 阶集"、Q21 "曼哈顿距离""人脸识别"
+%      "测距方式"；Q19 "爱心义卖""校园主题笔记本"；
+%
+% ③ 行数复核：一条 \step = 原卷解析的一个印刷行，cases 块作一个印刷行计。
+%   逐题数（逐页核对定稿）：Q3：1；Q4：1；Q5：3；Q6：0（只印【答案】、
+%   提 \ans{}，不计入 \step 账）；Q7：2；Q8：3；Q9：3；Q10：4；Q11：2；
+%   Q12：6；Q13：0（答案印括号内、提 \ans{}，不计入 \step 账）；Q14：10；
+%   Q15：5；Q16：14；Q17：7；Q18：7；Q19：8；Q20：11；Q21：19
+%   （(1) 3 ＋ (2) 4 ＋ (3) 12）。
+%   合计 106 行（106 条 \step ＋ 0 条 \stepm），与原卷逐题印刷行相等。
+%   全卷 19 题：Q6、Q13 各一处 \ans{} ＋ 其余 17 题设 \solbegin…\solend，
+%   答案版【答案】/【解析】标记数 = 19 = 全卷题数（2 个 \ans ＋ 17 个 \solbegin）。
+%
+% ④ 页码分布（供回原图复核）：
+%   卷首标题＋"一、填空题"＋Q3 题干＋解析 1 行、Q4 题干＋解析 1 行、
+%   Q5 题干＋解析前 2 行在 01 页上半；Q5 解析末行＋Q6 题干＋【答案】、
+%   Q7 题干＋解析 2 行、Q8 题干在 01 页下半；Q8 解析 3 行、Q9 题干＋
+%   解析 3 行、Q10 题干＋解析首行在 02 页上半；Q10 解析后 3 行、
+%   Q11 题干＋解析 2 行在 02 页下半；Q12 题干＋解析 6 行＋"二、选择题"
+%   标题＋Q13 题干＋四选项＋Q14 题干＋A/B 两幅图在 03 页；Q14 的 C/D
+%   两幅图＋解析 10 行、Q15 题干＋四选项＋解析首行在 04 页；Q15 解析
+%   后 4 行、Q16 题干＋四选项＋解析前 9 行在 05 页；Q16 解析后 5 行＋
+%   "三、解答题"标题＋Q17 题干＋两问＋解析 7 行＋Q18 题干＋两问在 06 页；
+%   Q18 解析 7 行＋Q19 题干＋两问＋解析 (1) 4 行＋(2) 首行在 07 页；
+%   Q19 解析 (2) 余 3 行＋Q20 题干＋三问＋解析 (1) 4 行＋(2) 4 行＋
+%   (3) 前 2 行在 08 页；Q20 解析末行＋Q21 题干＋三问＋解析 (1) 3 行＋
+%   (2) 4 行在 09 页；Q21 解析 (3) 12 行在 10 页上半；10 页下半仅
+%   粉红水印、无正文。本稿按题连排，不丢行、不并折行；全卷末题为
+%   第 21 题，无附加题节。
+%
+% ⑤ 存疑照录（放大原图确认，照录未改、正文对应处另有 % 注）：
+%   1. Q9 解析第 2 行"$\dfrac1a+\dfrac4b=\log_m 9+4\log_m 4=4=
+%      \log_m 9+\log_m 4^4$"等号链把"$=4$"错置在两式之间（按文义应为
+%      $…=\log_m 9+\log_m 4^4=4$），照录未改（放大 02 页确认）；
+%   2. Q14 解析"A 中…图像递减得 $0<a<1$"与"C 中…图像递减得 $a>1$"
+%      同印"递减"却结论相反（按文义后者应为"递增"），原卷前后不一，
+%      照录未改（放大 04 页确认两处均印"递减"）；
+%   3. Q16 题干"若平面点集，满足：任意点 $(x,y)\in M$…"在"平面点集"
+%      后直接印逗号、缺主语 $M$，照录未补（放大 05 页确认）；
+%   4. Q17 解析"因此 $A\cap B=\varnothing,A\cup B=(-2,4)\cup(4,7)$；"
+%      用半角逗号且两式间无空格、行末用全角分号，体例与同卷它处不一，
+%      照录未改（放大 06 页确认）；
+%   5. Q21 (2) 解析"$d(A,P)=\lvert x-a\rvert+x+1\leqslant\lvert1-a\rvert+
+%      \lvert x-1\rvert+x+1=\lvert1-a\rvert+2$"两处写 $+x+1$ 而非
+%      $\lvert x+1\rvert$（因上一行已印 $y=x+1\geqslant0$），照录未改
+%      （放大 09 页确认）；
+%   6. Q11 解析"于是 $k\leqslant3<4\leqslant2k$"中 $3<4$ 印严格小于号，
+%      与两侧 \leqslant 体例不一，照录未改（放大 02 页确认）；
+%   7. Q15 解析"A 项""B 项""C 项""D 项"用正体字母、而同题末句
+%      "故选 $D$"用斜体字母，原卷体例不一（见 ② ⑮），照录未统一；
+%   8. Q13 答案"( B )"直接印在题干括号内、题下无【答案】/【解析】段，
+%      Q6 只印【答案】"$a^2b$"、无【解析】，均系原卷混合体例（见 ② ③），
+%      按成例另提 \ans{}、不补造解析。
+%   全卷除此 8 类外未发现其它笔误／自相矛盾处；19 题中 Q6 只印【答案】、
+%   Q13 答案印括号内，其余 17 题全部印【解析】。
+%
+\documentclass[a4paper,11pt]{article}
+\usepackage{common}
+
+\begin{document}
+
+\examtitlest[3]{2026--2027 年罗店中学高一上期中}{集合与常用逻辑用语、不等式、函数}
+
+\bigsec{一、填空题}
+
+\begin{enumerate}
+\setcounter{enumi}{2}
+
+% === Q3 === 四次方根；解析 1 行
+\item 在实数范围内，$\dfrac{256}{625}$ 的四次方根是\blankline[4.4em].
+
+\ifanswer
+\solbegin
+\step{$x^4=\dfrac{256}{625}=\left(\dfrac45\right)^4\Leftrightarrow x=\pm\dfrac45$.}
+\solend
+\fi
+
+% === Q4 === 指数函数定点；"图像"照录；解析 1 行
+\item 已知函数 $y=a^{x-1}+2$（其中 $a>0$ 且 $a\ne1$），则该函数图像恒过定点\blankline[4.4em].
+
+\ifanswer
+\solbegin
+\step{当 $x=1$ 时，$y=a^0+2=3$，故图像恒过定点 $(1,3)$.}
+\solend
+\fi
+
+% === Q5 === 集合元素互异性；解析 3 行
+\item 已知 $3\in\{a,a^2-2a\}$，则实数 $a$ 的值为\blankline[4.4em].
+
+\ifanswer
+\solbegin
+\step{由 $3\in\{a,a^2-2a\}$，得 $a=3$ 或 $a^2-2a=3$，}
+\step{$a^2-2a=3$ 可变为 $(a-3)(a+1)=0$，解得 $a=3$ 或 $a=-1$，}
+\step{而当 $a=3$ 时，不合题意，则 $a=-1$.}
+\solend
+\fi
+
+% === Q6 === 只印【答案】"$a^2b$"、无【解析】；按 高一162 Q3／高一161 Q13 成例另提 \ans{}、不补造解析
+\item 已知实数 $a>0,b>0$，化简：$\dfrac{a^{\frac52}b^{\frac32}}{\sqrt{ab}}=$\blankline[4.4em].
+
+\ifanswer
+\ans{$a^2b$}
+\fi
+
+% === Q7 === 指数不等式；"（用区间表示）"全角括号照录；解析 2 行
+\item 不等式 $2^{x^2-2}<\left(\dfrac12\right)^x$ 的解集为\blankline[4.4em]（用区间表示）.
+
+\ifanswer
+\solbegin
+\step{$\left(\dfrac12\right)^x=2^{-x}$，由指数函数 $y=2^x$ 的严格递增性，原不等式等价于 $x^2-2<-x$，}
+\step{即 $(x+2)(x-1)<0$，解得 $-2<x<1$，故解集为 $(-2,1)$.}
+\solend
+\fi
+
+% === Q8 === 直角三角形面积最值；单位 cm／cm^2 照录；解析 3 行，跨 01—02 页
+\item 若直角三角形斜边长为 $12$ cm，则直角三角形面积的最大值为\blankline[4.4em].
+
+\ifanswer
+\solbegin
+\step{设两直角边长分别为 $a$ cm、$b$ cm，则 $a^2+b^2=144$，}
+\step{面积 $S=\dfrac{ab}{2}\leqslant\dfrac{a^2+b^2}{4}=36$ ($\mathrm{cm}^2$)，当且仅当 $a=b=6\sqrt2$ 时取等号，}
+\step{最大值为 $36$ ($\mathrm{cm}^2$).}
+\solend
+\fi
+
+% === Q9 === 换底；解析 3 行；第 2 行"=4="系原卷笔误，照录（见 ⑤ 1）
+\item 若 $9^a=4^b=m$，且 $\dfrac1a+\dfrac4b=4$，则 $m=$\blankline[4.4em].
+
+\ifanswer
+\solbegin
+\step{由 $9^a=4^b=m$，得 $a=\log_9 m$，$b=\log_4 m$，}
+\step{所以 $\dfrac1a+\dfrac4b=\log_m 9+4\log_m 4=4=\log_m 9+\log_m 4^4$，}% 原卷等号链"=4="错置，照录未改（见 ⑤ 1）
+\step{即 $\log_m(9\times4^4)=4$，即 $9\times4^4=m^4$，所以 $m=4\sqrt3$.}
+\solend
+\fi
+
+% === Q10 === 不等式组整数解；3 处 cases 块；\Z 归一；解析 4 行
+\item 关于 $x$ 的不等式组 $\begin{cases}3x-m\geqslant0\\2x-n<0\end{cases}$ 的整数解有且只有 1 和 2，那么适合这个不等式组的整数对 $(m,n)$ 共有\blankline[4.4em]对.
+
+\ifanswer
+\solbegin
+\step{假设不等式组 $\begin{cases}3x-m\geqslant0\\2x-n<0\end{cases}$ 有解，解得 $\dfrac m3\leqslant x<\dfrac n2$，}
+\step{若该不等式组 $\begin{cases}3x-m\geqslant0\\2x-n<0\end{cases}$ 的整数解有且只有 1 和 2，所以 $\begin{cases}0<\dfrac m3\leqslant1\\2<\dfrac n2\leqslant3\end{cases}$，}
+\step{解得 $0<m\leqslant3$ 且 $4<n\leqslant6$，又 $m$、$n\in\Z$，则 $m=1,2,3$，$n=5,6$，}
+\step{所以适合这个不等式组的整数对 $(m,n)$ 共有 $3\times2=6$ 对.}
+\solend
+\fi
+
+% === Q11 === 绝对值最小值；解析 2 行；"$k\leqslant3<4\leqslant2k$"中 $3<4$ 严格小于号照录（见 ⑤ 6）
+\item 已知函数 $y=\lvert x-k\rvert+\lvert x-2k\rvert$，若当 $3\leqslant x\leqslant4$ 时，该函数始终能取到该函数的最小值，则实数 $k$ 的取值范围是\blankline[4.4em].
+
+\ifanswer
+\solbegin
+\step{由绝对值不等式，$f(x)=\lvert x-k\rvert+\lvert x-2k\rvert\geqslant k$，等号成立时 $k\leqslant x\leqslant2k$，}
+\step{于是 $k\leqslant3<4\leqslant2k$，即 $2\leqslant k\leqslant3$.}
+\solend
+\fi
+
+% === Q12 === 区间倒数映射不变性；\subseteq 带下划线；解析 6 行
+\item 已知集合 $A=[t,t+1]\cup[t+2,t+8]$，其中 $t>0$. 若存在正数 $\lambda$，使得对任意 $a\in A$，都有 $\dfrac{\lambda}{a}\in A$，则 $t$ 的值是\blankline[4.4em].
+
+\ifanswer
+\solbegin
+\step{设 $B=\left\{\dfrac{\lambda}{a}\mid a\in A\right\}$.}
+\step{题设给出 $B\subseteq A$，而 $\dfrac{\lambda}{\lambda/a}=a$ 又给出 $A\subseteq B$，因此 $B=A$，}
+\step{即 $\left[\dfrac{\lambda}{t+8},\dfrac{\lambda}{t+2}\right]\cup\left[\dfrac{\lambda}{t+1},\dfrac{\lambda}{t}\right]=[t,t+1]\cup[t+2,t+8]$，}
+\step{两边均为两个互不相交的闭区间，按大小顺序比较对应端点，}
+\step{得 $\lambda=t(t+8)=(t+1)(t+2)\Rightarrow5t=2\Rightarrow t=\dfrac25$，}
+\step{当 $t=\dfrac25$ 时，取 $\lambda=\dfrac{84}{25}$，上述区间等式成立，满足题意.}
+\solend
+\fi
+
+\end{enumerate}
+
+\needvspace{7cm}
+\bigsec{二、选择题}
+
+\begin{enumerate}
+\setcounter{enumi}{12}
+
+% === Q13 === 答案"( B )"原卷印在题干括号内、题下无【答案】/【解析】段；按 高一37／57／84／152／161 Q13 成例另提 \ans{}
+\item “$\ln\dfrac MN$ 有意义” 是 “$\ln M-\ln N$ 有意义” 的\mbox{（\quad）}条件
+
+\keepwithprev
+A. 充分非必要\qquad B. 必要非充分
+
+C. 既非充分也非必要\qquad D. 充要
+
+\ifanswer
+\ans{$B$}
+\fi
+
+% === Q14 === 四幅图像选项（2×2 合并，三版都出）；守卫放 \item 之前；"图像"照录；解析 10 行，故选 $C$
+\needvspace{9cm}
+\item 在同一平面直角坐标系中，指数函数 $y=a^x(a>0$ 且 $a\ne1)$ 和一次函数 $y=a(x+1)$ 的图像关系可能是\mbox{（\quad）}
+
+\keepwithprev
+\begin{center}
+% 四幅图象选项取 03 页 A/B 与 04 页 C/D 合并为一张，去粉色水印、转灰度、4× LANCZOS 放大；三版都出
+\includegraphics[width=0.80\textwidth]{figures/gao01_q14.png}
+\end{center}
+
+\ifanswer
+\solbegin
+\step{$A$ 中，由指数函数 $y=a^x(a>0$ 且 $a\ne1)$ 图像递减得 $0<a<1$，}
+\step{而一次函数 $y=a(x+1)$ 的图像与 $y$ 轴交点纵坐标为 $a>1$，二者矛盾，}
+\step{所以 $A$ 错；}
+\step{由一次函数 $y=a(x+1)$ 的图像与 $x$ 轴交点横坐标为 $-1$，排除 $B$；}
+\step{$C$ 中，由指数函数 $y=a^x(a>0$ 且 $a\ne1)$ 图像递减得 $a>1$，}% 原卷印"递减得 a>1"，与同页"A 中…递减得 0<a<1"前后不一，照录未改（见 ⑤ 2）
+\step{而一次函数 $y=a(x+1)$ 的图像与 $y$ 轴交点纵坐标为 $a>1$，二者 $a$ 值吻合，}
+\step{所以 $C$ 对；}
+\step{$D$ 中，由一次函数 $y=a(x+1)$ 的图像得 $a=1$，与 $a>0$ 且 $a\ne1$ 矛盾，}
+\step{所以 $D$ 错.}
+\step{故选 $C$.}
+\solend
+\fi
+
+% === Q15 === \varnothing、\lvert…\rvert；"A 项"等正体字母照录；解析 5 行，跨 04—05 页，故选 $D$
+\item 下列说法中正确的是\mbox{（\quad）}
+
+\keepwithprev
+A. 若 $\dfrac1x<1$，则 $x>1$
+
+B. 关于 $x$ 的不等式 $ax<b$ 的解集不可能是 $\varnothing$
+
+C. 若 $x<0$，则 $x+\dfrac1x\geqslant-2$
+
+D. $\lvert x+a\rvert+\lvert x+b\rvert\geqslant\lvert a-b\rvert$
+
+\ifanswer
+\solbegin
+\step{A 项：取 $x=-1$，则 $\dfrac1x=-1<1$，但 $x>1$ 不成立，错误.}
+\step{B 项：取 $a=b=0$，不等式为 $0<0$，解集为 $\varnothing$，错误.}
+\step{C 项：取 $x=-2$，则 $x+\dfrac1x=-\dfrac52<-2$，错误.}
+\step{D 项：$\lvert x+a\rvert+\lvert x+b\rvert\geqslant\lvert(x+a)-(x+b)\rvert=\lvert a-b\rvert$，正确.}
+\step{故选 $D$.}
+\solend
+\fi
+
+% === Q16 === "t 阶集"新定义；题干"若平面点集，满足"缺主语 $M$ 照录（见 ⑤ 3）；解析 14 行，跨 05—06 页，故选 $D$
+\item 若平面点集，满足：任意点 $(x,y)\in M$，存在正实数 $t$，都有 $(tx,ty)\in M$，则称该点集为 “$t$ 阶集”，则下列说法不正确的是\mbox{（\quad）}
+
+\keepwithprev
+A. 若 $M=\left\{(x,y)\mid y=\dfrac2x\right\}$ 是 “$t$ 阶集”，则 $t=1$
+
+B. 若 $M=\{(x,y)\mid y=2x\}$ 是 “$t$ 阶集”，则 $t$ 为任意正实数
+
+C. 若 $M=\{(x,y)\mid x^2\leqslant4y\}$ 是 “$t$ 阶集”，则 $0<t\leqslant1$
+
+D. 若 $M=\{(x,y)\mid y\geqslant\sqrt x\}$ 是 “$t$ 阶集”，则 $t<1$
+
+\ifanswer
+\solbegin
+\step{对于 $A$，若 $M=\left\{(x,y)\mid y=\dfrac2x\right\}$ 是 “$t$ 阶集”，则 $ty=\dfrac2{tx}$，所以 $t^2=1$，}
+\step{因为 $t>0$，所以 $t=1$，故 $A$ 正确；}
+\step{对于 $B$，若 $M=\{(x,y)\mid y=2x\}$ 是 “$t$ 阶集”，则 $ty=2tx$，}
+\step{则 $t$ 为任意正实数，故 $B$ 正确；}
+\step{对于 $C$，若 $M=\{(x,y)\mid x^2\leqslant4y\}$ 是 “$t$ 阶集”，则 $(tx)^2\leqslant4ty$，}
+\step{由 $t>0$ 得出 $tx^2\leqslant4y$，}
+\step{当 $0<t\leqslant1$ 时，$tx^2\leqslant x^2\leqslant4y$，所以 $tx^2\leqslant4y$，}
+\step{当 $t>1$ 时，取 $x=1$，$y=0.25$，满足 $x^2\leqslant4y$，但是 $tx^2=t>1=4y$，}
+\step{所以为使 $x^2\leqslant4y$ 成立时，$tx^2\leqslant4y$，正实数 $t$ 的取值范围是 $0<t\leqslant1$，}
+\step{故 $C$ 正确；}
+\step{对于 $D$，若 $M=\{(x,y)\mid y\geqslant\sqrt x\}$ 是 “$t$ 阶集”，则 $ty\geqslant\sqrt{tx}$，}
+\step{当 $t=\dfrac19$，$y=4$，$x=3$ 时，$\sqrt{tx}=\sqrt{\dfrac13}=\dfrac{\sqrt3}{3}=\dfrac{3\sqrt3}{9}>\dfrac49$，}
+\step{故 $ty\geqslant\sqrt{tx}$ 不成立，故 $D$ 错误.}
+\step{故选 $D$.}
+\solend
+\fi
+
+\end{enumerate}
+
+\bigsec{三、解答题}
+
+\begin{enumerate}
+\setcounter{enumi}{16}
+
+% === Q17 === A∩B=∅；解析 7 行；第 3 行"∅,A∪B"半角逗号照录（见 ⑤ 4）
+\item 已知集合 $A=\{x\mid a<x-1<2a\}$，$B=\left\{x\mid\dfrac{x+2}{x-4}<0\right\}$.
+
+(1) 若 $a=3$，求 $A\cap B$、$A\cup B$；
+
+(2) 若 $A\cap B=\varnothing$，求实数 $a$ 的取值范围.
+
+\ifanswer
+\solbegin
+\step{解不等式得 $B=(-2,4)$.}
+\step{(1) 当 $a=3$ 时，$A=\{x\mid3<x-1<6\}=(4,7)$，}
+\step{因此 $A\cap B=\varnothing,A\cup B=(-2,4)\cup(4,7)$；}
+\step{(2) 当 $a\leqslant0$ 时，$a\geqslant2a$，所以 $A=\varnothing$，满足 $A\cap B=\varnothing$.}
+\step{当 $a>0$ 时，$A=(a+1,2a+1)$，且 $2a+1>1>-2$，}
+\step{因此 $A\cap B=\varnothing\Leftrightarrow a+1\geqslant4\Leftrightarrow a\geqslant3$.}
+\step{所以 $a$ 的取值范围为 $(-\infty,0]\cup[3,+\infty)$.}
+\solend
+\fi
+
+% === Q18 === 幂函数；cases 块；解析 7 行
+\item 已知幂函数 $y=(m^2-m-1)x^{m^2+m}$.
+
+(1) 当 $x\in(0,+\infty)$ 时，该函数是严格增函数，求 $m$ 的值和该幂函数的表达式；
+
+(2) 当 $m>0$ 时，若 $(a+1)^{\frac1m}<(3-2a)^{\frac1m}$，求 $a$ 的取值范围.
+
+\ifanswer
+\solbegin
+\step{(1) 由定义得 $m^2-m-1=1\Leftrightarrow(m-2)(m+1)=0\Leftrightarrow m=2$ 或 $m=-1$，}
+\step{当 $m=-1$ 时，$y=x^0=1$ 在 $(0,+\infty)$ 上不是严格增函数；}
+\step{当 $m=2$ 时，$y=x^6$ 在 $(0,+\infty)$ 上是严格增函数；}
+\step{因此 $m=2$，该幂函数为 $y=x^6$.}
+\step{(2) 由 $m>0$ 及幂函数的定义，得 $m=2$，原不等式为 $\sqrt{a+1}<\sqrt{3-2a}$.}
+\step{$\sqrt{a+1}<\sqrt{3-2a}\Leftrightarrow\begin{cases}a+1\geqslant0\\3-2a\geqslant0\\a+1<3-2a\end{cases}\Leftrightarrow-1\leqslant a<\dfrac23$，}
+\step{因此 $a$ 的取值范围为 $\left[-1,\dfrac23\right)$.}
+\solend
+\fi
+
+% === Q19 === 爱心义卖应用题；单位标注照录；解析 8 行，跨 07—08 页
+\item 学校将举办爱心义卖活动，高一某班准备定制一批校园主题笔记本进行义卖. 已知笔记本的设计费为 200 元，定制 $x$ 本笔记本的制作费为 $\left(4x+\dfrac{x^2}{50}\right)$ 元.
+
+(1) 请帮该班级求解：当定制多少本笔记本时，平均每本笔记本的费用最低，并求出此时的平均最低费用是多少；
+
+(2) 该班级将其中 10 本笔记本赠送给活动志愿者，其余每本售价 12 元. 假设用于义卖的笔记本全部卖出，且不计其他费用，请问：定制多少本笔记本，才能使义卖结束后剩余的所有钱不少于 472 元？
+
+\ifanswer
+\solbegin
+\step{(1) $x$ 为正整数，平均每本笔记本的费用}
+\step{为 $\dfrac{200+4x+\dfrac{x^2}{50}}{x}=4+\dfrac{200}{x}+\dfrac{x}{50}\geqslant4+2\sqrt{\dfrac{200}{x}\cdot\dfrac{x}{50}}=8$，}
+\step{当且仅当 $\dfrac{200}{x}=\dfrac{x}{50}$，即 $x=100$ 时取等号，}
+\step{因此，定制 100 本时，平均每本费用最低，为 8 元.}
+\step{(2) $x$ 为不小于 10 的整数，义卖收入为 $12(x-10)$ 元，扣除设计费和制作费后，}
+\step{要求 $12(x-10)-\left(200+4x+\dfrac{x^2}{50}\right)\geqslant472\Leftrightarrow x^2-400x+39600\leqslant0$，}
+\step{$(x-180)(x-220)\leqslant0\Leftrightarrow180\leqslant x\leqslant220$，}
+\step{因此，定制本数为 180 至 220 之间的整数，含 180 和 220.}
+\solend
+\fi
+
+% === Q20 === 二次函数、韦达定理、\Delta、\R；解析 11 行，跨 08—09 页；P(2^t+1,0)
+\item 已知二次函数 $y=x^2-(m+4)x+5-m$，其中 $m$ 为实数.
+
+(1) 若关于 $x$ 的方程 $x^2-(m+4)x+5-m=0$ 有两个实数根 $x_1$、$x_2$，且满足 $x_1^2x_2+x_1x_2^2=20$，求实数 $m$ 的值；
+
+(2) 若不等式 $x^2-(m+4)x+5-m\leqslant mx(x-1)+4$ 解集为 $\R$，求实数 $m$ 的取值范围；
+
+(3) 当 $m=1$ 时，若点 $P(2^t+1,0)$ 在该二次函数的图像上，求实数 $t$ 的值.
+
+\ifanswer
+\solbegin
+\step{(1) 由韦达定理得 $x_1+x_2=m+4$，$x_1x_2=5-m$，}
+\step{所以 $x_1^2x_2+x_1x_2^2=(5-m)(m+4)=20\Leftrightarrow m(m-1)=0$，}
+\step{方程的判别式为 $\Delta=(m+4)^2-4(5-m)=m^2+12m-4$.}
+\step{$m=0$ 时 $\Delta=-4<0$，舍去；$m=1$ 时 $\Delta=9>0$，符合题意，故 $m=1$.}
+\step{(2) 原不等式等价于 $(1-m)x^2-4x+1-m\leqslant0$，}
+\step{$m=1$ 时，不等式为 $-4x\leqslant0$，解集不是 $\R$.}
+\step{$m\ne1$ 时，$\begin{cases}1-m<0\\16-4(1-m)^2\leqslant0\end{cases}\Leftrightarrow m\geqslant3$.}
+\step{因此 $m$ 的取值范围为 $[3,+\infty)$.}
+\step{(3) 当 $m=1$ 时，$y=x^2-5x+4=(x-1)(x-4)$.}
+\step{将 $P(2^t+1,0)$ 代入，得 $2^t(2^t-3)=0$，}
+\step{因为 $2^t>0$，所以 $2^t=3$，即 $t=\log_2 3$.}
+\solend
+\fi
+
+% === Q21 === 曼哈顿距离新定义；cases 块；解析 19 行，跨 09—10 页
+\item “曼哈顿距离” 是人脸识别中一种重要的测距方式，其计算公式如下：
+
+在平面直角坐标系中，给定两点 $P(x_1,y_1)$、$Q(x_2,y_2)$，则 $d(P,Q)=\lvert x_1-x_2\rvert+\lvert y_1-y_2\rvert$
+称为 $P$、$Q$ 两点之间的 “曼哈顿距离”. 如：点 $P(-1,-2)$、$Q(2,4)$ 的 “曼哈顿距离”
+为 9. 记 $O$ 为坐标原点.
+
+(1) 若点 $P(x,2x+1)$ 满足 $d(O,P)\leqslant3$，求实数 $x$ 的取值范围；
+
+(2) 已知点 $A(a,0)$，点 $P(x,y)$ 在直线 $y=x+1$ 上，且满足横坐标 $-1\leqslant x\leqslant1$. 若对所有满足题意的点 $P$，都有 $d(A,P)\leqslant3$，求实数 $a$ 的取值范围；
+
+(3) 已知直线 $y=kx+1$，若该直线上满足 $d(O,P)=1$ 的点恰有一个，求实数 $k$ 的取值范围，并说明理由.
+
+\ifanswer
+\solbegin
+\step{(1) $d(O,P)=\lvert x\rvert+\lvert2x+1\rvert=\begin{cases}-3x-1,&x<-\dfrac12\\x+1,&-\dfrac12\leqslant x<0\\3x+1,&x\geqslant0\end{cases}$，}
+\step{各段分别解 $d(O,P)\leqslant3$，}
+\step{得 $x\in\left[-\dfrac43,-\dfrac12\right)\cup\left[-\dfrac12,0\right)\cup\left[0,\dfrac23\right]=\left[-\dfrac43,\dfrac23\right]$.}
+\step{(2) 当 $-1\leqslant x\leqslant1$ 时，$y=x+1\geqslant0$，}
+\step{且 $d(A,P)=\lvert x-a\rvert+x+1\leqslant\lvert1-a\rvert+\lvert x-1\rvert+x+1=\lvert1-a\rvert+2$，}% 原卷两处写 +x+1（非 \lvert x+1\rvert），照录未改（见 ⑤ 5）
+\step{$x=1$ 时取等号，}
+\step{因而所求条件等价于 $\lvert1-a\rvert+2\leqslant3\Leftrightarrow\lvert1-a\rvert\leqslant1\Leftrightarrow0\leqslant a\leqslant2$.}
+\step{(3) 点 $P_0(0,1)$ 恒在直线上，且 $d(O,P_0)=1$.}
+\step{当 $\lvert k\rvert<1$ 时，对任意 $x\ne0$，}
+\step{$\lvert x\rvert+\lvert kx+1\rvert\geqslant\lvert x\rvert+1-\lvert kx\rvert=1+(1-\lvert k\rvert)\lvert x\rvert>1$，}
+\step{所以满足条件的点只有 $P_0$.}
+\step{当 $k=1$ 时，$-1\leqslant x\leqslant0$ 的所有点均满足 $\lvert x\rvert+\lvert x+1\rvert=1$；}
+\step{当 $k=-1$ 时，$0\leqslant x\leqslant1$ 的所有点均满足 $\lvert x\rvert+\lvert1-x\rvert=1$，}
+\step{均有无穷多个满足条件的点.}
+\step{当 $k>1$ 时，直线上另有点 $P_1\left(-\dfrac2{k+1},\dfrac{1-k}{k+1}\right)$，$d(O,P_1)=\dfrac2{k+1}+\dfrac{k-1}{k+1}=1$，}
+\step{且 $P_1\ne P_0$；}
+\step{$k<-1$ 时，关于 $y$ 轴对称可转化为斜率 $-k>1$ 的情形，}
+\step{也至少有两个满足条件的点.}
+\step{因此 $k\in(-1,1)$.}
+\solend
+\fi
+
+\end{enumerate}
+
+\end{document}
