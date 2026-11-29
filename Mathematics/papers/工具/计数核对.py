@@ -667,6 +667,8 @@ def _nohit_batch(key):
     if vol in ('a', 'b', 'c'):
         return 'H'
     n = int(vol)
+    if n == 1:
+        return 'Z'   # 高一01（连载 159 补录、按用户指定编号为 01），与 69—165 批次同
     if 2 <= n <= 9:
         return 'A'
     if 10 <= n <= 15:
