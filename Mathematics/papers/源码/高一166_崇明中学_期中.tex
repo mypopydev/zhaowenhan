@@ -1,0 +1,475 @@
+% 高一166_崇明中学_期中.tex
+%   —— 高一上数学"2026-2027 年崇明中学高一上期中"（试卷版/答案版/紧凑版）
+% 试卷版：xelatex 高一166_崇明中学_期中.tex
+% 答案版：xelatex "\def\isanswer{1}\input{高一166_崇明中学_期中.tex}"
+% 紧凑版：xelatex "\def\iscompact{1}\input{高一166_崇明中学_期中.tex}"
+%
+% ① 原始材料：微信公众号"魔都数学加油站"连载试卷（本地编号 166，与连载号一致），
+% 原卷卷面标题"2026-2027 年崇明中学高一上期中"（卷面未印副标题、未印连载号）。
+% 正文为 10 张 PNG 页（01/05/07/08/09/10 为 2560×3620，02/03/04/06 为 4762×6735，
+% 同一篇各页分辨率混排，逐页按各自分辨率裁图核对）。
+% 体例：讲评版——填空 3—12（10 题）、选择 13—16（4 题）、解答 17—21（5 题），
+% 共 19 题，自第 3 题起编（1、2 未印在本篇）；Q4 只印【答案】、无【解析】，
+% 其余 18 题逐题印【解析】（四道选择题答案在解析末句"故选 X"）。题目、答案、
+% 解析均据原图转录；卷面粉红色斜水印"魔都数学加油站"及公众号页脚不录入。
+% 全卷插图清单（逐页通读 10 页、逐页 z/ 上下半页放大复核确认）：全卷无插图——
+% 无题目配图、无解析内配图、无表格、无"如图"处；Q11 的 m/n 定义、Q8/Q17/Q18/Q20
+% 的 cases 与不等式组、Q21 的"双 J 集合"定义均为数学式而非配图，逐页确认无图。
+% 第 10 页下半仅粉红水印、无正文。卷面粉红色斜水印"魔都数学加油站"及页脚不录入。
+%
+% 卷首标题：原卷印作"2026-2027 年崇明中学高一上期中"，年份区间按全稿惯例排 en dash；
+% 原卷卷面未印副标题，本稿按同期中卷知识模块口径补出"集合与常用逻辑用语、不等式、函数"。
+%
+% ② 与原卷的排版差异／照录项清单：
+%   ① 原文从第 3 题起，本稿保留原题号；共 19 题三节，解答题 5 题到 21；
+%      三节各自一个 enumerate + \setcounter{enumi}{2}/{12}/{16}（不贯穿），
+%      用 \examtitlest[3] 起手；节首"一、填空题"在 01 页、"二、选择题"在 03 页
+%      下半、"三、解答题"在 05 页，逐页放大确认；
+%   ② 混合体例：Q4 只印【答案】"$\{(2,5)\}$"、无【解析】，按 高一162 第 3 题／
+%      高一161 第 13 题成例另提 \ans{}、不补造解析；其余 18 题印【解析】、
+%      用 \solbegin…\solend；四道选择题 Q13／Q14／Q15／Q16 答案在解析末句
+%      "故选 $B$""故选 $D$""故选 $D$""故选 $A$"（逐个放大复核）、
+%      括号 \mbox{（\quad）} 留空、不另提 \ans{}；答案版【答案】/【解析】
+%      标记数 = 19 = 全卷题数（1 个 \ans ＋ 18 个 \solbegin）；
+%   ③ 原卷卷面未印副标题，本稿按知识模块口径补出；
+%   ④ 原卷填空横线按全稿惯例排 \blankline[4.4em]（Q3—Q12）；选择题选项段前
+%      按惯例各加 \keepwithprev；解答题不留作答区、不加 \anspace（讲评版）；
+%   ⑤ 数集归一：Q6"设 $x\in\R$"、Q11"对于 $x\in\R$""若存在 $x\in\R$"、
+%      Q13"$a,b,c\in\R$"、Q15"$a,b,c\in\R$"、Q17"$m\in\R$"、Q18"$m\in\R$"
+%      "$a\in\R$"、Q16"$\subseteq\Z$"、Q21"$k\in\N^*$"，原卷正体粗体／
+%      斜体 R／Z／N 混排，按全稿惯例归一 \R／\Z／\N^*；绝对值排
+%      \lvert…\rvert（Q6、Q13、Q17、Q18），集合描述竖线排 \mid（Q4、Q12、
+%      Q16、Q17、Q20、Q21），空集 \varnothing（Q7、Q11、Q20），补集上划线
+%      \overline{A}（Q20 (1)），不等号按全稿惯例排 \leqslant／\geqslant；
+%   ⑥ 判别式 \Delta/\triangle 混用，逐处照录、不得统一：Q7 解析"$\Delta=36k^2-4k(k+8)<0$"、
+%      Q20 (3) 解析"$\Delta=4(a+1)^2-4(a^2-5)<0$"与"$\Delta'=2^2-4a<0$"、
+%      "$\Delta'=2^2-4a\geqslant0$"放大 01／08 页确认为等腰偏高 \Delta；
+%      Q10 解析"$\triangle=4a^2-4a\geqslant0$"、Q14 三角形记号"$\triangle ABC$"
+%      放大 02／04 页确认为扁三角 \triangle，分别照录、不统一；
+%   ⑦ 子集符号：Q11"$C\subseteq\{1,2,3,4,5\}$"、Q16"$\{x_1,x_2,\cdots,x_7\}\subseteq\Z$"、
+%      Q17"$C\subseteq B$""$C\subseteq(-\infty,-5)$""$C\subseteq(1,+\infty)$"、
+%      Q20"$B\subseteq A$""$C\subseteq\{x\mid x\leqslant0\}$"放大 03／04／05／08 页
+%      确认均带下划线 \subseteq，本卷无单线 \subset 用例；
+%   ⑧ 红字：逐页扫描 10 页纯红像素无横带（橙色像素均为粉红水印与黑字交界
+%      的抗锯齿），全卷无红色加粗小标题，故无 \stepm、无红字定义；
+%   ⑨ "图像"／"图象"：Q15 解析"$y=ax^2+bx+c$ 的图像既有在横轴上方的部分"
+%      印"像"（有亻），放大 04 页确认；本卷无"图象"用例；
+%   ⑩ 中文弯引号照录：Q15"关于 $x$ 的方程 $ax^2+bx+c=0$ 有解"
+%      "关于 $x$ 的不等式 $ax^2+bx+c>0$ 有解"、Q21 题干与解析
+%      "双 $J$ 集合"（$J$ 印斜体），正文一律用弯引号（U+201C/U+201D）；
+%      注释里一律 ASCII 引号；
+%   ⑪ 逗号逐处照录、不统一：中文行文一律全角"，"（如 Q5"已知 $\lg 2=a$，用
+%      $a$ 表示"、Q6"设 $x\in\R$，方程"、Q9／Q12／Q16／Q17／Q20／Q21 解析各句）；
+%      数学式内与并列数学组间用半角","（Q13"$a,b,c\in\R,b>c$"、Q16
+%      "$m=4,3,0,-5,-12,-21,-32,-45,-60$"、Q17 题干
+%      "$A=\left\{...\right\}$,$B=\{...\}$,$C=\{...\}$"、Q20 题干
+%      "$A=\{...\}$,$B=\{...\}$"、Q21"$\dfrac{b^2}{a-b}$,$\dfrac{n^2}{a-n}$"）；
+%      但 Q4 集合间"$A=\{(x,y)\mid y=x+3\}$，$B=\{(x,y)\mid y=3x-1\}$"
+%      与 Q12 题干"$x=x_1-x_2$，其中"原卷印全角"，"，放大 01／03 页确认，
+%      与 Q17／Q20 的半角写法不同，逐处照录、不统一；行末西文句点 ASCII "."；
+%   ⑫ 分号：多数解析句末全角"；"，但 Q21 解析 (2) 第二行末
+%      "$y=0$(不符合题意);"原卷印半角";"（与同题首行"不符合题意；"全角
+%      不同），放大 09 页确认、逐处照录、不统一；
+%   ⑬ 子题标号：原卷题干与解析多印全角"（1）（2）（3）"，本稿按全稿体例
+%      归一为半角 (1)(2)(3)（Q17—Q21 题干与解析）；"(符合题意)"
+%      "(不符合题意)"半角圆括号照录；"（不含促销费用）"（Q19）、
+%      "（$A$、$B$ 可以相等）"（Q11）全角括号照录；圈数字 ①②
+%      （Q17 解析 (2)）是印刷字符、文本模式照录、不塞数学模式；
+%   ⑭ 复杂式照录别简化：Q3 $\sqrt[3]{a^5}\cdot\left(\dfrac1a\right)^{\frac32}$
+%      与 $a^{\frac53}\cdot a^{-\frac32}=a^{\frac53-\frac32}=a^{\frac16}$、
+%      Q10 $\begin{cases}x_1+x_2=2a\\x_1x_2=a\end{cases}$、Q19
+%      $\sqrt{\dfrac{4}{x+1}\cdot(x+1)}$、Q16 长式折行用 \\% 换行、
+%      Q21 $\dfrac{y^2}{x-y}$ 与 $\{k,2k\}(k\in\N^*)$ 等；
+%      \left…\right 不得拆到不同 $…$ 组；
+%   ⑮ 选项按原卷排布：Q13／Q14／Q16 四个选项印一行（\qquad 分隔），
+%      Q15 四个选项印两行（A B／C D），段前各加 \keepwithprev；
+%   ⑯ 一条 \step = 原卷解析的一个印刷行；别并折行、别拆行；cases／方程组块
+%      整体算一个印刷行；跨页续印按题合并（Q8 01—02、Q10 02 上下、
+%      Q11 02—03、Q15 04 上下、Q16 04—05、Q17 05—06、Q19 06—07、
+%      Q20 07—08、Q21 09—10）；跨半页重叠行（各 hi 裁片上下半页交界处
+%      重复出现的行）只算一个印刷行；
+%   ⑰ 全卷无配图，故无 \includegraphics、无 \needvspace；
+%
+% ③ 行数复核：一条 \step = 原卷解析的一个印刷行，cases 块作一个印刷行计。
+%   逐题数（逐页核对定稿）：Q3：1；Q4：0（只印【答案】、提 \ans{}）；Q5：1；
+%   Q6：2；Q7：3；Q8：1；Q9：4；Q10：5；Q11：5；Q12：5；Q13：4；
+%   Q14：2；Q15：9；Q16：9；Q17：10；Q18：7；Q19：5；Q20：23；Q21：18。
+%   合计 114 行（114 条 \step ＋ 0 条 \stepm），与原卷逐题印刷行相等。
+%   全卷 19 题：1 处 \ans{}（Q4）＋ 其余 18 题设 \solbegin…\solend，
+%   答案版【答案】/【解析】标记数 = 19 = 全卷题数。
+%
+% ④ 页码分布（供回原图复核）：
+%   卷首标题＋"一、填空题"＋Q3 题干＋解析 1 行、Q4 题干＋【答案】、
+%   Q5 题干＋解析 1 行在 01 页上半；Q6 题干＋解析 2 行、Q7 题干＋
+%   解析 3 行、Q8 题干在 01 页下半；
+%   Q8 解析 1 行＋Q9 题干＋解析 4 行＋Q10 题干＋解析 5 行在 02 页上半；
+%   Q11 题干＋m/n 定义＋解析首行在 02 页下半；
+%   Q11 解析后 4 行＋Q12 题干＋解析 5 行在 03 页上半；
+%   "二、选择题"标题＋Q13 题干＋四选项＋解析 4 行＋Q14 题干＋四选项
+%   在 03 页下半；
+%   Q14 解析 2 行＋Q15 题干＋四选项＋解析前 6 行在 04 页上半；
+%   Q15 解析后 3 行＋Q16 题干＋四选项＋解析前 3 行在 04 页下半；
+%   Q16 解析后 6 行＋"三、解答题"＋Q17 题干＋(1)(2)＋解析前 9 行
+%   在 05 页；
+%   Q17 解析末行＋Q18 题干＋(1)(2)＋解析 7 行＋Q19 题干＋(1)(2)＋
+%   解析首行在 06 页；
+%   Q19 解析后 4 行＋Q20 题干＋(1)(2)(3)＋解析前 10 行在 07 页；
+%   Q20 解析 (3) 13 行＋Q21 题干＋(1)(2)(3) 在 08 页；
+%   Q21 解析 (1)(2)(3) 前 14 行在 09 页；
+%   Q21 解析 (3) 后 4 行（末句"故所有满足的"双 $J$ 集合"为
+%   $\{k,2k\}(k\in\N^*)$."）在 10 页上半；10 页下半仅水印、无正文。
+%   本稿按题连排，不丢行、不并折行；全卷末题为第 21 题，无附加题节。
+%
+% ⑤ 存疑照录（放大原图确认，照录未改、正文对应处另有 % 注）：
+%   1. Q10 解析首行"若方程 $y=x^2-2ax+a=0$ 有两个实数根"在方程前多印
+%      一个"$y=$"（题干为"$x^2-2ax+a=0$"），放大 02 页确认原卷如此，照录未改；
+%   2. Q21 (1) 解析末句"故 $\{1,2,4\}$ 不是为"双 $J$ 集合""印
+%      "不是为"（疑为"不是"或"不为"之误），放大 09 页确认，照录未改；
+%   3. Q21 (2) 解析两行分号全半角不一：首行"不符合题意；"全角"；"、
+%      次行"$y=0$(不符合题意);"半角";"，放大 09 页确认，照录未统一；
+%   4. Q21 (2) 解析在"假设 $x=2$"下仍印"因为 $\dfrac{y^2}{x-y}\in A$"
+%      （分母用 $x-y$），与紧接的 $\dfrac{y^2}{2-y}$ 写法不同，照录未统一；
+%   5. Q18 (2) 解析首行"不等式 $x^2-ax>0$，即 $x(x-a)>0$"行末原卷
+%      未印标点，照录未补；
+%   6. Q4 只印【答案】"$\{(2,5)\}$"、全卷无该题【解析】，照录不补造解析；
+%   7. Q4 集合间全角逗号、Q12 题干"$x=x_1-x_2$，其中"全角逗号，与
+%      Q17／Q20 题干集合间半角逗号不同，逐处放大确认、照录未统一；
+%   8. Q7／Q20 判别式印等腰偏高 \Delta、Q10 判别式印扁三角 \triangle，
+%      同卷两种三角形状逐处放大确认、照录未统一。
+%   全卷除此 8 类外未发现其它笔误／自相矛盾处。
+%
+\documentclass[a4paper,11pt]{article}
+\usepackage{common}
+
+\begin{document}
+
+\examtitlest[3]{2026--2027 年崇明中学高一上期中}{集合与常用逻辑用语、不等式、函数}
+
+\bigsec{一、填空题}
+
+\begin{enumerate}
+\setcounter{enumi}{2}
+
+% === Q3 === 根式化指数幂；解析 1 行
+\item 化简 $\sqrt[3]{a^5}\cdot\left(\dfrac1a\right)^{\frac32}=$\blankline[4.4em].
+
+\ifanswer
+\solbegin
+\step{由题意得 $\sqrt[3]{a^5}\cdot\left(\dfrac1a\right)^{\frac32}=a^{\frac53}\cdot a^{-\frac32}=a^{\frac53-\frac32}=a^{\frac16}$.}
+\solend
+\fi
+
+% === Q4 === 只印【答案】、无【解析】；集合交集；集合间全角逗号照录（见头注 ⑤ 7）
+\item 已知集合 $A=\{(x,y)\mid y=x+3\}$，$B=\{(x,y)\mid y=3x-1\}$，则 $A\cap B=$\blankline[4.4em].
+
+\ifanswer
+\ans{$\{(2,5)\}$}
+\fi
+
+% === Q5 === 对数换底；解析 1 行；"已知 lg2=a，用 a 表示"全角逗号照录
+\item 已知 $\lg 2=a$，用 $a$ 表示 $\log_8 5=$\blankline[4.4em].
+
+\ifanswer
+\solbegin
+\step{$\log_8 5=\dfrac{\lg 5}{\lg 8}=\dfrac{1-\lg 2}{3\lg 2}=\dfrac{1-a}{3a}$.}
+\solend
+\fi
+
+% === Q6 === 绝对值方程；\R；\lvert…\rvert；解析 2 行
+\item 设 $x\in\R$，方程 $\lvert2x-1\rvert+\lvert x-3\rvert=\lvert3x-4\rvert$ 的解集是\blankline[4.4em].
+
+\ifanswer
+\solbegin
+\step{方程 $\lvert2x-1\rvert+\lvert x-3\rvert=\lvert3x-4\rvert$，即为 $\lvert2x-1\rvert+\lvert x-3\rvert=\lvert(2x-1)+(x-3)\rvert$，}
+\step{得 $(2x-1)(x-3)\geqslant0$，解得 $x\geqslant3$ 或 $x\leqslant\dfrac12$，即解集为 $\left(-\infty,\dfrac12\right]\cup[3,+\infty)$.}
+\solend
+\fi
+
+% === Q7 === 含参二次不等式；\varnothing；等腰偏高 \Delta；解析 3 行
+\item 关于 $x$ 的不等式 $kx^2-6kx+k+8\leqslant0$ 的解集为 $\varnothing$，则实数 $k$ 的取值范围为\blankline[4.4em].
+
+\ifanswer
+\solbegin
+\step{当 $k=0$ 时，$8\leqslant0$，解为空集；}
+\step{当 $k\ne0$ 时，应满足 $\begin{cases}k>0\\\Delta=36k^2-4k(k+8)<0\end{cases}$，解得 $0<k<1$；}
+\step{综上所述，$0\leqslant k<1$.}
+\solend
+\fi
+
+% === Q8 === 不等式组；cases 块算一行；解析 1 行，跨 01—02 页
+\item 若关于 $x$ 不等式组 $\begin{cases}(2x+3)(3x-2)\leqslant0\\x-a>0\end{cases}$ 无实数解，则实数 $a$ 的取值范围是\blankline[4.4em].
+
+\ifanswer
+\solbegin
+\step{由题意得 $\begin{cases}-\dfrac32\leqslant x\leqslant\dfrac23\\x>a\end{cases}$ 无实数解，所以 $a\geqslant\dfrac23$.}
+\solend
+\fi
+
+% === Q9 === 基本不等式求最值；顿号照录；解析 4 行
+\item 若正实数 $x$、$y$ 满足 $2x+y+8xy=2$，则 $xy$ 的最大值为\blankline[4.4em].
+
+\ifanswer
+\solbegin
+\step{因为正实数 $x$、$y$ 满足 $2x+y+8xy=2$，}
+\step{所以 $2-8xy=2x+y\geqslant2\sqrt{2xy}$，}
+\step{当且仅当 $y=2x$，即 $x=\dfrac14$，$y=\dfrac12$ 时取等号，解得 $0<xy\leqslant\dfrac18$，}
+\step{故 $xy$ 的最大值为 $\dfrac18$.}
+\solend
+\fi
+
+% === Q10 === 韦达定理；扁三角 \triangle；解析 5 行，跨 02 页上下
+\item 已知关于 $x$ 的方程 $x^2-2ax+a=0$ 有两个实数根分别为 $x_1$、$x_2$，若 $x_1^2+x_2^2=6x_1x_2-3$，则实数 $a$ 的值为\blankline[4.4em].
+
+\ifanswer
+\solbegin
+\step{若方程 $y=x^2-2ax+a=0$ 有两个实数根 $x_1$、$x_2$，}% 原卷方程前多印 "y="，照录未改，见头注 ⑤ 1
+\step{则 $\begin{cases}x_1+x_2=2a\\x_1x_2=a\end{cases}$，$\triangle=4a^2-4a\geqslant0$，即 $a\geqslant1$ 或 $a\leqslant0$，}
+\step{若 $x_1^2+x_2^2=6x_1x_2-3$，则 $(x_1+x_2)^2-2x_1x_2=6x_1x_2-3$，}
+\step{则 $(x_1+x_2)^2-8x_1x_2+3=0$，即 $4a^2-8a+3=0$，解得 $a=\dfrac12$ 或 $a=\dfrac32$，}
+\step{则 $a=\dfrac32$，即实数 $a$ 的值是 $\dfrac32$.}
+\solend
+\fi
+
+% === Q11 === 子集新定义；cases 定义 m/n；\R；\subseteq；解析 5 行，跨 02—03 页
+\item 设 $A$、$B$ 是集合 $\{1,2,3,4,5\}$ 的两个子集（$A$、$B$ 可以相等），对于 $x\in\R$，定义：
+
+$m=\begin{cases}0,x\notin A\\1,x\in A\end{cases}$,$n=\begin{cases}0,x\notin B\\1,x\in B\end{cases}$，若存在 $x\in\R$，使得 $m+n=2$，已知 $A=\{1,3,5\}$，则满足条件的集合 $B$ 的个数为\blankline[4.4em].
+
+\ifanswer
+\solbegin
+\step{由题意得 $m=n=1$，即存在 $x\in\R$，使得 $x\in A$ 且 $x\in B$，故 $A\cap B\ne\varnothing$，}
+\step{若集合 $C$ 满足 $A\cap C=\varnothing$ 且 $C\subseteq\{1,2,3,4,5\}$，}
+\step{则 $C$ 为集合 $\{2,4\}$ 的子集，即集合 $C$ 的可能有 $2^2=4$ 种，}
+\step{又集合 $\{1,2,3,4,5\}$ 的全部子集个数为 $2^5=32$ 个，}
+\step{故满足条件的集合 $B$ 的个数为 $32-4=28$.}
+\solend
+\fi
+
+% === Q12 === 闭区间；题干全角逗号照录；\subseteq 见别题；解析 5 行，跨 03 页上下
+\item 已知集合 $A=[1,a]\cup[a^3,a^4]$，集合 $B=\{x\mid x=x_1-x_2$，其中 $x_1,x_2\in A\}$. 若集合 $B$ 表示的区间为一个闭区间，则实数 $a$ 的取值范围为\blankline[4.4em].% "x=x_1-x_2，其中" 全角逗号照录，见头注 ⑤ 7
+
+\ifanswer
+\solbegin
+\step{由题意得 $a^3>a>1$，则 $x_1-x_2$ 的最小值为 $1-a^4$，最大值为 $a^4-1$，}
+\step{所以 $B=[1-a^4,a^4-1]$，}
+\step{又因为 $a^4-a^3-(a-1)=a^3(a-1)-(a-1)=(a^3-1)(a-1)>0$，}
+\step{所以 $a^4-a^3>a-1$，又集合 $B$ 表示的区间为一个闭区间，}
+\step{则 $a^3-a\leqslant a^4-a^3$，化简得 $a^2-a-1\geqslant0$，又 $a>1$，解得 $a\geqslant\dfrac{1+\sqrt5}{2}$.}
+\solend
+\fi
+
+\end{enumerate}
+
+\bigsec{二、选择题}
+
+\begin{enumerate}
+\setcounter{enumi}{12}
+
+% === Q13 === 不等式恒成立；四选项一行；\R；\lvert…\rvert；解析 4 行，故选 $B$
+\item $a,b,c\in\R,b>c$，下列不等式恒成立的是\mbox{（\quad）}
+
+\keepwithprev
+A. $a+b^2>a+c^2$\qquad B. $a^2+b>a^2+c$\qquad C. $ab^2>ac^2$\qquad D. $a^2b>a^2c$
+
+\ifanswer
+\solbegin
+\step{对于 A，若 $\lvert b\rvert<\lvert c\rvert$，则 $b^2<c^2$，选项不成立，故 A 错误；}
+\step{对于 B，由不等式的可加性得 $a^2+b>a^2+c$，故 B 正确；}
+\step{对于 C、D，若 $a=0$，则选项不成立，故 C、D 错误.}
+\step{故选 $B$.}
+\solend
+\fi
+
+% === Q14 === 集合互异性；扁三角 \triangle ABC；四选项一行；解析 2 行，跨 03—04 页，故选 $D$
+\item 若集合 $M=\{a,b,c\}$ 中的元素是 $\triangle ABC$ 的三边长，则 $\triangle ABC$ 一定不是\mbox{（\quad）}
+
+\keepwithprev
+A. 锐角三角形\qquad B. 直角三角形\qquad C. 钝角三角形\qquad D. 等腰三角形
+
+\ifanswer
+\solbegin
+\step{由集合元素的互异性，在集合 $M=\{a,b,c\}$ 中，必有 $a$、$b$、$c$ 互不相等，}
+\step{故 $\triangle ABC$ 一定不是等腰三角形，故选 $D$.}
+\solend
+\fi
+
+% === Q15 === 充分必要条件；中文弯引号；\R；"图像"照录；四选项两行；解析 9 行，跨 04 页上下，故选 $D$
+\item 已知 $a,b,c\in\R$ 且 $a\ne0$，则“关于 $x$ 的方程 $ax^2+bx+c=0$ 有解”是“关于 $x$ 的不等式 $ax^2+bx+c>0$ 有解”的\mbox{（\quad）}
+
+\keepwithprev
+A. 充分非必要条件\qquad B. 必要非充分条件
+
+C. 充要条件\qquad D. 既非充分又非必要条件
+
+\ifanswer
+\solbegin
+\step{由已知 $a\ne0$，}
+\step{当 $a>0$ 时，此一元二次不等式必有解，此时方程有解可以推出不等式有解，}
+\step{而反之不成立，故方程有解是不等式有解的充分不必要条件；}
+\step{当 $a<0$ 时，若方程有唯一解，则不等式无解，}
+\step{所以此时方程有解不是不等式有解的充分条件；}
+\step{若不等式有解，即 $y=ax^2+bx+c$ 的图像既有在横轴上方的部分，}
+\step{也有在横轴下方的部分，}
+\step{则方程一定有解，所以此时方程有解是不等式有解的必要不充分条件.}
+\step{综上，方程有解是不等式有解的既非充分又非必要条件. 故选 $D$.}
+\solend
+\fi
+
+% === Q16 === 集合整数根；长式折行；\subseteq\Z；四选项一行；解析 9 行，跨 04—05 页，故选 $A$
+\item 已知集合 $M=\{x\mid (x^2-4x+c_1)(x^2-4x+c_2)(x^2-4x+c_3)(x^2-4x+c_4)=0\}$\\%
+$=\{x_1,x_2,\cdots,x_7\}\subseteq\Z$，且 $c_1\leqslant c_2\leqslant c_3\leqslant c_4$，则 $c_4-c_1$ 不可能的值是\mbox{（\quad）}
+
+\keepwithprev
+A. 4\qquad B. 9\qquad C. 16\qquad D. 64
+
+\ifanswer
+\solbegin
+\step{因为集合 $M=\{x\mid f(x)=0\}=\{x_1,x_2,\cdots,x_7\}\subseteq\Z$，}
+\step{所以函数 $f(x)$ 有 7 个解，且全是整数，}
+\step{又 $x^2-4x+m=0$ 中两个解满足 $x_1+x_2=4$，$x_1\cdot x_2=m$，}
+\step{所以解为 2 和 2，3 和 1，4 和 0，5 和 $-1$，6 和 $-2$，7 和 $-3$，8 和 $-4$，}
+\step{9 和 $-5$，10 和 $-6$，$\cdots$，}
+\step{所以 $m=4,3,0,-5,-12,-21,-32,-45,-60$，}
+\step{因为 $c_1\leqslant c_2\leqslant c_3\leqslant c_4$，所以 $c_4=4$，}
+\step{则 $c_1=-5$ 或 $-12$ 或 $-21$ 或 $-32$ 或 $-45$ 或 $-60$，则 $c_4-c_1$ 不可能的值是 4，}
+\step{故选 $A$.}
+\solend
+\fi
+
+\end{enumerate}
+
+\bigsec{三、解答题}
+
+\begin{enumerate}
+\setcounter{enumi}{16}
+
+% === Q17 === 集合运算；\overline 类见别题；\mid；\lvert…\rvert；\R；\subseteq；圈数字 ①②；解析 10 行，跨 05—06 页
+\item 已知集合 $A=\left\{x\mid \dfrac{2x+2}{x-2}\leqslant0\right\}$,$B=\{x\mid x^2>5-4x\}$,$C=\{x\mid \lvert x-m\rvert<1,m\in\R\}$.
+
+(1) 求 $A\cap B$；
+
+(2) 若 $B\cap C=C$，求实数 $m$ 的取值范围.
+
+\ifanswer
+\solbegin
+\step{(1) 对分式不等式 $\dfrac{2x+2}{x-2}\leqslant0$，等价于 $(2x+2)(x-2)\leqslant0$ 且 $x\ne2$，}
+\step{解得 $-1\leqslant x<2$，即 $A=[-1,2)$；}
+\step{对二次不等式 $x^2>5-4x$，整理为 $x^2+4x-5>0$，解得 $x<-5$ 或 $x>1$，}
+\step{即 $B=(-\infty,-5)\cup(1,+\infty)$；}
+\step{因此 $A\cap B=(1,2)$.}
+\step{(2) 对绝对值不等式 $\lvert x-m\rvert<1$，解得 $m-1<x<m+1$，即 $C=(m-1,m+1)$；}
+\step{由 $B\cap C=C$ 得 $C\subseteq B$，}
+\step{①当 $C\subseteq(-\infty,-5)$ 时，需满足区间右端点 $m+1\leqslant-5$，解得 $m\leqslant-6$；}
+\step{②当 $C\subseteq(1,+\infty)$ 时，需满足区间左端点 $m-1\geqslant1$，解得 $m\geqslant2$；}
+\step{综上所述，实数 $m$ 的取值范围是 $(-\infty,-6]\cup[2,+\infty)$.}
+\solend
+\fi
+
+% === Q18 === 幂函数；\R；\ne；cases 块算一行；解析 7 行，跨 06 页上下
+\item 已知幂函数 $y=(m^2-2m-2)x^{m-1}(m\in\R)$，且该函数在 $(0,+\infty)$ 上是严格增函数.
+
+(1) 求此幂函数的表达式；
+
+(2) 求关于 $x$ 的不等式 $y>ax$ 的解，其中 $a\in\R$.
+
+\ifanswer
+\solbegin
+\step{(1) 因为 $f(x)=(m^2-2m-2)x^{m-1}(m\in\R)$ 为幂函数，}
+\step{且 $f(x)$ 在 $(0,+\infty)$ 上严格增，所以 $\begin{cases}m^2-2m-2=1\\m-1>0\end{cases}$，解得 $m=3$，}
+\step{所以 $f(x)=x^2$；}
+\step{(2) 不等式 $x^2-ax>0$，即 $x(x-a)>0$}% 原卷此行末未印标点，照录未补，见头注 ⑤ 5
+\step{当 $a=0$，$x\ne0$，不等式解集为 $\{x\mid x\ne0\}$，}
+\step{当 $a<0$，$x<a$ 或 $x>0$，即不等式解集为 $(-\infty,a)\cup(0,+\infty)$，}
+\step{当 $a>0$，$x<0$ 或 $x>a$，即不等式解集为 $(-\infty,0)\cup(a,+\infty)$.}
+\solend
+\fi
+
+% === Q19 === 利润应用题；\leqslant；全角括号/问号；\left…\right 配平；解析 5 行，跨 06—07 页
+\item 为提高销量，某厂家拟投入适当的费用，对网上所售产品进行促销. 经调查测算，该促销产品的销售量 $p$ 万件与促销费用 $x(0\leqslant x\leqslant3)$ 万元满足 $p=3-\dfrac{2}{x+1}$. 已知生产该批产品 $p$ 万件需投入成本 $(10+2p)$ 万元（不含促销费用），产品的销售价格定为 $\left(4+\dfrac{20}{p}\right)$ 元/件，假定厂家的生产能力完全能满足市场的销售需求.
+
+(1) 将该产品的利润 $y$ 万元表示为促销费用 $x$ 万元的函数；
+
+(2) 请问投入促销费用多少万元时，厂家获得的利润最大？并求出最大值.
+
+\ifanswer
+\solbegin
+\step{(1) 由题意得 $y=\left(4+\dfrac{20}{p}\right)p-x-(10+2p)=2p-x+10$，}
+\step{将 $p=3-\dfrac{2}{x+1}$ 代入化简得 $y=16-\dfrac{4}{x+1}-x(0\leqslant x\leqslant3)$.}
+\step{(2) $y=17-\left(\dfrac{4}{x+1}+x+1\right)\leqslant17-2\sqrt{\dfrac{4}{x+1}\cdot(x+1)}=13$，}
+\step{当且仅当 $\dfrac{4}{x+1}=x+1$，即 $x=1$ 时取等号，}
+\step{故投入促销费用为 1 万元时，厂家获得的利润最大.}
+\solend
+\fi
+
+% === Q20 === 集合补集/命题真假；\overline{A}；\varnothing；\subseteq；\Delta/\Delta'；cases 块算一行；解析 23 行，跨 07—08 页
+\item 集合 $A=\{x\mid x^2-3x+2=0\}$,$B=\{x\mid x^2+2(a+1)x+(a^2-5)=0\}$.
+
+(1) 求 $\overline{A}$；
+
+(2) 若 $A\cap B=\{2\}$，求实数 $a$ 的值；
+
+(3) 命题甲：$A\cup B=A$，命题乙：已知集合 $C=\{x\mid x^2+2x+a=0\}$,$D=\{x\mid x>0\}$，且 $C\cap D=\varnothing$. 若命题甲和乙中有且只有一个真命题，求实数 $a$ 的取值范围.
+
+\ifanswer
+\solbegin
+\step{(1) 由 $x^2-3x+2=0$，解得 $x=1$ 或 $x=2$，则 $A=\{1,2\}$，}
+\step{所以 $\overline{A}=\{x\mid x<1$ 或 $1<x<2$ 或 $x>2\}$.}
+\step{(2) 由 (1) 得 $A=\{1,2\}$，由 $A\cap B=\{2\}$，得 $2\in B,1\notin B$，}
+\step{则 $4+4(a+1)+a^2-5=0$，整理得 $a^2+4a+3=0$，}
+\step{解得 $a=-3$ 或 $a=-1$，}
+\step{当 $a=-3$ 时，$B=\{x\mid x^2-4x+4=0\}=\{2\}$，}
+\step{满足 $A\cap B=\{2\}$，则 $a=-3$；}
+\step{当 $a=-1$ 时，$B=\{x\mid x^2-4=0\}=\{-2,2\}$，}
+\step{满足 $A\cap B=\{2\}$，则 $a=-1$，}
+\step{所以 $a$ 的值为 $-3$ 或 $-1$.}
+\step{(3) 由 $A\cup B=A$，得 $B\subseteq A$，}
+\step{当 $B=\varnothing$ 时，$\Delta=4(a+1)^2-4(a^2-5)<0$，解得 $a<-3$；}
+\step{当 $B=\{1\}$ 时，$\begin{cases}1+1=-2(a+1)\\1\times1=a^2-5\end{cases}$，无解；}
+\step{当 $B=\{2\}$ 时，$\begin{cases}2+2=-2(a+1)\\2\times2=a^2-5\end{cases}$，解得 $a=-3$；}
+\step{当 $B=\{1,2\}$ 时，$\begin{cases}1+2=-2(a+1)\\1\times2=a^2-5\end{cases}$，无解，}
+\step{因此命题甲：$a\leqslant-3$，}
+\step{集合 $C=\{x\mid x^2+2x+a=0\}$,$D=\{x\mid x>0\}$，}
+\step{由 $C\cap D=\varnothing$，得 $C\subseteq\{x\mid x\leqslant0\}$，}
+\step{当 $C=\varnothing$ 时，$\Delta'=2^2-4a<0$，解得 $a>1$；}
+\step{当 $C\ne\varnothing$ 时，$\begin{cases}\Delta'=2^2-4a\geqslant0\\-2\leqslant0\\a\geqslant0\end{cases}$，解得 $0\leqslant a\leqslant1$，}
+\step{因此命题乙：$a\geqslant0$，}
+\step{由命题甲和乙中有且只有一个真命题，得甲真乙假或甲假乙真，}
+\step{则 $a\leqslant-3$ 或 $a\geqslant0$，所以实数 $a$ 的取值范围是 $a\leqslant-3$ 或 $a\geqslant0$.}
+\solend
+\fi
+
+% === Q21 === 材料新定义"双 J 集合"；中文弯引号；\notin；\Rightarrow；\N^*；\Delta 类见别题；解析 18 行，跨 09—10 页
+\item 若有限个正整数组成的集合 $A$ 中至少有两个元素，且对于任意的 $x,y\in A(x>y)$，都有 $\dfrac{y^2}{x-y}\in A$，则称 $A$ 为“双 $J$ 集合”.
+
+(1) 判断 $\{1,2,4\}$ 是否为“双 $J$ 集合”，说明理由；
+
+(2) 若双元素集 $M$ 为“双 $J$ 集合”，且 $2\in M$，求所有满足条件的集合 $M$；
+
+(3) 求所有满足条件的“双 $J$ 集合”.
+
+\ifanswer
+\solbegin
+\step{(1) 假设 $x=4,y=1$，则 $\dfrac{y^2}{x-y}=\dfrac13\notin A$，故 $\{1,2,4\}$ 不是为“双 $J$ 集合”.}% "不是为" 原卷如此，照录未改，见头注 ⑤ 2
+\step{(2) 假设 $x=2$，则另一个元素为 $y$，因为 $\dfrac{y^2}{x-y}\in A$，}% 分母原卷印 x-y，照录未统一，见头注 ⑤ 4
+\step{若 $\dfrac{y^2}{2-y}=2$，解得 $y=-1\pm\sqrt5$ 不符合题意；}
+\step{若 $\dfrac{y^2}{2-y}=y$，解得 $y=1$(符合题意)或 $y=0$(不符合题意);}% 行末半角分号照录，见头注 ⑤ 3
+\step{所以此时 $M=\{1,2\}$；}
+\step{假设 $y=2$，则另一个元素为 $x$，因为 $\dfrac{y^2}{x-y}\in A$，}
+\step{若 $\dfrac{2^2}{x-2}=2$，解得 $x=4$ 符合题意；}
+\step{若 $\dfrac{2^2}{x-2}=x$，解得 $x=1\pm\sqrt5$ 不符合题意；}
+\step{所以此时 $M=\{2,4\}$；}
+\step{(3) 若满足条件的“双 $J$ 集合”，只有两个元素，仿照 (2) 讨论，}
+\step{得满足“双 $J$ 集合”的有 $\{k,2k\}(k\in\N^*)$，}
+\step{当“双 $J$ 集合”有两个以上的元素时，设最小的元素为 $b$，最大元素为 $a$，}
+\step{第二大的元素为 $n$，所以有 $\dfrac{b^2}{a-b}$,$\dfrac{n^2}{a-n}$ 是“双 $J$ 集合”中的元素，}
+\step{所以 $\dfrac{b^2}{a-b}\geqslant b\Rightarrow a\leqslant2b$，若 $\dfrac{n^2}{a-n}\leqslant n\Rightarrow a\geqslant2n$，与已知矛盾，}
+\step{故 $\dfrac{n^2}{a-n}\leqslant a$；}
+\step{解得 $n=\dfrac{\sqrt5-1}{2}a$，显然 $a$ 与 $n$ 不可能同时为整数，故该假设不成立，}
+\step{所以“双 $J$ 集合”不可能有两个以上的元素；}
+\step{故所有满足的“双 $J$ 集合”为 $\{k,2k\}(k\in\N^*)$.}
+\solend
+\fi
+
+\end{enumerate}
+
+\end{document}
