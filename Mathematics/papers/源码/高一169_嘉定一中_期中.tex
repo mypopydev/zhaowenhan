@@ -1,0 +1,477 @@
+% 高一169_嘉定一中_期中.tex
+%   —— 高一上数学"2026-2027 年嘉定一中高一上期中"（试卷版/答案版/紧凑版）
+% 试卷版：xelatex 高一169_嘉定一中_期中.tex
+% 答案版：xelatex "\def\isanswer{1}\input{高一169_嘉定一中_期中.tex}"
+% 紧凑版：xelatex "\def\iscompact{1}\input{高一169_嘉定一中_期中.tex}"
+%
+% ① 原始材料：微信公众号"魔都数学加油站"连载试卷（本地编号 169，与连载号一致，
+% 无编号例外），原卷卷面标题"2026-2027 年嘉定一中高一上期中"（卷面未印副标题、
+% 未印连载号）。正文为 10 张 PNG 页（01/02/03/04/05/08 为 4762×6735，
+% 06/07/09/10 为 2560×3620，同一篇各页分辨率混排，逐页按各自分辨率裁图核对）。
+% 体例：讲评版——填空 3—12（10 题）、选择 13—16（4 题）、解答 17—21（5 题），
+% 共 19 题，自第 3 题起编（1、2 未印在本篇）；Q13 把答案"( B )"直接印在题干
+% 括号内、题下无【答案】/【解析】，其余 18 题逐题印【解析】（逐页放大核实，
+% 见 ②）。题目、答案、解析均据原图转录；卷面粉红色水印"魔都数学加油站"
+% 及公众号页脚未录入。
+% 全卷插图清单（逐页通读 10 页确认）：仅 1 组——Q20 两幅几何图（07 页右侧
+% 中部并排，图 1 长方形 ABCD/M/N 与两条斜线、图 2 沿 AC 折叠后的 B'/A/D/P/C
+% 与虚线，各带"图 1""图 2"标签），题干写"如图 1""如图 2 所示"，合并裁为
+% figures/gao169_q20.png（图 1 左、图 2 右，1×2 一张，三版都出）；取 07 页
+% 原卷截图去粉红水印、去色、4× LANCZOS 放大，左侧题干残字"出面""由."
+% 已裁白。逐页放大确认 01—06、08—10 页无其它题目配图、无解析内配图、
+% 无其它表格、无其它"如图"处；10 页下半仅水印、无正文（Q21 解析 (3) 收尾
+% 两行在 10 页上半）。
+%
+% 卷首标题：原卷印作"2026-2027 年嘉定一中高一上期中"，年份区间按全稿惯例排 en dash；
+% 原卷卷面未印副标题，本稿按同期中卷知识模块口径补出"集合与常用逻辑用语、不等式、函数"。
+%
+% ② 与原卷的排版差异／照录项清单：
+%   ① 原文从第 3 题起，本稿保留原题号；共 19 题三节，解答题 5 题到 21；
+%      三节各自一个 enumerate + \setcounter{enumi}{2}/{12}/{16}（不贯穿），
+%      用 \examtitlest[3] 起手；
+%   ② 混合体例：Q13 原卷把答案"( B )"直接印在题干半角括号内、题下无
+%      【答案】/【解析】，本稿括号 \mbox{（\quad）} 留空并另提 \ans{$B$}
+%      （按 高一37／57／84／152／161／163 第 13 题同题家族成例）；其余 18 题
+%      印【解析】、用 \solbegin…\solend；四道选择题中 Q14/Q15/Q16 的答案在
+%      解析末句"故选 $A$""故选 $D$""故选 $B$"（逐个放大复核）、括号留空、
+%      不另提 \ans{}；答案版【答案】/【解析】标记数 = 19 = 全卷题数
+%      （1 个 \ans ＋ 18 个 \solbegin）；
+%   ③ 原卷卷面未印副标题，本稿按知识模块口径补出；
+%   ④ 原卷填空横线按全稿惯例排 \blankline[4.4em]（Q3—Q12）；选择题选项
+%      段前按惯例各加 \keepwithprev；解答题不留作答区、不加 \anspace
+%      （原卷为讲评版）；四道选择题括号一律 \mbox{（\quad）} 留空
+%      （原卷 Q13 印半角"( B )"、Q14/Q15/Q16 印"（　）"，本稿统一留空）；
+%   ⑤ 数集：Q14"$a$、$b\in\R$"、Q16"设 $x\in\R$""②对于任意 $x\in\R$"、
+%      解析"因此对任意 $x\in\R$"、Q17"($m\in\N$)"原卷正体粗体／斜体 R／N
+%      混排，按全稿惯例归一 \R／\N；绝对值排 \lvert…\rvert（Q4、Q10、
+%      Q21 等），集合描述竖线排 \mid（Q10、Q16、Q18、Q21），不等号按全稿
+%      惯例一律 \leqslant／\geqslant（禁 \le/\ge/\leq/\geq）；本卷无空集
+%      \varnothing、无补集上划线用例；
+%   ⑥ 子集符号：Q18 (2) 题干"若 $A\subseteq B$"与解析"因此 $A\subseteq B$"
+%      两处均带下划线，放大 05/06 页确认为 \subseteq、分别照录；本卷无
+%      单线 \subset 用例；
+%   ⑦ 三角符号 \Delta／\triangle 同卷混用、逐处照录不统一：Q20 题干 (1)
+%      "则 $\Delta AMN$ 面积"、题干 (i)(ii)"$\Delta ADP$"、解析"因此
+%      $\Delta ADP$ 的周长为"共 4 处为等腰偏高三角 \Delta；解析 (1)
+%      "$S_{\triangle AMN}$"与解析 (ii)"$S_{\triangle ADP}$"两处下标为扁
+%      三角 \triangle（放大 07/08 页逐处确认）。本卷 \Delta 仅作三角形记号，
+%      全卷无一元二次方程判别式用例；Q19 二次函数解析全用配方法、未用
+%      判别式；
+%   ⑧ 红字：逐页扫描 10 页，粉红斜水印与黑字交界的抗锯齿橙像素不构成
+%      红色加粗小标题，全卷无红色小标题，故无 \stepm、无红字定义；
+%   ⑨ "图像"／"图象"逐处照录：Q8 题干"的图象不经过第二象限"与 Q8 解析
+%      "图象不经过第二象限"两处均印"象"（无亻），放大 01/02 页确认，
+%      全卷无"图像"用例，照录不改动；
+%   ⑩ 中文弯引号照录：Q13 命题引文"三角形的内角中至少有一个不大于 60 度"、
+%      Q14"$a<b<0$""$a^2>b^2$"、Q16"取整函数"两处、Q21"舒缓函数"多处，
+%      正文一律弯引号（U+201C/U+201D）；注释里一律 ASCII 引号；
+%      全角冒号"命题："、"求证："、"如："、"两个命题："照录；
+%   ⑪ 半角逗号在数学组之间是全稿惯例、非笔误，逐处照录（Q11"得
+%      $b=-2a,c=2-3a$"、Q12 集合 M 元素间及"$M_i(i=1,2,\cdots,255)$"、
+%      Q15"$a=0$,$b=1$"、Q16"$m\leqslant x<m+1,m+\frac12\leqslant$"
+%      "$\left[x+\frac12\right]=m,2m+1\leqslant$""$x\in\R,[x]+$"、
+%      Q21"$x_1,x_2\in[c,+\infty)$"）；行末西文句点 ASCII `.`；
+%      行中全角逗号／顿号照录（Q3"$x_1$、$x_2$"、Q7"$a$、$b$"、
+%      Q14"$a=2$、$b=1$"、Q21"$x_1$、$x_2$""$f(a)$、$f(b)$"、
+%      Q21 (3)"最大值是 $M$、最小值是 $m$"）；中文与半角数字间空一格
+%      照录（Q6"7.8 级地震和 6.9 级地震"、Q13"60 度"、Q12"有 8 个元素"）；
+%   ⑫ 复杂式照录别简化：Q3 $\left(-\frac32\right)\times(-2)$（乘号 ×）、
+%      Q6 $r=\frac23\lg I+2$ 与 $10^{1.35}\approx22$、Q15 $2\sqrt{2^{-a}\cdot2^a}$
+%      （乘号 \cdot）、Q19 $\left(a+\frac14\right)x^2-\frac14(x+2)^2$、
+%      Q20 $48-4\left(a+\frac{32}{a}\right)$ 等；\left…\right 不得拆到
+%      不同 $…$ 组；cases 块整体算一个印刷行；
+%   ⑬ 子题标号 (1)(2)(3) 半角；Q20 (2) 下两问原卷用罗马数字 (i)(ii)
+%      子标号（与全卷其它题 (1)(2)(3) 不同），照录未统一；Q16 圈数字
+%      ①② 为印刷字符、文本模式照录、不塞进数学模式；
+%   ⑭ 一条 \step = 原卷解析的一个印刷行；别并折行、别拆行；跨页续印
+%      按题合并（Q8 的 01—02 页、Q11 的 02—03 页、Q14 的 03—04 页、
+%      Q16 的 04—05 页、Q18 的 05—06 页、Q19 的 06—07 页、
+%      Q20 的 07—08 页、Q21 的 08—10 页）；跨半页重叠行（hi 裁片上下
+%      半页交界处重复出现的行，如 Q5 解析、Q20"当且仅当 $a=\frac{32}{a}$"、
+%      Q21"若 $c\geqslant\frac14$"）只算一个印刷行；
+%   ⑮ 配图：Q20 两幅几何图合并为一张 1×2 图（三版都出）放 \item 内题干
+%      之后 \begin{center}；题干+图的结构用 \needvspace{9cm} 守卫把整块推走，
+%      守卫放在 \item 之前（见 高一160／161／165 成例）；
+%
+% ③ 行数复核：一条 \step = 原卷解析的一个印刷行，cases 块作一个印刷行计。
+%   逐题数（逐页核对定稿）：Q3：1；Q4：2；Q5：1；Q6：1；Q7：1；Q8：2；
+%   Q9：4；Q10：4；Q11：6；Q12：3；Q13：0（答案印括号内、提 \ans{}）；
+%   Q14：2；Q15：5；Q16：12；Q17：3；Q18：4；Q19：11；Q20：18；Q21：16。
+%   合计 96 行（96 条 \step ＋ 0 条 \stepm），与原卷逐题印刷行相等。
+%   全卷 19 题：1 处 \ans{}（Q13）＋ 其余 18 题设 \solbegin…\solend，
+%   答案版【答案】/【解析】标记数 = 19 = 全卷题数。
+%
+% ④ 页码分布（供回原图复核）：
+%   卷首标题＋"一、填空题"＋Q3 题干＋解析 1 行、Q4 题干＋解析 2 行、
+%   Q5 题干＋解析首行在 01 页上半；Q5 解析（重叠行）＋Q6 题干＋解析 1 行、
+%   Q7 题干＋解析 1 行、Q8 题干在 01 页下半；
+%   Q8 解析 2 行＋Q9 题干＋解析前 3 行在 02 页上半；Q9 解析末行＋
+%   Q10 题干＋解析 4 行＋Q11 题干＋解析首行在 02 页下半；
+%   Q11 解析后 5 行＋Q12 题干＋"M_i(i=1,2,\cdots,255)"＋"m_1+\cdots+m_{255}"
+%   ＋解析首行在 03 页上半；Q12 解析后 2 行＋"二、选择题"＋Q13 题干＋
+%   "( B )"＋四选项＋Q14 题干＋四选项＋解析首行在 03 页下半；
+%   Q14 解析末行＋Q15 题干＋四选项＋解析 5 行＋Q16 题干首行在 04 页上半；
+%   Q16 题干续行（[1.7]=1,[-1.7]=-2、两命题、四选项）＋解析前 5 行
+%   在 04 页下半；Q16 解析后 7 行＋"故选 B"＋"三、解答题"在 05 页上半；
+%   Q17 题干＋两问＋解析 3 行＋Q18 题干＋两问在 05 页下半；
+%   Q18 解析 4 行＋Q19 题干＋(1)(2) 两问在 06 页上半；Q19 (3) 题干＋
+%   解析 (1)(2) 共 6 行在 06 页下半；
+%   Q19 (3) 解析 5 行＋Q20 题干＋(1)(2)(i) 三问＋配图上部在 07 页上半；
+%   Q20 (ii) 问＋两幅配图完整＋解析 8 行在 07 页下半；
+%   Q20 解析续 8 行（到"当且仅当 $a=\frac{32}{a}$"）在 08 页上半；
+%   Q20 解析末 2 行＋Q21 题干＋(1)(2) 两问在 08 页下半；
+%   Q21 (3) 题干＋解析 (1)(2) 前段在 09 页上半；Q21 解析 (2) 续＋
+%   (3) 前段在 09 页下半；Q21 解析 (3) 收尾 2 行在 10 页上半；
+%   10 页下半仅水印、无正文。本稿按题连排，不丢行、不并折行；
+%   全卷末题为第 21 题，无附加题节。
+%
+% ⑤ 存疑照录（放大原图确认，照录未改、正文对应处另有 % 注）：
+%   1. Q17 (1) 题干印"确定 $m$、$n$ 的值；"含字母 $n$，但函数式
+%      $f(x)=x^{\frac{1}{m^2+m}}$、(2)(3) 问与解析里均无 $n$，解析 (1)
+%      只解出 $m=1$；8× 放大 05 页确认原卷确印"$m$、$n$"，疑为原卷笔误，
+%      照录未改、不补 $n$ 的求解；
+%   2. Q20 三角符号 \Delta／\triangle 同卷混用：题干 (1)(i)(ii) 与解析
+%      "因此 $\Delta ADP$ 的周长为"为等腰偏高 \Delta，面积符号
+%      $S_{\triangle AMN}$、$S_{\triangle ADP}$ 下标为扁 \triangle，
+%      放大 07/08 页逐处确认，照录不统一；
+%   3. Q8"图像"／"图象"：题干与解析两处均印"图象"（无亻），全卷无
+%      "图像"用例，放大 01/02 页确认，照录不改动；
+%   4. Q13 答案印题干半角括号内"( B )"、题下无【答案】/【解析】，
+%      放大 03 页确认是 B，本稿括号留空、另提 \ans{$B$}；
+%   5. 半角逗号在数学组之间是全稿惯例、非笔误（Q11"$b=-2a,c=2-3a$"、
+%      Q12 集合 M 元素间、Q15"$a=0$,$b=1$"、Q16 与 Q21 多处），逐处照录；
+%      Q15 解析"成立，"句末为全角逗号、与其中半角逗号不同，分别照录；
+%   6. Q20 (2) 的两问用罗马数字子标号 (i)(ii)，与 Q20 自身的 (1)(2)
+%      及全卷其它题 (1)(2)(3) 并存，照录未统一；
+%   7. Q16 圈数字 ①② 为印刷字符、文本模式照录；"[1.7]=1,[-1.7]=-2"
+%      两数间半角逗号照录未改。
+%   全卷除此 7 类外未发现其它笔误／自相矛盾处。
+%
+\documentclass[a4paper,11pt]{article}
+\usepackage{common}
+
+\begin{document}
+
+\examtitlest[3]{2026--2027 年嘉定一中高一上期中}{集合与常用逻辑用语、不等式、函数}
+
+\bigsec{一、填空题}
+
+\begin{enumerate}
+\setcounter{enumi}{2}
+
+% === Q3 === 韦达定理；解析 1 行；\left(-\frac32\right)\times(-2)
+\item 已知方程 $2x^2+4x-3=0$ 的两个根为 $x_1$、$x_2$，则 $x_1^2x_2+x_2^2x_1$ 的值为\blankline[4.4em].
+
+\ifanswer
+\solbegin
+\step{由韦达定理得 $x_1^2x_2+x_2^2x_1=x_1x_2(x_1+x_2)=\left(-\dfrac32\right)\times(-2)=3$.}
+\solend
+\fi
+
+% === Q4 === 绝对值不等式；\lvert…\rvert；\Leftrightarrow；解析 2 行
+\item 不等式 $\lvert x-3\rvert+\lvert x+1\rvert\geqslant4$ 中，当等号成立时 $x$ 的取值范围是\blankline[4.4em].
+
+\ifanswer
+\solbegin
+\step{$\lvert x-3\rvert+\lvert x+1\rvert\geqslant\lvert(x-3)-(x+1)\rvert=4$，}
+\step{等号成立 $\Leftrightarrow(x-3)(x+1)\leqslant0\Leftrightarrow-1\leqslant x\leqslant3$.}
+\solend
+\fi
+
+% === Q5 === 分式不等式；\Leftrightarrow；解析 1 行（跨 01—02 页重叠行只算一行）
+\item 不等式 $\dfrac{5x+3}{x-1}\leqslant3$ 的解集是\blankline[4.4em].
+
+\ifanswer
+\solbegin
+\step{$\dfrac{5x+3}{x-1}\leqslant3\Leftrightarrow\dfrac{2(x+3)}{x-1}\leqslant0\Leftrightarrow-3\leqslant x<1$，故解集是 $[-3,1)$.}
+\solend
+\fi
+
+% === Q6 === 里氏震级对数；数字与汉字空一格照录；解析 1 行
+\item 科学家以里氏震级来度量地震的强度，设 $I$ 为地震时所散发出来的相对能量程度，里氏震级度量 $r$ 定义为 $r=\dfrac23\lg I+2$，则 7.8 级地震和 6.9 级地震的相对能量比值是\blankline[4.4em]（结果精确到个位）.
+
+\ifanswer
+\solbegin
+\step{$\lg\dfrac{I_{7.8}}{I_{6.9}}=\dfrac32(7.8-6.9)=1.35$，所以 $\dfrac{I_{7.8}}{I_{6.9}}=10^{1.35}\approx22$.}
+\solend
+\fi
+
+% === Q7 === 对数换底；顿号照录；解析 1 行
+\item 已知 $\lg2=a$，$\lg3=b$，用 $a$、$b$ 的代数式表示 $\log_{12}25=$\blankline[4.4em].
+
+\ifanswer
+\solbegin
+\step{$\log_{12}25=\dfrac{\lg25}{\lg12}=\dfrac{2(\lg10-\lg2)}{2\lg2+\lg3}=\dfrac{2(1-a)}{2a+b}$.}
+\solend
+\fi
+
+% === Q8 === 指数函数不过第二象限；"图象"照录；解析 2 行，跨 01—02 页
+\item 若函数 $y=5^{x-1}+m$ 的图象不经过第二象限，则实数 $m$ 的取值范围是\blankline[4.4em].
+
+\ifanswer
+\solbegin
+\step{$x<0$ 时，$5^{x-1}\in\left(0,\dfrac15\right)$，所以 $y\in\left(m,m+\dfrac15\right)$，}
+\step{图象不经过第二象限 $\Leftrightarrow m+\dfrac15\leqslant0\Leftrightarrow m\leqslant-\dfrac15$.}
+\solend
+\fi
+
+% === Q9 === 分式函数严格递减；解析 4 行
+\item 已知关于 $x$ 的函数 $y=\dfrac{ax+2}{x+3}$ 在区间 $[1,+\infty)$ 上是严格减函数，且在该区间函数值不恒为负，则实数 $a$ 的取值范围是\blankline[4.4em].
+
+\ifanswer
+\solbegin
+\step{记 $f(x)=\dfrac{ax+2}{x+3}$，任取 $1\leqslant x_1<x_2$，有 $f(x_2)-f(x_1)=\dfrac{(3a-2)(x_2-x_1)}{(x_1+3)(x_2+3)}$，}
+\step{严格递减当且仅当 $a<\dfrac23$.}
+\step{此时最大值为 $f(1)=\dfrac{a+2}{4}$，函数值不恒为负等价于 $f(1)\geqslant0$，即 $a\geqslant-2$，}
+\step{因此 $a\in\left[-2,\dfrac23\right)$.}
+\solend
+\fi
+
+% === Q10 === 集合元素个数；\mid；解析 4 行
+\item 已知集合 $A=\{x\mid(x-2)(x^2-a)=0\}$ 内的元素个数为 2，则实数 $a=$\blankline[4.4em].
+
+\ifanswer
+\solbegin
+\step{$a<0$ 时，$A=\{2\}$，不合题意；}
+\step{$a=0$ 时，$A=\{0,2\}$，符合题意.}
+\step{$a>0$ 时，$A=\{2,\sqrt a,-\sqrt a\}$，恰有两个元素须 $\sqrt a=2$，即 $a=4$.}
+\step{因此 $a=0$ 或 4.}
+\solend
+\fi
+
+% === Q11 === 二次不等式解集；半角逗号"$b=-2a,c=2-3a$"照录；解析 6 行，跨 02—03 页
+\item 若关于 $x$ 的不等式 $0\leqslant ax^2+bx+c\leqslant2$ ($a>0$) 的解集为 $\{x\mid-1\leqslant x\leqslant3\}$，则 $3a+b+2c$ 的取值范围是\blankline[4.4em].
+
+\ifanswer
+\solbegin
+\step{由 $a>0$，满足 $ax^2+bx+c\leqslant2$ 的 $x$ 构成一个闭区间，}
+\step{它的两个端点处函数值为 2，都在解集中，所以这个区间就是 $[-1,3]$，}
+\step{即 $a-b+c=9a+3b+c=2$，得 $b=-2a,c=2-3a$，}
+\step{此时 $ax^2+bx+c=a(x-1)^2+2-4a$，}
+\step{原不等式的解集为 $[-1,3]$ 当且仅当 $2-4a\geqslant0$，即 $0<a\leqslant\dfrac12$，}
+\step{因此 $3a+b+2c=4-5a\in\left[\dfrac32,4\right)$.}
+\solend
+\fi
+
+% === Q12 === 子集元素乘积；集合 M 元素间半角逗号、末元素 e；\cdots；解析 3 行
+\item 集合 $M=\{2025,1111,-2028,150,-1,584,0,e\}$ 有 8 个元素，设 $M$ 的所有非空子集为 $M_i(i=1,2,\cdots,255)$，每一个 $M_i$ 中所有元素乘积为 $m_i(i=1,2,\cdots,255)$，则 $m_1+m_2+m_3+\cdots+m_{255}=$\blankline[4.4em].
+
+\ifanswer
+\solbegin
+\step{除 $\{-1\}$ 外，每个不含 $-1$ 的非空子集与添入 $-1$ 后的子集配成一对，}
+\step{两者的元素乘积之和为 0.}
+\step{仅剩子集 $\{-1\}$ 的元素乘积，因此 $m_1+m_2+\cdots+m_{255}=-1$.}
+\solend
+\fi
+
+\end{enumerate}
+
+\bigsec{二、选择题}
+
+\begin{enumerate}
+\setcounter{enumi}{12}
+
+% === Q13 === 反证法；答案"( B )"原卷印在题干半角括号内、题下无【答案】/【解析】；\ans{$B$}
+\item 用反证法证明命题：“三角形的内角中至少有一个不大于 60 度”时，假设正确的是\mbox{（\quad）}
+
+\keepwithprev
+A. 假设三内角都不大于 60 度\qquad B. 假设三内角都大于 60 度
+
+C. 假设三内角至多有一个大于 60 度\qquad D. 假设三内角至多有两个大于 60 度
+
+\ifanswer
+\ans{$B$}
+\fi
+
+% === Q14 === 充分非必要条件；\R；\lvert…\rvert；中文弯引号；解析 2 行，故选 $A$
+\item 若 $a$、$b\in\R$，则“$a<b<0$”是“$a^2>b^2$”的\mbox{（\quad）}条件
+
+\keepwithprev
+A. 充分非必要\qquad B. 必要非充分
+
+C. 充要\qquad D. 既非充分也非必要
+
+\ifanswer
+\solbegin
+\step{$a<b<0\Rightarrow\lvert a\rvert>\lvert b\rvert\Rightarrow a^2>b^2$；反之不成立，如 $a=2$、$b=1$；}
+\step{所以是充分非必要条件，故选 $A$.}
+\solend
+\fi
+
+% === Q15 === 指数函数恒成立；\ne；\cdot；"$a=0$,$b=1$"半角逗号；解析 5 行，故选 $D$
+\item 已知函数 $f(x)=(x+a)(2^x-b)$，若 $f(x)\geqslant0$ 恒成立，则 $b+2^a$ 的最小值为\mbox{（\quad）}
+
+\keepwithprev
+A. $-2$\qquad B. 0\qquad C. $\sqrt2$\qquad D. 2
+
+\ifanswer
+\solbegin
+\step{若 $b\leqslant0$，则 $x<-a$ 时 $f(x)<0$，因此 $b>0$.}
+\step{若 $-a\ne\log_2 b$，取 $x=\dfrac{-a+\log_2 b}{2}$，两因子异号，与题意矛盾，因此 $b=2^{-a}$.}
+\step{反之，$b=2^{-a}$ 时，两因子同号或同时为零，满足题意，}
+\step{于是 $b+2^a=2^{-a}+2^a\geqslant2\sqrt{2^{-a}\cdot2^a}=2$，等号当且仅当 $a=0$,$b=1$ 时成立，}
+\step{故选 $D$.}
+\solend
+\fi
+
+% === Q16 === 取整函数材料题；①② 圈数字；\left[x+\frac12\right]；\R；解析 12 行，故选 $B$
+\item 设 $x\in\R$，用 $[x]$ 表示不超过 $x$ 的最大整数，则 $y=[x]$ 称为“取整函数”，如：$[1.7]=1,[-1.7]=-2$. 现有关于“取整函数”的两个命题：①集合 $A=\{x\mid x^2+2[x]+1=0,-2<x<1\}$ 是单元素集；②对于任意 $x\in\R,[x]+\left[x+\dfrac12\right]=[2x]$ 成立，则以下说法正确的是\mbox{（\quad）}
+
+\keepwithprev
+A. ①②都是假命题\qquad B. ①是假命题，②是真命题
+
+C. ①是真命题，②是假命题\qquad D. ①②都是真命题
+
+\ifanswer
+\solbegin
+\step{对于①，当 $-2<x<-1$ 时，$[x]=-2$，方程 $x^2+2[x]+1=0$ 化为 $x^2-3=0$，}
+\step{则 $x=-\sqrt3$；}
+\step{当 $-1\leqslant x<0$ 时，$[x]=-1$，方程 $x^2+2[x]+1=0$ 化为 $x^2-1=0$，则 $x=-1$；}
+\step{当 $0\leqslant x<1$ 时，$[x]=0$，方程 $x^2+2[x]+1=0$ 化为 $x^2+1=0$，无解，}
+\step{因此 $A=\{-\sqrt3,-1\}$，①是假命题；}
+\step{对于②，令 $[x]=m$，则 $m\leqslant x<m+1,m+\dfrac12\leqslant x+\dfrac12<m+\dfrac32$，}
+\step{当 $m+\dfrac12\leqslant x+\dfrac12<m+1$ 时，$\left[x+\dfrac12\right]=m,2m+1\leqslant2x+1<2m+2$，}
+\step{则 $2m\leqslant2x<2m+1,[2x]=2m=[x]+\left[x+\dfrac12\right]$；}
+\step{当 $m+1\leqslant x+\dfrac12<m+\dfrac32$ 时，$\left[x+\dfrac12\right]=m+1,2m+2\leqslant2x+1<2m+3$，}
+\step{则 $2m+1\leqslant2x<2m+2,[2x]=2m+1=[x]+\left[x+\dfrac12\right]$，}
+\step{因此对任意 $x\in\R,[2x]=[x]+\left[x+\dfrac12\right]$，②是真命题，}
+\step{故选 $B$.}
+\solend
+\fi
+
+\end{enumerate}
+
+\bigsec{三、解答题}
+
+\begin{enumerate}
+\setcounter{enumi}{16}
+
+% === Q17 === 幂函数；\N；(1) 问"$m$、$n$"照录原卷笔误（见 ⑤ 1）；解析 3 行
+\item 已知幂函数 $f(x)=x^{\frac{1}{m^2+m}}$ ($m\in\N$)，且该函数经过点 $(2,\sqrt2)$.
+
+(1) 确定 $m$、$n$ 的值；% 原卷 (1) 印"$m$、$n$"，但函数式与解析均无 $n$，疑为笔误，照录未改，见头注 ⑤ 1
+
+(2) 求满足条件 $f(2-a)>f(a-1)$ 的实数 $a$ 的取值范围.
+
+\ifanswer
+\solbegin
+\step{(1) 若该函数经过点 $(2,\sqrt2)$，即 $\sqrt2=2^{\frac{1}{m^2+m}}$，解得 $m=1$；}
+\step{(2) $f(x)=x^{\frac12}$，若 $f(2-a)>f(a-1)$，则有 $2-a>a-1\geqslant0$，}
+\step{解得 $1\leqslant a<\dfrac32$，即 $a$ 的取值范围为 $\left[1,\dfrac32\right)$.}
+\solend
+\fi
+
+% === Q18 === 集合含参；\subseteq 带下划线（题干与解析两处）；cases 块算一行；解析 4 行
+\item 已知集合 $A=\{x\mid(x-3)(2x+a)\leqslant0\}$，集合 $B=\{x\mid x>a\}$.
+
+(1) 若 $1\in A\cap B$，求实数 $a$ 的取值范围；
+
+(2) 若 $A\subseteq B$，求实数 $a$ 的取值范围.
+
+\ifanswer
+\solbegin
+\step{(1) $1\in A\cap B$ 等价于 $\begin{cases}(1-3)(2+a)\leqslant0\\1>a\end{cases}\Leftrightarrow\begin{cases}a\geqslant-2\\a<1\end{cases}$，}
+\step{实数 $a$ 的取值范围为 $[-2,1)$.}
+\step{(2) 不等式 $(x-3)(2x+a)\leqslant0$ 的解集是以 3 和 $-\dfrac a2$ 为端点的闭区间.}
+\step{因此 $A\subseteq B\Leftrightarrow\begin{cases}3>a\\-\dfrac a2>a\end{cases}\Leftrightarrow\begin{cases}a<3\\a<0\end{cases}$，实数 $a$ 的取值范围为 $(-\infty,0)$.}
+\solend
+\fi
+
+% === Q19 === 二次函数；\geqslant；\left(a+\frac14\right)；解析 11 行，跨 06—07 页
+\item 设函数 $y=ax^2+(b-2)x+3$.
+
+(1) 若不等式 $y>0$ 的解集为 $(-1,3)$，求 $2a+b$ 的值；
+
+(2) 若 $b=1$，且存在 $x$ 使得不等式 $y\geqslant4$ 成立，求实数 $a$ 的取值范围；
+
+(3) 若 $x=1$ 时 $y=1$，且 $a>0$，$b>-1$，求 $\dfrac1a+\dfrac{4a}{b+1}$ 的最小值.
+
+\ifanswer
+\solbegin
+\step{(1) 不等式的解集为 $(-1,3)$，所以 $y=a(x+1)(x-3)$，且 $a<0$.}
+\step{比较系数得 $-3a=3$，$b-2=-2a$，即 $a=-1$，$b=4$，所以 $2a+b=2$.}
+\step{(2) $b=1$ 时，$y-4=ax^2-x-1=\left(a+\dfrac14\right)x^2-\dfrac14(x+2)^2$，}
+\step{若 $a<-\dfrac14$，则对任意实数 $x$ 均有 $y-4<0$，不符合题意.}
+\step{若 $a\geqslant-\dfrac14$，取 $x=-2$，有 $y-4=4a+1\geqslant0$.}
+\step{因此 $a$ 的取值范围为 $\left[-\dfrac14,+\infty\right)$.}
+\step{(3) $x=1$ 时 $y=1$，得 $a+b=0$，即 $b=-a$；}
+\step{结合 $a>0$，$b>-1$，得 $0<a<1$.}
+\step{于是 $\dfrac1a+\dfrac{4a}{b+1}=1+\dfrac{1-a}{a}+\dfrac{4a}{1-a}\geqslant1+2\sqrt{\dfrac{1-a}{a}\cdot\dfrac{4a}{1-a}}=5$，}
+\step{等号成立当且仅当 $\dfrac{1-a}{a}=\dfrac{4a}{1-a}$，即 $a=\dfrac13$，此时 $b=-\dfrac13$，满足条件，}
+\step{因此最小值为 5.}
+\solend
+\fi
+
+% === Q20 === 长方形折叠最值；题目配图（两幅合并 1×2，三版都出）；\needvspace 守卫放 \item 之前；\Delta/\triangle 逐处照录；解析 18 行，跨 07—08 页
+\needvspace{9cm}
+\item 如图 1，长方形 $ABCD$ ($AB>AD$) 的周长为 16.
+
+(1) 若点 $M$ 在线段 $AB$ 上运动，点 $N$ 在线段 $BC$ 上运动，且满足 $AB=6$，$AM=CN$，则 $\Delta AMN$ 面积的最大值是多少？
+
+(2) 沿 $AC$ 折叠使点 $B$ 到点 $B'$ 位置，如图 2 所示，$AB'$ 交 $DC$ 于点 $P$，请解决下面两个问题：
+
+(i) 求 $\Delta ADP$ 的周长；
+
+(ii) $\Delta ADP$ 的面积是否存在最大值，若存在，求出面积取最大值时 $AB$ 的长度，若不存在，请说明理由.
+
+\begin{center}
+% Q20 两幅几何图（图 1 长方形 ABCD/M/N 与两条斜线、图 2 沿 AC 折叠后的 B'/A/D/P/C 与虚线，各带"图 1""图 2"标签）取 07 页右侧中部并排合并为 1×2 一张，去粉红水印、去色、4× LANCZOS 放大；三版都出
+\includegraphics[width=0.86\textwidth]{figures/gao169_q20.png}
+\end{center}
+
+\ifanswer
+\solbegin
+\step{(1) $AD=8-6=2$.}
+\step{设 $AM=CN=x$，则 $BN=2-x$，$0\leqslant x\leqslant2$.}
+\step{$S_{\triangle AMN}=\dfrac12 AM\cdot BN=\dfrac12 x(2-x)=\dfrac12-\dfrac12(x-1)^2\leqslant\dfrac12$，}
+\step{当且仅当 $x=1$ 时取等，面积的最大值为 $\dfrac12$.}
+\step{(2) 设 $AB=a$，$AD=b$，则 $a+b=8$，$a>b>0$，即 $4<a<8$.}
+\step{(i) 折叠得 $\angle PAC=\angle BAC$，}
+\step{又 $AB\parallel DC$，得 $\angle ACP=\angle BAC$，所以 $AP=PC$，}
+\step{因此 $\Delta ADP$ 的周长为 $AD+DP+AP$}
+\step{$=AD+DP+PC=AD+DC=a+b=8$.}
+\step{(ii) 取 $A(0,0)$，$B(a,0)$，$C(a,b)$，$D(0,b)$，}
+\step{设 $P(p,b)$，则 $DP=p$，$PC=a-p$.}
+\step{由 $AP=PC$，得 $\sqrt{p^2+b^2}=a-p\Rightarrow p=\dfrac{a^2-b^2}{2a}$，}
+\step{代入 $b=8-a$，得 $S_{\triangle ADP}=\dfrac12 bp=\dfrac{b(a^2-b^2)}{4a}=\dfrac{4(8-a)(a-4)}{a}$，}
+\step{$=48-4\left(a+\dfrac{32}{a}\right)$，}
+\step{因为 $a>0$，基本不等式给出 $a+\dfrac{32}{a}\geqslant2\sqrt{32}=8\sqrt2$，}
+\step{当且仅当 $a=\dfrac{32}{a}$，即 $a=4\sqrt2$ 时取等号.}
+\step{$4<4\sqrt2<8$，符合题意，}
+\step{所以面积存在最大值 $48-32\sqrt2$，此时 $AB=4\sqrt2$.}
+\solend
+\fi
+
+% === Q21 === "舒缓函数" 新定义；\lvert…\rvert；\left(\frac12\right)^x；解析 16 行，跨 09—10 页
+\item 对于定义在 $D$ 上的函数 $y=f(x)$，设区间 $I$ 是 $D$ 的一个子集，对于区间 $I$ 上任意给定的两个自变量的值 $x_1$、$x_2$，如果总有 $\lvert f(x_1)-f(x_2)\rvert\leqslant\lvert x_1-x_2\rvert$，则称函数 $y=f(x)$ 在区间 $I$ 上是“舒缓函数”.
+
+(1) 判断函数 $y=\dfrac12x+5$、$y=\left(\dfrac12\right)^x$ 在 $(-\infty,+\infty)$ 上是否是“舒缓函数”，并说明理由；
+
+(2) 若函数 $y=x^{\frac12}$ 在 $[c,+\infty)$ 上是“舒缓函数”，求实数 $c$ 的取值范围；
+
+(3) 已知函数 $y=f(x)$，$x\in[0,2]$ 的最大值是 $M$、最小值是 $m$，在 $[0,2]$ 上是“舒缓函数”，且 $f(0)=f(2)$，求证： $M-m\leqslant1$.
+
+\ifanswer
+\solbegin
+\step{(1) 对于 $f(x)=\dfrac12x+5$，有 $\lvert f(x_1)-f(x_2)\rvert=\dfrac12\lvert x_1-x_2\rvert\leqslant\lvert x_1-x_2\rvert$，}
+\step{符合定义.}
+\step{对于 $g(x)=\left(\dfrac12\right)^x$，取 $x_1=-2$、$x_2=-1$，}
+\step{则 $\lvert g(-2)-g(-1)\rvert=2>1=\lvert-2-(-1)\rvert$，不符合定义.}
+\step{(2) 定义域要求 $c\geqslant0$.}
+\step{对任意不同的 $x_1,x_2\in[c,+\infty)$，$\dfrac{\lvert\sqrt{x_1}-\sqrt{x_2}\rvert}{\lvert x_1-x_2\rvert}=\dfrac1{\sqrt{x_1}+\sqrt{x_2}}$，}
+\step{若 $c\geqslant\dfrac14$，则 $\sqrt{x_1}+\sqrt{x_2}\geqslant2\sqrt c\geqslant1$，上述比值不大于 1；}
+\step{$x_1=x_2$ 时原不等式也成立.}
+\step{若 $0\leqslant c<\dfrac14$，取 $x_1=c$、$x_2=\dfrac14$，则 $\sqrt{x_1}+\sqrt{x_2}=\sqrt c+\dfrac12<1$，}
+\step{上述比值大于 1，不符合定义.}
+\step{因此 $c$ 的取值范围为 $\left[\dfrac14,+\infty\right)$.}
+\step{(3) 取 $0\leqslant a\leqslant b\leqslant2$，使 $f(a)$、$f(b)$ 分别为最大值与最小值中的一个，}
+\step{则 $M-m=\lvert f(a)-f(b)\rvert\leqslant b-a$，又由 $f(0)=f(2)$，}
+\step{$M-m=\lvert[f(a)-f(0)]+[f(2)-f(b)]\rvert$}
+\step{$\leqslant\lvert f(a)-f(0)\rvert+\lvert f(2)-f(b)\rvert\leqslant a+(2-b)$，}
+\step{两式相加得 $2(M-m)\leqslant(b-a)+(a+2-b)=2$，即 $M-m\leqslant1$.}
+\solend
+\fi
+
+\end{enumerate}
+
+\end{document}
