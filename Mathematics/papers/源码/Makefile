@@ -19,6 +19,7 @@
 #   make one-c F=高一02_大同中学_集合综合练习   只编某一套的紧凑版
 #   make check              校验：试卷版/紧凑版不含答案，且紧凑版正文与试卷版一致
 #   make docs               校验：README 里的“当前态计数”与源码/成品是否一致
+#   make sourcemap          刷新 ../真题出处按试卷.md（把 README 两档高考出处台账按试卷重排）
 #   make list               查看页数统计
 #   make trace              生成“题目溯源”报告（溯源.tex → ../溯源/题目溯源.pdf）
 #   make bundle             把 ../试卷紧凑/ 的成品合成一份合订打印本（71 份 / 160 页）
@@ -92,7 +93,7 @@ SOURCE_DATE_EPOCH := 1792454400
 # 写成单行是为了让 shell 所见与 make 展开一致（多行续行在变量里会被折叠）。
 FONTCHK = miss=$$(grep -a 'Missing character' "$$LF.log" 2>/dev/null | sed 's/.*There is no //; s/ in font.*//' | sort -u | tr '\n' ' '); if [ -n "$$miss" ]; then printf '❌ %s 有字符没字形（PDF 里已静默消失）：%s\n' "$$LF" "$$miss"; printf '   处理：把该字符划入 CJK 字符类（见 common.sty 的 xeCJKDeclareCharClass）\n'; exit 1; fi
 
-.PHONY: all test ans compact one one-c check docs trace bundle list clean distclean help
+.PHONY: all test ans compact one one-c check docs sourcemap trace bundle list clean distclean help
 
 all: test ans
 
@@ -179,6 +180,13 @@ check:
 # 设计都在 工具/计数核对.py 的文件头，改 README 措辞时务必同步改那边的正则。
 docs:
 	@python3 $(TOOLS)/计数核对.py
+
+# ===== 真题出处映射表（按试卷重排的派生文档，独立一条链，不进 all）=====
+# 内容来自 ../README.md 的两张台账，由 ../工具/生成真题出处按试卷.py 现算；
+# 改了 README 跑一次 make sourcemap 即同步（README 仍是唯一真值源）。
+# 写成 phony：脚本不到一秒，每次重跑比维护依赖更稳妥，不会有陈旧产物。
+sourcemap:
+	@python3 $(TOOLS)/生成真题出处按试卷.py
 
 # ===== 溯源报告（独立一条链，不进 all：all 会重写 50 份试卷版与 50 份答案版 PDF，对应 50 个 .tex 输入）=====
 # 依赖 ../README.md：README 改了，make trace 会自动重新生成 溯源.tex 再编译。
