@@ -11,6 +11,7 @@
 #   make                编译全部 tex → pdf（pdf 落在对应输出目录）
 #   make check          校验：每份 1 页、日志 0 处 Overfull／Underfull／Missing character
 #   make bundle         生成 合订/ 下三份全库合订本（纯拼接单期成品，不重排）
+#   make verify-bundle  核对合订本：页数/书签/逐页逐字（期号按数值升序）
 #   make clean          清理 LaTeX 中间文件与生成的 PDF（合订/ 不动）
 #   make list           查看清单
 #
@@ -29,7 +30,7 @@ PDF := $(patsubst 源码/%_zh2en.tex,默写/%_zh2en.pdf,$(filter %_zh2en.tex,$(T
        $(patsubst 源码/%_ans.tex,答案/%_ans.pdf,$(filter %_ans.tex,$(TEX))) \
        $(patsubst 源码/%_en2zh.tex,回译/%_en2zh.pdf,$(filter %_en2zh.tex,$(TEX)))
 
-.PHONY: all check bundle clean list
+.PHONY: all check bundle verify-bundle clean list
 
 all: $(PDF)
 
@@ -80,6 +81,10 @@ check: all
 # ---- 全库合订本（纯拼接，不进 all：合订/ 是派生成品，不随 make 重编）----
 bundle:
 	@python3 工具/合并打印版.py
+
+# ---- 核对合订本（本地；加 --remote 可核对 origin/master 的远端 blob）----
+verify-bundle:
+	@python3 工具/核对合订本.py
 
 # ---- 清理 ----
 clean:

@@ -23,6 +23,7 @@
 | `工具/抓取解析.py` | 抓取文章页 → `原文/<期号>.html` + `<期号>.json`（限速 2 秒/篇） |
 | `工具/生成tex.py` | 由 `原文/*.json` 生成三版 tex 源码（支持 `--bundle N` 合册） |
 | `工具/合并打印版.py` | 把三版单期成品 PDF 各拼成一份全库合订本（纯拼接、每期书签、逐页逐字自校验） |
+| `工具/核对合订本.py` | 独立核对合订本页数／书签／逐页逐字（**期号按数值升序**，支持 `--remote` 核对远端 blob） |
 | `工具/内容校验.py` | 自检：条目完整性、中英配对、提示词、漏条目、tex 是否含该条 |
 
 ## 全流程（四步）
@@ -71,6 +72,7 @@ make bundle
 make          # 编译全部 tex → pdf（落在对应输出目录）
 make check    # 校验：每份 1 页、日志 0 处 Overfull／Underfull／Missing character
 make bundle   # 生成 合订/ 下三份全库合订本（纯拼接单期成品，不重排）
+make verify-bundle  # 核对合订本：页数/书签/逐页逐字（期号按数值升序）
 make clean    # 清理 PDF 与中间文件（合订/ 不动）
 make list     # 查看清单
 ```
@@ -97,6 +99,13 @@ make list     # 查看清单
 页数、书签数、以及用 `pdftotext` 对合并件与来源**逐页逐字**比对（两侧同一抽取器，
 可查出页序错位，比「整篇字符数相等」更严）。`make bundle` 不进 `all`——合订本是
 派生成品，只随单期变化手动重跑；`make clean` 也不动 `合订/`。
+
+生成后可用 `make verify-bundle` 独立复核（页数、书签、逐页逐字），或加 `--remote`
+核对远端 `origin/master` 上的 blob：`python3 工具/核对合订本.py --remote`。
+**核对脚本的期号必须按数值升序**：单期文件名 `recitation_<期号>_*.pdf` 若用
+`sorted(glob.glob(...))` 是字典序，三位数期号会排到两位数之前（`recitation_100…`
+< `recitation_38…`），与生成脚本按 `int` 拼接的页序不符，逐页比对第一页就错位
+（2026-11-30 核对远端时踩过一次）。故核对脚本统一用 `sorted(int)` 取期号。
 
 ## 待办
 
