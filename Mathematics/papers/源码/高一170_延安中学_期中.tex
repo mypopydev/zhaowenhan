@@ -1,0 +1,527 @@
+% 高一170_延安中学_期中.tex
+%   —— 高一上数学"2026-2027 年延安中学高一上期中"（试卷版/答案版/紧凑版）
+% 试卷版：xelatex 高一170_延安中学_期中.tex
+% 答案版：xelatex "\def\isanswer{1}\input{高一170_延安中学_期中.tex}"
+% 紧凑版：xelatex "\def\iscompact{1}\input{高一170_延安中学_期中.tex}"
+%
+% ① 原始材料：微信公众号"魔都数学加油站"连载试卷（本地编号 170，与连载号一致，
+% 无编号例外），原卷卷面标题"2026-2027 年延安中学高一上期中"（卷面未印副标题、
+% 未印连载号）。正文为 11 张 PNG 页（01—10 为 4762×6735，11 为 2560×3620，
+% 同一篇各页分辨率混排，逐页按各自分辨率核对）。
+% 体例：讲评版——填空 3—12（10 题，01 页"一、填空题"自 Q3 起）、
+% 选择 13—16（4 题，05 页中部"二、选择题"自 Q13 起）、
+% 解答 17—21（5 题，07 页中部"三、解答题"自 Q17 起），共 19 题，
+% 自第 3 题起编（1、2 未印在本篇）；Q3—Q21 逐题印【解析】，全卷无只印
+% 【答案】而无【解析】的题、无把答案印在题干括号内的题（11 页逐页放大核实，见 ②）。
+% 四道选择题答案均在解析末句"故选 $A$""故选 $B$""故选 $B$""故选 $D$"
+% （05—07 页逐个放大复核）；题目、答案、解析均据原图转录；
+% 卷面粉红色斜水印"魔都数学加油站"及公众号页脚未录入。
+% 全卷插图清单（逐页放大通读 11 页确认）：全卷无插图——11 页逐页放大确认
+% 无题目配图、无解析内配图、无表格、无"如图"处；Q9／Q19／Q20 的 cases 与
+% 不等式组、Q12"可分集合"四命题、Q15 四命题、Q16 四选项、Q21 连乘积均为
+% 排版数学式，非插图。11 页下半仅水印、无正文（Q21 解析 (3) 收尾两行在
+% 11 页上半）；10 页 Q20 解析收尾后印 Q21"糖水不等式"题干（三问）。
+%
+% 卷首标题：原卷印作"2026-2027 年延安中学高一上期中"，年份区间按全稿惯例排 en dash；
+% 原卷卷面未印副标题，本稿按同期中卷知识模块口径补出"集合与常用逻辑用语、不等式、函数"。
+%
+% ② 与原卷的排版差异／照录项清单：
+%   ① 原文从第 3 题起，本稿保留原题号；共 19 题三节，解答题 5 题到 21；
+%      三节各自一个 enumerate + \setcounter{enumi}{2}/{12}/{16}（不贯穿），
+%      用 \examtitlest[3] 起手；三节节首题号 3／13／17 逐页放大确认；
+%   ② 讲评版纯【解析】体例：Q3—Q21 共 19 题逐题印【解析】，用
+%      \ifanswer → \solbegin → \step → \solend → \fi；全卷无 \ans{}；
+%      四道选择题括号 \mbox{（\quad）} 一律留空，答案在解析末句
+%      "故选 $A$"（Q13）、"故选 $B$"（Q14、Q15）、"故选 $D$"（Q16），
+%      不另提 \ans{}；答案版【答案】/【解析】标记数 = 19 = 全卷题数
+%      （0 个 \ans ＋ 19 个 \solbegin）；
+%   ③ 原卷卷面未印副标题，本稿按知识模块口径补出；
+%   ④ 原卷填空横线按全稿惯例排 \blankline[4.4em]（Q3—Q12）；选择题选项
+%      段前按惯例各加 \keepwithprev；选项行数按原卷实际印刷：Q13 为
+%      2×2 两行，Q14／Q15 为 4 个横排一行，Q16 四选项各占一行（见 ② ⑫）；
+%      解答题不留作答区、不加 \anspace（原卷为讲评版）；
+%   ⑤ 数集：Q16" $a$、$b$、$c\in R$"、Q20"$a$、$b$、$c\in R$"、
+%      Q20 (3) 解析"对任意 $x\in R$"原卷印正体粗体 R，归一 \R；
+%      Q18 解析"$x\in N$"、Q21 (3) 题干与解析"$n\in N$ 且 $n\geqslant2$"
+%      原卷印 N，归一 \N；绝对值排 \lvert…\rvert（Q9、Q14、Q19 等），
+%      集合描述竖线排 \mid（Q8、Q9、Q10、Q16、Q20 等），空集 \varnothing
+%      （Q9、Q10、Q20 多处），不等号按全稿惯例一律 \leqslant／\geqslant
+%      （禁 \le/\ge/\leq/\geq）；本卷无补集上划线用例；
+%   ⑥ 子集符号：Q10 解析"所以 $B\subseteq A$"带下划线，放大 02 页确认
+%      为 \subseteq、照录；Q15 题干"非空集合 $M$ 的元素都是集合 $P$ 的元素"
+%      与四命题、解析里的 $x\in P$、$x\in M$、$x\notin P$ 逐处照录；
+%      本卷无单线 \subset 用例；
+%   ⑦ 判别式 \triangle／\Delta：Q8 解析"$\triangle=4k^2-28k>0$"与
+%      Q20 (3) 解析"$\triangle=(b-2a)^2-4a(c-b)\leqslant0$"两处原卷均印
+%      扁等边三角，放大 02／09 页并与 高一162 等腰偏高 $\Delta$ 的原图
+%      并排比对确认（本卷两处同形、无 \Delta／\triangle 混用），照录
+%      \triangle、不统一为 \Delta（详见 ⑤ 1）；全卷无三角形记号 \Delta；
+%   ⑧ 红字：逐页扫描 11 页，粉红斜水印与黑字交界的抗锯齿橙像素不构成
+%      红色加粗小标题，全卷无红色小标题，故无 \stepm、无红字定义；
+%   ⑨ "图像"／"图象"：逐页扫描 11 页，全卷无"图像"／"图象"用例，
+%      无需照录；中文弯引号照录：Q7"延""燕安安""延凌霄"、
+%      Q12"可分集合"多处、Q13"$x=2$""$x^2-3x+2=0$"、
+%      Q15"非空集合 $M$ 的元素都是集合 $P$ 的元素"，
+%      正文一律弯引号（U+201C/U+201D）；注释里一律 ASCII 引号；
+%      全角冒号"候选名字为：""生活常识告诉我们：""求证："照录；
+%   ⑩ 半角逗号在并列数学式组之间逐处照录（Q12"$1+2\ne4$,$1+4\ne2$"、
+%      Q14"对于 $A$, 当 $x=1$, $y=-2$ 时"、Q16"则 $x_2+x_3=-b$,$x_2x_3=a$"、
+%      Q20"$b^2\geqslant0$,$a>0$"、Q21"$b=k$,$a=k+1$,$m=1$"）；
+%      中文叙述里的全角逗号／顿号照录（Q7"投票，候选名字为""燕子既呼应
+%      校名中的"延"，也象征"、Q12"$x_1$、$x_2$"、Q18"$-3$、$-1$"、
+%      Q20"$a$、$b$、$c\in\R$"、Q21"$a$、$b$、$c$ 为三角形的三边长"）；
+%      行末西文句点 ASCII `.`（Q3"综上所述，$a=-1$."、Q7"振翅翱翔."、
+%      Q12"故④正确.""故正确的是①②④."、Q17—Q21 各解析末句）；
+%      中文与半角数字间空一格照录（Q7"80 周年校庆""500 张选票"、
+%      Q18"不超过 30000 元""生产 200 件产品"）；
+%   ⑪ 复杂式照录别简化：Q5 $\frac4{x-3}\geqslant2$ 与 $2x-6\leqslant4$、
+%      Q6 $-4\times(-1)=4$（乘号 ×）、Q11 $\frac{2x}y\cdot\frac y{2x}$、
+%      Q12 集合 $\{1,3,5,7,9,11,13\}$ 逐元素、Q18 $\frac{\frac14x^2+50x+10000}{x}$
+%      $=\frac14x+50+\frac{10000}{x}$、Q20 (3) $\frac{b^2}{3a^2+c^2}$
+%      $=\frac{4(\frac ca)-4}{(\frac ca)^2+3}$ 与 $k=\frac ca$、$t=k-1$ 的推导、
+%      Q21 (3) 连乘积与 $\frac{2n-1}{2n}<\frac{2n}{2n+1}$ 的放缩；
+%      \left…\right 不得拆到不同 $…$ 组；cases／方程组块整体算一个印刷行；
+%   ⑫ 子题标号 (1)(2)(3) 半角（Q18—Q21）；Q12 解析里的公式编号
+%      (1)(2)(3)(4) 及"由 (1)(3) 或 (2)(4) 得"等引用照录；Q12 四命题、
+%      Q15 四命题的圈数字 ①②③④ 为印刷字符、文本模式照录、不塞进数学模式；
+%      Q12 解析②各行"符合题意；"与末行"符合题意，"分别照录（见 ⑤ 4）；
+%   ⑬ 一条 \step = 原卷解析的一个印刷行；别并折行、别拆行；跨页续印
+%      按题合并（Q7 的 01—02 页、Q8 的 02 页、Q12 的 03—05 页、
+%      Q14 的 05—06 页、Q16 的 06—07 页、Q18 的 07—08 页、
+%      Q19 的 08 页、Q20 的 08—10 页、Q21 的 10—11 页）；跨半页重叠行
+%      （各 hi 裁片上下半页交界处重复出现的行，如 Q4 题干、Q18 $C(x)$ 行、
+%      Q20 题干行、Q21"诉我们"行与 (3) 收尾行）只算一个印刷行；
+%   ⑭ 配图：全卷无插图，无 \includegraphics、无 \needvspace 守卫；
+%
+% ③ 行数复核：一条 \step = 原卷解析的一个印刷行，cases 块作一个印刷行计。
+%   逐题数（逐页核对定稿）：Q3：6；Q4：2；Q5：2；Q6：2；Q7：1；
+%   Q8：4；Q9：4；Q10：4；Q11：2；Q12：34；Q13：2；Q14：5；
+%   Q15：7；Q16：6；Q17：2；Q18：8；Q19：5；Q20：28；Q21：15。
+%   合计 139 行（139 条 \step ＋ 0 条 \stepm），与原卷逐题印刷行相等。
+%   全卷 19 题：0 处 \ans{} ＋ 19 题设 \solbegin…\solend，
+%   答案版【答案】/【解析】标记数 = 19 = 全卷题数。
+%
+% ④ 页码分布（供回原图复核）：
+%   卷首标题＋"一、填空题"＋Q3 题干＋解析 6 行、Q4 题干＋解析首行
+%   在 01 页上半；Q4 解析末行＋Q5 题干＋解析 2 行＋Q6 题干＋解析 2 行＋
+%   Q7 题干首段在 01 页下半；
+%   Q7 题干续段＋解析 1 行＋Q8 题干＋解析 4 行＋Q9 题干在 02 页上半；
+%   Q9 解析 4 行＋Q10 题干＋解析 4 行在 02 页下半；
+%   Q11 题干＋解析 2 行＋Q12 题干（4 行）＋① 命题＋② 命题在 03 页上半；
+%   Q12 ②（重叠行）＋③④ 两命题＋解析① 3 行＋解析② 前 4 行在 03 页下半；
+%   Q12 解析② 各行（去掉 3／5／7／9／11／13 的元素和分组）在 04 页上半；
+%   Q12 解析② 收尾（"因此集合…故②正确；"）＋③ 分析 4 行＋④ 前 3 行在 04 页下半；
+%   Q12 解析④ 后段＋"故正确的是①②④."＋"二、选择题"＋Q13 题干＋
+%   四选项＋解析 2 行＋Q14 题干＋四选项＋解析 2 行在 05 页；
+%   Q14 解析后 3 行＋Q15 题干＋四命题＋四选项＋解析前 4 行＋Q16 题干＋
+%   四选项＋解析 2 行在 06 页；
+%   Q16 解析后 4 行＋"三、解答题"＋Q17 题干＋解析 2 行＋Q18 题干首行
+%   在 07 页上半；Q18 (1)(2) 两问＋解析前 5 行在 07 页下半；
+%   Q18 解析末 3 行＋Q19 题干＋(1)(2) 两问＋解析 5 行＋Q20 题干首行
+%   在 08 页上半；Q20 (1)(2)(3) 三问＋解析 (1) 4 行＋(2) 首行在 08 页下半；
+%   Q20 解析 (2) 后 10 行在 09 页上半；Q20 解析 (2) 收尾＋(3) 前 6 行
+%   在 09 页下半；
+%   Q20 解析 (3) 后 6 行（"故 $\frac{b^2}{3a^2+c^2}$ 的最大值为 $\frac23$."）
+%   ＋Q21 题干首段＋(1) 问开头在 10 页上半；Q21 (1)(2)(3) 三问＋
+%   解析 (1) 3 行＋(2) 首行在 10 页下半；
+%   Q21 解析 (2) 收尾＋(3) 全段（末行"故 … $<\frac1{\sqrt{2n+1}}$，$n\in\N$ 且
+%   $n\geqslant2$."）在 11 页上半；11 页下半仅水印、无正文。
+%   本稿按题连排，不丢行、不并折行；全卷末题为第 21 题，无附加题节。
+%
+% ⑤ 存疑照录（放大原图确认，照录未改、正文对应处另有 % 注）：
+%   1. 判别式三角：Q8 解析"则 $\triangle=4k^2-28k>0$"与 Q20 (3) 解析
+%      "则有 $a>0$ 且 $\triangle=(b-2a)^2-4a(c-b)\leqslant0$"两处原卷均印
+%      扁等边三角；放大 02／09 页并与 高一162 等腰偏高 $\Delta$ 的原图
+%      并排比对（本卷两处同形、宽高比约 1.04／1.11，高一162 $\Delta$
+%      约 0.82），确认本卷无 \Delta／\triangle 混用，照录 \triangle、
+%      不统一为 \Delta（预扫线索曾记作 \Delta，此处按放大结果订正）；
+%   2. Q9 题干不等式组第一行"$\lvert2x-1\rvert\leqslant x$"的绝对值竖线
+%      放大 02 页确认（题干与解析一致），照录 \lvert…\rvert；
+%   3. Q10 解析"所以 $B\subseteq A$"子集符号带下划线，放大 02 页确认
+%      是 \subseteq、照录 \subseteq；
+%   4. Q12 解析② 各行"集合 $\{1,9,13\}$ 与 $\{5,7,11\}$ 的元素和相等，
+%      符合题意；"等 5 行末尾印分号"；"，去掉 13 的末行印逗号"，"
+%      （连下句"因此集合…是"可分集合"，故②正确；"），放大 04 页逐处
+%      确认，分别照录未统一；
+%   5. Q15 题干命题②"$M$ 的元素都不是 $P$ 的元素"而解析②作
+%      "$M$ 的部分元素可以为 $P$ 的元素，不正确"，两处表述不同，
+%      放大 06 页确认原卷如此，照录未统一、未补造；
+%   6. Q12 解析公式编号"(1)(2)(3)(4)"及"由 (1)(3) 或 (2)(4) 得
+%      $a_1=a_2$""由 (1)(4) 或 (2)(3) 得 $a_1+a_2=0$"等引用照录，
+%      括号按全稿惯例排半角 ( )；
+%   7. 半角逗号在并列数学式组之间是原卷印法、逐处照录（Q12"$1+2\ne4$,
+%      $1+4\ne2$,$1\ne2+4$"、Q14"对于 $A$, 当 $x=1$, $y=-2$ 时"、
+%      Q16"则 $x_2+x_3=-b$,$x_2x_3=a$"、Q20"$b^2\geqslant0$,$a>0$"、
+%      Q21"$b=k$,$a=k+1$,$m=1$"）；Q7 中文叙述用全角逗号"，"，
+%      放大 02 页对比确认两者不同，分别照录；
+%   8. Q8 判别式 $\triangle=4k^2-28k>0$ 解得 $k<0$ 或 $k>7$、
+%      Q20 (3) 等号条件 $t=2$ 即 $k=3$、Q21 (3) 连乘积与放缩式
+%      逐字照录，未发现需订正的原卷笔误；
+%   9. 数集符号 Q18"$x\in N$"、Q21 (3)"$n\in N$ 且 $n\geqslant2$"
+%      原卷印 N，按全稿惯例归一 \N；Q16／Q20"$c\in R$"、
+%      Q20 (3)"$x\in R$"归一 \R（正体粗体 R／N 混排）。
+%   全卷除此 9 类外未发现其它笔误／自相矛盾处。
+%
+\documentclass[a4paper,11pt]{article}
+\usepackage{common}
+
+\begin{document}
+
+\examtitlest[3]{2026--2027 年延安中学高一上期中}{集合与常用逻辑用语、不等式、函数}
+
+\bigsec{一、填空题}
+
+\begin{enumerate}
+\setcounter{enumi}{2}
+
+% === Q3 === 集合元素互异性；解析 6 行
+\item 已知集合 $A=\{1,a,1-a^2\}$，$0\in A$，则 $a=$\blankline[4.4em].
+
+\ifanswer
+\solbegin
+\step{因为集合 $A=\{1,a,1-a^2\}$，且 $0\in A$，所以 $a=0$ 或 $1-a^2=0$，}
+\step{解得 $a=0$ 或 $a=\pm1$，}
+\step{当 $a=0$ 时，$1-a^2=1$，不满足元素的互异性，舍去，}
+\step{当 $a=1$ 时，不满足元素的互异性，舍去，}
+\step{当 $a=-1$ 时，$A=\{1,-1,0\}$，符合题意，}
+\step{综上所述，$a=-1$.}
+\solend
+\fi
+
+% === Q4 === 不等式取值范围；解析 2 行
+\item 已知 $-2\leqslant x\leqslant-1$，$2\leqslant y\leqslant3$，则 $2x-y$ 的取值范围为\blankline[4.4em].
+
+\ifanswer
+\solbegin
+\step{因为 $-2\leqslant x\leqslant-1$，$2\leqslant y\leqslant3$，所以 $-4\leqslant2x\leqslant-2$，$-3\leqslant-y\leqslant-2$，}
+\step{两式相加得 $-7\leqslant2x-y\leqslant-4$，即 $2x-y$ 的取值范围为 $[-7,-4]$.}
+\solend
+\fi
+
+% === Q5 === 分式不等式；解析 2 行
+\item 不等式 $\dfrac4{x-3}\geqslant2$ 的解集为\blankline[4.4em].
+
+\ifanswer
+\solbegin
+\step{由 $\dfrac4{x-3}\geqslant2$，得 $x-3>0\Rightarrow x>3$，故原不等式化为 $2x-6\leqslant4$，}
+\step{解得 $3<x\leqslant5$，所以不等式 $\dfrac4{x-3}\geqslant2$ 的解集为 $\{x\mid3<x\leqslant5\}$.}
+\solend
+\fi
+
+% === Q6 === 韦达定理；乘号 ×；解析 2 行
+\item 已知方程 $x^2+x-4=0$ 的两个根为 $x_1$、$x_2$，则 $x_1^2x_2+x_1x_2^2=$\blankline[4.4em].
+
+\ifanswer
+\solbegin
+\step{因为方程 $x^2+x-4=0$ 的两个根为 $x_1$、$x_2$，所以 $x_1+x_2=-1$，$x_1x_2=-4$，}
+\step{得 $x_1^2x_2+x_1x_2^2=x_1x_2(x_1+x_2)=-4\times(-1)=4$.}
+\solend
+\fi
+
+% === Q7 === 延安中学 80 周年校庆吉祥物投票（容斥）；中文弯引号、数字与汉字空一格；解析 1 行，跨 01—02 页
+\item 上海市延安中学迎来 80 周年校庆，学校以燕子为原型设计校庆吉祥物，燕子既呼应校名中的“延”，也象征延安学子如春燕般向阳而生、振翅翱翔. 学校向校友发放 500 张选票进行吉祥物名字投票，候选名字为：$A$. 燕安安、$B$. 延凌霄. 每位校友至少勾选了其中一个名字，已知勾选“燕安安”的有 408 人，勾选“延凌霄”的有 263 人，请问两个名字都勾选的校友有\blankline[4.4em]人.
+
+\ifanswer
+\solbegin
+\step{由题意得，两个名字都勾选的校友有 $408+263-500=171$ 人.}
+\solend
+\fi
+
+% === Q8 === 真子集个数与判别式；\triangle 扁等边三角（见 ⑤ 1）；解析 4 行
+\item 若集合 $A=\{x\mid x^2-2kx+7k=0\}$ 有且仅有三个真子集，则 $k$ 的取值范围是\blankline[4.4em].
+
+\ifanswer
+\solbegin
+\step{因为集合 $A$ 有且仅有三个真子集，则 $2^n-1=3$，解得 $n=2$，}
+\step{所以一元二次方程 $x^2-2kx+7k=0$ 有两个不同的实数解，}
+\step{则 $\triangle=4k^2-28k>0$，解得 $k<0$ 或 $k>7$，}
+\step{故 $k$ 的取值范围是 $(-\infty,0)\cup(7,+\infty)$.}
+\solend
+\fi
+
+% === Q9 === 不等式组无实数解；题干 \lvert2x-1\rvert 绝对值（放大确认，见 ⑤ 2）；cases／\varnothing；解析 4 行
+\item 已知关于 $x$ 的不等式组 $\begin{cases}\lvert2x-1\rvert\leqslant x\\x-a>0\end{cases}$ 没有实数解，则实数 $a$ 的取值范围为\blankline[4.4em].
+
+\ifanswer
+\solbegin
+\step{由 $\lvert2x-1\rvert\leqslant x$，得 $\begin{cases}-x\leqslant2x-1\leqslant x\\x\geqslant0\end{cases}$，解得 $\dfrac13\leqslant x\leqslant1$，}
+\step{由 $x-a>0$，解得 $x>a$，又因为原不等式组无实数解，}
+\step{所以 $\{x\mid\dfrac13\leqslant x\leqslant1\}\cap\{x\mid x>a\}=\varnothing$，所以 $a\geqslant1$，}
+\step{所以实数 $a$ 的取值范围为 $[1,+\infty)$.}
+\solend
+\fi
+
+% === Q10 === A\cap B=B\Rightarrow B\subseteq A；\subseteq 带下划线（放大确认，见 ⑤ 3）；\varnothing；解析 4 行
+\item 设集合 $A=\{x\mid x^2=1\}$，$B=\{x\mid ax=1\}$. 若 $A\cap B=B$，则实数 $a$ 的值为\blankline[4.4em].
+
+\ifanswer
+\solbegin
+\step{集合 $A=\{x\mid x^2=1\}=\{-1,1\}$，$B=\{x\mid ax=1\}$，$A\cap B=B$，所以 $B\subseteq A$，}
+\step{当 $a=0$ 时，$B=\varnothing$，成立；}
+\step{当 $a\ne0$ 时，$B=\left\{\dfrac1a\right\}$，则 $\dfrac1a=-1$ 或 $\dfrac1a=1$，解得 $a=-1$ 或 $a=1$，}
+\step{所以实数 $a$ 的值为 0 或 1 或 $-1$.}
+\solend
+\fi
+
+% === Q11 === 基本不等式；\left…\right 配平、\cdot；解析 2 行
+\item 设 $x$、$y$ 为正数，若 $\dfrac1x+\dfrac4y=2$，则 $x+y$ 的最小值为\blankline[4.4em].
+
+\ifanswer
+\solbegin
+\step{$x+y=\dfrac12(x+y)\left(\dfrac1x+\dfrac4y\right)=\dfrac52+\dfrac{2x}y+\dfrac y{2x}\geqslant\dfrac52+2\sqrt{\dfrac{2x}y\cdot\dfrac y{2x}}=\dfrac92$}
+\step{当且仅当 $\dfrac{2x}y=\dfrac y{2x}$ 即 $x=\dfrac32$ 且 $y=3$ 时取等号，所以 $x+y$ 的最小值为 $\dfrac92$.}
+\solend
+\fi
+
+% === Q12 === "可分集合" 新定义四命题；圈数字 ①②③④ 文本模式；解析 34 行，跨 03—05 页
+\item 已知集合 $A=\{a_1,a_2,\cdots,a_n\}$ 是由 $n(n>3)$ 个正整数组成的集合，如果任意去掉其中一个元素 $a_i(i=1,2,\cdots,n)$ 之后，剩余的所有元素组成的集合都能分为两个交集为空集的集合，且这两个集合的所有元素之和相等，就称集合 $A$ 为“可分集合”，则下列说法中正确的是\blankline[4.4em].
+
+① $\{1,2,3,4\}$ 不是“可分集合”；② $\{1,3,5,7,9,11,13\}$ 是“可分集合”；③ 四个元素的集合 $A=\{a_1,a_2,a_3,a_4\}$ 可能是“可分集合”；④ 五个元素的集合 $A=\{a_1,a_2,a_3,a_4,a_5\}$ 不是“可分集合”.
+
+\ifanswer
+\solbegin
+\step{对于①，去掉 3 后，集合为 $\{1,2,4\}$，}
+\step{因为 $1+2\ne4$,$1+4\ne2$,$1\ne2+4$, 所以 $\{1,2,3,4\}$ 不是“可分集合”，}% 半角逗号照录，见头注 ② ⑩
+\step{故①正确；}
+\step{对于②，集合 $\{1,3,5,7,9,11,13\}$ 所有元素之和为 49，}
+\step{当去掉元素 1 时，剩下的元素之和为 48，}
+\step{集合 $\{3,5,7,9\}$ 与 $\{11,13\}$ 的元素和相等，符合题意；}
+\step{当去掉元素 3 时，剩下的元素之和为 46，}
+\step{集合 $\{1,9,13\}$ 与 $\{5,7,11\}$ 的元素和相等，符合题意；}
+\step{当去掉元素 5 时，剩下的元素之和为 44，}
+\step{集合 $\{1,3,7,11\}$ 与 $\{9,13\}$ 的元素和相等，符合题意；}
+\step{当去掉元素 7 时，剩下的元素之和为 42，}
+\step{集合 $\{1,9,11\}$ 与 $\{3,5,13\}$ 的元素和相等，符合题意；}
+\step{当去掉元素 9 时，剩下的元素之和为 40，}
+\step{集合 $\{1,3,5,11\}$ 与 $\{7,13\}$ 的元素和相等，符合题意；}
+\step{当去掉元素 11 时，剩下的元素之和为 38，}
+\step{集合 $\{3,7,9\}$ 与 $\{1,5,13\}$ 的元素和相等，符合题意；}
+\step{当去掉元素 13 时，剩下的元素之和为 36，}
+\step{集合 $\{1,3,5,9\}$ 与 $\{7,11\}$ 的元素和相等，符合题意，}% 末行原卷印逗号"，"（非分号），照录，见头注 ⑤ 4
+\step{因此集合 $\{1,3,5,7,9,11,13\}$ 是“可分集合”，故②正确；}
+\step{对于③，不妨设 $a_1<a_2<a_3<a_4$，}
+\step{去掉 $a_1$，则 $a_2+a_3=a_4$，去掉 $a_2$，则 $a_1+a_3=a_4$，}
+\step{于是 $a_1=a_2$，与 $a_1<a_2$ 矛盾，}
+\step{因此 $A=\{a_1,a_2,a_3,a_4\}$ 一定不是“可分集合”，故③错误；}
+\step{对于④，不妨设 $0<a_1<a_2<a_3<a_4<a_5$，}
+\step{若去掉元素 $a_1$，将集合 $\{a_2,a_3,a_4,a_5\}$ 分成两个交集为空集的子集，}
+\step{且两个子集元素之和相等，}
+\step{则有 $a_2+a_5=a_3+a_4$ (1)，或者 $a_5=a_2+a_3+a_4$ (2)，}
+\step{若去掉元素 $a_2$，将集合 $\{a_1,a_3,a_4,a_5\}$ 分成两个交集为空集的子集，}
+\step{且两个子集元素之和相等，}
+\step{则有 $a_1+a_5=a_3+a_4$ (3)，或者 $a_5=a_1+a_3+a_4$ (4)，}
+\step{由 (1)(3) 或 (2)(4) 得 $a_1=a_2$，矛盾；}
+\step{由 (1)(4) 或 (2)(3) 得 $a_1+a_2=0$，矛盾，}
+\step{所以集合 $A=\{a_1,a_2,a_3,a_4,a_5\}$ 不是“可分集合”，故④正确.}
+\step{故正确的是①②④.}
+\solend
+\fi
+
+\end{enumerate}
+
+\bigsec{二、选择题}
+
+\begin{enumerate}
+\setcounter{enumi}{12}
+
+% === Q13 === 充分非必要条件；中文弯引号；解析 2 行，故选 $A$
+\item “$x=2$”是“$x^2-3x+2=0$”的\mbox{（\quad）}条件
+
+\keepwithprev
+A. 充分非必要\qquad B. 必要非充分
+
+C. 充要\qquad D. 既非充分也非必要
+
+\ifanswer
+\solbegin
+\step{由 $x^2-3x+2=0$，解得 $x=1$ 或 $x=2$，}
+\step{所以“$x=2$”是“$x^2-3x+2=0$”的充分非必要条件. 故选 $A$.}
+\solend
+\fi
+
+% === Q14 === 不等式性质；\lvert…\rvert；半角逗号照录；解析 5 行，跨 05—06 页，故选 $B$
+\item 若 $x>y$，则下列不等式中成立的是\mbox{（\quad）}
+
+\keepwithprev
+A. $\dfrac1x<\dfrac1y$\qquad B. $x^3>y^3$\qquad C. $xz^2>yz^2$\qquad D. $\lvert x\rvert>\lvert y\rvert$
+
+\ifanswer
+\solbegin
+\step{对于 $A$, 当 $x=1$, $y=-2$ 时, 满足 $x>y$, 但 $\dfrac1x>\dfrac1y$, 故 $A$ 错误；}% 半角逗号照录，见头注 ② ⑩
+\step{对于 $B$, 因为 $x>y$, 由不等式的性质得 $x^3>y^3$, 故 $B$ 正确；}
+\step{对于 $C$, 当 $z=0$ 时, $xz^2=yz^2=0$, 故 $C$ 错误；}
+\step{对于 $D$, 当 $x=1$, $y=-2$ 时, 满足 $x>y$, 但 $\lvert x\rvert=1<2=\lvert y\rvert$, 故 $D$ 错误；}
+\step{故选 $B$.}
+\solend
+\fi
+
+% === Q15 === 命题否定四命题；圈数字 ①②③④；\notin；解析 7 行，故选 $B$
+\item 已知“非空集合 $M$ 的元素都是集合 $P$ 的元素”是假命题. 给出下列四个命题：① $M$ 的元素不都是 $P$ 的元素；② $M$ 的元素都不是 $P$ 的元素；③ 存在 $x\in P$ 且 $x\in M$；④ 存在 $x\in M$ 且 $x\notin P$；这四个命题中，真命题的个数为\mbox{（\quad）}
+
+\keepwithprev
+A. 1 个\qquad B. 2 个\qquad C. 3 个\qquad D. 4 个
+
+\ifanswer
+\solbegin
+\step{“非空集合 $M$ 的元素都是集合 $P$ 的元素”是假命题，则其否定为真，}
+\step{则非空集合 $M$ 的元素不都是集合 $P$ 的元素，据此分析 4 个命题：}
+\step{① $M$ 的元素不都是 $P$ 的元素，正确，}
+\step{② $M$ 的部分元素可以为 $P$ 的元素，不正确，}% 题干②"都不是"、解析②"部分元素可以为"，原卷如此，照录，见头注 ⑤ 5
+\step{③ 可能 $M$ 的元素都不是 $P$ 的元素，存在 $x\in P$ 且 $x\in M$，不正确，}
+\step{④ 存在 $x\in M$ 且 $x\notin P$，正确，}
+\step{其中正确的命题有 2 个，故选 $B$.}
+\solend
+\fi
+
+% === Q16 === 不等式组解集 [x_1,x_2]\cup\{x_3\}；\R；四选项各占一行；解析 6 行，跨 06—07 页，故选 $D$
+\item 已知 $a$、$b$、$c\in\R$，若关于 $x$ 的不等式组 $0\leqslant x^2+bx+a\leqslant c-x$ 的解集为 $[x_1,x_2]\cup\{x_3\}(x_3>x_2>x_1)$，则\mbox{（\quad）}
+
+\keepwithprev
+A. 不存在有序数组 $(a,b,c)$，使得 $x_2-x_1=1$
+
+B. 存在唯一有序数组 $(a,b,c)$，使得 $x_2-x_1=1$
+
+C. 有且只有两组有序数组 $(a,b,c)$，使得 $x_2-x_1=1$
+
+D. 存在无穷多组有序数组 $(a,b,c)$，使得 $x_2-x_1=1$
+
+\ifanswer
+\solbegin
+\step{由题意得 $x_2$、$x_3$ 是方程 $x^2+bx+a=0$ 的两根，}
+\step{$x_1$、$x_3$ 是方程 $x^2+(b+1)x+a-c=0$ 的两根，}
+\step{则 $x_2+x_3=-b$,$x_2x_3=a$,$x_1+x_3=-(b+1)$,$x_1x_3=a-c$，}% 半角逗号照录，见头注 ② ⑩
+\step{$b^2-4a>0$，$(b+1)^2-4(a-c)>0$，}
+\step{则 $x_2-x_1=(x_2+x_3)-(x_1+x_3)=-b+b+1=1$，}
+\step{即 $x_2-x_1=1$ 恒成立，故 $A$、$B$、$C$ 错误，$D$ 正确. 故选 $D$.}
+\solend
+\fi
+
+\end{enumerate}
+
+\bigsec{三、解答题}
+
+\begin{enumerate}
+\setcounter{enumi}{16}
+
+% === Q17 === 证明 a^2+b^2+c^2\geqslant ab+bc+ca；解析 2 行
+\item 求证：$a^2+b^2+c^2\geqslant ab+bc+ca$.
+
+\ifanswer
+\solbegin
+\step{$a^2+b^2+c^2=\dfrac12(a^2+b^2+c^2+a^2+b^2+c^2)$}
+\step{$\geqslant\dfrac12(2ab+2ca+2bc)=ab+bc+ca$，所以 $a^2+b^2+c^2\geqslant ab+bc+ca$.}
+\solend
+\fi
+
+% === Q18 === 工厂成本二次函数；\N；数字与汉字空一格；复杂式照录；解析 8 行，跨 07—08 页
+\item 某工厂生产 $x(x>0)$ 件产品的总成本 $C$（单位：元）与生产件数 $x$ 之间满足二次函数 $C(x)=\dfrac14x^2+50x+10000$.
+
+(1) 若要求生产总成本不超过 30000 元，求满足生产总成本要求的产品件数的取值范围；
+
+(2) 试求该工厂生产多少件产品时，可使每件产品的平均成本最小.
+
+\ifanswer
+\solbegin
+\step{(1) 若要求生产总成本不超过 30000 元，}
+\step{则 $C(x)=\dfrac14x^2+50x+10000\leqslant30000$，}
+\step{即 $x^2+200x-80000\leqslant0$，解得 $-400\leqslant x\leqslant200$，又 $x>0$，}
+\step{所以满足生产总成本要求的产品件数的取值范围为 $(0,200]$，$x\in\N$；}
+\step{(2) 生产件数 $x$ 时每件的平均成本为 $\dfrac{\dfrac14x^2+50x+10000}{x}=\dfrac14x+50+\dfrac{10000}{x}$，}
+\step{由基本不等式得 $\dfrac14x+50+\dfrac{10000}{x}\geqslant2\sqrt{\dfrac14x\cdot\dfrac{10000}{x}}+50=150$，}
+\step{当且仅当 $\dfrac14x=\dfrac{10000}{x}$，即 $x=200$ 时取等号，}
+\step{即该工厂生产 200 件产品时，每件产品的平均成本最小.}
+\solend
+\fi
+
+% === Q19 === 绝对值不等式；\lvert…\rvert；三个 cases 块整体算一个印刷行；解析 5 行
+\item 已知关于 $x$ 的绝对值不等式：$\lvert x+1\rvert+\lvert x-1\rvert>\dfrac{a-4}{a-1}$.
+
+(1) 当 $a=0$ 时，求不等式的解集；
+
+(2) 若对于任意的实数 $x$，以上不等式恒成立，求实数 $a$ 的取值范围.
+
+\ifanswer
+\solbegin
+\step{(1) 当 $a=0$ 时，原不等式变为 $\lvert x+1\rvert+\lvert x-1\rvert>4$，}
+\step{故 $\begin{cases}x\geqslant1\\x+1+x-1>4\end{cases}$ 或 $\begin{cases}-1<x<1\\x+1-x+1>4\end{cases}$ 或 $\begin{cases}-x-1-x+1>4\\x\leqslant-1\end{cases}$，}
+\step{解得 $x>2$ 或 $x<-2$，故解集为 $(-\infty,-2)\cup(2,+\infty)$；}
+\step{(2) 由 $\lvert x+1\rvert+\lvert x-1\rvert\geqslant2$，则 $\lvert x+1\rvert+\lvert x-1\rvert>\dfrac{a-4}{a-1}$ 恒成立，}
+\step{即 $2>\dfrac{a-4}{a-1}$，即 $\dfrac{a+2}{a-1}>0$，所以 $a<-2$ 或 $a>1$.}
+\solend
+\fi
+
+% === Q20 === 二次函数 f(x)=ax^2+(b-2)x+c+3 三问；\triangle 扁等边（见 ⑤ 1）；\varnothing、\R；
+%     \left…\right 配平、复杂式照录；解析 28 行，跨 08—10 页
+\item 已知 $a$、$b$、$c\in\R$，$a\ne0$，$f(x)=ax^2+(b-2)x+c+3$.
+
+(1) 当 $c=0$ 时，不等式 $f(x)<0$ 的解集为 $(-3,-1)$，求实数 $a$、$b$ 的值；
+
+(2) 若 $b=-a-1$，求关于 $x$ 的不等式 $f(x)>-4x+c+4$ 的解集；
+
+(3) 若关于 $x$ 的不等式 $f(x)<(2a-2)x+b+3$ 的解集为 $\varnothing$，求 $\dfrac{b^2}{3a^2+c^2}$ 的最大值.
+
+\ifanswer
+\solbegin
+\step{(1) 当 $c=0$ 时，$f(x)=ax^2+(b-2)x+3$.}
+\step{不等式 $f(x)<0$ 的解集为 $(-3,-1)$，}
+\step{得 $a>0$ 且 $-3$、$-1$ 是方程 $ax^2+(b-2)x+3=0$ 的两个实数根.}
+\step{由韦达定理得 $-3+(-1)=-\dfrac{b-2}{a}$ 且 $(-3)\times(-1)=\dfrac3a$，解得 $a=1$，$b=6$；}
+\step{(2) 由 $f(x)>-4x+c+4$ 得 $ax^2+(b-2)x+3>-4x+4$，}
+\step{又 $b=-a-1$，原不等式化为 $ax^2-(a-1)x-1>0$，即 $(x-1)(ax+1)>0$，}
+\step{当 $a>0$ 时，$-\dfrac1a<1$，原不等式化为 $\left(x+\dfrac1a\right)(x-1)>0$，}
+\step{所以 $x>1$ 或 $x<-\dfrac1a$；}
+\step{当 $a<0$ 时，原不等式化为 $\left(x+\dfrac1a\right)(x-1)<0$，}
+\step{当 $a=-1$ 时，不等式 $\left(x+\dfrac1a\right)(x-1)<0$ 的解集为 $\varnothing$，}
+\step{当 $a<-1$ 时，$-\dfrac1a<1$，由不等式 $\left(x+\dfrac1a\right)(x-1)<0$ 得 $-\dfrac1a<x<1$，}
+\step{当 $-1<a<0$ 时，$-\dfrac1a>1$，由不等式 $\left(x+\dfrac1a\right)(x-1)<0$ 得 $1<x<-\dfrac1a$，}
+\step{综上所述，当 $a<-1$ 时，$\{x\mid-\dfrac1a<x<1\}$；}
+\step{当 $a=-1$ 时，$\varnothing$；}
+\step{当 $-1<a<0$ 时，$\{x\mid1<x<-\dfrac1a\}$；}
+\step{当 $a>0$ 时，$\{x\mid x>1$ 或 $x<-\dfrac1a\}$.}
+\step{(3) 由 $f(x)<(2a-2)x+b+3$ 的解集为 $\varnothing$，}
+\step{得对任意 $x\in\R$，恒有 $ax^2+(b-2)x+c+3\geqslant(2a-2)x+b+3$.}
+\step{整理得 $ax^2+(b-2a)x+c-b\geqslant0$，}
+\step{则有 $a>0$ 且 $\triangle=(b-2a)^2-4a(c-b)\leqslant0$，化简得 $b^2\leqslant4ac-4a^2$，}% \triangle 扁等边三角，放大 09 页确认，见头注 ⑤ 1
+\step{由 $b^2\geqslant0$,$a>0$ 得 $4ac-4a^2\geqslant0$，即 $c\geqslant a$，}% 半角逗号照录，见头注 ② ⑩
+\step{由此得 $\dfrac{b^2}{3a^2+c^2}\leqslant\dfrac{4ac-4a^2}{3a^2+c^2}=\dfrac{4\left(\dfrac ca\right)-4}{\left(\dfrac ca\right)^2+3}$，}
+\step{令 $k=\dfrac ca\geqslant1$. 当 $k=1$ 时结果为 0.}
+\step{当 $k>1$ 时，令 $t=k-1>0$，则 $k=t+1$.}
+\step{$\dfrac{4k-4}{k^2+3}=\dfrac{4t}{(t+1)^2+3}=\dfrac{4t}{t^2+2t+4}=\dfrac4{t+\dfrac4t+2}$.}
+\step{因为 $t+\dfrac4t\geqslant2\sqrt{t\cdot\dfrac4t}=4$，当且仅当 $t=2$ 即 $k=3$ 时等号成立，}
+\step{此时 $\dfrac4{t+\dfrac4t+2}\leqslant\dfrac4{4+2}=\dfrac23$，}
+\step{故 $\dfrac{b^2}{3a^2+c^2}$ 的最大值为 $\dfrac23$.}
+\solend
+\fi
+
+% === Q21 === "糖水不等式" 三问；\times 乘号、连乘积与放缩式照录；\N；解析 15 行，跨 10—11 页
+\item 假设 $a$ 克糖水中含有 $b$ 克糖，若再添加 $m$ 克糖（其中 $a>b>0$，$m>0$），生活常识告诉我们：添加的糖完全溶解后，糖水会更甜.
+
+(1) 根据该生活常识，得到一个关于不等式的命题：若 $a>b>0$，$m>0$，则 $\dfrac ba<\dfrac{b+m}{a+m}$，试加以证明；
+
+(2) 求证：若 $a$、$b$、$c$ 为三角形的三边长，则 $\dfrac a{b+c}+\dfrac b{a+c}+\dfrac c{a+b}<2$；
+
+(3) 求证：$\dfrac12\times\dfrac34\times\dfrac56\times\cdots\times\dfrac{2n-1}{2n}<\dfrac1{\sqrt{2n+1}}$，$n\in\N$ 且 $n\geqslant2$.
+
+\ifanswer
+\solbegin
+\step{(1) $\dfrac{b+m}{a+m}-\dfrac ba=\dfrac{a(b+m)-b(a+m)}{a(a+m)}=\dfrac{m(a-b)}{a(a+m)}$，}
+\step{因为 $a$、$b$、$m$ 都是正数，且 $a>b$，所以 $a+m>0$，$a-b>0$，}
+\step{得 $\dfrac{m(a-b)}{a(a+m)}>0$，所以 $\dfrac{b+m}{a+m}>\dfrac ba$.}
+\step{(2) 由 (1) 及 $a$、$b$、$c$ 是三角形的三边，得 $0<a<b+c$，}
+\step{则 $\dfrac a{b+c}<\dfrac{2a}{a+b+c}$，同理 $\dfrac b{a+c}<\dfrac{2b}{a+b+c}$，$\dfrac c{a+b}<\dfrac{2c}{a+b+c}$，}
+\step{所以 $\dfrac a{b+c}+\dfrac b{a+c}+\dfrac c{a+b}<\dfrac{2a}{a+b+c}+\dfrac{2b}{a+b+c}+\dfrac{2c}{a+b+c}=2$.}
+\step{(3) 由 (1) 得 $\dfrac{b+m}{a+m}>\dfrac ba$.}
+\step{取 $b=k$,$a=k+1$,$m=1$，则 $\dfrac{b+m}{a+m}=\dfrac{k+1}{k+2}>\dfrac{k}{k+1}=\dfrac ba$，}% 半角逗号照录，见头注 ② ⑩
+\step{故有 $\dfrac{k}{k+1}<\dfrac{k+1}{k+2}$，}
+\step{则有 $\dfrac12<\dfrac23<\dfrac34<\dfrac45<\cdots<\dfrac{2n-2}{2n-1}<\dfrac{2n-1}{2n}<\dfrac{2n}{2n+1}<\cdots$，}
+\step{因为 $\dfrac12\times\dfrac34\times\dfrac56\times\cdots\times\dfrac{2n-1}{2n}<\dfrac23\times\dfrac45\times\dfrac67\times\cdots\times\dfrac{2n}{2n+1}$，}
+\step{所以 $\left(\dfrac12\times\dfrac34\times\dfrac56\times\cdots\times\dfrac{2n-1}{2n}\right)^2$}
+\step{$<\left(\dfrac12\times\dfrac34\times\dfrac56\times\cdots\times\dfrac{2n-1}{2n}\right)\times\left(\dfrac23\times\dfrac45\times\dfrac67\times\cdots\times\dfrac{2n}{2n+1}\right)$}
+\step{$=\dfrac12\times\dfrac23\times\dfrac34\times\dfrac45\times\cdots\times\dfrac{2n-1}{2n}\times\dfrac{2n}{2n+1}=\dfrac1{2n+1}$，}
+\step{故 $\dfrac12\times\dfrac34\times\dfrac56\times\cdots\times\dfrac{2n-1}{2n}<\dfrac1{\sqrt{2n+1}}$，$n\in\N$ 且 $n\geqslant2$.}
+\solend
+\fi
+
+\end{enumerate}
+
+\end{document}
