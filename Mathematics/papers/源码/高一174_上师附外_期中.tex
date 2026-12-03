@@ -1,0 +1,514 @@
+% 高一174_上师附外_期中.tex
+%   —— 高一上数学"2026-2027 年上师附外高一上期中"（试卷版/答案版/紧凑版）
+% 试卷版：xelatex 高一174_上师附外_期中.tex
+% 答案版：xelatex "\def\isanswer{1}\input{高一174_上师附外_期中.tex}"
+% 紧凑版：xelatex "\def\iscompact{1}\input{高一174_上师附外_期中.tex}"
+%
+% ① 原始材料：微信公众号"魔都数学加油站"连载试卷（连载号 174、本地编号
+% 高一174_上师附外_期中），公众号原文标题"27学年高一174——2026-2027年上海市
+% 上师附外高一上期中"，发布日 2026-12-02；原卷卷面标题
+% "2026-2027 年上师附外高一上期中"（卷面未印副标题、未印连载号）。
+% 正文为 8 张 PNG 页，同篇各页分辨率混排、逐页按各自分辨率核对：
+%   01.png 4762×6735；02.png 2560×3620；03.png 4762×6735；
+%   04.png 4762×6735；05.png 2560×3620；06.png 4762×6735；
+%   07.png 4762×6735；08.png 2560×3620（01/03/04/06/07 为大图，
+%   02/05/08 为小图）。
+% 体例：讲评版——题干下方直接印【解析】，填空 3—12（10 题，01 页
+% "一、填空题"自 Q3 起，1、2 未在本篇发布）、选择 13—16（4 题，03 页下半
+% "二、选择题"自 Q13 起）、解答 17—21（5 题，05 页"三、解答题"自 Q17 起），
+% 共 19 题；Q3—Q21 逐题印【解析】，全卷无只印【答案】而无【解析】的题、
+% 无把答案印在题干括号内的题（8 页逐页放大核实，见 ②）。四道选择题答案
+% 均在解析末句"故选 $D$"（Q13/Q14/Q15/Q16 全部选 D，03—05 页逐个放大复核）；
+% 题目、答案、解析均据原图转录；卷面粉红色斜水印"魔都数学加油站"及公众号
+% 页脚未录入。
+% 全卷插图清单（逐页放大通读 8 页确认）：全卷无插图——8 页逐页放大确认
+% 无题目配图、无解析内配图、无坐标图、无 Venn 图、无表格图、无示意图、
+% 无"如图"处；Q17 (2)、Q18 (1)(2)、Q20 (2) 的 cases 不等式组，Q12 的
+% 分情况集合描述式、Q16 的连等式、Q19 的导数与基本不等式、Q21 的绝对值
+% 连和式均为排版数学式，非插图。05—08 页解答题逐页放大核实无任何配图。
+%
+% 卷首标题：原卷印作"2026-2027 年上师附外高一上期中"，年份区间按全稿惯例
+% 排 en dash；原卷卷面未印副标题，本稿按同期中卷知识模块口径补出
+% "集合与常用逻辑用语、不等式、函数"。
+%
+% ② 与原卷的排版差异／照录项清单：
+%   ① 原文从第 3 题起，本稿保留原题号；共 19 题三节，三节各自一个
+%      enumerate + \setcounter{enumi}{2}/{12}/{16}（不贯穿），
+%      用 \examtitlest[3] 起手；三节节首题号 3／13／17 逐页放大确认；
+%   ② 讲评版纯【解析】体例：Q3—Q21 共 19 题逐题印【解析】，用
+%      \ifanswer → \solbegin → \step → \solend → \fi；全卷无 \ans{}；
+%      四道选择题括号 \mbox{（\quad）} 一律留空，答案在解析末句
+%      "故选 $D$"（Q13、Q14、Q15、Q16 均同），不另提 \ans{}；
+%      答案版【答案】/【解析】标记数 = 19 = 全卷题数
+%      （0 个 \ans ＋ 19 个 \solbegin）；
+%   ③ 原卷卷面未印副标题，本稿按知识模块口径补出；
+%   ④ 原卷填空横线按全稿惯例排 \blankline[4.4em]（Q3—Q12，含 Q9 填
+%      比较符号处的短横线，统一照全稿口径排 4.4em）；选择题选项段前
+%      按惯例各加 \keepwithprev；选项行数按原卷实际印刷：Q13／Q14／Q16
+%      为 4 个横排一行，Q15 为 2×2 两行；解答题不留作答区、不加 \anspace
+%      （原卷为讲评版）；
+%   ⑤ 数集：Q11 题干"$k\in Z$"原卷印 Z、归一 \Z；Q14 题干
+%      "$B=\{x\in R\mid x^3=2x\}$"、Q20 题干 (2) 与解析 (2)"解集为 $R$"
+%      原卷印 R、归一 \R；Q16 解析"$k\in N^*$"原卷印 N*、归一 \N^*
+%      （星号照录）；绝对值原卷印单竖线、归一 \lvert…\rvert（Q15、
+%      Q18、Q19、Q21 多处）；集合描述竖线排 \mid（Q9、Q12、Q14、
+%      Q15、Q18、Q20、Q21 等多处）；空集 \varnothing（Q20 (3) 两处）；
+%      不等号按全稿惯例一律 \leqslant／\geqslant（禁 \le/\ge/\leq/\geq）；
+%      本卷无补集上划线用例；
+%   ⑥ 子集／真子集符号：本卷无 \subseteq／\subsetneq 用例；Q18 解析
+%      "所以 $P$ 是 $Q$ 的真子集"原卷为中文叙述、照录中文，不造符号；
+%   ⑦ 判别式 \triangle／\Delta：Q12 解析②、③ 共 4 处原卷印扁等边三角
+%      △，照录 \triangle；Q20 (2) 解析 1 处原卷印等腰偏高三角 Δ，
+%      照录 \Delta；放大 03／07 页并排比对确认两处形状不同（Q12 △
+%      宽高比明显大于 Q20 Δ），本卷两形并存、逐处照录、不混用、不统一
+%      （详见 ⑤ 2）；
+%   ⑧ 红字：Q19 解析 (2) 内"法一：""法二："为红色加粗小标题（放大
+%      06 页确认，粉红斜水印之外的实红字），本稿按全库加粗小标题口径用
+%      \stepm 排（标号加粗着色，见 ⑤ 4）；其余 7 页逐页扫描无红色小标题；
+%      全卷 2 条 \stepm（Q19 两行），其余解析行均 \step；
+%   ⑨ "图像"／"图象"：Q8 题干与解析印"图象"、Q10 题干与解析印"图像"，
+%      放大 01／02 页确认本卷混用，分别照录、未统一（详见 ⑤ 3）；
+%      中文弯引号照录：Q18 (2)"$x\in Q$""$x\in P$"及解析 (2)
+%      "$x\in P$""$x\in Q$"，正文一律弯引号（U+201C/U+201D）；注释里
+%      一律 ASCII 引号；全角冒号"（单位：万元）""（单位：$cm$）"
+%      "例如：""如下结论："照录；
+%   ⑩ 半角逗号在并列数学式组之间逐处照录（Q4"$\lg2=a,10^b=3$"
+%      "用 $a,b$ 表示"、Q7"$x>0,y>0,xy=2$""$x=1,y=2$"、Q11 解析
+%      "则 $a=\log_2t$，$b=\log_3t$，$c=\log_6t$"为全角逗号、Q14 解析
+%      "$A=\{0,\sqrt2,1,-1\},B=\{0,-\sqrt2,\sqrt2\}$"、Q15 题干
+%      "$[-3.5]=-4,[3.1]=3$"、Q12"$0<\frac1{a+1}<\frac12,-\frac1{a-1}<0$"、
+%      Q21 (3)"$\frac t2\leqslant1,t\leqslant2$""$\frac t2>1,t>2$"）；
+%      中文叙述里的全角逗号／顿号照录（Q12"$-3$、$-2$、$-1$、0"、
+%      Q13"$a$、$b$、$c$"）；行末西文句点 ASCII `.`（Q3"$a^2b$."、
+%      Q5"$1<a<2$."、Q8"$(-\infty,1)$."、Q17—Q21 各解析末句）；
+%      中文与半角数字间空一格照录（Q12"恰有 4 个""这 4 个整数"、
+%      Q16"$2^{10}$ 的位数为 4"、Q19"可使用 20 年的""成本为 6 万元"
+%      "费用为 8 万元""与 20 年的""最小值为 70 万元""修建 5cm 厚时"、
+%      Q21 (3)"取得最小值 2""是 6 或 $-2$"）；
+%   ⑪ 复杂式照录别简化：Q3 $\dfrac{a^{\frac52}b^{\frac32}}{\sqrt{ab}}$
+%      与解析 $=a^{\frac52-\frac12}b^{\frac32-\frac12}=a^2b$、
+%      Q4 $\dfrac{1+2a}{b+2a}$、Q7 $2\sqrt{2x\cdot y}=4$、
+%      Q11 多级分式连等式与 $\sqrt{\dfrac{\lg3}{\lg2}\cdot\dfrac{\lg2}{\lg3}}$、
+%      Q12 $[(a+1)x-1]\cdot[(a-1)x+1]<0$ 与区间 $[\frac54,\frac43)$、
+%      Q16 $2026\lg2026\approx6699.17$、Q19 $f'(x)=6-\dfrac{2400}{(3x+5)^2}$
+%      与 $2\sqrt{\dfrac{800}{3x+5}\times(6x+10)}-10=70$、
+%      Q20 $1\times5=\dfrac ba$ 与 $\dfrac1a$ 的分情况、
+%      Q21 (3) 把 $\lvert2x-t\rvert$ 拆成两个相同绝对值之和的连等式；
+%      \left…\right 不得拆到不同 $…$ 组；cases／方程组块整体算一个印刷行；
+%   ⑫ 原卷子题标号印全角"（1）（2）（3）"，本稿按全稿口径统一半角
+%      (1)(2)(3)（Q17—Q21 题干与解析）；中文括号"（单位：万元）"
+%      "（填 $<$ 或 $>$ 或 $\leqslant$ 或 $\geqslant$）""（舍去）"
+%      照录全角；公式条件括号"$t\ (t>0)$""$(a\geqslant b\geqslant c)$"
+%      半角照录；Q12 解析的圈数字 ①②③、Q21 (3) 解析的 ①② 为印刷
+%      字符、文本模式照录、不塞进数学模式；
+%   ⑬ 一条 \step = 原卷解析的一个印刷行；别并折行、别拆行；跨页续印
+%      按题合并（Q8 的 01—02 页、Q12 的 02—03 页、Q16 的 04—05 页、
+%      Q19 的 06 页上下半、Q20 的 06—07 页、Q21 的 07—08 页）；
+%      Q17 (2)、Q18 (1)(2)、Q20 (2) 的 cases 块各整体算一个印刷行；
+%   ⑭ 配图：全卷无插图，无 \includegraphics、无 \needvspace 守卫；
+%      8 页逐页放大（含 05—08 页解答题）确认无题图、无解析内配图、
+%      无表格、无"如图"处；水印与页脚一律不录入。
+%
+% ③ 行数复核：一条 \step／\stepm = 原卷解析的一个印刷行，cases 块作一个
+%   印刷行计。逐题数（逐页核对定稿）：Q3：1；Q4：2；Q5：2；Q6：1；
+%   Q7：5；Q8：3；Q9：2；Q10：2；Q11：4；Q12：14；Q13：3；Q14：1；
+%   Q15：3；Q16：6；Q17：5；Q18：5；Q19：14（内含 2 条 \stepm）；
+%   Q20：14；Q21：18。合计 105 行（103 条 \step ＋ 2 条 \stepm），
+%   与原卷逐题印刷行相等。
+%   全卷 19 题：0 处 \ans{} ＋ 19 题设 \solbegin…\solend，
+%   答案版【答案】/【解析】标记数 = 19 = 全卷题数。
+%
+% ④ 页码分布（供回原图复核；全卷无插图，8 页均为纯文字与排版数学式）：
+%   卷首标题＋"一、填空题"＋Q3 题干＋解析 1 行＋Q4 题干＋解析 2 行＋
+%   Q5 题干在 01 页上半；Q5 解析 2 行＋Q6 题干＋解析 1 行＋Q7 题干＋
+%   解析 5 行＋Q8 题干在 01 页下半；
+%   Q8 解析 3 行＋Q9 题干＋解析 2 行＋Q10 题干＋解析 2 行＋Q11 题干＋
+%   解析 4 行＋Q12 题干＋解析首行在 02 页；
+%   Q12 解析后 13 行（①／②／③ 分情况）＋"二、选择题"＋Q13 题干＋
+%   四选项＋解析 3 行在 03 页；
+%   Q14 题干＋四选项＋解析 1 行＋Q15 题干＋四选项＋解析 3 行＋Q16 题干＋
+%   四选项＋解析前 3 行在 04 页；
+%   Q16 解析后 3 行＋"三、解答题"＋Q17 题干 (1)(2)＋解析 5 行＋
+%   Q18 题干＋(1)(2)＋解析 5 行在 05 页；
+%   Q19 题干＋(1)(2)＋解析全 14 行（含红色"法一：""法二："两处小标题）
+%   ＋Q20 题干 (1) 在 06 页；
+%   Q20 (2)(3)＋解析全 14 行＋Q21 题干＋(1)(2)(3)＋解析 (1) 首行
+%   在 07 页；
+%   Q21 解析 (1) 后 4 行＋(2) 5 行＋(3) 8 行在 08 页；08 页下半
+%   "综上，实数 $t$ 的值是 6 或 $-2$." 收尾后仅水印、无正文。
+%   本稿按题连排，不丢行、不并折行；全卷末题为第 21 题，无附加题节。
+%
+% ⑤ 存疑照录（放大原图确认，照录未改、正文对应处另有 % 注）：
+%   1. Q8 解析第二行原卷印"又因为 $y=m^x(0<x<1)$ 在 $(-\infty,+\infty)$
+%      严格减，所以 $s<1$"：题设为幂函数 $y=x^s$，此处却印指数式
+%      $y=m^x$、且区间印 $(-\infty,+\infty)$，放大 02 页确认原卷如此，
+%      照录未改、未补造、未订正；
+%   2. 判别式三角：Q12 解析②"此时 $\triangle=4+4(a^2-1)=4a^2$，
+%      故 $\triangle>0$"、③同形两处共 4 个 △，放大 03 页确认是扁等边
+%      三角（宽高比明显大于 1），照录 \triangle；Q20 (2) 解析
+%      "$\Delta=(a+1)^2+2a<0$" 1 处，放大 07 页确认是等腰偏高三角，
+%      照录 \Delta；两处形状不同、本卷并存，逐处照录、不混用、不统一
+%      为单一符号；
+%   3. "图象"／"图像"：Q8 题干"的图象位于直线 $y=x$ 的上方"与解析
+%      "由 $y=x^s$ 在 $0<x<1$ 的图象"（01／02 页放大）用"图象"；
+%      Q10 题干"的图像不经过第二象限"与解析"函数 $y=2^{x-1}$ 的图像
+%      过定点"（02 页放大）用"图像"；本卷混用，分别照录未统一；
+%   4. 红色小标题：Q19 解析 (2) 内"法一：""法二："为红色加粗小标题
+%      （放大 06 页确认，与粉红斜水印的浅粉不同、为实红字），本稿按
+%      全库加粗小标题口径用 \stepm{(2) 法一：}{…}、\stepm{法二：}{…}
+%      排：标号加粗着色（common.sty 的 solblue 深钢蓝，非红），文字
+%      照录未改；common.sty 无红字小标题命令，按规范不改 common.sty；
+%   5. 数集符号：Q11"$k\in Z$"归一 \Z、Q14"$x\in R$"与 Q20
+%      "解集为 $R$"归一 \R、Q16"$k\in N^*$"归一 \N^*（原卷印 Z／R／
+%      N 带星号，斜体／正体粗体混排），星号照录；
+%   6. Q20 题干 (2)"若 $b=-\frac12$ 且不等式的解集为 $R$，求 $a$
+%      取值范围；"原卷漏"的"字（"求 $a$ 取值范围"），放大 07 页确认，
+%      照录未补；
+%   7. Q21 (3) 解析首行"$y=\lvert2x-t\rvert+\lvert x-1\rvert=
+%      \lvert x-\frac t2\rvert+\lvert x-\frac t2\rvert+\lvert x-1\rvert$"
+%      把 $\lvert2x-t\rvert$ 拆成两个相同绝对值相加（为套用三项绝对值
+%      结论），放大 08 页确认原卷如此，照录未简化；
+%   8. 括号口径：原卷子题标号印全角"（1）（2）（3）"，本稿按全稿
+%      统一半角 (1)(2)(3)；中文括号"（单位：万元）""（单位：$cm$）"
+%      "（填 …）""（舍去）"照录全角；公式条件括号"$t\ (t>0)$"
+%      "$(a\geqslant b\geqslant c)$"半角照录；
+%   9. 半角逗号在并列数学式组之间是原卷印法、逐处照录（Q4
+%      "$\lg2=a,10^b=3$""用 $a,b$ 表示"、Q7"$x>0,y>0,xy=2$"、
+%      Q12"$0<\frac1{a+1}<\frac12,-\frac1{a-1}<0$"、Q14
+%      "$A=\{0,\sqrt2,1,-1\},B=\{0,-\sqrt2,\sqrt2\}$"、Q15
+%      "$[-3.5]=-4,[3.1]=3$"、Q21 (3)"$\frac t2\leqslant1,t\leqslant2$"
+%      "$\frac t2>1,t>2$"）；中文叙述里的全角逗号／顿号照录，
+%      两者不互相统一；
+%   10. 不等号原卷印 ≤／≥ 形态，按全稿惯例一律 \leqslant／\geqslant；
+%      绝对值原卷印单竖线 $|…|$，归一 \lvert…\rvert；集合描述竖线
+%      归一 \mid；空集归一 \varnothing（Q20 (3) 两处）；
+%   11. Q3 分子分数指数 $\frac52$、$\frac32$ 与解析
+%      $=a^{\frac52-\frac12}b^{\frac32-\frac12}=a^2b$，Q11 多级分式连等式、
+%      Q12 整数解 $-3$、$-2$、$-1$、0 与区间 $[\frac54,\frac43)$、
+%      Q16 $2026\lg2026\approx6699.17$ 与 $k=6699$、Q19 导数
+%      $f'(x)=6-\frac{2400}{(3x+5)^2}$ 与 $x=-\frac{25}{3}$（舍去）、
+%      Q20 分情况解集、Q21 (3) $t=-2$ 或 $t=6$（舍去）逐字照录，
+%      除此 11 类外未发现其它需订正的原卷笔误／自相矛盾处。
+%
+\documentclass[a4paper,11pt]{article}
+\usepackage{common}
+
+\begin{document}
+
+\examtitlest[3]{2026--2027 年上师附外高一上期中}{集合与常用逻辑用语、不等式、函数}
+
+\bigsec{一、填空题}
+
+\begin{enumerate}
+\setcounter{enumi}{2}
+
+% === Q3 === 分数指数幂化简；解析 1 行
+\item 已知实数 $a>0$，$b>0$，化简：$\dfrac{a^{\frac52}b^{\frac32}}{\sqrt{ab}}=$\blankline[4.4em].
+
+\ifanswer
+\solbegin
+\step{实数 $a>0$，$b>0$，所以 $\dfrac{a^{\frac52}b^{\frac32}}{\sqrt{ab}}=\dfrac{a^{\frac52}b^{\frac32}}{a^{\frac12}b^{\frac12}}=a^{\frac52-\frac12}b^{\frac32-\frac12}=a^2b$.}
+\solend
+\fi
+
+% === Q4 === 对数换底；半角逗号照录；解析 2 行
+\item 已知 $\lg2=a,10^b=3$，用 $a,b$ 表示 $\log_{12}40=$\blankline[4.4em].
+
+\ifanswer
+\solbegin
+\step{因为 $\lg2=a,10^b=3$，所以 $b=\lg3$，}
+\step{所以 $\log_{12}40=\dfrac{\lg40}{\lg12}=\dfrac{\lg10+\lg4}{\lg3+\lg4}=\dfrac{1+2\lg2}{b+2\lg2}=\dfrac{1+2a}{b+2a}$.}
+\solend
+\fi
+
+% === Q5 === 指数函数单调性；解析 2 行，跨 01 页上下半
+\item 若 $x<0$ 时，指数函数 $y=(a-1)^x$ 的值总大于 1，则实数 $a$ 的取值范围是\blankline[4.4em].
+
+\ifanswer
+\solbegin
+\step{由题意得 $(a-1)^x>1$ 在 $(-\infty,0)$ 上恒成立，则 $0<a-1<1$，解得 $1<a<2$.}
+\step{故实数 $a$ 的取值范围是 $(1,2)$.}
+\solend
+\fi
+
+% === Q6 === 幂函数定义；解析 1 行
+\item 若 $y=(m^2-m-1)x^{\frac m3}$ 是幂函数，则 $m=$\blankline[4.4em].
+
+\ifanswer
+\solbegin
+\step{若 $y=(m^2-m-1)x^{\frac m3}$ 是幂函数，必有 $m^2-m-1=1$，解得 $m=2$ 或 $-1$.}
+\solend
+\fi
+
+% === Q7 === 对数与基本不等式；半角逗号、乘号 \cdot；解析 5 行
+\item 已知正实数 $x,y$ 满足 $\log_2x=\log_{\frac12}y+1$，则 $4^x\cdot2^y$ 的最小值为\blankline[4.4em].
+
+\ifanswer
+\solbegin
+\step{已知 $\log_2x=\log_{\frac12}y+1$，化简得 $\log_2x=-\log_2y+1$，整理得 $\log_2x+\log_2y=1$，}
+\step{由对数运算法则 $\log_2(xy)=1$，得 $xy=2^1=2$，由题意 $4^x\cdot2^y=2^{2x}\cdot2^y=2^{2x+y}$，}
+\step{已知 $x>0,y>0,xy=2$，由基本不等式得 $2x+y\geqslant2\sqrt{2x\cdot y}=4$，}
+\step{当且仅当 $2x=y$，即 $x=1,y=2$ 时取等号，}
+\step{将 $2x+y\geqslant4$ 代入 $2^{2x+y}$，得 $4^x\cdot2^y=2^{2x+y}\geqslant2^4=16$，故 $4^x\cdot2^y$ 的最小值为 16.}
+\solend
+\fi
+
+% === Q8 === 幂函数"图象"；原卷笔误 $y=m^x$（见 ⑤ 1）；解析 3 行，跨 01—02 页
+\item 若幂函数 $y=x^s$ 在 $0<x<1$ 时的图象位于直线 $y=x$ 的上方，则 $s$ 的取值范围是\blankline[4.4em].
+
+\ifanswer
+\solbegin
+\step{由 $y=x^s$ 在 $0<x<1$ 的图象位于直线 $y=x$ 的上方，则 $x^s>x$ 对 $0<x<1$ 恒成立，}
+\step{又因为 $y=m^x(0<x<1)$ 在 $(-\infty,+\infty)$ 严格减，所以 $s<1$，}% 原卷印 $y=m^x$、区间 $(-\infty,+\infty)$，照录未改，见头注 ⑤ 1
+\step{即实数 $s$ 的取值范围是 $(-\infty,1)$.}
+\solend
+\fi
+
+% === Q9 === 幂函数单调性比大小；填比较符号；解析 2 行
+\item 设 $a>0$，则 $(a^2+1)^{-2}$\blankline[4.4em]$a^{-2}$（填 $<$ 或 $>$ 或 $\leqslant$ 或 $\geqslant$）.
+
+\ifanswer
+\solbegin
+\step{因为 $a>0$，且 $a^2+1-a=\left(a-\dfrac12\right)^2+\dfrac34>0$，所以 $a^2+1>a>0$，}
+\step{又因为 $y=x^{-2}$ 在 $(0,+\infty)$ 上严格减，所以 $(a^2+1)^{-2}<a^{-2}$.}
+\solend
+\fi
+
+% === Q10 === 指数函数"图像"过定点；解析 2 行
+\item 若函数 $y=2^{x-1}+2m-1$ 的图像不经过第二象限，则实数 $m$ 的取值范围是\blankline[4.4em].
+
+\ifanswer
+\solbegin
+\step{函数 $y=2^{x-1}$ 的图像过定点 $\left(0,\dfrac12\right)$，}
+\step{又函数不经过第二象限，则 $2m-1\leqslant-\dfrac12$，则 $m\leqslant\dfrac14$，故 $m$ 的取值范围为 $\left(-\infty,\dfrac14\right]$.}
+\solend
+\fi
+
+% === Q11 === 对数恒等变形与基本不等式；\Z；多级分式连等式；解析 4 行
+\item 已知 $2^a=3^b=6^c$，$k\in\Z$，不等式 $\dfrac{a+b}{c}>k$ 恒成立，则整数 $k$ 的最大值为\blankline[4.4em].
+
+\ifanswer
+\solbegin
+\step{设 $2^a=3^b=6^c=t\ (t>0)$，则 $a=\log_2t$，$b=\log_3t$，$c=\log_6t$，}
+\step{$\dfrac{a+b}{c}=\dfrac{\log_2t+\log_3t}{\log_6t}=\dfrac{\dfrac{\lg t}{\lg2}+\dfrac{\lg t}{\lg3}}{\dfrac{\lg t}{\lg6}}=\dfrac{\lg6}{\lg2}+\dfrac{\lg6}{\lg3}=\dfrac{\lg2+\lg3}{\lg2}+\dfrac{\lg2+\lg3}{\lg3}$}
+\step{$=2+\dfrac{\lg3}{\lg2}+\dfrac{\lg2}{\lg3}>2+2\sqrt{\dfrac{\lg3}{\lg2}\cdot\dfrac{\lg2}{\lg3}}=2+2=4$，}
+\step{因为不等式 $\dfrac{a+b}{c}>k$ 恒成立，所以 $k\leqslant4$，故整数 $k$ 的最大值为 4.}
+\solend
+\fi
+
+% === Q12 === 二次不等式整数解个数；\triangle 扁等边（见 ⑤ 2）；圈数字文本模式；解析 14 行，跨 02—03 页
+\item 已知 $a>0$，若关于 $x$ 的不等式 $(x-1)^2>(ax)^2$ 的解集中的整数恰有 4 个，则实数 $a$ 的取值范围是\blankline[4.4em].
+
+\ifanswer
+\solbegin
+\step{由题意，不等式可转化为 $(a^2-1)x^2+2x-1<0$，}
+\step{①当 $a^2-1=0$，即 $a=1$ 时，不等式解集为 $\left\{x\mid x<\dfrac12\right\}$，}
+\step{很明显此时整数解有无穷多个，不符合题意；}
+\step{②当 $a^2-1>0$，即 $a>1$ 时，此时 $\triangle=4+4(a^2-1)=4a^2$，故 $\triangle>0$，}% \triangle 扁等边三角，放大 03 页确认，见头注 ⑤ 2
+\step{不等式可转化为 $[(a+1)x-1]\cdot[(a-1)x+1]<0$，}
+\step{此时解集为 $\left\{x\mid-\dfrac1{a-1}<x<\dfrac1{a+1}\right\}$，}
+\step{当 $a>1$ 时，$0<\dfrac1{a+1}<\dfrac12,-\dfrac1{a-1}<0$，}% 半角逗号照录，见头注 ② ⑩
+\step{要使原不等式解集中整数恰有 4 个，则这 4 个整数分别为 $-3$、$-2$、$-1$、0，}
+\step{所以 $-4\leqslant-\dfrac1{a-1}<-3$，解得 $\dfrac54\leqslant a<\dfrac43$；}
+\step{③当 $a^2-1<0$，即 $0<a<1$ 时，此时 $\triangle=4+4(a^2-1)=4a^2$，故 $\triangle>0$，}% \triangle 扁等边三角，放大 03 页确认，见头注 ⑤ 2
+\step{不等式可转化为 $[(a+1)x-1]\cdot[(a-1)x+1]<0$，}
+\step{此时解集为 $\{x\mid x<\dfrac1{a+1}$ 或 $x>-\dfrac1{a-1}\}$，}
+\step{很明显此时整数解有无穷多个，不符合题意，}
+\step{综上所述，实数 $a$ 的取值范围是 $\left[\dfrac54,\dfrac43\right)$.}
+\solend
+\fi
+
+\end{enumerate}
+
+\bigsec{二、选择题}
+
+\begin{enumerate}
+\setcounter{enumi}{12}
+
+% === Q13 === 集合元素互异性；四选项横排一行；解析 3 行，故选 $D$
+\item 已知集合 $M=\{a,b,c\}$ 中的三个元素可构成某一个三角形的三边的长，那么此三角形一定不是\mbox{（\quad）}
+
+\keepwithprev
+A. 直角三角形\qquad B. 锐角三角形\qquad C. 钝角三角形\qquad D. 等腰三角形
+
+\ifanswer
+\solbegin
+\step{由集合元素的互异性得 $a$、$b$、$c$ 三个元素互不相等，}
+\step{若此三个元素构成某一三角形的三边长，则此三角形一定不是等腰三角形.}
+\step{故选 $D$.}
+\solend
+\fi
+
+% === Q14 === 集合交集；\R；\mid；半角逗号；四选项横排一行；解析 1 行，故选 $D$
+\item 已知集合 $A=\{\log_21,3^{\log_92},(\sqrt3-1)^0,\lg0.1\}$，$B=\{x\in\R\mid x^3=2x\}$，则 $A\cap B=$\mbox{（\quad）}
+
+\keepwithprev
+A. $\{0,2\}$\qquad B. $\{-1,0,\sqrt2\}$\qquad C. $\{-\sqrt2,0,1\}$\qquad D. $\{0,\sqrt2\}$
+
+\ifanswer
+\solbegin
+\step{集合 $A=\{0,\sqrt2,1,-1\},B=\{0,-\sqrt2,\sqrt2\}$，则 $A\cap B=\{0,\sqrt2\}$. 故选 $D$.}% 半角逗号照录，见头注 ② ⑩
+\solend
+\fi
+
+% === Q15 === 取整函数方程；\lvert…\rvert；半角逗号；四选项 2×2 两行；解析 3 行，故选 $D$
+\item 已知 $[x]$ 表示不超过 $x$ 的最大整数，例如 $[-3.5]=-4,[3.1]=3$，则关于 $x$ 的方程 $[\lvert x-1\rvert-1]=2$ 的解集为\mbox{（\quad）}
+
+\keepwithprev
+A. $\{x\mid4\leqslant x\leqslant5\}$\qquad B. $\{x\mid-3\leqslant x\leqslant-2$ 或 $4\leqslant x\leqslant5\}$
+
+C. $\{x\mid4\leqslant x<5\}$\qquad D. $\{x\mid-3<x\leqslant-2$ 或 $4\leqslant x<5\}$
+
+\ifanswer
+\solbegin
+\step{由题意得 $[\lvert x-1\rvert-1]=2$，从而 $2\leqslant\lvert x-1\rvert-1<3$，}
+\step{化简得 $3\leqslant\lvert x-1\rvert<4$，解得 $4\leqslant x<5$ 或 $-3<x\leqslant-2$，}
+\step{故解集为 $\{x\mid-3<x\leqslant-2$ 或 $4\leqslant x<5\}$，故选 $D$.}
+\solend
+\fi
+
+% === Q16 === 2026^2026 位数估计；\N^*；四选项横排一行；解析 6 行，跨 04—05 页，故选 $D$
+\item 数学运算是指在明晰运算对象的基础上，依据运算法则解决数学问题的素养. 因为运算，数的威力无限；没有运算，数就只是一个符号，对数运算与指数运算是两类重要的运算，对数的运算性质降低了运算的级别，简化了运算，在数学发展史上是伟大的成就. 而位数是指一个自然数有效位的个数，例如：$2^{10}=1024$，所以 $2^{10}$ 的位数为 4；请你运用所学过的对数运算的知识，估计 $2026^{2026}$ 的位数是\mbox{（\quad）}
+
+\keepwithprev
+A. 6697\qquad B. 6698\qquad C. 6699\qquad D. 6700
+
+\ifanswer
+\solbegin
+\step{设 $N=2026^{2026}$，设它的位数为 $m$，存在整数 $k$，满足 $10^k<2026^{2026}<10^{k+1}$，}
+\step{则 $m=k+1$，}
+\step{由 $10^k<2026^{2026}<10^{k+1}$，得 $k<2026\lg2026<k+1$，}
+\step{所以 $2026\lg2026\approx6699.17$，}
+\step{故 $6698.17<k<6699.17$，且 $k\in\N^*$，所以 $k=6699$，}% 原卷印 N*，归一 \N^*，见头注 ⑤ 5
+\step{所以 $2026^{2026}$ 的位数是 $k+1=6700$. 故选 $D$.}
+\solend
+\fi
+
+\end{enumerate}
+
+\bigsec{三、解答题}
+
+\begin{enumerate}
+\setcounter{enumi}{16}
+
+% === Q17 === 指数不等式与对数方程；cases 块整体一个印刷行；解析 5 行
+\item (1) 解关于 $x$ 的不等式：$4^x+2^x-12>0$；
+
+(2) 解关于 $x$ 的方程：$\log_{x+1}(2x^2+4x-7)=2$.
+
+\ifanswer
+\solbegin
+\step{(1) 设 $2^x=t$，则 $4^x=t^2$，原不等式为 $t^2+t-12>0$，解得 $t<-4$，$t>3$，}
+\step{因为 $2^x=t>0$，所以 $t>3$，所以 $x>\log_23$，即不等式的解集为 $(\log_23,+\infty)$.}
+\step{(2) 由题意得 $(x+1)^2=2x^2+4x-7$，解得 $x^2+2x-8=0$，}
+\step{所以 $x=-4$，$x=2$，又因为 $\begin{cases}x+1>0\\x+1\ne1\\2x^2+4x-7>0\end{cases}$，经检验 $x=2$ 符合题意，}
+\step{即方程的解为 $\{x\mid x=2\}$.}
+\solend
+\fi
+
+% === Q18 === 分式不等式与充分非必要条件；中文弯引号；\Rightarrow／\Leftrightarrow；cases；解析 5 行
+\item 已知集合 $P=\left\{x\mid\dfrac{3x-1}{x+2}\leqslant1\right\}$，集合 $Q=\{x\mid\lvert x-a\rvert\leqslant2\}$.
+
+(1) 求集合 $P$；
+
+(2) 若“$x\in Q$”是“$x\in P$”的必要非充分条件，求实数 $a$ 的取值范围.
+
+\ifanswer
+\solbegin
+\step{(1) 由 $\dfrac{3x-1}{x+2}\leqslant1\Rightarrow\dfrac{3x-1}{x+2}-1\leqslant0\Rightarrow\dfrac{2x-3}{x+2}\leqslant0\Rightarrow\begin{cases}(2x-3)(x+2)\leqslant0\\x+2\ne0\end{cases}$}
+\step{$\Leftrightarrow-2<x\leqslant\dfrac32$，故 $P=\left\{x\mid-2<x\leqslant\dfrac32\right\}$；}
+\step{(2) 因为 $\lvert x-a\rvert\leqslant2\Leftrightarrow a-2\leqslant x\leqslant a+2$，所以 $Q=\{x\mid a-2\leqslant x\leqslant a+2\}$，}
+\step{因为“$x\in P$”是“$x\in Q$”的充分非必要条件，所以 $P$ 是 $Q$ 的真子集，}
+\step{所以 $\begin{cases}a-2\leqslant-2\\a+2\geqslant\dfrac32\end{cases}\Rightarrow-\dfrac12\leqslant a\leqslant0$，因此实数 $a$ 的取值范围为 $\left[-\dfrac12,0\right]$.}
+\solend
+\fi
+
+% === Q19 === 隔热层费用最小；红色小标题"法一：""法二："（\stepm）；\times；中文与数字空格；解析 14 行
+\item 为了在夏季降温和冬季供暖时减少能源损耗，房屋的屋顶和外墙需要建造隔热层. 某幢建筑物要建造可使用 20 年的隔热层，每厘米厚的隔热层建造成本为 6 万元. 该建筑物每年的能源消耗费用 $C$（单位：万元）与隔热层厚度 $x$（单位：$cm$）满足关系：$C(x)=\dfrac{k}{3x+5}(0\leqslant x\leqslant10)$，若不建隔热层，每年能源消耗费用为 8 万元. 设 $f(x)$ 为隔热层建造费用与 20 年的能源消耗费用之和.
+
+(1) 求 $k$ 的值及 $y=f(x)$ 的表达式.
+
+(2) 隔热层修建多厚时，总费用 $y=f(x)$ 达到最小，并求最小值.
+
+\ifanswer
+\solbegin
+\step{(1) 设隔热层厚度为 $xcm$，每年能源消耗费用为 $C(x)=\dfrac{k}{3x+5}$.}
+\step{由 $C(0)=8$，得 $k=40$，因此 $C(x)=\dfrac{40}{3x+5}$，而建造费用为 $C_1(x)=6x$，}
+\step{最后得隔热层建造费用与 20 年的能源消耗费用之和为}
+\step{$f(x)=20C(x)+C_1(x)=20\times\dfrac{40}{3x+5}+6x=\dfrac{800}{3x+5}+6x(0\leqslant x\leqslant10)$；}
+\stepm{(2) 法一：}{$f'(x)=6-\dfrac{2400}{(3x+5)^2}$，令 $f'(x)=0$，即 $\dfrac{2400}{(3x+5)^2}=6$.}% 原卷"法一："为红色加粗小标题，按全库口径用 \stepm，见头注 ⑤ 4
+\step{解得 $x=5$，$x=-\dfrac{25}{3}$（舍去）.}
+\step{当 $0<x<5$ 时，$f'(x)<0$，当 $5<x<10$ 时，$f'(x)>0$，}
+\step{故 $x=5$ 是 $f(x)$ 的最小值点，对应的最小值为 $f(5)=6\times5+\dfrac{800}{15+5}=70$.}
+\step{当隔热层修建 5cm 厚时，总费用达到最小值为 70 万元.}
+\stepm{法二：}{$f(x)=\dfrac{800}{3x+5}+6x(0\leqslant x\leqslant10)$，}% 原卷"法二："为红色加粗小标题，按全库口径用 \stepm，见头注 ⑤ 4
+\step{所以 $f(x)=\dfrac{800}{3x+5}+6x=\dfrac{800}{3x+5}+6x+10-10$}
+\step{$\geqslant2\sqrt{\dfrac{800}{3x+5}\times(6x+10)}-10=70$，}
+\step{当且仅当 $\dfrac{800}{3x+5}=6x+10$，即 $x=5$ 时取等号，}
+\step{所以当隔热层修建 5cm 厚时，总费用达到最小值为 70 万元.}
+\solend
+\fi
+
+% === Q20 === 二次不等式三问；\Delta 等腰偏高（见 ⑤ 2）；\R；\varnothing；cases；解析 14 行，跨 06—07 页
+\item 已知关于 $x$ 的不等式 $ax^2-(a+1)x+b<0$.
+
+(1) 若不等式的解集是 $\{x\mid1<x<5\}$，求 $a+b$ 的值；
+
+(2) 若 $b=-\dfrac12$ 且不等式的解集为 $\R$，求 $a$ 取值范围；% 原卷漏"的"字（"求 $a$ 取值范围"），照录未补，见头注 ⑤ 6
+
+(3) 若 $a>0$，$b=1$，讨论此不等式的解集.
+
+\ifanswer
+\solbegin
+\step{(1) 由题意得 $a>0$，且 1 和 5 是方程 $ax^2-(a+1)x+b=0$ 的两根，}
+\step{所以 $1+5=-\dfrac{-(a+1)}{a}$，且 $1\times5=\dfrac{b}{a}$，解得 $a=\dfrac15$，$b=1$，所以 $a+b=\dfrac65$；}
+\step{(2) $ax^2-(a+1)x-\dfrac12<0$ 的解集为 $\R$，}
+\step{当 $a=0$ 时，不合题意；}
+\step{当 $a\ne0$ 时，$\begin{cases}a<0\\\Delta=(a+1)^2+2a<0\end{cases}$，所以 $a\in(-2-\sqrt3,-2+\sqrt3)$；}% \Delta 等腰偏高三角，放大 07 页确认，见头注 ⑤ 2
+\step{综上，$a\in(-2-\sqrt3,-2+\sqrt3)$；}
+\step{(3) 若 $a>0$，$b=1$，原不等式为 $ax^2-(a+1)x+1<0$，}
+\step{所以 $(ax-1)(x-1)<0$，所以 $a\left(x-\dfrac1a\right)(x-1)<0$.}
+\step{当 $a>1$ 时，$\dfrac1a<1$，原不等式解集为 $\left\{x\mid\dfrac1a<x<1\right\}$，}
+\step{当 $a=1$ 时，$\dfrac1a=1$，原不等式解集为 $\varnothing$，}
+\step{当 $0<a<1$ 时，$\dfrac1a>1$，原不等式解集为 $\left\{x\mid1<x<\dfrac1a\right\}$，}
+\step{综上所述，当 $a>1$ 时，原不等式解集为 $\left\{x\mid\dfrac1a<x<1\right\}$，}
+\step{当 $a=1$ 时，原不等式解集为 $\varnothing$.}
+\step{当 $0<a<1$ 时，原不等式解集为 $\left\{x\mid1<x<\dfrac1a\right\}$.}
+\solend
+\fi
+
+% === Q21 === 曼哈顿扩张距离三问；\lvert…\rvert；圈数字①②文本模式；半角逗号；解析 18 行，跨 07—08 页
+\item 若设 $M(a,n)=\lvert ax-1\rvert+\lvert ax-2\rvert+\cdots+\lvert ax-n\rvert$ 为曼哈顿扩张距离，它由 $n$ 个绝对值之和组成，其中 $n$ 为正整数.
+
+(1) 若 $M(1,2)\leqslant5$，求 $x$ 的取值范围；
+
+(2) 若 $M(3,2)\geqslant m$ 对一切实数 $x$ 恒成立，求实数 $m$ 的取值范围；
+
+(3) 我们已经知道如下结论：设 $y=\lvert x-a\rvert+\lvert x-b\rvert+\lvert x-c\rvert\ (a\geqslant b\geqslant c)$，当且仅当 $x=b$ 时，$y$ 取得最小值. 若 $y=\lvert2x-t\rvert+M(1,1)$ 取得最小值 2，求实数 $t$ 的值.
+
+\ifanswer
+\solbegin
+\step{(1) 由题意得 $M(1,2)=\lvert x-1\rvert+\lvert x-2\rvert\leqslant5$，}
+\step{当 $x<1$ 时，$1-x+2-x\leqslant5$，解得 $x\geqslant-1$，故 $-1\leqslant x<1$；}
+\step{当 $1\leqslant x\leqslant2$ 时，$x-1+2-x=1\leqslant5$，故 $1\leqslant x\leqslant2$；}
+\step{当 $x>2$ 时，$x-1+x-2\leqslant5$，解得 $x\leqslant4$，故 $2<x\leqslant4$；}
+\step{综上，$-1\leqslant x\leqslant4$；}
+\step{(2) 由题意得 $M(3,2)=\lvert3x-1\rvert+\lvert3x-2\rvert\geqslant m$ 对一切实数 $x$ 恒成立，}
+\step{因为 $\lvert3x-1\rvert+\lvert3x-2\rvert\geqslant\lvert3x-1-3x+2\rvert=1$，}
+\step{所以 $\lvert3x-1\rvert+\lvert3x-2\rvert$ 的最小值是 1，}
+\step{故 $m\leqslant1$ 时，$M(3,2)\geqslant m$ 对一切实数 $x$ 恒成立，}
+\step{实数 $m$ 的取值范围为 $(-\infty,1]$；}
+\step{(3) 因为 $y=\lvert2x-t\rvert+M(1,1)=\lvert2x-t\rvert+\lvert x-1\rvert=\left\lvert x-\dfrac t2\right\rvert+\left\lvert x-\dfrac t2\right\rvert+\lvert x-1\rvert$}% \lvert2x-t\rvert 拆成两个相同绝对值相加，照录未简化，见头注 ⑤ 7
+\step{①当 $\dfrac t2\leqslant1,t\leqslant2$ 时，}% 半角逗号照录，见头注 ② ⑩
+\step{由已知结论得当 $x=\dfrac t2$ 时，$y=\lvert2x-t\rvert+\lvert x-1\rvert$ 取得最小值 2，}
+\step{即 $\left\lvert2\times\dfrac t2-t\right\rvert+\left\lvert\dfrac t2-1\right\rvert=2$，解得 $t=-2$ 或 $t=6$（舍去）；}
+\step{②当 $\dfrac t2>1,t>2$ 时，}% 半角逗号照录，见头注 ② ⑩
+\step{由已知结论得当 $x=\dfrac t2$ 时，$y=\lvert2x-t\rvert+\lvert x-1\rvert$ 取得最小值 2，}
+\step{即 $\left\lvert2\times\dfrac t2-t\right\rvert+\left\lvert\dfrac t2-1\right\rvert=2$，解得 $t=-2$（舍去）或 $t=6$.}
+\step{综上，实数 $t$ 的值是 6 或 $-2$.}
+\solend
+\fi
+
+\end{enumerate}
+
+\end{document}

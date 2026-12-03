@@ -1,0 +1,682 @@
+% 高一172_上海市实验学校_期中.tex
+%   —— 高一上数学"2026-2027 年上海市实验学校高一上期中"（试卷版/答案版/紧凑版）
+% 试卷版：xelatex 高一172_上海市实验学校_期中.tex
+% 答案版：xelatex "\def\isanswer{1}\input{高一172_上海市实验学校_期中.tex}"
+% 紧凑版：xelatex "\def\iscompact{1}\input{高一172_上海市实验学校_期中.tex}"
+%
+% ① 原始材料：微信公众号"魔都数学加油站"文章，连载号 172，本地编号
+% 高一172_上海市实验学校_期中；原文标题
+% "27学年高一172——2026-2027年上海市实验学校高一上期中"；
+% 原文链接：https://mp.weixin.qq.com/s/xLAQw6ygSyPFUWK-P0WpSA ，
+% 发布 2026-12-02。原卷卷面标题"2026-2027 年上海市实验学校高一上期中"
+% （卷面未印副标题、未印连载号）。正文为 15 张 PNG 页，逐页分辨率混排：
+%   01/02/03/07/08/13/15 为 2560×3620（7 页），
+%   04/05/06/09/10/11/12/14 为 4762×6735（8 页）；
+% 逐页按各自分辨率放大核对、裁图，别按预览比例换算裁框。
+% 体例：讲评版——一、填空题 3—10（8 题，01 页"一、填空题"自 Q3 起）、
+% 二、选择题 11—14（4 题，04 页中部"二、选择题"自 Q11 起）、
+% 三、解答题 15—20（6 题，06 页中部"三、解答题"自 Q15 起），共 18 题，
+% 自第 3 题起编（1、2 未印在本篇）；Q3—Q20 共 18 题逐题印【解析】，
+% 全卷无只印【答案】而无【解析】的题、无把答案印在题干括号内的题
+% （15 页逐页放大核实，见 ②）。四道选择题答案均在解析末句
+% "故选 $A$"（Q11）、"故选 $D$"（Q12）、"故选 $C$"（Q13）、
+% "故选 $B$"（Q14），04—06 页逐个放大复核；题目、答案、解析均据原图转录；
+% 卷面粉红色斜水印"魔都数学加油站"及公众号页脚未录入。
+% 全卷插图清单（逐页放大通读 15 页确认）：2 幅——
+%   · Q8 题目配图（02 页右侧三圆 Venn 图：A/B/C 三集合、中心 x、
+%     273+x／128-x／148+x／85-x／96-x／234+x 六个区域标注），
+%     题干右侧、题目配图、三版都出，裁 figures/gao172_q8.png；
+%   · Q16 解析配图（08 页右侧坐标系：x/y 轴、O、刻度 1／4／3、
+%     折线 y=f(x)、水平线 y=a、x=1／x=4 两条虚线），
+%     解析(2)"作出函数图象如图："处、解析配图、仅答案版出，
+%     放 \ifanswer 内 \step 之间，裁 figures/gao172_q16.png；
+%   其余各页逐页确认无其它题目配图、无解析内配图、无表格、无"如图"处：
+%   预扫线索提到的 09/12/14 页"示意图或表格"经放大确认全为排版数学式
+%   （09 页 Q17 的 \left( \right) 复杂式与根号、Q18 题干 x^{1/m} 上标；
+%    12 页 Q19 分组列举与 Q20(1) 绝对值恒等式推导；14 页 Q20(3) 多列
+%    u_i 取值讨论），非插图；预扫线索提到的"03 页 Venn 图"实印在 02 页
+%    （Q8 右侧），03 页仅 Q8 解析续、Q9、Q10 的文字与公式。
+%   2 图均取自原卷截图，去粉色水印、去色、4× LANCZOS 放大。
+%
+% 卷首标题：原卷印作"2026-2027 年上海市实验学校高一上期中"，年份区间
+% 按全稿惯例排 en dash；原卷卷面未印副标题，本稿按同期中卷知识模块
+% 口径补出"集合与常用逻辑用语、不等式、函数"。
+%
+% ② 与原卷的排版差异／照录项清单：
+%   ① 原文从第 3 题起，本稿保留原题号；共 18 题三节（填空 3—10、
+%      选择 11—14、解答 15—20），三节各自一个 enumerate +
+%      \setcounter{enumi}{2}／{10}／{14}（不贯穿），用 \examtitlest[3] 起手；
+%      三节节首题号 3／11／15 逐页放大确认；全卷末题为第 20 题，
+%      无 Q21、无附加题节；
+%   ② 讲评版纯【解析】体例：Q3—Q20 共 18 题逐题印【解析】，用
+%      \ifanswer → \solbegin → \step → \solend → \fi；全卷无 \ans{}；
+%      四道选择题括号 \mbox{（\quad）} 一律留空，答案在解析末句
+%      "故选 $A$"（Q11）、"故选 $D$"（Q12）、"故选 $C$"（Q13）、
+%      "故选 $B$"（Q14），不另提 \ans{}；答案版【答案】/【解析】标记数
+%      = 18 = 全卷题数（0 个 \ans ＋ 18 个 \solbegin）；
+%   ③ 原卷卷面未印副标题，本稿按知识模块口径补出；
+%   ④ 原卷填空横线按全稿惯例排 \blankline[4.4em]（Q3—Q10，横线后照
+%      模板补 ASCII 句点）；选择题选项段前按惯例各加 \keepwithprev；
+%      选项行数按原卷实际印刷：Q11／Q12／Q13 四选项为 4 个横排一行，
+%      Q14 四选项为 2×2 两行（A／B 一行、C／D 一行，放大 04／06 页确认）；
+%      解答题不留作答区、不加 \anspace（原卷为讲评版）；
+%   ⑤ 数集：Q3 题干与解析"$x\in\mathbf{R}$"、Q13 题干与解析
+%      "$a\in\mathbf{R}$"、Q20 题干"$a,b,c\in\mathbf{R}$"原卷印正体粗体 R，
+%      Q11 题干"$a\in R$"与解析"解集为 $R$"、Q18(2)"$b\in R$"原卷印
+%      斜体 R，一律归一 \R（正体粗体／斜体 R 混排，见 ⑤ 5）；
+%      绝对值排 \lvert…\rvert（Q16、Q18、Q20 多处），集合描述竖线排 \mid
+%      （Q3、Q4、Q7、Q14、Q15、Q19），空集 \varnothing（Q7、Q14 多处），
+%      不等号按全稿惯例一律 \leqslant／\geqslant（禁 \le/\ge/\leq/\geq）；
+%      本卷无补集上划线用例；
+%   ⑥ 子集符号逐处照录不统一：Q7 题干 1 处、解析 3 处（"且 $A\subseteq B$"
+%      "满足 $A\subseteq B$""因为 $A\subseteq B$"）、Q16(3) 题干与解析
+%      3 处（"$[0,5]\subseteq M$"）、Q19 题干"$A\subseteq\{1,2,3,\cdots,9\}$"
+%      均印带下划线 ⊆、照录 \subseteq（放大 02／07／08／11 页确认）；
+%      Q14 D 选项"$M\cap N\subset A\cap B$"印单线 ⊂、照录 \subset
+%      （放大 06 页确认，全卷唯一单线子集用例，见 ⑤ 3）；
+%   ⑦ 判别式 \triangle／\Delta：Q6 解析"$\triangle=(2m+3)^2-4m^2=12m+9>0$"、
+%      Q11 解析"$\triangle=16-4a<0$"与"$\triangle=16-4a\leqslant0$"
+%      共 3 处原卷均印扁等边三角，放大 02／04 页并与 高一170 扁三角
+%      并排比对确认（本卷 3 处同形、无 \Delta／\triangle 混用），照录
+%      \triangle、不统一为 \Delta（详见 ⑤ 1）；全卷无等腰偏高 \Delta；
+%   ⑧ 红字：逐页扫描 15 页，粉红斜水印与黑字交界的抗锯齿橙像素不构成
+%      红色加粗小标题，全卷无红色小标题，故无 \stepm、无红字定义；
+%   ⑨ "图像"／"图象"逐处放大核：Q13 题干 2 处（"的图象关于 $y$ 轴对称"
+%      "的图象一定经过第一象限"）＋解析 2 处（"所以图象过 $(1,1)$ 点"
+%      "的图象经过第一象限"）、Q16 解析 2 处（"由图象得""作出函数图象如图"）
+%      共 6 处均印"图象"（象，无亻）；Q18 题干"的图像经过点 $(4,2)$"
+%      印"图像"（像，有亻）；
+%      逐处照录未统一改动（放大 05／07／08／09 页确认，见 ⑤ 2）；
+%      中文弯引号照录：Q11""$a>4$"""关于 $x$ 的不等式…"、Q12"绿色交换"
+%      与四命题引号、Q15""$x\in B$"""$x\in A$"、Q17"学生每天综合体育
+%      活动不少于 2 小时""运动角"、Q19"相容集"，正文一律弯引号
+%      （U+201C/U+201D）；注释里一律 ASCII 引号；
+%      全角冒号"满足："（Q19）、"证明："（Q20）、"求证："（Q18）、
+%      "命题 $p$：""命题 $q$："（Q13）照录；
+%   ⑩ 半角逗号在并列数学式组之间逐处照录（Q3"$A=\{...\}$, $B=\{...\}$"、
+%      Q5"$x=\log_a k,y=\log_b k,z=\log_c k$""$\dfrac1x=\log_k a,\dfrac1y=...$"、
+%      Q7 cases 两不等式组之间、Q11 解析"$\triangle=16-4a<0$…"、Q13
+%      题干"$f(x)=x^a$,$a\in\R$"与选项"$p$ 真, $q$ 真"、Q14 解析
+%      "$\varnothing\in M$,$\varnothing\in N$"、Q15 解析"$A\cap B=(1,2)$,$A\cup B=(-1,3]$"、
+%      Q16 cases 内"$5-2x,x<1$"、Q17 解析"$C(x)=2\left(...\right)$,$x\in(0,+\infty)$"、
+%      Q19 解析"$(1,9),(2,8),(3,7),(4,6),(5)$"、Q20 大量 u_i 组与
+%      "$2\times2\times2\times2=16$"、Q8 解析"$=1021$，解得 $x=57$，"）；
+%      中文叙述里的全角逗号／顿号照录（Q8 题干"其中由教师捐赠的有…
+%      415 册；既有…"、Q12"只要集齐 5 斤废纸、30 个塑料瓶或 20 本旧书"、
+%      Q17"每平方米造价 300 元；四周墙面…"、Q18"$x_1$、$x_2\geqslant0$"）；
+%      行末西文句点 ASCII `.`（Q4"即实数 $a$ 的取值范围是 $\{a\mid -2<a<1\}$."、
+%      Q7"综上，实数 $a$ 的取值范围为 $(-\infty,-4)\cup(3,+\infty)$."、
+%      各选择题"故选 X."、Q20"有 $(1,0,0),...,(0,0,-1)$." 等）；
+%      中文与半角数字间空一格照录（Q8"1021 册""486 册""57 册"、
+%      Q12"5 斤废纸""30 个塑料瓶""20 本旧书"、Q17"144 平方米""3 米"
+%      "300 元""200 元""2 小时""72000 元""12 米"、Q19"16 个"）；
+%   ⑪ 复杂式照录别简化：Q5 $\log_k(abc)=0$、Q9
+%      $a=\dfrac b{1-\dfrac1b}=\dfrac{b^2}{b-1}=b-1+\dfrac1{b-1}+2$ 与
+%      $\sqrt{(b-1)\cdot\dfrac1{b-1}}$、Q10
+%      $\dfrac{2b+c}{2c}+\dfrac c{2b+c}-\dfrac12\geqslant\sqrt2-\dfrac12$、
+%      Q17 $200\cdot3C(x)=600\cdot2\left(x+\dfrac{144}x\right)$
+%      $=1200\left(x+\dfrac{144}x\right)$（元）、Q20
+%      $\left\lvert\lvert x\rvert-\lvert y\rvert\right\rvert$ 双重绝对值与
+%      $\dfrac{a+5}{2}-\dfrac{5-a}{2}=\dfrac{2a}{2}=a\leqslant8$；
+%      \left…\right 不得拆到不同 $…$ 组（Q10 $\left(\dfrac bc+\dfrac12\right)$、
+%      Q15 $\left\{x\mid\dfrac{x-3}{x+1}\leqslant0\right\}$、
+%      Q16/Q20 $\left[\dfrac{5-a}{2},\dfrac{a+5}{2}\right]$、
+%      Q20 $\left\lvert\lvert x\rvert-\lvert y\rvert\right\rvert$）；
+%      cases／方程组块整体算一个印刷行（Q7、Q9、Q15、Q16、Q20 共 6 处）；
+%   ⑫ 子题标号 (1)(2)(3) 半角（Q15—Q20）；引用前问用全角括号照录
+%      （Q16"由（1）得""由（2）得"、Q17"由题意及（1）得""由题意，（1）及（2）得"、
+%      Q18"由（1）得"、Q19"由（2）得"）；Q12 四命题与选项、Q18(3) 的
+%      圈数字 ①②③④ 为印刷字符、文本模式照录、不塞进数学模式
+%      （按 common.sty 划入 CJK 字符类渲染）；
+%   ⑬ 一条 \step = 原卷解析的一个印刷行；别并折行、别拆行；跨页续印
+%      按题合并（Q5 的 01—02 页、Q8 的 02—03 页、Q10 的 03—04 页、
+%      Q12 的 04—05 页、Q16 的 07—08 页、Q17 的 08—09 页、
+%      Q18 的 10—11 页、Q19 的 11—12 页、Q20 的 12—15 页）；
+%      原卷折行照录为多个 \step（Q8"所以 $(273+x)+...+x$"与"$=1021$，解得
+%      $x=57$，"、Q10 两行不等式链、Q17"$200\cdot3C(x)=...$"与
+%      "$=1200\left(...\right)$（元），"、Q18 证明两行、Q20"则 $u_1^2+...$"
+%      与"$=2[(a+b)^2+...]$"、"综上，$(a,b,c)$ 的所有可能取值"与
+%      "有 $(1,0,0),...$"）；跨半页重叠行（各 hi 裁片上下半页交界处重复
+%      出现的行，如 Q10 题干、Q12 解析②首行、Q13 解析"由题意"行、
+%      Q20(1)"此时"行与(2) $M$ 行）只算一个印刷行；
+%   ⑭ 配图：Q8 Venn 图（题目配图、三版都出）放 \item 内题干之后
+%      \begin{center}，大图块加 \needvspace{8cm} 守卫把整块推走
+%      （守卫放 \item 之前，见 高一150 Q11／Q14、高一149 Q11 成例）；
+%      Q16 函数图象（解析配图、仅答案版出）放 \ifanswer 内 \solbegin…
+%      \solend 的 \step 之间、"作出函数图象如图："那一步之后
+%      （高一150 Q12、高一149 Q12 成例）；
+%
+% ③ 行数复核：一条 \step = 原卷解析的一个印刷行，cases 块作一个印刷行计。
+%   逐题数（逐页核对定稿）：Q3：5；Q4：4；Q5：4；Q6：3；Q7：4；
+%   Q8：10；Q9：5；Q10：4；Q11：4；Q12：7；Q13：11；Q14：5；
+%   Q15：6；Q16：25；Q17：13；Q18：25；Q19：13；Q20：50。
+%   合计 198 行（198 条 \step ＋ 0 条 \stepm），与原卷逐题印刷行相等。
+%   全卷 18 题：0 处 \ans{} ＋ 18 题设 \solbegin…\solend，
+%   答案版【答案】/【解析】标记数 = 18 = 全卷题数。
+%
+% ④ 页码分布（供回原图复核）：
+%   卷首标题＋"一、填空题"＋Q3 题干＋解析 5 行＋Q4 题干＋解析 4 行＋
+%   Q5 题干＋解析前 2 行在 01 页；
+%   Q5 解析后 2 行（"由 $\frac1x+\frac1y+\frac1z=0$…即 $abc=1$."）
+%   ＋Q6 题干＋解析 3 行＋Q7 题干＋解析 4 行＋Q8 题干＋解析前 2 行
+%   ＋右侧 Venn 图在 02 页；
+%   Q8 解析后 8 行（"家长、学生共同捐赠…所以…共有 57 册."）
+%   ＋Q9 题干＋解析 5 行＋Q10 题干＋解析前 2 行在 03 页；
+%   Q10 解析后 2 行＋"二、选择题"＋Q11 题干＋四选项＋解析 4 行＋
+%   Q12 题干＋①②③ 三命题＋解析首行在 04 页；
+%   Q12 ④ 命题＋"其中真命题的序号是（　）"＋四选项＋解析中 3 行
+%   （04 页下半）＋Q12 解析后 4 行＋Q13 题干＋四选项＋解析前 4 行
+%   在 05 页；Q13 解析后 7 行在 05 页下半；
+%   Q14 题干＋四选项＋解析前 3 行（06 页上半）＋解析后 2 行＋
+%   "三、解答题"＋Q15 题干＋三问＋解析前 2 行＋Q16 题干在 06 页；
+%   Q16 三问＋解析 (1) 9 行＋(2) 前 6 行（含"作出函数图象如图："行）
+%   在 07 页；Q16 解析 (2) 续 6 行＋(3) 4 行＋右侧函数图象＋
+%   Q17 题干（三问）＋解析 (1) 2 行在 08 页；
+%   Q17 解析 (2) 8 行＋(3) 3 行＋Q18 题干（三问）在 09 页；
+%   Q18 解析 (1) 5 行＋(2) 6 行＋(3)① 前 7 行在 10 页；
+%   Q18 解析 (3)① 后 2 行＋② 5 行＋Q19 题干（三问）＋解析前 3 行
+%   在 11 页；Q19 解析后 5 行＋Q20 题干（三问）＋解析 (1) 前 2 行
+%   在 12 页；
+%   Q20 解析 (1) 后 11 行＋(2) 8 行＋(3) 前 4 行在 13 页；
+%   Q20 解析 (3) 续 18 行（u_i 化简与 u_1=1 的三组取值）在 14 页；
+%   Q20 解析 (3) 末 7 行（u_1=-1 的三组取值＋"综上，$(a,b,c)$ 的所有
+%   可能取值"＋"有 $(1,0,0),...,(0,0,-1)$."）在 15 页上半；
+%   15 页下半仅水印、无正文。
+%   本稿按题连排，不丢行、不并折行；全卷末题为第 20 题，无附加题节。
+%
+% ⑤ 存疑照录（放大原图确认，照录未改、正文对应处另有 % 注）：
+%   1. 判别式三角：Q6 解析"则由题意得 $\triangle=(2m+3)^2-4m^2=12m+9>0$"
+%      与 Q11 解析"有 $\triangle=16-4a<0$""必有 $\triangle=16-4a\leqslant0$"
+%      共 3 处原卷均印扁等边三角；放大 02／04 页（/tmp/gao172/zoom/
+%      p02_Q6_triangle.png、p04_Q11_tri1.png、p04_Q11_tri2.png）确认
+%      三处同形、宽高比明显大于 1，与等腰偏高 \Delta 不同，照录
+%      \triangle、不统一为 \Delta（本卷无 \Delta 用例）；
+%   2. "图象"／"图像"：Q13 题干"的图象关于 $y$ 轴对称""的图象一定经过
+%      第一象限"、解析"所以图象过 $(1,1)$ 点""的图象经过第一象限"
+%      共 4 处，及 Q16 解析"由图象得""作出函数图象如图"共 2 处，
+%      合计 6 处均印"图象"（象，无亻）；Q18 题干"的图像经过点 $(4,2)$"
+%      印"图像"（像，有亻）；放大 05／07／08／09 页逐处确认，分别照录
+%      未统一（同一份卷两种写法并存，原卷如此，禁止订正）；
+%   3. 子集符号：Q7（题干＋解析 4 处）、Q16(3)（3 处）、Q19（1 处）
+%      印带下划线 ⊆，照录 \subseteq；Q14 D 选项"$M\cap N\subset A\cap B$"
+%      印单线 ⊂，照录 \subset（放大 06 页 p06_Q14_subset.png 确认，
+%      下划线缺失、与 C 选项"="并排）；逐处照录不统一；
+%   4. 空集符号：Q7"当 $A=\varnothing$ 时""当 $A\ne\varnothing$ 时"、
+%      Q14"$A\cap B=\varnothing$""$M\cap N=\{\varnothing\}$"
+%      "$\varnothing\in M$,$\varnothing\in N$""$\varnothing\in(M\cap N)$"
+%      原卷均印带斜杠圆 Ø，照录 \varnothing；
+%   5. 数集符号正体粗体／斜体 R 混排：Q3、Q13、Q20 印正体粗体
+%      \mathbf{R}，Q11、Q18 印斜体 $R$，按全稿惯例一律归一 \R；
+%      本卷无 N／Z／Q／C 数集用例；
+%   6. 半角逗号在并列数学式组之间是原卷印法、逐处照录（见 ② ⑩）；
+%      Q13 选项"$p$ 真, $q$ 真"之类逗号印半角（放大 05 页
+%      p05_Q13_options.png／zoom2/q13_options_focus.png 确认），
+%      与中文叙述里的全角逗号"，"不同，分别照录；Q7 解析首行
+%      "$A=\{...\}$, $B=(-\infty,-1)$，且 $A\subseteq B$"半角逗号与
+%      全角逗号并用，放大 02 页确认；
+%   7. Q12 题干命题②""该班集齐了 5 斤废纸"是"该班能兑换到多肉植物"
+%      的必要条件"而解析②判"错误"、命题④"若该班能兑换到多肉植物，
+%      则该班一定集齐了 5 斤废纸"而解析④作"不一定集齐了 5 斤废纸"，
+%      两处表述与解析用词不同，放大 04／05 页确认原卷如此，照录未统一、
+%      未补造；Q12 四命题末标点①②③印"；"、④印 ASCII "." 逐处照录；
+%   8. Q8 解析"所以 $(273+x)+(148+x)+(234+x)+(128-x)+(96-x)+(85-x)+x$"
+%      与下一行"$=1021$，解得 $x=57$，"为原卷折行，照录为两条 \step、
+%      未并成一行；Q10、Q17、Q18、Q20 同类折行同此处理；
+%   9. Q20(1) 题干与解析的双重绝对值"$\left\lvert\lvert x\rvert-
+%      \lvert y\rvert\right\rvert$"（原卷印 $||x|-|y||$）、Q20(3)
+%      "$\dfrac{a+5}{2}-\dfrac{5-a}{2}=\dfrac{2a}{2}=a\leqslant8$"
+%      与 6 组 $(a,b,c)$ 逐字照录；Q20(3) 末行"有 $(1,0,0),(-1,0,0),
+%      (0,1,0),(0,-1,0),(0,0,1),(0,0,-1)$." 半角逗号照录；
+%   10. 预扫线索"03 页 Venn 图、09／12／14 页示意图或表格"经逐页放大
+%      核实：Venn 图实印 02 页 Q8 右侧（03 页无图），09／12／14 页
+%      均为排版数学式／文字列举，无插图、无表格；本稿按实际裁 2 图，
+%      未据预扫线索误裁、未把排版式当图；
+%   11. Q11 题干"$a\in R$"与解析"该不等式解集为 $R$"、Q18(2)"$b\in R$"
+%      均为斜体 R（p04_Q11_tri1.png／zoom2/q18_b_in_R_focus.png 确认），
+%      与 Q3／Q13／Q20 正体粗体 R 混排，按 ⑤ 5 归一 \R；
+%   12. 全卷除此 11 类外未发现其它笔误／自相矛盾处；15 页逐页放大
+%      确认题干无缺字、解析行数与印刷行逐题相等。
+%
+\documentclass[a4paper,11pt]{article}
+\usepackage{common}
+
+\begin{document}
+
+\examtitlest[3]{2026--2027 年上海市实验学校高一上期中}{集合与常用逻辑用语、不等式、函数}
+
+\bigsec{一、填空题}
+
+\begin{enumerate}
+\setcounter{enumi}{2}
+
+% === Q3 === 集合交集；\mathbf{R} 归一 \R；半角逗号照录；解析 5 行
+\item 已知集合 $A=\{x\mid x^2-2x-3<0\}$, $B=\{y\mid y=x^2+2x+2,x\in\R\}$，则 $A\cap B=$\blankline[4.4em].
+
+\ifanswer
+\solbegin
+\step{由 $x^2-2x-3<0$，得 $(x+1)(x-3)<0$，解得 $-1<x<3$，}
+\step{所以 $A=\{x\mid x^2-2x-3<0\}=\{x\mid -1<x<3\}$，}
+\step{由 $y=x^2+2x+2=(x+1)^2+1\geqslant1$，得 $y\geqslant1$，}
+\step{所以 $B=\{y\mid y=x^2+2x+2,x\in\R\}=\{y\mid y\geqslant1\}$，}
+\step{故 $A\cap B=\{x\mid -1<x<3\}\cap\{y\mid y\geqslant1\}=\{x\mid 1\leqslant x<3\}$.}
+\solend
+\fi
+
+% === Q4 === 二次方程根分布；解析 4 行
+\item 关于 $x$ 的方程 $x^2+(a^2-1)x+a-2=0$ 的一根比 1 大且另一根比 1 小，则 $a$ 的取值范围是\blankline[4.4em].
+
+\ifanswer
+\solbegin
+\step{设 $f(x)=x^2+(a^2-1)x+a-2$，}
+\step{要使关于 $x$ 的方程 $x^2+(a^2-1)x+a-2=0$ 的一根比 1 大且另一根比 1 小，}
+\step{则 $f(1)<0$，即 $1+a^2-1+a-2<0$，解得 $-2<a<1$，}
+\step{即实数 $a$ 的取值范围是 $\{a\mid -2<a<1\}$.}
+\solend
+\fi
+
+% === Q5 === 对数换底；半角逗号照录；解析 4 行，跨 01—02 页
+\item 若正实数 $a,b,c$ 均不为 1，满足 $a^x=b^y=c^z$，且 $\dfrac1x+\dfrac1y+\dfrac1z=0$，则 $abc=$\blankline[4.4em].
+
+\ifanswer
+\solbegin
+\step{设 $a^x=b^y=c^z=k$，则 $x=\log_a k,y=\log_b k,z=\log_c k$，}
+\step{即 $\dfrac1x=\log_k a,\dfrac1y=\log_k b,\dfrac1z=\log_k c$，}
+\step{由 $\dfrac1x+\dfrac1y+\dfrac1z=0$，得 $\log_k a+\log_k b+\log_k c=0$，即 $\log_k(abc)=0$，}
+\step{即 $abc=1$.}
+\solend
+\fi
+
+% === Q6 === 韦达定理；判别式 \triangle 扁等边（放大 02 页确认，见 ⑤ 1）；解析 3 行
+\item 已知 $x_1$、$x_2$ 是关于 $x$ 的一元二次方程 $x^2-(2m+3)x+m^2=0$ 的两个不相等的实数根，并且满足 $\dfrac1{x_1}+\dfrac1{x_2}=1$，则实数 $m=$\blankline[4.4em].
+
+\ifanswer
+\solbegin
+\step{$x_1+x_2=2m+3$，$x_1x_2=m^2$，}
+\step{故 $\dfrac1{x_1}+\dfrac1{x_2}=\dfrac{x_2+x_1}{x_1\cdot x_2}=\dfrac{2m+3}{m^2}=1$，解得 $m=3$ 或 $m=-1$，}
+\step{由题意得 $\triangle=(2m+3)^2-4m^2=12m+9>0$，解得 $m>-\dfrac34$，则 $m=3$.}
+\solend
+\fi
+
+% === Q7 === 集合包含关系；\subseteq 带下划线（放大 02 页确认，见 ⑤ 3）；\varnothing；两 cases 块整体一个印刷行；解析 4 行
+\item 已知集合 $A=\{x\mid 2a\leqslant x\leqslant a+3\}$, $B=(-\infty,-1)$，若 $A\subseteq B$，则实数 $a$ 的取值范围是\blankline[4.4em].
+
+\ifanswer
+\solbegin
+\step{由集合 $A=\{x\mid 2a\leqslant x\leqslant a+3\}$, $B=(-\infty,-1)$，且 $A\subseteq B$，}
+\step{当 $A=\varnothing$ 时，则 $2a>a+3$，解得 $a>3$，满足 $A\subseteq B$；}
+\step{当 $A\ne\varnothing$ 时，因为 $A\subseteq B$，所以 $\begin{cases}2a\leqslant a+3\\a+3<-1\end{cases}$,$\begin{cases}a\leqslant3\\a<-4\end{cases}$，解得 $a<-4$.}
+\step{综上，实数 $a$ 的取值范围为 $(-\infty,-4)\cup(3,+\infty)$.}
+\solend
+\fi
+
+% === Q8 === 三集合容斥；Venn 图题目配图（02 页右侧，三版都出，见 ①）；解析 10 行，跨 02—03 页
+\needvspace{8cm}
+\item 在今年的读书节活动中，全校师生、家长与退休教师共捐赠图书 1021 册，若每一册书至少由教师、家长、学生中的一方捐赠，且同一册书可由多方重复捐赠，其中由教师捐赠的有 486 册，由家长捐赠的有 372 册，由学生捐赠的有 415 册；既有教师又有家长捐赠的有 128 册，既有家长又有学生捐赠的有 96 册，既有教师又有学生捐赠的有 85 册，则同时由教师、家长、学生三方捐赠的图书共有\blankline[4.4em]册.
+
+\begin{center}
+% 三方捐赠 Venn 图取 02 页右侧，去粉色水印、去色、4x LANCZOS 放大；三版都出
+\includegraphics[width=0.40\textwidth]{figures/gao172_q8.png}
+\end{center}
+
+\ifanswer
+\solbegin
+\step{设由教师、家长、学生三方同时捐赠的图书共有 $x$ 册，}
+\step{教师、家长共同捐赠的图书有 $128-x$；}
+\step{家长、学生共同捐赠的图书有 $96-x$；}
+\step{教师、学生共同捐赠的图书有 $85-x$；}
+\step{只有教师捐赠的图书有 $486-(128-x)-(85-x)-x=273+x$；}
+\step{只有家长捐赠的图书有 $372-(128-x)-(96-x)-x=148+x$；}
+\step{只有学生捐赠的图书有 $415-(96-x)-(85-x)-x=234+x$；}
+\step{所以 $(273+x)+(148+x)+(234+x)+(128-x)+(96-x)+(85-x)+x$}
+\step{$=1021$，解得 $x=57$，}
+\step{所以由教师、家长、学生三方同时捐赠的图书共有 57 册.}
+\solend
+\fi
+
+% === Q9 === 对数与基本不等式；繁分式与根号照录；cases 块；解析 5 行
+\item 已知 $\lg a-\lg b=\lg(a-b)$，则实数 $a$ 的取值范围是\blankline[4.4em].
+
+\ifanswer
+\solbegin
+\step{因为 $\lg a-\lg b=\lg(a-b)$，所以 $\lg\dfrac ab=\lg(a-b)$，所以 $\dfrac ab=a-b$，}
+\step{所以 $a-\dfrac ab=b$，所以 $a=\dfrac b{1-\dfrac1b}=\dfrac{b^2}{b-1}=b-1+\dfrac1{b-1}+2$，}
+\step{由 $a>b>0$ 得 $\begin{cases}b>0\\\dfrac{b^2}{b-1}>0\end{cases}$，故 $b>1$，}
+\step{所以 $a\geqslant2\sqrt{(b-1)\cdot\dfrac1{b-1}}+2=4$，当且仅当 $b-1=\dfrac1{b-1}$，即 $b=2$ 时取等号，}
+\step{故实数 $a$ 的取值范围是 $[4,+\infty)$.}
+\solend
+\fi
+
+% === Q10 === 基本不等式；复杂式照录别简化；\left…\right 配平；解析 4 行，跨 03—04 页
+\item 已知正数 $a$、$b$、$c$ 满足 $b+c\geqslant a$，则 $\dfrac bc+\dfrac c{a+b}$ 的最小值为\blankline[4.4em].
+
+\ifanswer
+\solbegin
+\step{因为正数 $a$、$b$、$c$ 满足 $b+c\geqslant a$，}
+\step{所以 $\dfrac bc+\dfrac c{a+b}\geqslant\dfrac bc+\dfrac c{2b+c}=\left(\dfrac bc+\dfrac12\right)+\dfrac c{2b+c}-\dfrac12$}
+\step{$=\dfrac{2b+c}{2c}+\dfrac c{2b+c}-\dfrac12\geqslant\sqrt2-\dfrac12$，当且仅当 $\dfrac{2b+c}{2c}=\dfrac c{2b+c}$ 时取等号，}
+\step{故 $\dfrac bc+\dfrac c{a+b}$ 的最小值为 $\sqrt2-\dfrac12$.}
+\solend
+\fi
+
+\end{enumerate}
+
+\bigsec{二、选择题}
+
+\begin{enumerate}
+\setcounter{enumi}{10}
+
+% === Q11 === 充分非必要条件；\R；判别式 \triangle（见 ⑤ 1）；四选项一行；解析 4 行，故选 $A$
+\item 已知 $a\in\R$，则“$a>4$”是“关于 $x$ 的不等式 $x^2-4x+a\geqslant0$ 的解集为 $\R$”的\mbox{（\quad）}条件
+
+\keepwithprev
+A. 充分非必要\qquad B. 必要非充分\qquad C. 充要\qquad D. 非充分非必要
+
+\ifanswer
+\solbegin
+\step{对于不等式 $x^2-4x+a\geqslant0$，}
+\step{若 $a>4$，有 $\triangle=16-4a<0$，该不等式解集为 $\R$，}
+\step{反之，若不等式 $x^2-4x+a\geqslant0$ 的解集为 $\R$，必有 $\triangle=16-4a\leqslant0$，即 $a\geqslant4$，}
+\step{故为充分非必要条件. 故选 $A$.}
+\solend
+\fi
+
+% === Q12 === 逆否命题与充分必要条件；圈数字 ①②③④ 文本模式；四选项一行；解析 7 行，跨 04—05 页，故选 $D$
+\item 植树节“绿色交换”活动中，只要集齐 5 斤废纸、30 个塑料瓶或 20 本旧书中的任意一项，即可兑换一盆多肉植物. 关于某班的收集情况，有下列四个命题：
+
+①“若该班集齐了 5 斤废纸，则该班能兑换到多肉植物”的逆否命题是“若该班没有兑换到多肉植物，则该班没有集齐 5 斤废纸”；
+
+②“该班集齐了 5 斤废纸”是“该班能兑换到多肉植物”的必要条件；
+
+③ 若该班集齐了 30 个塑料瓶，则该班一定能兑换到多肉植物；
+
+④ 若该班能兑换到多肉植物，则该班一定集齐了 5 斤废纸.
+
+其中真命题的序号是\mbox{（\quad）}
+
+\keepwithprev
+A. ①②\qquad B. ②④\qquad C. ②③\qquad D. ①③
+
+\ifanswer
+\solbegin
+\step{①“若该班集齐了 5 斤废纸，则该班能兑换到多肉植物”的逆否命题是}
+\step{“若该班没有兑换到多肉植物，则该班没有集齐 5 斤废纸”，正确；}
+\step{②若该班能兑换到多肉植物不一定能推出该班集齐了 5 斤废纸，}
+\step{则“该班集齐了 5 斤废纸”不是“该班能兑换到多肉植物”的必要条件，错误；}
+\step{③若该班集齐了 30 个塑料瓶，则该班一定能兑换到多肉植物，正确；}
+\step{④若该班能兑换到多肉植物，则该班不一定集齐了 5 斤废纸，错误；}
+\step{故选 $D$.}
+\solend
+\fi
+
+% === Q13 === 幂函数与命题真假；"图象"照录（见 ⑤ 2）；\mathbf{R} 归一 \R；四选项一行；解析 11 行，故选 $C$
+\item 设 $f(x)=x^a$,$a\in\R$ 是幂函数，已知命题 $p$：若 $f(x)$ 的图象关于 $y$ 轴对称，则 $f(x)$ 在 $(0,+\infty)$ 上是严格增函数；命题 $q$：若 $f(x)$ 在 $(0,+\infty)$ 上单调递增，则 $f(x)$ 的图象一定经过第一象限. 下列判断正确的是\mbox{（\quad）}
+
+\keepwithprev
+A. $p$ 真, $q$ 真\qquad B. $p$ 真, $q$ 假\qquad C. $p$ 假, $q$ 真\qquad D. $p$ 假, $q$ 假
+
+\ifanswer
+\solbegin
+\step{由题意，在 $f(x)=x^a$ 中，$a\in\R$ 是幂函数，$f(1)=1^a=1$}
+\step{对于命题 $p$，当 $a=-2$ 时，$f(x)=x^{-2}$，函数为偶函数，关于 $y$ 轴对称，}
+\step{函数在 $(0,+\infty)$ 上单调递减，故 $p$ 假.}
+\step{对于命题 $q$，在幂函数 $f(x)=x^a$ 中，}
+\step{当 $a<0$ 时，函数在 $(0,+\infty)$ 上单调递减，}
+\step{当 $a=0$ 时，函数为 $f(x)=1$，不单调，}
+\step{当 $a>0$ 时，函数在 $(0,+\infty)$ 上单调递增，}
+\step{所以若 $f(x)$ 在 $(0,+\infty)$ 上单调递增，则 $a>0$，}
+\step{因为 $f(1)=1$，所以图象过 $(1,1)$ 点，}
+\step{所以 $f(x)$ 的图象经过第一象限，所以 $q$ 真.}
+\step{故选 $C$.}
+\solend
+\fi
+
+% === Q14 === 子集构成的集合；\varnothing；D 选项单线 \subset（放大 06 页确认，见 ⑤ 3）；2x2 两行；解析 5 行，故选 $B$
+\item 设 $A\cap B=\varnothing$, $M=\{m\mid m\text{ 为 }A\text{ 的子集}\}$, $N=\{n\mid n\text{ 为 }B\text{ 的子集}\}$，那么\mbox{（\quad）}
+
+\keepwithprev
+A. $M\cap N=\varnothing$\qquad B. $M\cap N=\{\varnothing\}$
+
+C. $M\cap N=A\cap B$\qquad D. $M\cap N\subset A\cap B$
+
+\ifanswer
+\solbegin
+\step{因为集合 $M$ 是由集合 $A$ 的子集构成的集合，}
+\step{集合 $N$ 是由集合 $B$ 的子集构成的集合，所以 $\varnothing\in M$,$\varnothing\in N$，}
+\step{所以 $\varnothing\in(M\cap N)$，}
+\step{又 $A\cap B=\varnothing$，所以在 $A$ 的子集与 $B$ 的子集中，没有非空的公共部分，}
+\step{所以 $M\cap N=\{\varnothing\}$. 故选 $B$.}
+\solend
+\fi
+
+\end{enumerate}
+
+\bigsec{三、解答题}
+
+\begin{enumerate}
+\setcounter{enumi}{14}
+
+% === Q15 === 集合运算与充分不必要条件；\left\{…\right\} 配平；cases 块；解析 6 行
+\item 已知集合 $A=\left\{x\mid\dfrac{x-3}{x+1}\leqslant0\right\}$, $B=\{x\mid x^2-(2a+1)x+a^2+a<0\}$.
+
+(1) 当 $a=1$ 时，求 $A\cap B$ 与 $A\cup B$；
+
+(2) 若“$x\in B$”是“$x\in A$”的充分不必要条件，求实数 $a$ 的取值范围.
+
+\ifanswer
+\solbegin
+\step{(1) 解不等式 $\dfrac{x-3}{x+1}\leqslant0$，得 $-1<x\leqslant3$，即 $A=(-1,3]$；}
+\step{当 $a=1$ 时，解不等式 $x^2-3x+2<0$，得 $1<x<2$，即 $B=(1,2)$；}
+\step{所以 $A\cap B=(1,2)$,$A\cup B=(-1,3]$.}
+\step{(2) 解不等式 $x^2-(2a+1)x+a^2+a<0$，得 $a<x<a+1$，即 $B=(a,a+1)$，}
+\step{因为“$x\in B$”是“$x\in A$”的充分不必要条件，所以 $B$ 是 $A$ 的真子集，}
+\step{所以 $\begin{cases}a\geqslant-1\\a+1\leqslant3\end{cases}$，解得 $-1\leqslant a\leqslant2$，即实数 $a$ 的取值范围是 $[-1,2]$.}
+\solend
+\fi
+
+% === Q16 === 绝对值不等式三问；"图象"照录（见 ⑤ 2）；\subseteq；cases 块；函数图象解析配图（08 页右侧，仅答案版出，见 ①）；解析 25 行，跨 07—08 页
+\item 已知 $a>0$，记关于 $x$ 的不等式 $\lvert x-1\rvert+\lvert x-4\rvert\leqslant a$ 的解集为 $M$.
+
+(1) 当 $a=3$ 时，求 $M$；
+
+(2) 若 $M$ 非空，求 $a$ 的取值范围，并用 $a$ 表示 $M$；
+
+(3) 若 $[0,5]\subseteq M$，且 $M$ 的长度不超过 8，求 $a$ 的取值范围.
+
+\ifanswer
+\solbegin
+\step{(1) $\lvert x-1\rvert+\lvert x-4\rvert$ 的几何意义是数轴上点 $x$ 到点 1 和点 4 的距离之和，}
+\step{点 1 和点 4 之间的距离为 3，所以 $\lvert x-1\rvert+\lvert x-4\rvert\geqslant3$，}
+\step{当且仅当 $x\in[1,4]$ 时，等号成立.}
+\step{当 $a=3$ 时，不等式为 $\lvert x-1\rvert+\lvert x-4\rvert\leqslant3$，}
+\step{由上述分析得 $\lvert x-1\rvert+\lvert x-4\rvert$ 的最小值为 3，}
+\step{所以 $\lvert x-1\rvert+\lvert x-4\rvert\leqslant3$，即 $\lvert x-1\rvert+\lvert x-4\rvert=3$，}
+\step{由绝对值的几何意义，只有当 $x\in[1,4]$ 上时（包含端点），}
+\step{到 1 和 4 的距离之和才恰好为 3，}
+\step{所以，当 $a=3$ 时，$M=[1,4]$.}
+\step{(2) 令 $f(x)=\lvert x-1\rvert+\lvert x-4\rvert$，}
+\step{由（1）得 $f(x)=\lvert x-1\rvert+\lvert x-4\rvert$ 的最小值为 3，}
+\step{所以，要使不等式 $\lvert x-1\rvert+\lvert x-4\rvert\leqslant a$ 有解（即 $M$ 非空），}
+\step{必须满足 $a\geqslant3$，所以 $a$ 的取值范围是 $[3,+\infty)$.}
+\step{下面用 $a$ 表示 $M$：}
+\step{因为 $f(x)=\lvert x-1\rvert+\lvert x-4\rvert=\begin{cases}5-2x,x<1\\3,1\leqslant x\leqslant4\\2x-5,x>4\end{cases}$，作出函数图象如图：}
+\begin{center}
+% |x-1|+|x-4| 分段函数图象取 08 页右侧，去粉色水印、去色、4x LANCZOS 放大；仅答案版出
+\includegraphics[width=0.40\textwidth]{figures/gao172_q16.png}
+\end{center}
+\step{$\lvert x-1\rvert+\lvert x-4\rvert\leqslant a$，即 $f(x)\leqslant a$，}
+\step{所以，由图象得，当 $x<1$ 时，$5-2x\leqslant a$，解得 $x\geqslant\dfrac{5-a}{2}$，}
+\step{即 $\dfrac{5-a}{2}\leqslant x<1$；}
+\step{当 $1\leqslant x\leqslant4$ 时，$3\leqslant a$ 恒成立，即 $1\leqslant x\leqslant4$；}
+\step{当 $x>4$ 时，$2x-5\leqslant a$，解得 $x\leqslant\dfrac{a+5}{2}$，即 $4<x\leqslant\dfrac{a+5}{2}$；}
+\step{综上，$M=\left[\dfrac{5-a}{2},\dfrac{a+5}{2}\right]$.}
+\step{(3) 由（2）得 $M=\left[\dfrac{5-a}{2},\dfrac{a+5}{2}\right]$，且 $a\geqslant3$，}
+\step{若 $[0,5]\subseteq M$，则 $\begin{cases}\dfrac{5-a}{2}\leqslant0\\\dfrac{a+5}{2}\geqslant5\end{cases}$，解得 $a\geqslant5$；}
+\step{要使 $M$ 的长度不超过 8，则 $\dfrac{a+5}{2}-\dfrac{5-a}{2}=\dfrac{2a}{2}=a\leqslant8$，}
+\step{综上，当 $[0,5]\subseteq M$，且 $M$ 的长度不超过 8 时，$a$ 的取值范围是 $[5,8]$.}
+\solend
+\fi
+
+% === Q17 === 改建总造价；\times 与 \cdot；复杂式照录；中文弯引号与全角括号；解析 13 行，跨 08—09 页
+\item 为落实“学生每天综合体育活动不少于 2 小时”的要求，学校拟把体育馆内一间面积为 144 平方米的矩形房间改建成“运动角”，房间墙面高 3 米. 运动区地面铺设运动地胶，每平方米造价 300 元；四周墙面安装防护软包，每平方米造价 200 元.
+
+(1) 设该矩形房间的一边长为 $x$ 米，求房间周长 $C$（米）关于 $x$ 的表达式，并写出 $x$ 的取值范围；
+
+(2) 求改建总造价 $W$（元）关于 $x$ 的表达式（门窗面积忽略不计）；
+
+(3) 当 $x$ 为何值时总造价最低？最低总造价为多少元？
+
+\ifanswer
+\solbegin
+\step{(1) 由题意，$x>0$，矩形房间面积为 144 平方米，一边长为 $x$ 米，}
+\step{则另一边长为 $\dfrac{144}{x}$ 米，所以 $C(x)=2\left(x+\dfrac{144}{x}\right)$,$x\in(0,+\infty)$.}
+\step{(2) 由题意及（1）得，$x>0$，房间墙面高 3 米，}
+\step{总造价由地面铺设运动地胶价格与墙面安装防护软包价格两部分组成，}
+\step{该矩形房间面积为 144 平方米，一边长为 $x$ 米，另一边长为 $\dfrac{144}{x}$ 米，}
+\step{地面铺设运动地胶价格 $144\times300=43200$（元），}
+\step{墙面安装防护软包价格 $200\cdot3C(x)=600\cdot2\left(x+\dfrac{144}{x}\right)$}
+\step{$=1200\left(x+\dfrac{144}{x}\right)$（元），}
+\step{所以 $W(x)=1200\left(x+\dfrac{144}{x}\right)+43200$ 元，其中 $x\in(0,+\infty)$.}
+\step{(3) 由题意，（1）及（2）得 $x>0$，$W(x)=1200\left(x+\dfrac{144}{x}\right)+43200$，}
+\step{$W(x)\geqslant1200\cdot2\sqrt{x\cdot\dfrac{144}{x}}+43200=72000$（元），}
+\step{当且仅当 $x=\dfrac{144}{x}$ 即 $x=12$ 时取等号，所以当 $x=12$ 米时总造价最低，}
+\step{最低总造价为 72000 元.}
+\solend
+\fi
+
+% === Q18 === 幂函数与绝对值不等式证明；"图像"照录（见 ⑤ 2）；\R；圈数字 ①②；\ne；解析 25 行，跨 10—11 页
+\item 已知幂函数 $f(x)=(m^2-3m+3)x^{\frac1m}$（$m$ 为正整数）的图像经过点 $(4,2)$.
+
+(1) 求 $m$ 的值；
+
+(2) 设 $b\in\R$，若不等式 $x-f(x)\geqslant b$ 对一切 $x\geqslant0$ 恒成立，求 $b$ 的取值范围；
+
+(3) 设 $x_1$、$x_2\geqslant0$，且 $x_1\ne x_2$.
+
+① 求证：$\lvert f(x_1)-f(x_2)\rvert\leqslant f(\lvert x_1-x_2\rvert)$，并指出等号成立的条件；
+
+② 设 $g(x)=x^2(x\geqslant0)$，判断 $\lvert g(x_1)-g(x_2)\rvert\leqslant g(\lvert x_1-x_2\rvert)$ 是否对一切 $x_1\ne x_2$ 都成立；若成立，请证明；若不成立，请举出一组反例.
+
+\ifanswer
+\solbegin
+\step{(1) 因为 $f(x)=(m^2-3m+3)x^{\frac1m}$ 是幂函数，所以 $m^2-3m+3=1$，}
+\step{整理得 $m^2-3m+2=0$，即 $(m-1)(m-2)=0$，解得 $m=1$ 或 $m=2$.}
+\step{当 $m=1$ 时，$f(x)=x$，所以 $f(4)=4\ne2$，不符合题意；}
+\step{当 $m=2$ 时，$f(x)=x^{\frac12}=\sqrt{x}$，所以 $f(4)=2$，符合题意，}
+\step{因此 $m=2$，$f(x)=\sqrt{x}(x\geqslant0)$；}
+\step{(2) 由（1）得 $f(x)=\sqrt{x}$，原不等式为 $x-\sqrt{x}\geqslant b$，其中 $x\geqslant0$.}
+\step{令 $t=\sqrt{x}$，则 $t\geqslant0$，且 $x=t^2$，所以原不等式化为 $t^2-t\geqslant b$，}
+\step{因为 $t^2-t=\left(t-\dfrac12\right)^2-\dfrac14\geqslant-\dfrac14$，当且仅当 $t=\dfrac12$，即 $x=\dfrac14$ 时取等号，}
+\step{所以 $y=x-\sqrt{x}$ 在 $[0,+\infty)$ 上的最小值为 $-\dfrac14$，}
+\step{因此要使 $x-\sqrt{x}\geqslant b$ 对一切 $x\geqslant0$ 恒成立，必须且只需 $b\leqslant-\dfrac14$，}
+\step{所以 $b$ 的取值范围为 $\left(-\infty,-\dfrac14\right]$；}
+\step{(3) ①因为 $f(x)=\sqrt{x}$，所以只需证明 $\left\lvert\sqrt{x_1}-\sqrt{x_2}\right\rvert\leqslant\sqrt{\left\lvert x_1-x_2\right\rvert}$.}
+\step{不妨设 $x_1>x_2\geqslant0$，}
+\step{因为 $(x_1-x_2)-(\sqrt{x_1}-\sqrt{x_2})^2=x_1-x_2-(x_1+x_2-2\sqrt{x_1x_2})$}
+\step{$=2(\sqrt{x_1x_2}-x_2)=2\sqrt{x_2}(\sqrt{x_1}-\sqrt{x_2})\geqslant0$，所以 $(\sqrt{x_1}-\sqrt{x_2})^2\leqslant x_1-x_2$.}
+\step{因为两边均非负，所以 $\sqrt{x_1}-\sqrt{x_2}\leqslant\sqrt{x_1-x_2}$.}
+\step{因此 $\lvert f(x_1)-f(x_2)\rvert\leqslant f(\lvert x_1-x_2\rvert)$.}
+\step{在 $x_1>x_2$ 的条件下，等号成立当且仅当 $x_2=0$，}
+\step{同理，当 $x_2>x_1$ 时，等号成立当且仅当 $x_1=0$，}
+\step{综上，当且仅当 $x_1=0$ 或 $x_2=0$ 时等号成立.}
+\step{②不成立，反例为 $x_1=2$，$x_2=1$，}
+\step{因为 $g(x)=x^2$，当 $x_1=2$，$x_2=1$ 时，}
+\step{$\lvert g(2)-g(1)\rvert=\lvert4-1\rvert=3$，而 $g(\lvert2-1\rvert)=g(1)=1$.}
+\step{因为 $3>1$，所以原不等式不成立，}
+\step{因此该不等式并非对一切 $x_1\ne x_2$ 都成立.}
+\solend
+\fi
+
+% === Q19 === "相容集" 新定义三问；\subseteq；\cdots；半角逗号照录；解析 13 行，跨 11—12 页
+\item 若集合 $A\subseteq\{1,2,3,\cdots,9\}$ 满足：$A$ 中任意两个不同元素之和都不等于 10，则称 $A$ 为“相容集”.
+
+(1) 判断集合 $\{1,2,3,4,5\}$ 与 $\{1,4,6,9\}$ 是否为相容集，并说明理由；
+
+(2) 求相容集中元素个数的最大值，并说明理由；
+
+(3) 求元素个数取得最大值的相容集的个数.
+
+\ifanswer
+\solbegin
+\step{(1) 集合 $\{1,2,3,4,5\}$ 是相容集，集合 $\{1,4,6,9\}$ 不是相容集.}
+\step{集合 $\{1,2,3,4,5\}$ 中任意两个不同元素的和最大为 $4+5=9<10$，}
+\step{不存在任意两个不同元素的和为 10，符合相容集定义，}
+\step{集合 $\{1,4,6,9\}$ 中 $1+9=10$，存在两个不同元素的和为 10，}
+\step{不符合相容集的定义.}
+\step{(2) 将 $\{1,2,3,\cdots,9\}$ 按和为 10 配对得 $(1,9),(2,8),(3,7),(4,6),(5)$ 共 5 组，}
+\step{同一组内两个元素不能同时出现在相容集中，因此每组最多选 1 个元素，}
+\step{最多可选 5 个元素，}
+\step{且集合 $\{1,2,3,4,5\}$ 是满足条件的相容集，故最大值为 5.}
+\step{(3) 由（2）得相容集中元素个数的最大值为 5，}
+\step{要达到 5 个元素，前 4 组每组恰好选 1 个，并且必须选 5，每组 2 种选择，}
+\step{$\{1,9\}$ 选 1 或 9；$\{2,8\}$ 选 2 或 8；$\{3,7\}$ 选 3 或 7；$\{4,6\}$ 选 4 或 6；}
+\step{所以共 $2\times2\times2\times2=16$ 个.}
+\solend
+\fi
+
+% === Q20 === 绝对值恒等式与 u_i；\mathbf{R} 归一 \R；半角逗号逐处照录；双重绝对值；解析 50 行，跨 12—15 页
+\item 设 $a,b,c\in\R$，记 $u_1=a+b+c$,$u_2=a+b-c$,$u_3=a-b+c$,$u_4=-a+b+c$.
+
+(1) 对任意实数 $x,y$，证明：$\lvert x+y\rvert$ 与 $\lvert x-y\rvert$ 中的较大者等于 $\lvert x\rvert+\lvert y\rvert$，较小者等于 $\left\lvert\lvert x\rvert-\lvert y\rvert\right\rvert$；
+
+(2) 证明：$u_1^2+u_2^2+u_3^2+u_4^2=4(a^2+b^2+c^2)$，并由此证明 $\lvert u_1\rvert$,$\lvert u_2\rvert$,$\lvert u_3\rvert$,$\lvert u_4\rvert$ 中至少有一个不小于 $\sqrt{a^2+b^2+c^2}$；
+
+(3) 若 $\lvert u_1\rvert$,$\lvert u_2\rvert$,$\lvert u_3\rvert$,$\lvert u_4\rvert$ 都不超过 1，求 $a^2+b^2+c^2$ 的最大值，并写出取到最大值时 $(a,b,c)$ 的所有可能取值.
+
+\ifanswer
+\solbegin
+\step{(1) $\lvert x+y\rvert^2=x^2+2xy+y^2$,$\lvert x-y\rvert^2=x^2-2xy+y^2$，}
+\step{若 $xy\geqslant0$，则 $\lvert x+y\rvert^2\geqslant\lvert x-y\rvert^2$，即 $\lvert x+y\rvert\geqslant\lvert x-y\rvert$，}
+\step{此时 $(\lvert x\rvert+\lvert y\rvert)^2=x^2+2\lvert xy\rvert+y^2=x^2+2xy+y^2=\lvert x+y\rvert^2$，}
+\step{即 $\lvert x+y\rvert=\lvert x\rvert+\lvert y\rvert$，即 $\lvert x+y\rvert$ 与 $\lvert x-y\rvert$ 中的较大者等于 $\lvert x\rvert+\lvert y\rvert$，}
+\step{$\left\lvert\lvert x\rvert-\lvert y\rvert\right\rvert^2=x^2-2\lvert xy\rvert+y^2=x^2-2xy+y^2=\lvert x-y\rvert^2$，}
+\step{即 $\lvert x-y\rvert=\left\lvert\lvert x\rvert-\lvert y\rvert\right\rvert$，即 $\lvert x+y\rvert$ 与 $\lvert x-y\rvert$ 中的较小者等于 $\left\lvert\lvert x\rvert-\lvert y\rvert\right\rvert$；}
+\step{若 $xy<0$，则 $\lvert x+y\rvert^2<\lvert x-y\rvert^2$，即 $\lvert x+y\rvert<\lvert x-y\rvert$，}
+\step{此时 $(\lvert x\rvert+\lvert y\rvert)^2=x^2+2\lvert xy\rvert+y^2=x^2-2xy+y^2=\lvert x-y\rvert^2$，}
+\step{即 $\lvert x-y\rvert=\lvert x\rvert+\lvert y\rvert$，即 $\lvert x+y\rvert$ 与 $\lvert x-y\rvert$ 中的较大者等于 $\lvert x\rvert+\lvert y\rvert$，}
+\step{$\left\lvert\lvert x\rvert-\lvert y\rvert\right\rvert^2=x^2-2\lvert xy\rvert+y^2=x^2+2xy+y^2=\lvert x+y\rvert^2$，}
+\step{即 $\lvert x+y\rvert=\left\lvert\lvert x\rvert-\lvert y\rvert\right\rvert$，即 $\lvert x+y\rvert$ 与 $\lvert x-y\rvert$ 中的较小者等于 $\left\lvert\lvert x\rvert-\lvert y\rvert\right\rvert$；}
+\step{综上，$\lvert x+y\rvert$ 与 $\lvert x-y\rvert$ 中的较大者等于 $\lvert x\rvert+\lvert y\rvert$，}
+\step{较小者等于 $\left\lvert\lvert x\rvert-\lvert y\rvert\right\rvert$；}
+\step{(2) $u_1^2+u_2^2=(a+b+c)^2+(a+b-c)^2=2(a+b)^2+2c^2$，}
+\step{$u_3^2+u_4^2=(a-b+c)^2+(-a+b+c)^2=2c^2+2(a-b)^2$，}
+\step{则 $u_1^2+u_2^2+u_3^2+u_4^2=2(a+b)^2+2c^2+2c^2+2(a-b)^2$}
+\step{$=2[(a+b)^2+(a-b)^2]+4c^2=4a^2+4b^2+4c^2=4(a^2+b^2+c^2)$；}
+\step{设 $\lvert u_1\rvert$,$\lvert u_2\rvert$,$\lvert u_3\rvert$,$\lvert u_4\rvert$ 中最大值为 $M$，}
+\step{则 $u_1^2\leqslant M^2$,$u_2^2\leqslant M^2$,$u_3^2\leqslant M^2$,$u_4^2\leqslant M^2$，即有 $u_1^2+u_2^2+u_3^2+u_4^2\leqslant4M^2$，}
+\step{即 $4(a^2+b^2+c^2)\leqslant4M^2$，故 $M\geqslant\sqrt{a^2+b^2+c^2}$，}
+\step{故 $\lvert u_1\rvert$,$\lvert u_2\rvert$,$\lvert u_3\rvert$,$\lvert u_4\rvert$ 中至少有一个不小于 $\sqrt{a^2+b^2+c^2}$；}
+\step{(3) 由题意得 $u_1^2\leqslant1$,$u_2^2\leqslant1$,$u_3^2\leqslant1$,$u_4^2\leqslant1$，故 $u_1^2+u_2^2+u_3^2+u_4^2\leqslant4$，}
+\step{即有 $4(a^2+b^2+c^2)\leqslant4$，故 $a^2+b^2+c^2\leqslant1$，}
+\step{当且仅当 $\lvert u_1\rvert=\lvert u_2\rvert=\lvert u_3\rvert=\lvert u_4\rvert=1$ 时取等号，}
+\step{即 $a^2+b^2+c^2$ 的最大值为 1；}
+\step{由 $u_1=a+b+c$,$u_2=a+b-c$，得 $2(a+b)=u_1+u_2$,$2c=u_1-u_2$；}
+\step{由 $u_1=a+b+c$,$u_3=a-b+c$，得 $2(a+c)=u_1+u_3$,$2b=u_1-u_3$；}
+\step{由 $u_1=a+b+c$,$u_4=-a+b+c$，得 $2(b+c)=u_1+u_4$,$2a=u_1-u_4$；}
+\step{故 $a=\dfrac{u_1-u_4}{2}$,$b=\dfrac{u_1-u_3}{2}$,$c=\dfrac{u_1-u_2}{2}$，}
+\step{则 $u_1=a+b+c=\dfrac{u_1-u_4}{2}+\dfrac{u_1-u_3}{2}+\dfrac{u_1-u_2}{2}$，即 $u_1=u_2+u_3+u_4$，}
+\step{由 $u_1$,$u_2$,$u_3$,$u_4\in\{1,-1\}$，故 $u_2+u_3+u_4\in\{3,1,-1,-3\}$，}
+\step{又 $u_1=u_2+u_3+u_4$，故 $u_2+u_3+u_4\in\{1,-1\}$；}
+\step{若 $u_1=u_2+u_3+u_4=1$，}
+\step{则 $(u_1,u_2,u_3,u_4)=(1,1,1,-1)$ 或 $(1,1,-1,1)$ 或 $(1,-1,1,1)$；}
+\step{若 $(u_1,u_2,u_3,u_4)=(1,1,1,-1)$，}
+\step{则 $a=\dfrac{u_1-u_4}{2}=1$,$b=\dfrac{u_1-u_3}{2}=0$,$c=\dfrac{u_1-u_2}{2}=0$；}
+\step{若 $(u_1,u_2,u_3,u_4)=(1,1,-1,1)$，}
+\step{则 $a=\dfrac{u_1-u_4}{2}=0$,$b=\dfrac{u_1-u_3}{2}=1$,$c=\dfrac{u_1-u_2}{2}=0$；}
+\step{若 $(u_1,u_2,u_3,u_4)=(1,-1,1,1)$，}
+\step{则 $a=\dfrac{u_1-u_4}{2}=0$,$b=\dfrac{u_1-u_3}{2}=0$,$c=\dfrac{u_1-u_2}{2}=1$；}
+\step{若 $u_1=u_2+u_3+u_4=-1$，}
+\step{则 $(u_1,u_2,u_3,u_4)=(-1,1,-1,-1)$ 或 $(-1,-1,1,-1)$ 或 $(-1,-1,-1,1)$；}
+\step{若 $(u_1,u_2,u_3,u_4)=(-1,1,-1,-1)$，}
+\step{则 $a=\dfrac{u_1-u_4}{2}=0$,$b=\dfrac{u_1-u_3}{2}=0$,$c=\dfrac{u_1-u_2}{2}=-1$；}
+\step{若 $(u_1,u_2,u_3,u_4)=(-1,-1,1,-1)$，}
+\step{则 $a=\dfrac{u_1-u_4}{2}=0$,$b=\dfrac{u_1-u_3}{2}=-1$,$c=\dfrac{u_1-u_2}{2}=0$；}
+\step{若 $(u_1,u_2,u_3,u_4)=(-1,-1,-1,1)$，}
+\step{则 $a=\dfrac{u_1-u_4}{2}=-1$,$b=\dfrac{u_1-u_3}{2}=0$,$c=\dfrac{u_1-u_2}{2}=0$；}
+\step{综上，$(a,b,c)$ 的所有可能取值}
+\step{有 $(1,0,0),(-1,0,0),(0,1,0),(0,-1,0),(0,0,1),(0,0,-1)$.}
+\solend
+\fi
+
+\end{enumerate}
+
+\end{document}

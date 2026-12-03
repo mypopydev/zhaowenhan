@@ -1,0 +1,629 @@
+% 高一171_复旦复兴_期中.tex
+%   —— 高一上数学"2026-2027 年复旦复兴高一上期中"（试卷版/答案版/紧凑版）
+% 试卷版：xelatex 高一171_复旦复兴_期中.tex
+% 答案版：xelatex "\def\isanswer{1}\input{高一171_复旦复兴_期中.tex}"
+% 紧凑版：xelatex "\def\iscompact{1}\input{高一171_复旦复兴_期中.tex}"
+%
+% ① 原始材料：微信公众号"魔都数学加油站"连载试卷（连载号 171，本地编号
+% 高一171_复旦复兴_期中），原卷卷面标题"2026-2027 年复旦复兴高一上期中"
+% （卷面未印副标题、未印连载号；年份区间原卷印半角连字符，按全稿惯例排
+% en dash）。正文为 15 张 PNG 页，两种分辨率混排，逐页如下（逐页按各自
+% 分辨率放大核对）：
+%   01 页 4762x6735；02 页 2560x3620；03 页 2560x3620；04 页 2560x3620；
+%   05 页 4762x6735；06 页 4762x6735；07 页 2560x3620；08 页 2560x3620；
+%   09 页 2560x3620；10 页 4762x6735；11 页 2560x3620；12 页 4762x6735；
+%   13 页 4762x6735；14 页 2560x3620；15 页 2560x3620。
+% 体例：讲评版——题干下直接印【解析】；填空题自第 3 题起（第 1、2 题未在
+% 该文中发布）。三节：填空 3—12（10 题，01 页"一、填空题"自 Q3 起）、
+% 选择 13—16（4 题，04 页下部"二、选择题"自 Q13 起）、
+% 解答 17—21（5 题，07 页中部"三、解答题"自 Q17 起），共 19 题。
+% Q3—Q21 中除 Q7 外逐题印【解析】；Q7 只印【答案】大连队不能夺冠、
+% 无【解析】；四道选择题答案均在解析末句"故选 $C$""故选 $D$""故选 $C$"
+% "故选 $B$"（04—07 页逐个放大复核），不另提 \ans{}。
+% 卷面粉红色斜水印"魔都数学加油站"及公众号页脚未录入。
+% 全卷插图清单（逐页放大通读 15 页确认，见 ②④）：
+%   · 03 页 Q10 解析右侧坐标图一幅（抛物线 $y=x^2$、点 $A(1,-1)$、点 $B$、
+%     $x$ 轴刻度 1、$y$ 轴刻度 $-1$、虚线、$y=x^2$ 标注），解析内配图、
+%     仅答案版出，裁 figures/gao171_q10.png；
+%   · 04 页 Q13 四幅坐标图选项（A/B/C/D 四选项各一坐标系，含 A. B. C. D.
+%     标签、按原卷 2x2 排布合并为一张），题目配图、三版都出，
+%     裁 figures/gao171_q13.png；
+% 缩略总览曾提示 08／12／13 页"含坐标图、示意图或表格类配图"，逐页放大
+% 核实均为排版数学式而非插图：08 页 Q18 解析的多个 cases／方程组块、
+% 12 页 Q20 解析的连等根式大公式、13 页 Q21 解析的连等式与圈数字列表，
+% 09 页 Q18 cases 块、01／07 页 Q5／Q17 的 cases 与方程组块同理，
+% 全卷无表格、无"如图"处题目配图、无其它解析内配图。
+%
+% 卷首标题：原卷印作"2026-2027 年复旦复兴高一上期中"，年份区间按全稿惯例
+% 排 en dash；原卷卷面未印副标题，本稿按同期中卷知识模块口径补出
+% "集合与常用逻辑用语、不等式、函数"。
+%
+% ② 与原卷的排版差异／照录项清单：
+%   ① 原文从第 3 题起，本稿保留原题号；共 19 题三节，解答题 5 题到 21；
+%      三节各自一个 enumerate + \setcounter{enumi}{2}/{12}/{16}（不贯穿），
+%      用 \examtitlest[3] 起手；三节节首题号 3／13／17 逐页放大确认；
+%   ② 讲评版体例：答案与解析全部移到答案版。Q3—Q21 中 Q7 只印【答案】、
+%      用 1 处 \ans{大连队不能夺冠}（无 \solbegin、无 \step），其余 18 题
+%      逐题印【解析】，用 \ifanswer → \solbegin → \step → \solend → \fi；
+%      四道选择题括号 \mbox{（\quad）} 一律留空，答案在解析末句
+%      "故选 $C$"（Q13）、"故选 $D$"（Q14）、"故选 $C$"（Q15）、
+%      "故选 $B$"（Q16），不另提 \ans{}；答案版【答案】/【解析】标记数
+%      = 1 个 \ans ＋ 18 个 \solbegin = 19 = 全卷题数；
+%   ③ 原卷卷面未印副标题，本稿按知识模块口径补出；
+%   ④ 原卷填空横线按全稿惯例排 \blankline[4.4em]（Q3—Q12）；选择题选项
+%      段前按惯例各加 \keepwithprev；选项行数按原卷实际印刷：Q13 四选项
+%      为四幅坐标图（整块裁一张图、不写文本选项，照 高一136 Q13 成例，
+%      题前 \needvspace{9cm}、\bigsec 前 \needvspace{11cm}），Q14 为
+%      2x2 两行，Q15／Q16 为 4 个横排一行；解答题不留作答区、不加
+%      \anspace（原卷为讲评版）；
+%   ⑤ 数集：Q4 "$x\in R$"、Q9 "$k\in R$"、Q14 "$x\in R$"、
+%      Q17 "$m\in R$""设全集为 $R$" 原卷印正体/斜体 R，归一 \R；
+%      Q21 题干与解析的 $n\in N^*$、$a_i\in N^*$ 原卷印正体粗体
+%      $\mathbf{N}^{*}$，按全稿惯例（高一14 成例）归一 \N^{*}；
+%      绝对值排 \lvert…\rvert（Q4、Q5、Q10、Q14 等），集合描述竖线排 \mid，
+%      空集 \varnothing（Q17），不等号按全稿惯例一律 \leqslant／\geqslant
+%      （禁 \le/\ge/\leq/\geq），子集 \subseteq（Q8、Q17），
+%      \notin（Q16、Q17 解析），真子集本卷无用例；
+%   ⑥ 判别式 \Delta：Q9 解析"所以 $\Delta=(k-2)^2-4(k^2+3k+5)\geqslant0$"
+%      放大 02 页确认为等腰偏高三角 \Delta，照录 \Delta；全卷仅此一处
+%      判别式、无扁等边 \triangle 用例，故无 \Delta／\triangle 混用
+%      （详见 ⑤ 3）；补集上划线 Q17 $\overline{A}$（放大 07 页确认），
+%      照录 \overline{A}（详见 ⑤ 4）；
+%   ⑦ 红字：逐页扫描 15 页，粉红斜水印与黑字交界的抗锯齿橙像素不构成
+%      红色加粗小标题，全卷无红色小标题，故无 \stepm、无红字定义；
+%   ⑧ "图像"／"图象"：逐页扫描 15 页，本卷统一作"图象"
+%      （Q6"的图象"、Q8"的图象"多处、Q9"其图象开口向下"、Q13"的图象"、
+%      Q20"结合二次函数的图象"），无"图像"用例，照录（详见 ⑤ 6）；
+%      中文弯引号照录：Q7 命题"若中超联赛最后一轮…就能夺冠"、
+%      Q21"可调和集合"多处，正文一律弯引号（U+201C/U+201D）；
+%      注释里一律 ASCII 引号；全角冒号 Q14 解析"选项 A："、
+%      Q21 (3)"①证明："照录；
+%   ⑨ 半角逗号在并列数学式组之间逐处照录（Q9"$a+b=k-2$,$ab=k^2+3k+5$"、
+%      Q16"$A=\{1,4,5,6,7\}$,$B=\{2,3\}$"、Q21 (3) 解析连等式组两行、
+%      Q21 题干"$(n\in\N^*,n\geqslant3)$""$(i=1,2,\cdots,n)$"内）；
+%      中文叙述里的全角逗号照录（Q8"1 个，1 个，2 个交点"、
+%      Q12"显然 $k>0$，"、Q13 解析、Q14 解析、Q17—Q21 各解析），
+%      两者不可互相统一（详见 ⑤ 5）；中文顿号照录（Q10"$x_1$、$y_1$"、
+%      Q12"254、255、256、\cdots、2279"、Q16"$a$、$b$"、
+%      Q20"$x$、$y$、$m$"）；行末西文句点 ASCII `.`（Q3 解析末句、
+%      Q4 各分支、Q17—Q21 各解析末句）；中文与半角数字间空一格照录
+%      （Q8"有 1 个""有 4 个"、Q12"2026 个整数解"、
+%      Q19"10 元""15 元""8 万件""1 元""2 万件""48 万元"）；
+%   ⑩ 复杂式照录别简化：Q3 $\log_5 12=\frac{\lg12}{\lg5}$ 连等式、
+%      Q5 $-1\times2$（乘号 \times）、Q9 $-k^2-10k-6$、
+%      Q12 带分数 $506\frac49$、$506\frac23$ 与 $(506\frac49,506\frac23]$、
+%      Q14 $\sqrt{(x+1)^2}=\sqrt{t+1}$、Q18 各 cases 块与
+%      $a=x+\frac1x-2$ 连等式、Q19 $10-3x-\frac1{4x}-\frac1{8x^2}$
+%      与 $50-\left[\left(x+\frac1{4x}\right)+\left(2x^2+\frac1{8x^2}\right)\right]$
+%      的放缩、Q20 根式连等式与 $R=\sqrt{u^2+5}-u=\frac5{\sqrt{u^2+5}+u}$、
+%      Q21 $\{1,2,3,5\}$ 与 $\{2,4,6,8,10,12,14\}$ 逐元素、
+%      Q21 (3) 连等式组；\left…\right 不得拆到不同 $…$ 组；
+%      cases／方程组块整体算一个印刷行；
+%   ⑪ 子题标号 (1)(2)(3) 按全稿惯例排半角括号（Q17—Q21 题干与解析，
+%      模板 高一170 同）；Q21 (3) 的 ①② 与 Q21 (2) 解析的 ①②③④
+%      公式编号、Q18 解析的 ①—⑦ 分情况圈数字均为印刷字符、文本模式
+%      照录、不塞进数学模式；Q20 解析"由 (1) 得"、Q21 解析"第（2）问"
+%      照录（后者全角括号，见 ⑤ 2）；
+%   ⑫ 一条 \step = 原卷解析的一个印刷行；别并折行、别拆行；跨页续印
+%      按题合并（Q6 的 01—02 页、Q9 的 02—03 页、Q11 的 03—04 页、
+%      Q13 的 04—05 页、Q14 的 05—06 页、Q16 的 06—07 页、
+%      Q18 的 07—10 页、Q19 的 10—11 页、Q20 的 11—12 页、
+%      Q21 的 12—15 页）；Q21 (2) 题干跨 12—13 页按题合并；
+%      14 页 Q21"当 $n=5$ 时…不是"可调和集合"."因排版折行、
+%      "合"." 另起一行，按一个印刷行照录、不另起 \step（见 ⑤ 10）；
+%   ⑬ 配图处理：Q10 坐标图取 03 页右侧、去粉色水印、二值化、4x
+%      LANCZOS 放大存 figures/gao171_q10.png，放 \ifanswer 内 \step 之间
+%      （仅答案版出，照 高一150 Q12 成例）；Q13 四幅坐标图选项取 04 页、
+%      去粉色水印、二值化、2x 放大存 figures/gao171_q13.png，放
+%      \begin{center}\includegraphics[width=0.80\textwidth]\end{center}
+%      （三版都出，照 高一136 Q13 成例）；其余页无 \includegraphics；
+%   ⑭ 下标：Q15 $f(x)_{\min}$、$g(x)_{\min}$ 原卷下标排斜体 min，
+%      按全稿惯例（高一102 成例）改正体 \min；
+%
+% ③ 行数复核：一条 \step = 原卷解析的一个印刷行，cases 块作一个印刷行计。
+%   逐题数（逐页核对定稿）：Q3：1；Q4：5；Q5：4；Q6：2；Q7：0（仅 \ans）；
+%   Q8：5；Q9：7；Q10：7；Q11：5；Q12：6；Q13：9；Q14：20；Q15：4；
+%   Q16：4；Q17：6；Q18：34；Q19：13；Q20：22；Q21：36。
+%   合计 190 行（190 条 \step ＋ 0 条 \stepm），与原卷逐题印刷行相等。
+%   全卷 19 题：1 处 \ans{}（Q7）＋ 18 题设 \solbegin…\solend，
+%   答案版【答案】/【解析】标记数 = 1 ＋ 18 = 19 = 全卷题数。
+%
+% ④ 页码分布（供回原图复核）：
+%   卷首标题＋"一、填空题"＋Q3 题干＋解析 1 行＋Q4 题干＋解析首行
+%   在 01 页（4762x6735）上半；Q4 解析后 4 行＋Q5 题干＋解析 4 行＋
+%   Q6 题干首段（末"的图象"跨页）在 01 页中下部；
+%   Q6 题干续段"上，则 $f(x)=$___."＋解析 2 行＋Q7 题干＋【答案】1 行＋
+%   Q8 题干＋解析 5 行＋Q9 题干＋解析首 5 行在 02 页（2560x3620）；
+%   Q9 解析末 2 行＋Q10 题干＋解析 7 行＋右侧坐标图（gao171_q10）＋
+%   Q11 题干＋解析 4 行在 03 页（2560x3620）；
+%   Q11 解析末行＋Q12 题干＋解析 6 行＋"二、选择题"＋Q13 题干＋
+%   四幅坐标图选项（gao171_q13）＋解析首 2 行在 04 页（2560x3620）；
+%   Q13 解析后 7 行＋Q14 题干＋四选项＋解析前 10 行在 05 页（4762x6735）；
+%   Q14 解析后 10 行＋Q15 题干＋四选项＋解析 4 行＋Q16 题干
+%   在 06 页（4762x6735）；
+%   Q16 四选项＋解析 4 行＋"三、解答题"＋Q17 题干＋(1)(2) 两问＋
+%   解析 6 行＋Q18 题干＋(1)(2) 两问＋解析首 2 行在 07 页（2560x3620）；
+%   Q18 解析 (1) 续 3 行＋(2) 前 9 行（多个 cases 块与 ① 分情况）
+%   在 08 页（2560x3620）；Q18 解析 (2) ②—⑥ 共 14 行在 09 页（2560x3620）；
+%   Q18 解析 (2) ⑦ 与收尾 6 行＋Q19 题干（含两问）＋解析 (1) 7 行
+%   在 10 页（4762x6735）；
+%   Q19 解析 (2) 6 行＋Q20 题干（三问）＋解析 (1)(2)(3) 前 11 行
+%   在 11 页（2560x3620）；
+%   Q20 解析 (3) 续 11 行（末"综上，$1<m<25$."）＋Q21 题干
+%   （首段＋(1)(2) 两问，末"可调和集"跨页）在 12 页（4762x6735）；
+%   Q21 题干续"合"；"＋(3) 问（含①②两子问）＋解析 (1) 9 行＋
+%   (2) 前 7 行在 13 页（4762x6735）；
+%   Q21 解析 (2) 收尾 3 行＋(3) ① 12 行＋② 前 6 行（含连等式组两行）
+%   在 14 页（2560x3620）；
+%   Q21 解析 (3) ② 末行"所以集合 $M$ 中元素个数 $n$ 的最小值是 7."
+%   在 15 页（2560x3620）上半；15 页下半仅粉红斜水印、无正文。
+%   本稿按题连排，不丢行、不并折行；全卷末题为第 21 题，无附加题节。
+%
+% ⑤ 存疑照录（放大原图确认，照录未改、正文对应处另有 % 注）：
+%   1. Q19 (1) 解析末句"故每件每件售价最少为 14 元；"重复"每件"，
+%      放大 10 页确认原卷如此，照录未改、未删重（见正文 Q19 注）；
+%   2. Q21 (3) 解析"当 $n=5$ 时，第（2）问已经证明…"用全角括号
+%      "（2）"（行文引用，放大 14 页确认），与子题标号半角 (1)(2)(3)
+%      不同，照录全角、未统一（见正文 Q21 注）；
+%   3. 判别式三角：Q9 解析"所以 $\Delta=(k-2)^2-4(k^2+3k+5)\geqslant0$"
+%      放大 02 页确认为等腰偏高三角 \Delta（非扁等边 \triangle）；全卷
+%      仅此一处判别式，无 \Delta／\triangle 混用，照录 \Delta；
+%   4. 补集上划线：Q17 题干"求 $\overline{A}\cup B$"及解析
+%      "故 $\overline{A}=(-\infty,1]\cup[5,+\infty)$"放大 07 页确认
+%      A 上方有横线，照录 \overline{A}（非 \bar A、非补集记号 CUA）；
+%   5. 半角逗号在并列数学式组之间是原卷印法、逐处照录：Q9
+%      "且 $a+b=k-2$,$ab=k^2+3k+5$"、Q16
+%      "取 $A=\{1,4,5,6,7\}$,$B=\{2,3\}$"、Q21 (3) 解析
+%      "因为 $3+5+7+9=11+13$,$1+9+13=5+7+11$,…，"两行、
+%      Q21 题干"$(n\in\N^*,n\geqslant3)$"内；中文叙述里的全角逗号
+%      （Q8"1 个，1 个，2 个交点"、Q12"显然 $k>0$，|x-2k|+…"、
+%      Q13／Q14／Q17—Q21 各解析）照录，两者分别放大 02／04／07／10／14
+%      页对比确认形状不同、未互相统一；
+%   6. "图像"／"图象"：逐页扫描 15 页，本卷统一作"图象"（Q6、Q8、
+%      Q9、Q13、Q20），无"图像"用例，照录未改；
+%   7. 数集符号 Q21 的 $n\in N^*$、$a_i\in N^*$ 原卷印正体粗体
+%      $\mathbf{N}^{*}$ 加上标星号（放大 12／13 页确认），按全稿惯例
+%      归一 \N^{*}（高一14 成例）；Q4／Q9／Q14／Q17 的 R 归一 \R；
+%   8. 圈数字 ①②③④（Q18 解析 ①—⑦、Q21 (3) 的①②、
+%      Q21 (2) 解析 ①—④ 公式编号）为印刷字符、文本模式照录，
+%      不塞进数学模式；"由①、③，得"中的顿号照录；
+%   9. Q18 解析 (2) ⑦"所以 $a>a+\frac1a-2$，且
+%      $a\ne a+1+\frac1{a+1}-2$，解得 $a\ne0$，"逐字照录，
+%      未发现需订正的原卷笔误；Q21 (2) 解析四个公式编号
+%      "$a_1+a_5=a_3+a_4$①，或 $a_5=a_1+a_3+a_4$②"等照录；
+%   10. 14 页 Q21 解析"当 $n=5$ 时，第（2）问已经证明集合
+%       $M=\{a_1,a_2,a_3,a_4,a_5\}$ 不是"可调和集合"."因排版折行，
+%       "合"." 另起一行（放大 14 页确认），按一个印刷行照录、
+%       不另起 \step；Q21 (2) 题干"不是"可调和集合"；"跨 12—13 页
+%       续印按题合并；
+%   11. Q13 题干"可能是（　）"括号留空、四选项为纯坐标图（无文字选项），
+%       照 高一136 Q13 成例整块裁图放选项位、不写文本选项；
+%       Q15 $f(x)_{\min}$、$g(x)_{\min}$ 下标按全稿惯例改正体 \min；
+%   12. 原卷卷面标题年份区间印半角连字符"2026-2027"，按全稿惯例排
+%       en dash \verb|--|；Q12 带分数 $506\frac49$、$506\frac23$
+%       与区间 $\left(506\frac49,506\frac23\right]$ 照录别简化；
+%   13. Q16 题干"都有 $\frac ab\notin[2,3]$"、Q17"$B\subseteq A$"、
+%       Q8"$A=\{\alpha,\beta\}\subseteq\{-1,\frac12,2,3\}$"逐处放大
+%       确认符号，照录 \notin、\subseteq，未发现其它需订正处。
+%   全卷除此 13 类外未发现其它笔误／自相矛盾处。
+%
+\documentclass[a4paper,11pt]{article}
+\usepackage{common}
+
+\begin{document}
+
+\examtitlest[3]{2026--2027 年复旦复兴高一上期中}{集合与常用逻辑用语、不等式、函数}
+
+\bigsec{一、填空题}
+
+\begin{enumerate}
+\setcounter{enumi}{2}
+
+% === Q3 === 对数换底；解析 1 行
+\item 若 $\lg2=a$，$\lg3=b$，则 $\log_5 12=$\blankline[4.4em]（用 $a$、$b$ 的代数式表示）.
+
+\ifanswer
+\solbegin
+\step{$\log_5 12=\dfrac{\lg12}{\lg5}=\dfrac{\lg3+\lg4}{1-\lg2}=\dfrac{\lg3+2\lg2}{1-\lg2}=\dfrac{b+2a}{1-a}$.}
+\solend
+\fi
+
+% === Q4 === 绝对值方程分区间；\lvert…\rvert；解析 5 行
+\item 设 $x\in\R$，方程 $\lvert1-x\rvert+\lvert2x-1\rvert=\lvert3x-2\rvert$ 的解集为\blankline[4.4em].
+
+\ifanswer
+\solbegin
+\step{当 $x\leqslant\dfrac12$ 时，方程化为 $1-x-(2x-1)=-(3x-2)$，$2-3x=-3x+2$，恒成立.}
+\step{当 $\dfrac12<x\leqslant\dfrac23$ 时，方程化为 $1-x+2x-1=-(3x-2)$，$4x=2$，$x=\dfrac12$，不符合.}
+\step{当 $\dfrac23<x\leqslant1$ 时，方程化为 $1-x+2x-1=3x-2$，$2x=2$，$x=1$.}
+\step{当 $x>1$ 时，方程化为 $-(1-x)+2x-1=3x-2$，$3x-2=3x-2$，恒成立.}
+\step{方程 $\lvert1-x\rvert+\lvert2x-1\rvert=\lvert3x-2\rvert$ 的解集为 $\left(-\infty,\dfrac12\right]\cup[1,+\infty)$.}
+\solend
+\fi
+
+% === Q5 === 韦达定理；两个 cases 块、\times 乘号；解析 4 行
+\item 已知一元二次不等式 $x^2+bx+c>0$ 的解集为 $(-\infty,-1)\cup(2,+\infty)$，则一元二次不等式 $bx^2+cx-1<0$ 的解集是\blankline[4.4em].
+
+\ifanswer
+\solbegin
+\step{因为 $x^2+bx+c>0$ 的解集为 $(-\infty,-1)\cup(2,+\infty)$，}
+\step{所以方程 $x^2+bx+c=0$ 的两根为 $-1$ 和 2，则有 $\begin{cases}-b=-1+2\\c=-1\times2\end{cases}$，即 $\begin{cases}b=-1\\c=-2\end{cases}$，}
+\step{则 $bx^2+cx-1<0$ 等价于 $-x^2-2x-1<0$，得 $x^2+2x+1>0$，得 $(x+1)^2>0$，}
+\step{解得 $x\ne-1$，故不等式 $bx^2+cx-1<0$ 的解集为 $(-\infty,-1)\cup(-1,+\infty)$.}
+\solend
+\fi
+
+% === Q6 === 对数定点与幂函数；题干跨 01—02 页；解析 2 行
+\item 函数 $y=\log_a(x-2)+\dfrac19(a>0$ 且 $a\ne1)$ 的图象恒过定点 $A$，且点 $A$ 在幂函数 $f(x)$ 的图象上，则 $f(x)=$\blankline[4.4em].
+
+\ifanswer
+\solbegin
+\step{由已知得 $A\left(3,\dfrac19\right)$，设幂函数 $f(x)=x^\alpha$，所以 $3^\alpha=\dfrac19$，所以 $\alpha=-2$，}
+\step{所以幂函数 $f(x)=x^{-2}$.}
+\solend
+\fi
+
+% === Q7 === 反证法假设；只印【答案】无【解析】，用 \ans{}（见 ② ②、⑤）
+\item 用反证法证明命题“若中超联赛最后一轮成都队输给了山东队同时大连队战胜了天津队，那么大连队就能夺冠”，需要假设\blankline[4.4em].
+
+\ans{大连队不能夺冠}
+
+% === Q8 === 幂函数图象交点；\subseteq、全角逗号并列；解析 5 行
+\item 若 $A=\{\alpha,\beta\}\subseteq\left\{-1,\dfrac12,2,3\right\}$，且函数 $f(x)=x^\alpha$ 与 $g(x)=x^\beta$ 的图象有两个交点，则满足条件的不同集合 $A$ 有\blankline[4.4em]个.
+
+\ifanswer
+\solbegin
+\step{函数 $y=x^{-1}$ 与 $y=x^{\frac12}$，$y=x^2$，$y=x^3$ 的图象分别有 1 个，1 个，2 个交点；}% 全角逗号照录，见头注 ② ⑨
+\step{函数 $y=x^{\frac12}$ 与 $y=x^2$，$y=x^3$ 的图象都有 2 个交点；}
+\step{函数 $y=x^2$ 与 $y=x^3$ 的图象有 2 个交点，}
+\step{函数 $f(x)=x^\alpha$ 与 $g(x)=x^\beta$ 的图象若只有 2 个交点，}
+\step{则 $A=\{-1,3\}$ 或 $\left\{\dfrac12,2\right\}$ 或 $\left\{\dfrac12,3\right\}$ 或 $\{2,3\}$，有 4 个.}
+\solend
+\fi
+
+% === Q9 === 判别式 \Delta（等腰偏高，见 ⑤ 3）；半角逗号照录；解析 7 行，跨 02—03 页
+\item 若 $a,b$ 是关于 $x$ 的方程 $x^2-(k-2)x+k^2+3k+5=0(k\in\R)$ 的两个实根，则 $a^2+b^2$ 最大值为\blankline[4.4em].
+
+\ifanswer
+\solbegin
+\step{因为 $a,b$ 是关于 $x$ 的方程 $x^2-(k-2)x+k^2+3k+5=0(k\in\R)$ 的两个实根，}
+\step{所以 $\Delta=(k-2)^2-4(k^2+3k+5)\geqslant0$，整理得 $3k^2+16k+16\leqslant0$，}% \Delta 等腰偏高，放大 02 页确认，见头注 ⑤ 3
+\step{解得 $-4\leqslant k\leqslant-\dfrac43$，且 $a+b=k-2$,$ab=k^2+3k+5$，}% 半角逗号照录，见头注 ② ⑨
+\step{得 $a^2+b^2=(a+b)^2-2ab=(k-2)^2-2(k^2+3k+5)=-k^2-10k-6$，}
+\step{构建 $f(k)=-k^2-10k-6$，其图象开口向下，对称轴 $k=-5$，}
+\step{若 $k\in\left[-4,-\dfrac43\right]$，则 $f(k)$ 在 $\left[-4,-\dfrac43\right]$ 上严格减，则 $f(k)\leqslant f(-4)=18$，}
+\step{所以 $a^2+b^2$ 最大值为 18.}
+\solend
+\fi
+
+% === Q10 === 曼哈顿距离；解析内坐标图（gao171_q10，仅答案版出）；解析 7 行
+\item 设 $A(x_1,y_1)$，$B(x_2,y_2)$ 是平面直角坐标系上的两点，定义点 $A$ 到点 $B$ 的曼哈顿距离 $L(A,B)=\lvert x_1-x_2\rvert+\lvert y_1-y_2\rvert$. 若点 $A(1,-1)$，点 $B$ 在 $y=x^2$ 上，则 $L(A,B)$ 的最小值为\blankline[4.4em].
+
+\ifanswer
+\solbegin
+\step{由 $A(1,-1)$ 在第四象限，结合抛物线的对称性，}
+\step{要使抛物线上的点 $B$ 与 $A$ 点的曼哈顿距离最小，则 $B$ 在第一象限（或原点），}
+\begin{center}
+% 03 页右侧坐标图：抛物线 y=x^2、点 A(1,-1)、点 B、刻度 1/-1、虚线；去粉色水印、二值化、4x 放大；仅答案版出
+\includegraphics[width=0.34\textwidth]{figures/gao171_q10.png}
+\end{center}
+\step{设 $B(t,t^2)$，则 $L(A,B)=\lvert t-1\rvert+\lvert t^2+1\rvert$，}
+\step{当 $0\leqslant t\leqslant1$ 时，$L(A,B)=1-t+t^2+1=t^2-t+2=\left(t-\dfrac12\right)^2+\dfrac74$，}
+\step{当 $t=\dfrac12$ 时，$L(A,B)$ 取得最小值 $\dfrac74$；}
+\step{当 $t>1$ 时，$L(A,B)=t-1+t^2+1=t^2+t=\left(t+\dfrac12\right)^2-\dfrac14\geqslant\left(1+\dfrac12\right)^2-\dfrac14=2$.}
+\step{综上所述，$L(A,B)$ 的最小值为 $\dfrac74$.}
+\solend
+\fi
+
+% === Q11 === f(x)=f(1/x) 值域；解析 5 行，跨 03—04 页
+\item 已知函数 $f(x)$ 的定义域为 $(0,+\infty)$，且满足 $f(x)=f\left(\dfrac1x\right)$，函数的值域为 $A$，对任意满足上述条件的函数 $f(x)$，函数在 $(0,a]$ 上的值域等于其在定义域上的值域，则实数 $a$ 的取值范围是\blankline[4.4em].
+
+\ifanswer
+\solbegin
+\step{函数 $f(x)$ 的定义域为 $(0,+\infty)$，若 $x\in(0,1]$，则 $\dfrac1x\in[1,+\infty)$，}
+\step{由于 $f(x)$ 满足 $f(x)=f\left(\dfrac1x\right)$，}
+\step{则函数在 $(0,1]$ 上的值域等于其在定义域上的值域，}
+\step{若函数在 $(0,a]$ 上的值域等于其在定义域上的值域，必有 $a\geqslant1$，}
+\step{即 $a$ 的取值范围为 $[1,+\infty)$.}
+\solend
+\fi
+
+% === Q12 === 绝对值不等式整数解；带分数照录；解析 6 行
+\item 若关于 $x$ 的不等式 $\lvert x-2k\rvert+\lvert x-3k\rvert<4k$ 共有 2026 个整数解，则实数 $k$ 的取值范围为\blankline[4.4em].
+
+\ifanswer
+\solbegin
+\step{显然 $k>0$，$\lvert x-2k\rvert+\lvert x-3k\rvert<4k$ 等价于 $\dfrac12k<x<\dfrac92k$，}
+\step{因为该不等式共有 2026 个整数解，所以 $2025<\dfrac{9k}{2}-\dfrac12k\leqslant2027$，}
+\step{解得 $506.25<k\leqslant506.75$，}
+\step{由 $\dfrac k2\in(253,253.375]$，得这 2026 个整数解只能为 254、255、256、$\cdots$、2279，}
+\step{所以 $2279<\dfrac{9k}{2}\leqslant2280$，解得 $506\dfrac49<k\leqslant506\dfrac23$，}
+\step{结合 $506.25<k\leqslant506.75$，得 $k$ 的取值范围是 $\left(506\dfrac49,506\dfrac23\right]$.}
+\solend
+\fi
+
+\end{enumerate}
+
+% 第 13 题是"二、选择题"首题且带整块四幅坐标图，守卫放在 \bigsec 之前连节标题一起量
+\needvspace{11cm}
+\bigsec{二、选择题}
+
+\begin{enumerate}
+\setcounter{enumi}{12}
+
+% === Q13 === 幂函数与直线图象；四选项为四幅坐标图整块裁图（gao171_q13，三版都出）；解析 9 行，跨 04—05 页，故选 $C$
+\needvspace{9cm}
+\item 在同一坐标系内，函数 $y=x^a(a\ne0)$ 和 $y=ax-\dfrac1a$ 的图象可能是\mbox{（\quad）}
+
+\keepwithprev
+\begin{center}
+% 四幅坐标图选项取原卷 04 页、去粉色水印、二值化、2x 放大，按原卷 2x2 排布合并为一张（含 A. B. C. D. 标签）
+\includegraphics[width=0.80\textwidth]{figures/gao171_q13.png}
+\end{center}
+
+\ifanswer
+\solbegin
+\step{当 $a>0$ 时，$y=ax-\dfrac1a$ 严格增，当 $a<0$ 时，$y=ax-\dfrac1a$ 严格减，}
+\step{对于 $A$，因为 $a\ne0$，所以直线 $y=ax-\dfrac1a$ 不过原点，故 $A$ 错误；}
+\step{对于 $B$，由函数 $y=x^a(a\ne0)$ 的图象得 $a>1$，}
+\step{由 $y=ax-\dfrac1a$ 的图象得 $a<0$，互相矛盾，故 $B$ 错误；}
+\step{对于 $C$，由函数 $y=x^a(a\ne0)$ 的图象得 $a>1$，}
+\step{由 $y=ax-\dfrac1a$ 的图象得 $a>0$ 且 $-\dfrac1a<0$，符合题意，故 $C$ 正确；}
+\step{对于 $D$，由函数 $y=x^a(a\ne0)$ 的图象得 $a<0$，}
+\step{由 $y=ax-\dfrac1a$ 的图象得 $a<0$ 且 $-\dfrac1a<0$，互相矛盾，故 $D$ 错误；}
+\step{故选 $C$.}
+\solend
+\fi
+
+% === Q14 === 函数定义判定；2x2 选项、\lvert…\rvert、全角冒号；解析 20 行，跨 05—06 页，故选 $D$
+\item 存在函数 $f(x)$，使得对任意 $x\in\R$ 都有\mbox{（\quad）}
+
+\keepwithprev
+A. $f(\lvert x\rvert)=x$\qquad B. $f(x^2-x-2)=x^2+x$
+
+C. $f(x^2+1)=\lvert x+1\rvert$\qquad D. $f(x^2+2x)=\lvert x+1\rvert$
+
+\ifanswer
+\solbegin
+\step{选项 $A$：取 $x=1$ 和 $x=-1$，此时 $\lvert x\rvert=1$，即对应自变量为 1.}
+\step{当 $x=1$ 时，$f(1)=1$；当 $x=-1$ 时，$f(1)=-1$.}
+\step{同一自变量 1 对应两个不同的函数值，不满足函数定义，故 $A$ 错误；}
+\step{选项 $B$：取 $x=0$ 和 $x=1$，}
+\step{当 $x=0$ 时，$x^2-x-2=-2$，对应 $f(-2)=0^2+0=0$；}
+\step{当 $x=1$ 时，$x^2-x-2=1-1-2=-2$，对应 $f(-2)=1^2+1=2$.}
+\step{同一自变量 $-2$ 对应两个不同的函数值，不满足函数定义，故 $B$ 错误；}
+\step{选项 $C$：取 $x=1$ 和 $x=-1$，}
+\step{当 $x=1$ 时，$x^2+1=2$，对应 $f(2)=\lvert1+1\rvert=2$；}
+\step{当 $x=-1$ 时，$x^2+1=(-1)^2+1=2$，对应 $f(2)=\lvert-1+1\rvert=0$.}
+\step{同一自变量 2 对应两个不同的函数值，不满足函数定义，故 $C$ 错误；}
+\step{选项 $D$：$x^2+2x=(x+1)^2-1$，令 $t=x^2+2x$，则 $t=(x+1)^2-1\geqslant-1$，}
+\step{且 $t+1=(x+1)^2$，因此 $\lvert x+1\rvert=\sqrt{(x+1)^2}=\sqrt{t+1}$.}
+\step{若存在实数 $x_1$、$x_2$ 满足 $x_1^2+2x_1=x_2^2+2x_2$，整理得 $(x_1-x_2)(x_1+x_2+2)=0$，}
+\step{当 $x_1\ne x_2$ 时，必有 $x_1+x_2=-2$，即 $x_2=-2-x_1$，}
+\step{代入得 $\lvert x_2+1\rvert=\lvert-2-x_1+1\rvert=\lvert-(x_1+1)\rvert=\lvert x_1+1\rvert$，}
+\step{说明只要 $t$ 相同，对应的函数值是唯一确定的.}
+\step{因此可构造函数 $f(t)=\sqrt{t+1}(t\geqslant-1)$，}
+\step{定义域内每个 $t$ 都有唯一确定的函数值与之对应，满足函数定义，故 $D$ 正确.}
+\step{故选 $D$.}
+\solend
+\fi
+
+% === Q15 === 任意/存在与最小值；4 个横排一行；\min 正体下标；解析 4 行，故选 $C$
+\item 已知 $f(x)=x^2$，$g(x)=\left(\dfrac12\right)^x-m$. 若对任意 $x_1\in[-1,3]$，总存在 $x_2\in[0,2]$，使得 $f(x_1)\geqslant g(x_2)$ 成立，则实数 $m$ 的取值范围是\mbox{（\quad）}
+
+\keepwithprev
+A. $[-8,+\infty)$\qquad B. $\left[-\dfrac34,+\infty\right)$\qquad C. $\left[\dfrac14,+\infty\right)$\qquad D. $[1,+\infty)$
+
+\ifanswer
+\solbegin
+\step{$x_1\in[-1,3]$，$f(x)_{\min}=0$，}
+\step{$x_2\in[0,2]$，$g(x)=\left(\dfrac12\right)^x-m\in\left[\dfrac14-m,1-m\right]$，}
+\step{因为对任意 $x_1\in[-1,3]$，总存在 $x_2\in[0,2]$，$f(x_1)\geqslant g(x_2)$，}
+\step{所以 $f(x)_{\min}\geqslant g(x)_{\min}$，所以 $0\geqslant\dfrac14-m$，所以 $m\geqslant\dfrac14$. 故选 $C$.}
+\solend
+\fi
+
+% === Q16 === 可分比集合；\notin、半角逗号照录；4 个横排一行；解析 4 行，跨 06—07 页，故选 $B$
+\item 若对于集合 $M$ 满足对任意 $a$、$b\in M$，都有 $\dfrac ab\notin[2,3]$，则称 $M$ 是可分比集合. 若集合 $A$、$B$ 均为可分比集合，且 $A\cup B=\{1,2,\cdots,n\}$（$n$ 为正整数），则 $n$ 的最大值为\mbox{（\quad）}
+
+\keepwithprev
+A. 6\qquad B. 7\qquad C. 8\qquad D. 9
+
+\ifanswer
+\solbegin
+\step{一方面，取 $A=\{1,4,5,6,7\}$,$B=\{2,3\}$，满足题意，则 $n=7$；}% 半角逗号照录，见头注 ② ⑨
+\step{另一方面，若 $n\geqslant8$，不妨设 $1\in A$，则 $2,3\in B$，则 $4,5,6,7\in A$，}
+\step{此时 $8\notin A$，且 $8\notin B$，矛盾！}
+\step{综上所述，正整数 $n$ 的最大值为 7. 故选 $B$.}
+\solend
+\fi
+
+\end{enumerate}
+
+\bigsec{三、解答题}
+
+\begin{enumerate}
+\setcounter{enumi}{16}
+
+% === Q17 === 集合补集与子集；\overline{A} 上划线、\varnothing、cases 块整体一行；解析 6 行
+\item 设 $m\in\R$，集合 $A=\{x\mid1<x<5\}$，$B=\{x\mid m\leqslant x\leqslant3m-1\}$.
+
+(1) 设全集为 $\R$，若 $m=1$，求 $\overline{A}\cup B$；
+
+(2) 若 $A\cap B=B$，求 $m$ 的取值范围.
+
+\ifanswer
+\solbegin
+\step{(1) 当 $m=1$ 时，$B=\{x\mid1\leqslant x\leqslant2\}$，又 $A=\{x\mid1<x<5\}$，}
+\step{故 $\overline{A}=(-\infty,1]\cup[5,+\infty)$，所以 $\overline{A}\cup B=(-\infty,2]\cup[5,+\infty)$.}% \overline{A} 补集上划线，放大 07 页确认，见头注 ⑤ 4
+\step{(2) 由 $A\cap B=B$，得 $B\subseteq A$，}
+\step{若 $B=\varnothing$，则 $m>3m-1$，解得 $m<\dfrac12$，}
+\step{若 $B\ne\varnothing$，则 $\begin{cases}m\leqslant3m-1\\m>1\\3m-1<5\end{cases}$，解得 $1<m<2$.}
+\step{综上，$m$ 的取值范围是 $\left(-\infty,\dfrac12\right)\cup(1,2)$.}
+\solend
+\fi
+
+% === Q18 === 对数函数定义域与方程有正根；多个 cases 块、圈数字 ①—⑦；解析 34 行，跨 07—10 页
+\item 已知 $f(x)=\dfrac1{\log_2(x-a)}$.
+
+(1) 若函数 $y=f(x)$ 经过点 $\left(1,\dfrac12\right)$，求 $a$ 的值，并求 $y=f(x)$ 的定义域；
+
+(2) 已知 $g(x)=\log_2\left(2-\dfrac1x\right)$，若方程 $g(x)=\dfrac1{f(x)}$ 有正根，求 $a$ 的取值范围.
+
+\ifanswer
+\solbegin
+\step{(1) 因为函数 $y=f(x)$ 经过点 $\left(1,\dfrac12\right)$，}
+\step{所以 $\dfrac1{\log_2(1-a)}=\dfrac12$，即 $1-a=4$，解得 $a=-3$，}
+\step{所以 $f(x)=\dfrac1{\log_2(x+3)}$；}
+\step{令 $\begin{cases}x+3>0\\\log_2(x+3)\ne0\end{cases}$，解得 $x>-3$ 且 $x\ne-2$，}
+\step{故 $f(x)$ 的定义域为 $\{x\mid x>-3\text{ 且 }x\ne-2\}$.}
+\step{(2) 方程 $g(x)=\dfrac1{f(x)}$ 可化为 $\log_2\left(2-\dfrac1x\right)=\log_2(x-a)$，}
+\step{因为 $y=\log_2 x$ 在 $(0,+\infty)$ 上严格增，所以 $\begin{cases}x\ne0\\2-\dfrac1x>0\\x-a>0\\2-\dfrac1x=x-a\end{cases}$，}
+\step{即 $a=x+\dfrac1x-2\begin{cases}x>\dfrac12\\x>a\text{ 且 }x\ne a+1\end{cases}$，}
+\step{所以方程 $g(x)=\dfrac1{f(x)}$ 有正根}
+\step{等价于 $a=x+\dfrac1x-2\begin{cases}x>\dfrac12\\x>a\text{ 且 }x\ne a+1\end{cases}$ 有正解，}
+\step{由对勾函数的性质得 $y=x+\dfrac1x-2$ 在 $(0,1)$ 上严格减，在 $(1,+\infty)$ 上严格增，}
+\step{①当 $a\leqslant-\dfrac12$ 时，$\begin{cases}x>\dfrac12\\x>a\text{ 且 }x\ne a+1\end{cases}$ 的解为 $x>\dfrac12$，}
+\step{此时 $y=x+\dfrac1x-2$ 的值域为 $[0,+\infty)$，}
+\step{所以 $a\geqslant0$，与 $a\leqslant-\dfrac12$ 矛盾，不符合题意；}
+\step{②当 $-\dfrac12<a<0$ 时，$\begin{cases}x>\dfrac12\\x>a\text{ 且 }x\ne a+1\end{cases}$ 的解为 $x>\dfrac12$ 且 $x\ne a+1<1$，}
+\step{此时 $y=x+\dfrac1x-2$ 的值域为 $[0,+\infty)$，}
+\step{所以 $a\geqslant0$，与 $-\dfrac12<a<0$ 矛盾，不符合题意；}
+\step{③当 $a=0$ 时，$\begin{cases}x>\dfrac12\\x>a\text{ 且 }x\ne a+1\end{cases}$ 的解为 $x>\dfrac12$ 且 $x\ne1$，}
+\step{此时 $y=x+\dfrac1x-2$ 的值域为 $(0,+\infty)$，}
+\step{所以 $a>0$，与 $a=0$ 矛盾，不符合题意；}
+\step{④当 $0<a<\dfrac12$ 时，$\begin{cases}x>\dfrac12\\x>a\text{ 且 }x\ne a+1\end{cases}$ 的解为 $x>\dfrac12$ 且 $x\ne a+1>1$，}
+\step{此时 $y=x+\dfrac1x-2$ 的值域为 $[0,+\infty)$，}
+\step{所以 $a\geqslant0$，又 $0<a<\dfrac12$，所以 $0<a<\dfrac12$；}
+\step{⑤当 $a=\dfrac12$ 时，$\begin{cases}x>\dfrac12\\x>a\text{ 且 }x\ne a+1\end{cases}$ 的解为 $x>\dfrac12$ 且 $x\ne\dfrac32$，}
+\step{此时 $y=x+\dfrac1x-2$ 的值域为 $[0,+\infty)$，}
+\step{所以 $a\geqslant0$，又 $a=\dfrac12$，所以 $a=\dfrac12$；}
+\step{⑥当 $\dfrac12<a\leqslant1$ 时，$\begin{cases}x>\dfrac12\\x>a\text{ 且 }x\ne a+1\end{cases}$ 的解为 $x>a$ 且 $x\ne a+1$，}
+\step{此时 $y=x+\dfrac1x-2$ 的值域为 $[0,+\infty)$，}
+\step{所以 $a\geqslant0$，又 $\dfrac12<a\leqslant1$，所以 $\dfrac12<a\leqslant1$；}
+\step{⑦当 $a>1$ 时，$\begin{cases}x>\dfrac12\\x>a\text{ 且 }x\ne a+1\end{cases}$ 的解为 $x>a$ 且 $x\ne a+1$，}
+\step{此时 $y>a+\dfrac1a-2$，且 $y\ne a+1+\dfrac1{a+1}-2$，}
+\step{所以 $a>a+\dfrac1a-2$，且 $a\ne a+1+\dfrac1{a+1}-2$，解得 $a\ne0$，}% 逐字照录，见头注 ⑤ 9
+\step{又 $a>1$，所以 $a>1$，}
+\step{综上，$a$ 的取值范围为 $(0,+\infty)$.}
+\solend
+\fi
+
+% === Q19 === 文具降价利润；中文与数字间空一格；"故每件每件售价"重复照录（见 ⑤ 1）；解析 13 行，跨 10—11 页
+\item 由于贸易战，某生产文具的企业海外市场受阻，该企业决定采取降价措施，拉动内需，拓展国内市场. 该文具的生产成本为每件 10 元，售价为每件 15 元，目前国内每月销售 8 万件，据市场调查，若每件售价每降低 1 元，月销售量将增加 2 万件.
+
+(1) 假设每件售价降 $x$ 元要使下月总利润不低于原来的月总利润，该文具每件售价最少为多少元？
+
+(2) 为了帮助企业渡过难关，国家针对中小微企业制定了政府补贴政策. 按照政策，该企业文具每件售价每降价 $x$ 元，将获得国家补贴每月 $10-3x-\dfrac1{4x}-\dfrac1{8x^2}$ 万元. 已知该企业预计降价范围控制在 $\dfrac12\leqslant x\leqslant3$，请问 $x$ 为多少时，该企业下月的月总利润最大？并求出下月的最大总利润.
+
+\ifanswer
+\solbegin
+\step{(1) 设每件售价降 $x$ 元，现在售价为 $15-x$ 元，}
+\step{每件产品利润为 $(15-x)-10=5-x$ 元，}
+\step{月销售量为 $8+2x$ 万件，月销售利润为 $(5-x)(8+2x)$ 万元，}
+\step{而降价前的月销售利润 $(15-10)\times8=40$ 万元，}
+\step{因为降价后月总利润不低于原来的月总利润，}
+\step{所以 $(5-x)(8+2x)\geqslant40$，即 $2x-2x^2\geqslant0$，解得 $0\leqslant x\leqslant1$，}
+\step{所以售价 $15-x\geqslant15-1=14$ 元，故每件每件售价最少为 14 元；}% 原卷重复"每件"，放大 10 页确认，照录未改，见头注 ⑤ 1
+\step{(2) 总利润包括产品利润和政府补贴，设总利润为 $L(x)$ 万元，}
+\step{降价 $x$ 元后的利润为 $(5-x)(8+2x)$ 万元，政府补贴 $10-3x-\dfrac1{4x}-\dfrac1{8x^2}$ 万元，}
+\step{所以 $L(x)=(5-x)(8+2x)+10-3x-\dfrac1{4x}-\dfrac1{8x^2}=50-x-2x^2-\dfrac1{4x}-\dfrac1{8x^2}$}
+\step{$=50-\left[\left(x+\dfrac1{4x}\right)+\left(2x^2+\dfrac1{8x^2}\right)\right]\leqslant50-\left(2\sqrt{x\cdot\dfrac1{4x}}+2\sqrt{2x^2\cdot\dfrac1{8x^2}}\right)=48$，}
+\step{当且仅当 $x=\dfrac1{4x}$ 且 $2x^2=\dfrac1{8x^2}$，即 $x=\dfrac12$ 时取等号，}
+\step{故 $x=\dfrac12$ 时，该企业下月的月总利润有最大值 48 万元.}
+\solend
+\fi
+
+% === Q20 === 正实数 a,b,c 与三角形；"图象"照录；根式连等式照录；解析 22 行，跨 11—12 页
+\item 设 $x$、$y$、$m$ 为正实数，$a=x+y$，$b=\sqrt{x^2+7xy+y^2}$，$c=\sqrt{mxy}$.
+
+(1) 试比较 $a$、$b$ 的大小，并说明理由；
+
+(2) 当 $y=1$ 时，求 $\dfrac ba$ 的最大值；
+
+(3) 若对任意的正实数 $x$、$y$，以 $a$、$b$、$c$ 为三边长均可构成三角形，求实数 $m$ 的取值范围.
+
+\ifanswer
+\solbegin
+\step{(1) 因为 $x$、$y$、$m$ 为正实数，$a=x+y$，$b=\sqrt{x^2+7xy+y^2}$，}
+\step{所以 $a^2-b^2=x^2+y^2+2xy-x^2-7xy-y^2=-5xy<0$，所以 $a^2<b^2$，}
+\step{又 $a>0$，$b>0$，所以 $a<b$；}
+\step{(2) 由题意得 $x=a-1$，且 $a=x+1>1$，}
+\step{所以 $\dfrac ba=\dfrac{\sqrt{(a-1)^2+7(a-1)+1}}a=\sqrt{\dfrac{a^2+5a-5}{a^2}}=\sqrt{-5\left(\dfrac1a-\dfrac12\right)^2+\dfrac94}$，}
+\step{又 $a=x+1>1\Rightarrow\dfrac1a\in(0,1)$，}
+\step{结合二次函数的图象得 $1<-5\left(\dfrac1a-\dfrac12\right)^2+\dfrac94\leqslant\dfrac94$，故 $\dfrac ba$ 的取值范围为 $\left(1,\dfrac32\right]$，}% "图象"照录，见头注 ⑤ 6
+\step{即 $\dfrac ba$ 的最大值为 $\dfrac32$；}
+\step{(3) 若 $a$、$b$、$c$ 为三边可构成三角形，}
+\step{由 (1) 得 $a<b$，则 $c>b-a$，且 $a+b>c$ 成立，}
+\step{即 $\sqrt{mxy}>\sqrt{x^2+7xy+y^2}-(x+y)$，}
+\step{且 $x+y+\sqrt{x^2+7xy+y^2}>\sqrt{mxy}$ 成立，}
+\step{即 $\sqrt m>\dfrac{\sqrt{x^2+7xy+y^2}-(x+y)}{\sqrt{xy}}$，}
+\step{且 $\sqrt m<\dfrac{x+y+\sqrt{x^2+7xy+y^2}}{\sqrt{xy}}$ 成立，}
+\step{设 $R=\dfrac{\sqrt{x^2+7xy+y^2}-(x+y)}{\sqrt{xy}}=\sqrt{\dfrac xy+\dfrac yx+7}-\left(\sqrt{\dfrac xy}+\sqrt{\dfrac yx}\right)$，}
+\step{令 $t=\sqrt{\dfrac xy}$，则 $R=\sqrt{t^2+\dfrac1{t^2}+7}-\left(t+\dfrac1t\right)$，令 $u=t+\dfrac1t\geqslant2$，}
+\step{则 $R=\sqrt{u^2+5}-u=\dfrac5{\sqrt{u^2+5}+u}$，易得在 $[2,+\infty)$ 上严格减，}
+\step{所以 $R\leqslant1$，所以 $\sqrt m>1$，则 $m>1$；}
+\step{设 $S=\dfrac{x+y+\sqrt{x^2+7xy+y^2}}{\sqrt{xy}}$，}
+\step{而 $\dfrac{x+y+\sqrt{x^2+7xy+y^2}}{\sqrt{xy}}\geqslant\dfrac{2\sqrt{xy}+\sqrt{9xy}}{\sqrt{xy}}=5$，}
+\step{当且仅当 $x=y$ 时取等号，所以 $S\geqslant5$，所以 $0<\sqrt m<5$，则 $0<m<25$.}
+\step{综上，$1<m<25$.}
+\solend
+\fi
+
+% === Q21 === "可调和集合"新定义；\N^{*}、中文弯引号、圈数字 ①—④、半角逗号连等式组；解析 36 行，跨 12—15 页
+\item 对于集合 $M=\{a_1,a_2,\cdots,a_n\}(n\in\N^*,n\geqslant3)$，其中 $a_i\in\N^*(i=1,2,\cdots,n)$，如果任意去掉其中一个元素 $a_i(i=1,2,\cdots,n)$ 之后，剩余的所有元素组成的集合都能分成两个交集为空集的集合，且这两个集合的所有元素之和相等，就称集合 $M$ 为“可调和集合”.
+
+(1) 判断集合 $\{1,2,3,5\}$ 和 $\{2,4,6,8,10,12,14\}$ 是否为“可调和集合”（不必写过程）；
+
+(2) 求证：集合 $M=\{a_1,a_2,a_3,a_4,a_5\}$，其中 $a_i\in\N^*(i=1,2,3,4,5)$ 不是“可调和集合”；
+
+(3) 若集合 $M=\{a_1,a_2,\cdots,a_n\}(n\in\N^*,n\geqslant3)$，其中 $a_i\in\N^*(i=1,2,\cdots,n)$ 是“可调和集合”.
+
+①证明：$n$ 为奇数；
+
+②求集合 $M$ 中元素个数的最小值.
+
+\ifanswer
+\solbegin
+\step{(1) 当去掉集合 $\{1,2,3,5\}$ 中的元素 3 时，剩余元素 1，2，5，}
+\step{显然无法分成两个非空集合，并且两个集合的所有元素之和相等，}
+\step{故集合 $\{1,2,3,5\}$ 不是“可调和集合”；}
+\step{若两个集合的元素之和相等，则所有元素同时除以 2 后，元素之和也相等，}
+\step{所以，若集合 $\{2,4,6,8,10,12,14\}$ 是“可调和集合”，}
+\step{则集合 $\{1,2,3,4,5,6,7\}$ 也是“可调和集合”，}
+\step{当去掉元素 1 时，剩余元素之和为 $2+3+4+5+6+7=27$，为奇数，}
+\step{所以，不可能将剩余元素分成两个非空数集，且元素之和相等，}
+\step{所以，集合 $\{2,4,6,8,10,12,14\}$ 不是“可调和集合”.}
+\step{(2) 不妨设 $a_1<a_2<a_3<a_4<a_5$，}
+\step{若去掉的元素为 $a_2$，将集合 $\{a_1,a_3,a_4,a_5\}$ 分成两个交集为空集的子集，}
+\step{且两个子集元素之和相等，}
+\step{则有 $a_1+a_5=a_3+a_4$①，或 $a_5=a_1+a_3+a_4$②，}% 圈数字公式编号，文本模式照录，见头注 ② ⑪
+\step{若去掉的元素为 $a_1$，将集合 $\{a_2,a_3,a_4,a_5\}$ 分成两个交集为空集的子集，}
+\step{且两个子集元素之和相等，}
+\step{则有 $a_2+a_5=a_3+a_4$③，或 $a_5=a_2+a_3+a_4$④.}
+\step{由①、③，得 $a_1=a_2$，矛盾；由①、④，得 $a_1=-a_2$，矛盾；}
+\step{由②、③，得 $a_1=-a_2$，矛盾；由②、④，得 $a_1=a_2$，矛盾.}
+\step{因此当 $n=5$ 时，集合 $M$ 一定不是“可调和集合”；}
+\step{(3) ①设集合 $M=\{a_1,a_2,\cdots,a_n\}$ 所有元素之和为 $S$.}
+\step{由题意得 $S-a_i(i=1,2,\cdots,n)$ 均为偶数，}
+\step{因此 $a_i(i=1,2,\cdots,n)$ 均为奇数或偶数.}
+\step{如果 $S$ 为奇数，则 $a_i(i=1,2,\cdots,n)$ 也均为奇数，}
+\step{由于 $S=a_1+a_2+\cdots+a_n$，所以 $n$ 为奇数.}
+\step{如果 $S$ 为偶数，则 $a_i(i=1,2,\cdots,n)$ 均为偶数，}
+\step{此时设 $a_i=2b_i$，则 $\{b_1,b_2,\cdots,b_n\}$ 也是“可调和集合”.}
+\step{重复上述操作有限次，便可得各项均为奇数的“可调和集合”.}
+\step{此时各项之和也为奇数，则集合 $M$ 中元素个数 $n$ 为奇数.}
+\step{综上所述，集合 $M$ 中元素个数为奇数.}
+\step{②当 $n=3$ 时，显然任意集合 $\{a_1,a_2,a_3\}$ 不是“可调和集合”.}
+\step{当 $n=5$ 时，第（2）问已经证明集合 $M=\{a_1,a_2,a_3,a_4,a_5\}$ 不是“可调和集合”.}% 全角括号（2）照录、折行按一个印刷行，见头注 ⑤ 2/10
+\step{当 $n=7$ 时，集合 $M=\{1,3,5,7,9,11,13\}$，}
+\step{因为 $3+5+7+9=11+13$,$1+9+13=5+7+11$,$9+13=1+3+7+11$，}% 半角逗号照录，见头注 ② ⑨
+\step{$1+9+11=3+5+13$,$1+3+5+11=7+13$,$3+7+9=1+5+13$，}% 半角逗号照录，见头注 ② ⑨
+\step{$1+3+5+9=7+11$，则集合 $M$ 是“可调和集合”，}
+\step{所以集合 $M$ 中元素个数 $n$ 的最小值是 7.}
+\solend
+\fi
+
+\end{enumerate}
+
+\end{document}
