@@ -1,0 +1,572 @@
+% 高一177_曹杨中学_期中.tex
+%   —— 高一上数学"2026-2027 年曹杨中学高一上期中"（试卷版/答案版/紧凑版）
+% 试卷版：xelatex 高一177_曹杨中学_期中.tex
+% 答案版：xelatex "\def\isanswer{1}\input{高一177_曹杨中学_期中.tex}"
+% 紧凑版：xelatex "\def\iscompact{1}\input{高一177_曹杨中学_期中.tex}"
+%
+% ① 原始材料：微信公众号"魔都数学加油站"连载"27学年高一177"，原文标题
+% "27学年高一177——2026-2027年上海市曹杨中学高一上期中"，
+% 原文链接：https://mp.weixin.qq.com/s/PTmkkVeELYhe8axCRxZz8Q ，
+% 公众号"魔都数学加油站"，发布 2026-12-03（连载号 177，本地编号
+% 高一177_曹杨中学_期中，与连载号一致）。原卷卷面标题
+% "2026-2027 年曹杨中学高一上期中"（卷面未印副标题、未印连载号）。
+% 正文为 10 张 PNG 页，同一篇各页分辨率混排，逐页按各自分辨率核对/裁图：
+%   01/05/06/07/08/10 为 2560×3620（6 页）；
+%   02/03/04/09 为 4762×6735（4 页）。
+% 体例：讲评版混合体例——填空 3—12（10 题，01 页"一、填空题"自 Q3 起）、
+% 选择 13—16（4 题，03 页末印"二、选择题"标题、Q13 题干在 04 页）、
+% 解答 17—21（5 题，05 页中部"三、解答题"自 Q17 起），共 19 题，
+% 自第 3 题起编（1、2 未印在本篇）。
+% 混合体例（10 页逐页放大核实）：Q4 只印【答案】$(-\infty,1)$、无【解析】，
+% 本稿用 \ans{}、不补造解析；Q13、Q14 原卷把答案直接印在题干括号内（A／C）、
+% 且全卷无这两题的【解析】，本稿括号留空并另提 \ans{$A$}／\ans{$C$}、
+% 不补造解析（按 高一173 Q13/Q14、高一120 成例）；其余 16 题逐题印
+% 【解析】。Q15／Q16 两道选择题答案在解析末句"故选 $C$""故选 $A$"、
+% 括号留空、不另提 \ans{}。题目、答案、解析均据原图转录；
+% 卷面粉红色斜水印"魔都数学加油站"及公众号页脚未录入。
+% 全卷插图清单（逐页放大通读 10 页确认）：2 幅真插图——
+%   · Q6 题目配图（01 页右侧 Venn 图：矩形全集框 R、两相交圆 A/B、
+%     B 圆右月牙灰色阴影，即 \overline{A}\cap B），三版都出，
+%     裁 figures/gao177_q6.png；
+%   · Q19 题目配图（07 页右侧长方体线框示意图：前面/侧面/顶面、
+%     三条虚线隐藏棱，无文字标注），三版都出，
+%     裁 figures/gao177_q19.png；
+%   2 图均取自原卷截图，按该页原始分辨率裁框，去粉色水印、去色、
+%   autocontrast、4× LANCZOS 放大；Q6 灰色阴影是图的内容、保留灰度
+%   （按 高一173 gao173_q17.png 成例，不做 1-bit 二值化）。
+% 逐页放大确认的"非插图"（只照录文字或用 LaTeX 排版，不裁 png）：
+%   · Q5 的 m^2−1=0／m+m^2=0 方程组、Q9 的韦达定理方程组、
+%     Q16 的两个三行不等式组、Q17 (1) 的分式不等式组、Q12 的 x∈Z
+%     集合描述等 cases／方程组块——均为排版数学式，非插图；
+%   · Q4 的【答案】、Q13/Q14 括号内的 A/C 为印刷文字，非插图；
+%   10 页下半（10 页）仅水印、无正文。
+%
+% 卷首标题：原卷印作"2026-2027 年曹杨中学高一上期中"，年份区间按全稿
+% 惯例排 en dash；原卷卷面未印副标题，本稿按同期中卷知识模块口径补出
+% "集合与常用逻辑用语、不等式、函数"。
+%
+% ② 与原卷的排版差异／照录项清单：
+%   ① 原文从第 3 题起，本稿保留原题号；共 19 题三节，解答题 5 题到 21；
+%      三节各自一个 enumerate + \setcounter{enumi}{2}/{12}/{16}（不贯穿），
+%      用 \examtitlest[3] 起手；三节节首题号 3／13／17 逐页放大确认；
+%      "二、选择题"标题原卷印在 03 页末、Q13 题干在 04 页（跨页，见 ④）；
+%   ② 混合体例：Q4 只印【答案】$(-\infty,1)$、无【解析】，按 高一170
+%      头注与 高一173 成例用 \ifanswer → \ans{$(-\infty,1)$} → \fi、
+%      不补造解析；Q13／Q14 原卷把答案直接印在题干括号内"的( A )"
+%      "正确的是( C )"、全卷无这两题的【解析】，按 高一173 Q13/Q14
+%      与 高一120 成例，本稿括号 \mbox{（\quad）} 留空并另提
+%      \ans{$A$}／\ans{$C$}、不补造解析；其余 16 题逐题印【解析】，
+%      用 \ifanswer → \solbegin → \step（／\stepm）→ \solend → \fi；
+%      Q15／Q16 答案在解析末句"故选 $C$""故选 $A$"、括号留空、
+%      不另提 \ans{}；答案版【答案】/【解析】标记数
+%      = 19 = 全卷题数（3 个 \ans ＋ 16 个 \solbegin）；
+%   ③ 原卷卷面未印副标题，本稿按知识模块口径补出；
+%   ④ 原卷填空横线按全稿惯例排 \blankline[4.4em]（Q3—Q12）；选择题
+%      括号 \mbox{（\quad）} 留空，选项段前按惯例各加 \keepwithprev；
+%      选项行数按原卷实际印刷：Q13／Q15 为 2×2 两行，Q14／Q16
+%      为 4 个横排一行；解答题不留作答区、不加 \anspace（原卷为讲评版）；
+%   ⑤ 数集：题干 Q5"对任意 $x\in\R$"、Q10"存在 $x\in\R$"、
+%      Q14"$c\in\R$"、Q20"常数 $a\in\R$"原卷印正体粗体 R，解析内
+%      Q5／Q6／Q7／Q12／Q16 cases／Q17"$U=R$"等处原卷印斜体 R，
+%      按全稿惯例一律归一 \R（正体粗体／斜体混排，见 ⑤ 5）；
+%      Q11／Q17"$x\in\N$"、Q12"$x\in\Z$"原卷印 N／Z，归一 \N／\Z；
+%      绝对值排 \lvert…\rvert（Q7、Q18、Q20 等），集合描述竖线排 \mid
+%      （Q6、Q9、Q11、Q12、Q17、Q20、Q21 等），空集 \varnothing
+%      （Q17、Q20），不等号按全稿惯例一律 \leqslant／\geqslant
+%      （禁 \le/\ge/\leq/\geq）；补集照原卷 A 上方横线排 \overline{A}
+%      （Q6 解析、Q17 题干＋解析多处、Q18 题干＋解析多处）；
+%   ⑥ 子集符号：Q11"$B\subseteq A$"、Q17 (2)"$B\subseteq A$"、
+%      Q20 (2)"$B\subseteq A$"、Q21"$M\subseteq(0,+\infty)$"均印
+%      带下划线 ⊆，逐处放大 02／05／08／09 页确认，照录 \subseteq；
+%      本卷无单线 \subset／真子集 \subsetneq 用例；
+%   ⑦ 判别式 \Delta／\triangle：Q10 解析"$\Delta=k^2-k\leqslant0$"
+%      与 Q15 解析"$\triangle=b^2-4ac=...$"两处原卷印**不同形**——
+%      02 页 Q10 为等腰偏高三角（宽高比≈0.875）、04 页 Q15 为扁等边
+%      三角（宽高比≈1.388），逐处放大并排测量确认，照录 \Delta／
+%      \triangle、不混用、不统一为同一种（详见 ⑤ 1）；本卷无几何
+%      三角形符号 △ABC 用例；
+%   ⑧ 红字小标题：10 页 Q21 (3) 解析"情况 1：""情况 2："原卷印
+%      红色加粗、与后文同一印刷行，照录文字并用 \stepm{情况 1：}{…}
+%      ／\stepm{情况 2：}{…} 体现加粗着色的小标题层次（参照 高一150
+%      ② ⑭ 口径）；其余各页逐页扫描，粉红斜水印与黑字交界的抗锯齿
+%      橙像素不构成红色小标题；
+%   ⑨ "图像"／"图象"：逐页扫描 10 页，全卷无"图像"／"图象"用例
+%      （Q19 为仓库造价应用题、无函数图像题），无需照录；中文弯引号
+%      照录：Q10"存在 $x\in\R$，使得 $2kx^2+kx+\frac18<0$"、
+%      Q13""$x>1$"是"$\frac1x<1$""、Q21"极闭集"多处、
+%      Q21 (2)"集合 $M$ 中所有元素都小于 1"；注释里一律 ASCII 引号；
+%      全角冒号"则称 $M$ 为"极闭集"："照录；
+%   ⑩ 半角逗号在并列数学式组之间逐处照录（Q3"$x_1+x_2=-1$,$x_1x_2=c$"、
+%      Q6 解析"$A=\{x\mid1<x<2\}$,$B=\{x\mid0<x<\frac32\}$"、
+%      Q9"所以 $b=-a$,$c=-6a$"、Q11"$\{1,8\}$,$\{2,7\}$,$\{3,6\}$,$\{4,5\}$"、
+%      Q12"$>0, x\in\Z$"、Q14"$b>a>0$,$c\in\R$"、Q15"$(a,b,c\in\R)$"、
+%      Q16"$a,b,c\geqslant0$"、Q17"求 $\overline{A}$,$B$"与
+%      "$\varnothing$,$\{0\}$,$\{1\}$,$\{0,1\}$"、Q20 (3)"$=2$,$x>0$,$y>0$"
+%      与"$x=\frac32$,$y=3$"、Q21"$x$,$y$"／"$x>1$,$y>1$"／
+%      "$0<x<y<1$,$x*y-1$"／"$y_{n+1}=x*y_n$,$n\geqslant1$"／
+%      "$a_{n+1}=m*a_n$,$n\geqslant1$"）；中文叙述里的全角逗号／顿号
+%      照录（Q3"$x_1$、$x_2$"、Q11"$x_1$、$x_2$"、Q16"$a$、$b$、$c$"、
+%      Q19"屋顶和地面以及其他"、"Q21"$x$、$y$"等不可互相统一）；
+%      行末西文句点 ASCII `.`（Q3"所以 $c=-6$."、Q7 解析末句、
+%      Q8—Q21 各解析末句）；中文与半角数字间空一格照录
+%      （Q19"高为 6 米""底面积为 24 平方米""每平方米 400 元"
+%      "每平方米 300 元""共计 28800 元""不超过 60000 元""为 6 米时"）；
+%   ⑪ 复杂式照录别简化：Q8 $\dfrac9{2x-5}+2x-5+2\geqslant2\sqrt{\dfrac9{2x-5}\cdot(2x-5)}+2=8$、
+%      Q12 $k+\dfrac{10}k=-\left[(-k)+\left(-\dfrac{10}k\right)\right]\leqslant-2\sqrt{10}$、
+%      Q17 (1) $\dfrac{3-x-2}{x+2}\geqslant0$（未化简）、
+%      Q19 $400\times6x+2\times300\times6\times\dfrac{24}{x}+28800$
+%      与 $2\sqrt{2400x\times\dfrac{86400}{x}}+28800=57600$、
+%      Q20 (3) $\dfrac12\left(1+\dfrac{4x}y+\dfrac yx+4\right)\geqslant\dfrac12(1+4+4)=\dfrac92$、
+%      Q21 (3) $\dfrac{x-1}{(xy_n+1)(x+y_n)}$（原卷印法，见 ⑤ 2）；
+%      \left…\right 不得拆到不同 $…$ 组；cases／方程组块整体算一个印刷行；
+%   ⑫ 子题标号 (1)(2)(3) 半角（Q17—Q21）；Q16 两结论、Q21 两条件
+%      与三问及解析的圈数字 ①② 为印刷字符、文本模式照录、不塞进数学
+%      模式（按 common.sty 划入 CJK 字符类渲染）；Q21 自定义运算
+%      $x*y$ 的星号照录（同 高一150 Q20 口径）；
+%   ⑬ 一条 \step＝原卷解析的一个印刷行，别并折行、别拆行；cases 块
+%      整体算一个印刷行；跨页续印按题合并（Q7 的 01—02 页、
+%      Q11 的 02—03 页、Q16 的 04—05 页、Q17 的 05—06 页、
+%      Q19 的 06—07 页、Q20 的 07—09 页、Q21 的 09—10 页）；
+%   ⑭ 配图：Q6／Q19 两幅题目配图（三版都出）放 \item 内题干之后
+%      \begin{center}…\end{center}，图块前各加 \needvspace{7cm} 守卫
+%      把整块推走（守卫放 \item 之前，见 高一150 Q11/Q14、
+%      高一173 Q17 成例与切页审计 B 类坑）；全卷无解析内配图、
+%      无表格、无"如图"之外的题目配图。
+%
+% ③ 行数复核：一条 \step／\stepm = 原卷解析的一个印刷行，cases 块作
+%   一个印刷行计。逐题数（逐页核对定稿）：
+%   Q3：2；Q4：0（只印【答案】、提 \ans{}）；Q5：2；Q6：2；Q7：5；
+%   Q8：3；Q9：5；Q10：3；Q11：9；Q12：9；
+%   Q13：0（答案印括号内、提 \ans{}）；Q14：0（同上）；Q15：5；Q16：9；
+%   Q17：10；Q18：6；Q19：13；Q20：15；Q21：21（另 2 条 \stepm）。
+%   合计 119 条 \step ＋ 2 条 \stepm = 121 个印刷行，与原卷逐题印刷行
+%   相等。全卷 19 题：3 处 \ans{}（Q4／Q13／Q14，均不计入 \step 账）
+%   ＋ 16 题设 \solbegin…\solend，答案版【答案】/【解析】标记数
+%   = 19 = 全卷题数。
+%
+% ④ 页码分布（供回原图复核）：
+%   01 页（2560×3620）：卷首标题＋"一、填空题"＋Q3 题干＋解析 2 行＋
+%   Q4 题干＋【答案】＋Q5 题干＋解析 2 行＋Q6 题干＋Venn 图＋解析 2 行＋
+%   Q7 题干＋解析前 4 行；
+%   02 页（4762×6735）：Q7 解析末行（"综上所述"）＋Q8 题干＋解析 3 行＋
+%   Q9 题干＋解析 5 行＋Q10 题干＋解析 3 行＋Q11 题干首段；
+%   03 页（4762×6735）：Q11 题干续"为___."＋解析 9 行＋Q12 题干＋
+%   解析 9 行＋"二、选择题"标题（03 页末）；
+%   04 页（4762×6735）：Q13 题干＋四选项＋Q14 题干＋四选项＋Q15 题干＋
+%   四选项＋解析 5 行＋Q16 题干（两行）＋四选项＋解析前 3 行；
+%   05 页（2560×3620）：Q16 解析后 6 行（含两个三行 cases 块）＋
+%   "三、解答题"标题＋Q17 题干 (1)(2)＋解析前 5 行；
+%   06 页（2560×3620）：Q17 解析后 5 行＋Q18 题干 (1)(2)＋解析 6 行＋
+%   Q19 题干首段（"某物流公司…因此甲工程队给出的报价为："）；
+%   07 页（2560×3620）：Q19 题干续"其他共计 28800 元."＋(1)(2) 两问＋
+%   长方体线框示意图＋解析 13 行＋"20.回答下面三个题"（07 页末）；
+%   08 页（2560×3620）：Q20 (1)(2)(3) 三问＋解析 (1) 2 行＋(2) 5 行＋
+%   (3) 前 5 行；
+%   09 页（4762×6735）：Q20 (3) 解析后 3 行（末行"综上，$m\in...$"）＋
+%   Q21 题干（两个条件 ①②＋三问）＋解析 (1) 6 行＋(2) 前 2 行；
+%   10 页（2560×3620）：Q21 (2) 解析后 2 行＋(3) 全段（含红字
+%   "情况 1：""情况 2："）＋末行"因此，不存在任何有限的"极闭集".
+%   原命题得证."；10 页下半仅水印、无正文。
+%   本稿按题连排，不丢行、不并折行；全卷末题为第 21 题，无附加题节。
+%
+% ⑤ 存疑照录（放大原图确认，照录未改、正文对应处另有 % 注）：
+%   1. 判别式两处不同形：Q10（02 页）"$\Delta=k^2-k\leqslant0$"印
+%      等腰偏高三角（并排测量宽高比≈0.875、右腰粗，为大写希腊 \Delta），
+%      Q15（04 页）"$\triangle=b^2-4ac=b^2-4a(\sqrt5b-5a)=...$"印
+%      扁等边三角（宽高比≈1.388、细线均匀，为 \triangle）；放大 02／04
+%      页并排比对 /tmp/gao177/z/tri_montage.png 确认两处不同形，
+%      照录 \Delta／\triangle、不混用、不统一（参照 高一170 ⑤ 1
+%      与 高一162 等腰偏高 \Delta 成例）；
+%   2. Q21 (3) 解析（10 页）"令 $y_{n+1}=x*y_n$,$n\geqslant1$,
+%      $y_{n+1}-1=x*y_n-1=\dfrac{x-1}{(xy_n+1)(x+y_n)}$"按上下文推导
+%      应为 $\dfrac{(x-1)(y_n-1)}{x+y_n}$，原卷印法与此不符
+%      （分子径写 $x-1$、分母印 $(xy_n+1)(x+y_n)$），放大 10 页
+%      /tmp/gao177/z/p10_q21_frac.png 确认，照录未改、未订正、未补造；
+%   3. Q13／Q14 答案印在题干括号内（A／C）且全卷无这两题的【解析】，
+%      逐页放大 04 页确认（Q13 四选项后直接 Q14 题干、Q14 四选项后
+%      直接 Q15 题干，中间无任何解析段）；按 高一173 Q13/Q14、
+%      高一120 成例括号 \mbox{（\quad）} 留空并另提 \ans{$A$}／\ans{$C$}、
+%      不补造解析（详见 ② ②）；Q4 只印【答案】$(-\infty,1)$、无
+%      【解析】，是本卷唯一印【答案】标签而无解析的题（逐页排查，
+%      印【答案】标签的题无第二道），另提 \ans{}、不补造解析；
+%   4. 红字小标题：10 页 Q21 (3) 解析"情况 1：""情况 2："原卷印
+%      红色加粗、与后文黑色文字同一印刷行，照录并用 \stepm 体现
+%      （见 ② ⑧）；粉红斜水印"魔都数学加油站"不录入；
+%   5. 数集符号混排：题干 Q5／Q10／Q14／Q20 印正体粗体 R，
+%      Q5／Q6／Q7／Q12／Q16 cases／Q17"$U=R$"等解析处印斜体 R，
+%      Q11／Q17 的 N、Q12 的 Z 亦然；按全稿惯例一律归一
+%      \R／\N／\Z，逐处注明、未统一改动字形以外的写法；
+%   6. 半角逗号在并列数学式组之间是原卷印法、逐处照录（Q3、Q6 解析、
+%      Q9、Q11、Q12、Q14、Q15、Q16、Q17、Q20 (3)、Q21 多处，见 ② ⑩）；
+%      Q9"所以 $b=-a$,$c=-6a$"逗号放大 02 页
+%      /tmp/gao177/z/p02_q9_comma_big.png 确认为半角（非全角），
+%      与中文叙述里的全角逗号分别照录、不可互相统一；
+%   7. Q6 题干两集合之间印全角逗号"，"、解析同一处印半角逗号","，
+%      放大 01 页确认原卷如此，分别照录未统一（见 ② ⑩）；
+%   8. Q11 题干"所有满足条件的集合 $B$ 的元素的和"与解析"集合 $B$
+%      的元素总和"用字不同、放大 02／03 页确认，照录未统一；
+%      Q19 题干"其他共计 28800 元."承 06 页末折行、照录；
+%   9. Q17 (1) 解析 cases 内 $\dfrac{3-x-2}{x+2}\geqslant0$（未化简为
+%      $\dfrac{1-x}{x+2}$）、Q16 cases 第三行 $cx^2+b>0$（当 $a=0$ 时）
+%      逐处放大确认原卷如此，照录未改；Q21 自定义运算 $x*y$ 星号
+%      与 Q19 乘号 \times 照录；
+%   10. 圈数字 ①②（Q16 两结论与四选项、Q21 两条件与三问及解析）
+%      为印刷字符、文本模式照录；子题标号 (1)(2)(3) 半角括号；
+%      $(x+y)_{min}$ 下标 min 原卷印斜体、照录 $..._{min}$。
+%   全卷除此 10 类外未发现其它笔误／自相矛盾处。
+%
+\documentclass[a4paper,11pt]{article}
+\usepackage{common}
+
+\begin{document}
+
+\examtitlest[3]{2026--2027 年曹杨中学高一上期中}{集合与常用逻辑用语、不等式、函数}
+
+\bigsec{一、填空题}
+
+\begin{enumerate}
+\setcounter{enumi}{2}
+
+% === Q3 === 韦达定理；解析首行半角逗号照录（见 ⑤ 6）；解析 2 行
+\item 方程 $x^2+x+c=0$ 的两个实数根为 $x_1$、$x_2$，若 $x_1^2x_2+x_2^2x_1=6$，则实数 $c=$\blankline[4.4em].
+
+\ifanswer
+\solbegin
+\step{由韦达定理得 $x_1+x_2=-1$,$x_1x_2=c$，所以 $x_1^2x_2+x_2^2x_1=(x_1+x_2)x_1x_2=-c=6$，}% 半角逗号照录，见头注 ② ⑩
+\step{所以 $c=-6$.}
+\solend
+\fi
+
+% === Q4 === 只印【答案】、无【解析】；必要不充分条件；\ans{} 不补造解析
+\item 已知 $p: x\leqslant1$，$q: x\leqslant a$，若 $p$ 是 $q$ 的必要不充分条件，则 $a$ 的取值范围是\blankline[4.4em].
+
+\ifanswer
+\ans{$(-\infty,1)$}
+\fi
+
+% === Q5 === 恒等式；题干正体粗体 \R／解析斜体 R 混排（见 ⑤ 5）；cases 块算一行；解析 2 行
+\item 对任意 $x\in\R$，等式 $m^2(1-x)=mx+1$ 成立，则实数 $m=$\blankline[4.4em].
+
+\ifanswer
+\solbegin
+\step{因为对任意 $x\in\R$，等式 $m^2(1-x)=mx+1$ 成立，}
+\step{所以 $m^2-1=mx+m^2x=(m+m^2)x$，则 $\begin{cases}m^2-1=0\\m+m^2=0\end{cases}$，解得 $m=-1$.}
+\solend
+\fi
+
+% === Q6 === 题目配图（Venn 图，三版都出）；\needvspace 守卫放 \item 之前；补集 \overline{A}；题干全角逗号／解析半角逗号（见 ⑤ 7）；解析 2 行
+\needvspace{7cm}
+\item 已知集合 $A=\{x\mid1<x<2\}$，$B=\left\{x\mid0<x<\dfrac32\right\}$，则下图阴影部分表示的集合是\blankline[4.4em].
+
+\begin{center}
+% Q6 Venn 图（矩形全集框 R、两相交圆 A/B、B 圆右月牙灰色阴影）取 01 页右侧，去粉色水印、去色、autocontrast、4× LANCZOS 放大；三版都出
+\includegraphics[width=0.38\textwidth]{figures/gao177_q6.png}
+\end{center}
+
+\ifanswer
+\solbegin
+\step{已知 $R$ 是实数集，集合 $A=\{x\mid1<x<2\}$,$B=\left\{x\mid0<x<\dfrac32\right\}$，}% 解析此处半角逗号，题干同处全角逗号，分别照录，见 ⑤ 7
+\step{阴影部分表示的集合是 $\overline{A}\cap B=\{x\mid0<x\leqslant1\}$，即 $(0,1]$.}
+\solend
+\fi
+
+% === Q7 === 绝对值方程；\lvert…\rvert；解析 5 行，跨 01—02 页
+\item 设 $x\in\R$，则方程 $\lvert x-2\rvert+\lvert 2x-3\rvert=\lvert 3x-5\rvert$ 的解集为\blankline[4.4em].
+
+\ifanswer
+\solbegin
+\step{当 $x\leqslant\dfrac32$ 时，则方程为 $2-x+3-2x=5-3x$，解得 $x\leqslant\dfrac32$；}
+\step{当 $\dfrac32<x<\dfrac53$ 时，则方程为 $2-x+2x-3=5-3x$，解得 $x=\dfrac32$，舍去；}
+\step{当 $\dfrac53\leqslant x<2$ 时，则方程为 $2-x+2x-3=3x-5$，解得 $x=2$，舍去；}
+\step{当 $x\geqslant2$ 时，则方程为 $x-2+2x-3=3x-5$，解得 $x\geqslant2$.}
+\step{综上所述，方程的解集为 $(-\infty,\dfrac32]\cup[2,+\infty)$.}
+\solend
+\fi
+
+% === Q8 === 基本不等式；\cdot 乘号、根式照录；解析 3 行
+\item 若 $x>\dfrac52$，则 $\dfrac9{2x-5}+2x-3$ 的最小值为\blankline[4.4em].
+
+\ifanswer
+\solbegin
+\step{$x>\dfrac52\Rightarrow2x-5>0$，}
+\step{$\dfrac9{2x-5}+2x-3=\dfrac9{2x-5}+2x-5+2\geqslant2\sqrt{\dfrac9{2x-5}\cdot(2x-5)}+2=8$，}
+\step{当且仅当 $\dfrac9{2x-5}=2x-5$，即 $x=4$ 时取等号，所以最小值为 8.}
+\solend
+\fi
+
+% === Q9 === 二次不等式解集；cases 块算一行；半角逗号照录（见 ⑤ 6）；解析 5 行
+\item 若关于 $x$ 的不等式 $ax^2+bx+c>0$ 的解集为 $(-2,3)$，则不等式 $bx^2-ax-c<0$ 的解集为\blankline[4.4em].
+
+\ifanswer
+\solbegin
+\step{由题意得 $x_1=-2$ 和 $x_2=3$ 是一元二次方程 $ax^2+bx+c=0$ 的两个实根，且 $a<0$，}
+\step{所以 $\begin{cases}-2+3=-\dfrac ba\\-2\times3=\dfrac ca\end{cases}$，所以 $b=-a$,$c=-6a$，}% 半角逗号照录，见 ⑤ 6
+\step{代入不等式 $bx^2-ax-c<0$，得 $-ax^2-ax+6a<0$，因为 $a<0$，}
+\step{所以 $x^2+x-6<0$，所以 $(x+3)(x-2)<0$，所以 $-3<x<2$，}
+\step{不等式 $bx^2-ax-c<0$ 的解集为 $(-3,2)$.}
+\solend
+\fi
+
+% === Q10 === 命题真假；\Delta 等腰偏高（并排测量≈0.875，见 ⑤ 1）；中文弯引号；解析 3 行
+\item 若命题“存在 $x\in\R$，使得 $2kx^2+kx+\dfrac18<0$”是假命题，则实数 $k$ 的取值范围是\blankline[4.4em].
+
+\ifanswer
+\solbegin
+\step{当 $k=0$ 时，$\dfrac18\geqslant0$ 恒成立，符合，}
+\step{当 $k\ne0$ 时，需 $2k>0$ 且 $\Delta=k^2-k\leqslant0$，解得 $0<k\leqslant1$，}% \Delta 等腰偏高三角，放大 02 页确认，见头注 ⑤ 1
+\step{综上，$k$ 的取值范围是 $[0,1]$.}
+\solend
+\fi
+
+% === Q11 === 集合对称新定义；$B\subseteq A$ 带下划线；半角逗号照录；解析 9 行，跨 02—03 页
+\item 已知由自然数组成的 $n-1$ 个元素的集合 $A=\{1,2,3,4,\cdots,n-1\}(n>1)$，非空集合 $B\subseteq A$，且对任意的 $a\in B$，都有 $n-a\in B$. 当 $n=9$ 时，则所有满足条件的集合 $B$ 的元素的和为\blankline[4.4em].
+
+\ifanswer
+\solbegin
+\step{当 $n=9$ 时，$A=\{1,2,3,4,5,6,7,8\}$，}
+\step{当 $B$ 中有两个元素时，集合 $B$ 可以为 $\{1,8\}$,$\{2,7\}$,$\{3,6\}$,$\{4,5\}$，}
+\step{元素总和为 $4\times9=36$；}
+\step{当 $B$ 中有四个元素时，集合 $B$ 可以为 $\{1,8\}$,$\{2,7\}$,$\{3,6\}$,$\{4,5\}$ 中任取两个的并集，}
+\step{集合 $B$ 共有 6 种情况，元素总和为 $6\times2\times9=108$；}
+\step{当 $B$ 中有六个元素时，集合 $B$ 可以为 $\{1,8\}$,$\{2,7\}$,$\{3,6\}$,$\{4,5\}$ 中任取三个的并集，}
+\step{集合 $B$ 共有 4 种情况，元素总和为 $4\times3\times9=12\times9=108$；}
+\step{当 $B$ 中有八个元素时，$B=\{1,2,3,4,5,6,7,8\}$，元素之和为 $4\times9=36$，}
+\step{所以所有满足条件的集合 $B$ 的元素总和为 $36+108+108+36=288$.}% 题干"元素的和"、解析"元素总和"，原卷如此，照录，见 ⑤ 8
+\solend
+\fi
+
+% === Q12 === 集合元素个数最少；$x\in\Z$；\left…\right 配平、复杂式照录；解析 9 行
+\item 若使集合 $A=\{x\mid(kx-k^2-10)(x-1)>0, x\in\Z\}$ 中的元素个数最少，则实数 $k$ 的取值范围是\blankline[4.4em].
+
+\ifanswer
+\solbegin
+\step{由题意集合 $A=\{x\mid(kx-k^2-10)(x-1)>0,\ x\in\Z\}$，}
+\step{$k=0$ 时，不等式解得 $x<1$，有无数个整数解；}
+\step{$k\ne0$ 时，则不等式变形为 $k\left(x-k-\dfrac{10}k\right)(x-1)>0$，}
+\step{当 $k>0$ 时，$k+\dfrac{10}k\geqslant2\sqrt{10}$，仅当 $k=\sqrt{10}$ 时等号成立，}
+\step{此时不等式解得 $x>k+\dfrac{10}k$ 或 $x<1$，有无数个整数解；}
+\step{当 $k<0$ 时，$k+\dfrac{10}k=-\left[(-k)+\left(-\dfrac{10}k\right)\right]\leqslant-2\sqrt{10}$，仅当 $k=-\sqrt{10}$ 时等号成立，}
+\step{此时不等式解得 $k+\dfrac{10}k<x<1$，}
+\step{由 $x\in\Z$，$-7<-2\sqrt{10}<-6$，要使集合 $A$ 中的元素最少，则 $k+\dfrac{10}k\geqslant-7$，}
+\step{即 $k^2+7k+10\leqslant0$，解得 $-5\leqslant k\leqslant-2$，故实数 $k$ 的取值范围是 $[-5,-2]$.}
+\solend
+\fi
+
+\end{enumerate}
+
+\bigsec{二、选择题}
+
+\begin{enumerate}
+\setcounter{enumi}{12}
+
+% === Q13 === 充分不必要条件；答案原卷印在括号内（A）、无【解析】；括号留空 + \ans{$A$}（见 ⑤ 3）；中文弯引号；2×2 选项
+\item “$x>1$”是“$\dfrac1x<1$”成立的\mbox{（\quad）}
+
+\keepwithprev
+A. 充分不必要条件\qquad B. 必要不充分条件
+
+C. 充要条件\qquad D. 既不充分也不必要条件
+
+\ifanswer
+\ans{$A$}
+\fi
+
+% === Q14 === 不等式性质；答案原卷印在括号内（C）、无【解析】；括号留空 + \ans{$C$}（见 ⑤ 3）；\R；4 选项横排一行
+\item 设 $b>a>0$,$c\in\R$，则下列不等式中正确的是\mbox{（\quad）}
+
+\keepwithprev
+A. $a^{\frac12}>b^{\frac12}$\qquad B. $\dfrac1a-c<\dfrac1b-c$\qquad C. $\dfrac{a+2}{b+2}>\dfrac ab$\qquad D. $ac^2<bc^2$
+
+\ifanswer
+\ans{$C$}
+\fi
+
+% === Q15 === 二次方程根；\triangle 扁等边（并排测量≈1.388，见 ⑤ 1）；$(a,b,c\in\R)$ 半角逗号；2×2 选项；解析 5 行，故选 $C$
+\item 已知 $\dfrac{\sqrt5b-c}{5a}=1(a,b,c\in\R)$，则关于 $x$ 的方程 $ax^2+bx+c=0$\mbox{（\quad）}
+
+\keepwithprev
+A. 一定有不相等的两个实数根\qquad B. 一定有两个相等的实数根
+
+C. 可能有两个相等的实数根\qquad D. 没有实数根
+
+\ifanswer
+\solbegin
+\step{由 $\dfrac{\sqrt5b-c}{5a}=1$，得 $\sqrt5b-c=5a$，即 $c=\sqrt5b-5a$，且 $a\ne0$，}
+\step{所以 $\triangle=b^2-4ac=b^2-4a(\sqrt5b-5a)=b^2-4\sqrt5ab+20a^2$}% \triangle 扁等边三角，放大 04 页确认，见头注 ⑤ 1
+\step{$=(b-2\sqrt5a)^2\geqslant0$，}
+\step{所以关于 $x$ 的方程 $ax^2+bx+c=0$ 有实数根，但不能确定是否一定相等.}
+\step{故选 $C$.}
+\solend
+\fi
+
+% === Q16 === 三个二次不等式；圈数字 ①② 文本模式；两个三行 cases 块各算一个印刷行；4 选项横排一行；解析 9 行，跨 04—05 页，故选 $A$
+\item 设 $a$、$b$、$c$、$p$ 为实数，若同时满足不等式 $ax^2+bx+c>0$、$bx^2+cx+a>0$ 与 $cx^2+ax+b>0$ 的全体实数 $x$ 所组成的集合等于 $(p,+\infty)$. 则关于结论：① $a$、$b$、$c$ 至少有一个为 0；② $p=0$. 下列判断中正确的是\mbox{（\quad）}
+
+\keepwithprev
+A. ①和②都正确\qquad B. ①和②都错误\qquad C. ①正确，②错误\qquad D. ①错误，②正确
+
+\ifanswer
+\solbegin
+\step{若同时满足不等式 $ax^2+bx+c>0$、$bx^2+cx+a>0$ 与 $cx^2+ax+b>0$ 的}
+\step{全体实数 $x$ 所组成的集合等于 $(p,+\infty)$，必有 $a,b,c\geqslant0$，}
+\step{不妨假设 $a$、$b$、$c$ 没有一个为 0，}
+\step{则三个不等式均为开口向上的二次函数大于 0 的部分，}
+\step{解集的交集应为 $(-\infty,m)\cup(n,+\infty)$ 的形式，矛盾，}
+\step{所以 $a$、$b$、$c$ 至少有一个为 0，故①正确；}
+\step{不妨设 $a=0$，则 $b,c\geqslant0$，则不等式组化为 $\begin{cases}bx+c>0\\bx^2+cx>0\\cx^2+b>0\end{cases}$，}
+\step{所以 $\begin{cases}x>-\dfrac cb\\x<-\dfrac cb\text{ 或 }x>0\\x\in\R\end{cases}$，取交集得 $(0,+\infty)$，故 $p=0$，故②正确；}
+\step{故选 $A$.}
+\solend
+\fi
+
+\end{enumerate}
+
+\bigsec{三、解答题}
+
+\begin{enumerate}
+\setcounter{enumi}{16}
+
+% === Q17 === 全集/补集/子集；\overline{A} 上划线、\varnothing、$B\subseteq A$ 带下划线；cases 算一行；\N；解析 10 行，跨 05—06 页
+\item 已知全集 $U=\R$，集合 $A=(-\infty,-2)\cup[3,+\infty)$.
+
+(1) 若 $B=\left\{x\mid\dfrac3{x+2}\geqslant1, x\in\N\right\}$，求 $\overline{A}$,$B$，并写出 $B$ 的所有子集；
+
+(2) 若 $B=\{x\mid mx-1>0\}$，当 $B\subseteq A$ 时，求实数 $m$ 的取值范围.
+
+\ifanswer
+\solbegin
+\step{(1) $\overline{A}=[-2,3)$，}
+\step{$\begin{cases}\dfrac3{x+2}\geqslant1\Rightarrow\dfrac{3-x-2}{x+2}\geqslant0\Rightarrow x\in\{0,1\}\\x\in\N\end{cases}$，}% 分式未化简、照录，见 ⑤ 9
+\step{故 $B=\{0,1\}$，$B$ 的所有子集为 $\varnothing$,$\{0\}$,$\{1\}$,$\{0,1\}$.}
+\step{(2) 当 $m=0$ 时，$B=\varnothing\subseteq A$，符合；}
+\step{当 $m>0$ 时，$B=\left(\dfrac1m,+\infty\right)$，要使 $B\subseteq A=(-\infty,-2)\cup[3,+\infty)$，}
+\step{所以 $\left(\dfrac1m,+\infty\right)\subseteq[3,+\infty)$，故 $\dfrac1m\geqslant3$，解得 $0<m\leqslant\dfrac13$，}
+\step{当 $m<0$ 时，$B=\left(-\infty,\dfrac1m\right)$，要使 $B\subseteq A=(-\infty,-2)\cup[3,+\infty)$，}
+\step{所以 $\left(-\infty,\dfrac1m\right)\subseteq(-\infty,-2)$，故 $\dfrac1m\leqslant-2$，解得 $m\geqslant-\dfrac12$，}
+\step{所以 $-\dfrac12\leqslant m<0$，}
+\step{综上，$m\in\left[-\dfrac12,\dfrac13\right]$.}
+\solend
+\fi
+
+% === Q18 === 集合运算/必要非充分；\lvert…\rvert、\overline{A}；解析 6 行
+\item 已知集合 $A=\{x\mid\lvert2x-5\rvert<\lvert x-1\rvert\}$，$B=\left(\dfrac a2,\dfrac{4+a}2\right)$.
+
+(1) 当 $a=2$ 时，求 $A\cup B$,$\overline{A}\cap B$；
+
+(2) 若 $x\in\overline{A}$ 是 $x\in B$ 的必要非充分条件，求实数 $a$ 的取值范围.
+
+\ifanswer
+\solbegin
+\step{(1) $\lvert2x-5\rvert<\lvert x-1\rvert\Rightarrow(2x-5)^2<(x-1)^2\Rightarrow4x^2-20x+25<x^2-2x+1$，}
+\step{整理得 $(x-2)(x-4)<0$，解得 $2<x<4$，所以 $A=(2,4)$，}
+\step{当 $a=2$ 时，$B=(1,3)$，故 $A\cup B=(1,4)$，}
+\step{$\overline{A}=(-\infty,2]\cup[4,+\infty)$，故 $\overline{A}\cap B=(1,2]$；}
+\step{(2) 因为 $x\in\overline{A}$ 是 $x\in B$ 的必要非充分条件，所以 $B$ 是 $\overline{A}$ 的真子集，}
+\step{又 $\overline{A}=(-\infty,2]\cup[4,+\infty)$，所以 $\dfrac{4+a}2\leqslant2$ 或 $\dfrac a2\geqslant4$，所以 $a\leqslant0$ 或 $a\geqslant8$.}
+\solend
+\fi
+
+% === Q19 === 仓库造价应用题；题目配图（长方体线框，三版都出）；\needvspace 守卫放 \item 之前；\times 乘号、数字与汉字空一格；解析 13 行
+\needvspace{7cm}
+\item 某物流公司为了扩大业务量，计划建造一间高为 6 米，底面积为 24 平方米，且背面靠墙的长方体形状的仓库. 仓库的背面靠墙，无须建造费用，因此甲工程队给出的报价为：仓库前面新建墙体每平方米 400 元，左右两面新建墙体每平方米 300 元，屋顶和地面以及其他共计 28800 元.
+
+\begin{center}
+% Q19 长方体线框示意图（前面/侧面/顶面、三条虚线隐藏棱）取 07 页右侧，去粉色水印、去色、autocontrast、4× LANCZOS 放大；三版都出
+\includegraphics[width=0.38\textwidth]{figures/gao177_q19.png}
+\end{center}
+
+(1) 设仓库前面墙体的长为 $x$ 米 $(x>0)$，甲工程队的整体报价为 $y$ 元. 若该物流公司计划投入的改造资金不超过 60000 元，求前面墙体长 $x$ 的取值范围.
+
+(2) 在 (1) 的条件下，当仓库前面墙体的长度为多少时，甲工程队的整体报价最低？
+
+\ifanswer
+\solbegin
+\step{(1) 甲队整体报价为 $y=400\times6x+2\times300\times6\times\dfrac{24}{x}+28800$}
+\step{$=2400x+\dfrac{86400}{x}+28800$ 元，}
+\step{要求 $y\leqslant60000$，即 $2400x+\dfrac{86400}{x}+28800\leqslant60000$，}
+\step{化简得 $x+\dfrac{36}{x}\leqslant13$，}
+\step{由于 $x>0$，则不等式化为 $x^2-13x+36\leqslant0$，}
+\step{即 $(x-4)(x-9)\leqslant0$，解得 $4\leqslant x\leqslant9$，}
+\step{所以前面墙体长 $x$ 的取值范围为 $[4,9]$；}
+\step{(2) 甲队整体报价为 $y=2400x+\dfrac{86400}{x}$}
+\step{$\geqslant2\sqrt{2400x\times\dfrac{86400}{x}}+28800=57600$，}
+\step{当且仅当 $2400x=\dfrac{86400}{x}$，即 $x^2=36$，}
+\step{解得 $x=6$（满足 $4\leqslant x\leqslant9$）时取等号，}
+\step{所以当仓库前面墙体的长度为 6 米时，甲工程队的整体报价最低，}
+\step{为 57600 元.}
+\solend
+\fi
+
+% === Q20 === 回答下面三个题；\R、\cup、\Leftrightarrow、\varnothing、\lvert…\rvert；$(x+y)_{min}$ 下标斜体照录；解析 15 行，跨 07—09 页
+\item 回答下面三个题
+
+(1) 若关于 $x$ 的不等式 $\lvert x+1\rvert+\lvert x-1\rvert>a^2-5a+8$ 恒成立，求实数 $a$ 的取值范围；
+
+(2) 已知常数 $a\in\R$，$A=(-\infty,-1]\cup[2,+\infty)$，$B=\{x\mid x^2-3ax+2a^2<0\}$，若 $A\cup B=A$，求 $a$ 的取值范围；
+
+(3) 已知 $\dfrac1x+\dfrac4y=2$，若存在 $x>0$,$y>0$，使得不等式 $x+y\leqslant\lvert m+2\rvert+\lvert3-2m\rvert$ 有解，求实数 $m$ 的取值范围.
+
+\ifanswer
+\solbegin
+\step{(1) $\lvert x+1\rvert+\lvert x-1\rvert=\lvert x+1\rvert+\lvert1-x\rvert\geqslant2$，恒成立等价于 $2>a^2-5a+8$，}
+\step{$a^2-5a+6<0$，解得 $2<a<3$，所以 $a\in(2,3)$.}
+\step{(2) $A\cup B=A\Leftrightarrow B\subseteq A$,$x^2-3ax+2a^2<0\Rightarrow(x-a)(x-2a)<0$，}
+\step{当 $a>0$ 时，$B=(a,2a)$，则 $a\geqslant2$；}
+\step{当 $a=0$ 时，$B=\varnothing\subseteq A$，符合；}
+\step{当 $a<0$ 时，$B=(2a,a)$，则 $a\leqslant-1$；}
+\step{综上，$a\in(-\infty,-1]\cup\{0\}\cup[2,+\infty)$.}
+\step{(3) 已知 $\dfrac1x+\dfrac4y=2$,$x>0$,$y>0$，}
+\step{则 $x+y=\dfrac12(x+y)\left(\dfrac1x+\dfrac4y\right)=\dfrac12\left(1+\dfrac{4x}y+\dfrac yx+4\right)\geqslant\dfrac12(1+4+4)=\dfrac92$，}
+\step{当且仅当 $\dfrac{4x}y=\dfrac yx$，即 $y=2x$ 且 $x=\dfrac32$,$y=3$ 时取等号，故 $(x+y)_{min}=\dfrac92$.}
+\step{存在 $x,y>0$ 使 $x+y\leqslant\lvert m+2\rvert+\lvert3-2m\rvert$，所以 $\dfrac92\leqslant\lvert m+2\rvert+\lvert3-2m\rvert$，}
+\step{当 $m>\dfrac32$ 时，$m+2+2m-3=3m-1\geqslant\dfrac92\Rightarrow m\geqslant\dfrac{11}{6}$；}
+\step{当 $-2\leqslant m\leqslant\dfrac32$ 时，$m+2+3-2m=5-m\geqslant\dfrac92\Rightarrow-2\leqslant m\leqslant\dfrac12$；}
+\step{当 $m<-2$ 时，$-m-2+3-2m=-3m+1\geqslant\dfrac92\Rightarrow m\leqslant-\dfrac76$，所以 $m<-2$；}
+\step{综上，$m\in\left(-\infty,\dfrac12\right]\cup\left[\dfrac{11}{6},+\infty\right)$.}
+\solend
+\fi
+
+% === Q21 === "极闭集"新定义；$M\subseteq(0,+\infty)$、$1\notin M$；自定义运算 $x*y$；圈数字 ①② 文本模式；红字小标题用 \stepm（见 ⑤ 4）；解析 21 条 \step ＋ 2 条 \stepm，跨 09—10 页
+\item 对于非空实数集 $M\subseteq(0,+\infty)$，若满足以下两个条件，则称 $M$ 为“极闭集”：
+
+① $M$ 中至少含有 2 个元素，且 $1\notin M$；
+
+②对于 $M$ 中任意两个不相等的元素 $x$,$y$，定义 $x*y=\dfrac{xy+1}{x+y}$，且 $x*y\in M$.
+
+(1) 判断集合 $A=\left\{\dfrac12,2\right\}$ 与区间 $B=(1,+\infty)$ 是否为“极闭集”，并说明理由；
+
+(2) 若 $M$ 是“极闭集”，证明：集合 $M$ 中不可能所有元素都小于 1；
+
+(3) 证明：不存在任何有限的“极闭集”.
+
+\ifanswer
+\solbegin
+\step{(1) 对于集合 $A=\left\{\dfrac12,2\right\}$,$\dfrac12*2=\dfrac45$，}
+\step{因为 $\dfrac45\notin A$，不满足条件②，所以集合 $A$ 不是“极闭集”.}
+\step{对于区间 $B$，满足条件①.}
+\step{任取 $B$ 中两个不相等的元素 $x$,$y$，则 $x>1$,$y>1$.}
+\step{$x*y-1=\dfrac{xy+1}{x+y}-1=\dfrac{(x-1)(y-1)}{x+y}>0$，所以 $x*y>1$，}
+\step{这说明 $x*y\in B$ 恒成立，满足条件②，所以 $B$ 是“极闭集”.}
+\step{(2) 假设集合 $M$ 中所有元素都小于 1，}
+\step{在 $M$ 中取 $0<x<y<1$,$x*y-1=\dfrac{xy+1}{x+y}-1=\dfrac{(x-1)(y-1)}{x+y}>0$，}
+\step{所以 $x*y>1$，与“集合 $M$ 中所有元素都小于 1”矛盾，}
+\step{假设不成立，集合 $M$ 中不可能所有元素都小于 1，得证.}
+\step{(3) 由②得，任何一个“极闭集” $M$ 中，必然至少存在一个大于 1 的元素，}
+\stepm{情况 1：}{若 $M$ 中至少存在两个大于 1 的元素，}% 原卷红字加粗小标题，照录，见头注 ⑤ 4
+\step{设其中两个不相等的元素为 $x$ 和 $y_1$，且 $x>y_1>1$，}
+\step{令 $y_{n+1}=x*y_n$,$n\geqslant1$,$y_{n+1}-1=x*y_n-1=\dfrac{x-1}{(xy_n+1)(x+y_n)}$，}% 分子/分母按上下文应为 (x-1)(y_n-1)/(x+y_n)，原卷印法不同，照录未改，见头注 ⑤ 2
+\step{如果 $y_n\geqslant1$，则显然 $y_{n+1}\geqslant1$，作差 $y_n-y_{n+1}=\dfrac{y_n^2-1}{x+y_n}>0$，}
+\step{由此 $x>y_1>y_2>y_3>\cdots>1$，与有限集矛盾.}
+\stepm{情况 2：}{若 $M$ 中恰好只有一个元素大于 1，}% 原卷红字加粗小标题，照录，见头注 ⑤ 4
+\step{设这个唯一大于 1 的元素为 $m$.}
+\step{因为 $M$ 至少有两个元素，所以 $M$ 中必然至少存在一个元素 $a_1<1$，}
+\step{令 $a_{n+1}=m*a_n$,$n\geqslant1$，}
+\step{又 $a_{n+1}-1=m*a_n-1=\dfrac{(m-1)(a_n-1)}{m+a_n}<0$，故 $a_{n+1}<1$，}
+\step{作差 $a_{n+1}-a_n=\dfrac{1-a_n^2}{m+a_n}>0$，由此 $a_1<a_2<a_3<\cdots<1$，与有限集矛盾.}
+\step{因此，不存在任何有限的“极闭集”. 原命题得证.}
+\solend
+\fi
+
+\end{enumerate}
+
+\end{document}

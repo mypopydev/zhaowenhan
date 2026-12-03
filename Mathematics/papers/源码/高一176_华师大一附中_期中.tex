@@ -1,0 +1,607 @@
+% 高一176_华师大一附中_期中.tex
+%   —— 高一上数学"2026-2027 年华师大一附中高一上期中"（试卷版/答案版/紧凑版）
+% 试卷版：xelatex 高一176_华师大一附中_期中.tex
+% 答案版：xelatex "\def\isanswer{1}\input{高一176_华师大一附中_期中.tex}"
+% 紧凑版：xelatex "\def\iscompact{1}\input{高一176_华师大一附中_期中.tex}"
+%
+% ① 原始材料：微信公众号"魔都数学加油站"连载试卷（本地编号 176，与连载号一致），
+% 原文标题"27学年高一176——2026-2027年上海市华师大一附中高一上期中"，
+% 原文链接 https://mp.weixin.qq.com/s/ZGp3znTXrEG0YvSwsA9c7A ，公众号"魔都数学加油站"，
+% 发布日 2026-12-03。卷面标题"2026-2027 年华师大一附中高一上期中"（卷面未印副标题、
+% 未印连载号）。正文为 12 张 PNG 页，各页分辨率逐页说明（两种分辨率是同一 A4 页面
+% 以不同 DPI 扫描、宽高比同为 1.414，等比缩放后字大小一致）：
+%   2560×3620：01、02、06、07、09、12（共 6 页）；
+%   4762×6735：03、04、05、08、10、11（共 6 页）。逐页按各自分辨率核对。
+% 体例：讲评版——填空 3—12（10 题，01 页"一、填空题"自 Q3 起）、
+% 选择 13—16（4 题，04 页中部"二、选择题"自 Q13 起）、
+% 解答 17—21（5 题，07 页中部"三、解答题"自 Q17 起），共 19 题，
+% 自第 3 题起编（1、2 未印在本篇）。12 页逐页放大核实：Q3—Q21 共 19 题逐题印【解析】，
+% 全卷无只印【答案】而无【解析】的题、无把答案印在题干括号内的题，
+% 故全卷 0 处 \ans{}；四道选择题答案均在解析末句"故选 $D$""故选 $B$"
+% "故选 $C$""故选 $C$"（04—07 页逐个放大复核）。
+% 题目、答案、解析均据原图转录；卷面粉红色斜水印"魔都数学加油站"及公众号页脚未录入。
+% 全卷插图清单（逐页放大通读 12 页确认）：仅 1 幅——
+%   · Q9 题目配图（02 页右侧）：$[0,1]^2$ 正方形内一族幂函数 $y=x^\alpha$ 曲线、
+%     $x$/$y$ 轴、原点 $O$、点 $A$/$B$、线段 $AB$、三等分点 $M$/$N$、虚线框，
+%     题干"（如图）"指向它，三版都出，裁 figures/gao176_q9.png；
+%   其余各页逐页放大确认无其它题目配图、无解析内配图、无表格、无流程图：
+%     Q9 图所在的 02 页缩略总览所见"方框/示意图"、03 页所见"几何小图"、
+%     05 页所见"表格或框图"经放大核对分别是上列 Q9 配图、粉红斜水印大字笔画、
+%     Q15 四个命题分行排版与 Q14/Q15 解析的对齐数学式（均非插图、非表格）；
+%     Q12 的 $\Delta_1$/$\Delta_2$ 判别式行、Q16 连等式组、Q17 $A$ 集合描述法、
+%     Q18/Q20 的 cases 不等式组、Q19/Q21 连乘积均为排版数学式，非插图。
+%   12 页只有收尾 3 行（Q21 解析 (3) 末 3 行）、仍是试卷页、已入库；12 页下半仅水印。
+%   Q9 配图取自 02 页原卷截图，去粉色水印、去色、4× LANCZOS 放大。
+%
+% 卷首标题：原卷印作"2026-2027 年华师大一附中高一上期中"，年份区间按全稿惯例排 en dash；
+% 原卷卷面未印副标题，本稿按同期中卷知识模块口径补出"集合与常用逻辑用语、不等式、函数"。
+%
+% ② 与原卷的排版差异／照录项清单：
+%   ① 原文从第 3 题起，本稿保留原题号；共 19 题三节，解答题 5 题到 21；
+%      三节各自一个 enumerate + \setcounter{enumi}{2}/{12}/{16}（不贯穿），
+%      用 \examtitlest[3] 起手；三节节首题号 3／13／17 逐页放大确认；
+%   ② 讲评版纯【解析】体例：Q3—Q21 共 19 题逐题印【解析】，用
+%      \ifanswer → \solbegin → \step → \solend → \fi；全卷无 \ans{}；
+%      四道选择题括号 \mbox{（\quad）} 一律留空，答案在解析末句
+%      "故选 $D$"（Q13）、"故选 $B$"（Q14）、"故选 $C$"（Q15、Q16），
+%      不另提 \ans{}；答案版【答案】/【解析】标记数 = 19 = 全卷题数
+%      （0 个 \ans ＋ 19 个 \solbegin）；
+%   ③ 原卷卷面未印副标题，本稿按知识模块口径补出；
+%   ④ 原卷填空横线按全稿惯例排 \blankline[4.4em]（Q3—Q12）；选择题选项
+%      段前按惯例各加 \keepwithprev；选项行数按原卷实际印刷：Q13 为
+%      4 个横排一行、Q14 为 2×2 两行、Q15 为 4 个横排一行、Q16 为 2×2 两行；
+%      解答题不留作答区、不加 \anspace（原卷为讲评版）；
+%   ⑤ 数集：Q10"$n\in Z$"、Q12"$a\in R$"、Q16"$(r,s,t\in R^+)$"、
+%      Q18"$m\in R$"、Q20"$k,m\in R$"与"$C=A\cap Z$"$k\in Z$$2k\in Z$
+%      $k\notin Z$$t\in Z$、Q21"$n\in N$"原卷印正体粗体/斜体 R/Z/N，
+%      按全稿惯例归一 \R／\Z／\N（$R^+$ 照录上标 +、排 \R^+）；
+%      绝对值排 \lvert…\rvert（Q5、Q7、Q9、Q15、Q17、Q20 等），
+%      集合描述竖线排 \mid（Q17、Q20 等），空集 \varnothing
+%      （Q20 解析 (2) 两处），不等号按全稿惯例一律 \leqslant／\geqslant
+%      （禁 \le/\ge/\leq/\geq）；本卷无补集上划线用例；
+%   ⑥ 子集符号：Q17 解析"所以 $A\subseteq B$""$\{x\mid-1<x<2\}\subseteq
+%      \{x\mid a-2<x<a+2\}$"两处印带下划线 ⊆，放大 07 页确认、照录 \subseteq；
+%      本卷无单线 \subset／\subsetneq 用例；
+%   ⑦ 判别式 \triangle／\Delta：本卷两处判别式印**不同形状**、逐处放大
+%      并排比对（见 ⑤ 1），一律照录未统一——Q12 解析
+%      "$\Delta_1=a^2+16a\leqslant0$""$\Delta_2=(a-1)^2+8(a-1)\leqslant0$"
+%      （03 页）印等腰偏高三角、照录 \Delta_1／\Delta_2；Q21 解析 (2)
+%      "$\triangle=t^2-4t>0$"（11 页）印扁等边三角、照录 \triangle；
+%      全卷无几何三角形记号 \triangle ABC 之类用例；
+%   ⑧ 红字：逐页扫描 12 页，粉红斜水印与黑字交界的抗锯齿橙像素不构成
+%      红色加粗小标题，全卷无红色小标题，故无 \stepm、无红字定义；
+%   ⑨ "图像"／"图象"：全卷两词**混用**、逐处放大核对、一律照录未统一
+%      （见 ⑤ 4）——Q9 题干 2 处"图象"、Q15 题干 4 处"图像"（像，有亻）、
+%      Q15 解析 4 处"图象"、Q16 解析 2 处"图象"；同卷"第四象限""第二象限"
+%      类词用"象"（无亻），照录；中文弯引号照录：Q21 "完美集"
+%      （题干定义、(1)(2)(3) 问与解析多处，引号外留空格）、
+%      Q9"（如图）"、Q19"（千辆/小时）"为全角括号；
+%      正文一律弯引号（U+201C/U+201D）；注释里一律 ASCII 引号；
+%      全角冒号"关系如下：""判断：""求：""精确到："照录；
+%   ⑩ 半角逗号在并列数学式组之间逐处照录（Q8"$x>0,y>0,x-2y>0$"、
+%      Q9"$A(1,0), B(0,1)$"与"$\alpha=\log_{\frac{2}{3}}\frac{1}{3},
+%      \beta=\log_{\frac{1}{3}}\frac{2}{3}$"、Q11"元素 $1$, $2$, $3$, $4$, $5$, $6$"、
+%      Q13"对 $A$, $B$, $C$ 选项""当 $a=1,b=-2$ 时""则 $A$, $B$, $C$ 错误"、
+%      Q16"$b+c=r,a+c=s,a+b=t$""$b+c>a,a+c>b,a+b>c$"、
+%      Q17"$\alpha:x\in A,\beta:x\in B$"、Q19"$L=...\geqslant10, v^2+v+1800>0$"、
+%      Q20"$t-1,t,t+1$"、Q21"故只能 $a_1=1$, $a_2=2$, 求得 $a_3=3$"）；
+%      中文叙述里的全角逗号／顿号照录（Q9"分别代入 $y=x^\alpha$，$y=x^\beta$"、
+%      Q11"$x_1$、$x_2$"式顿号、Q21"$a_1$、$a_2$"、"当 $n=3$ 时，"）；
+%      两类逗号在同一行内并存、不可互相统一（放大 03/04/11 页确认，见 ⑤ 10）；
+%      行末西文句点 ASCII `.`（Q3"$a^4$."、Q4"$x=2$."、Q5"$(-\infty,1]\cup
+%      [2,+\infty)$."、Q19"汽车平均速度."、Q17—Q21 各解析末句）；
+%      Q19 (1) 问末半角问号 `?`、行末句点 ASCII `.` 照录；
+%      中文与半角数字间空一格照录（Q10"17 世纪""10 千辆/小时"、Q19"至少为 10 千辆/小时"
+%      "精确到：0.1 千辆/小时"、Q20"恰为 3 个"）；
+%   ⑪ 复杂式照录别简化：Q3 $\left(a^{\frac{\sqrt7}{2}}\right)^{\sqrt7}\cdot\sqrt a$
+%      与解析 $a^{\frac{\sqrt7}{2}\times\sqrt7}\cdot a^{\frac12}=a^{\frac72}\cdot
+%      a^{\frac12}=a^{\frac{7}{2}+\frac{1}{2}}=a^4$（\times 乘号照录）、
+%      Q5 $\lvert x-1\rvert+\lvert 2x-4\rvert\geqslant\lvert x-1+2x-4\rvert$、
+%      Q7 对数换底 $\frac1a+\frac1b=\log_m2+\log_m5=\log_m10=2$、
+%      Q8 $\left(\frac xy\right)^2-5\frac xy+4=0$、
+%      Q10 $N=a\times10^n$ 与 $2026\lg3=n+\lg a$ 各级近似值、
+%      Q11 $(-1)^1\times1+(-1)^2\times2+\cdots+(-1)^6\times6$、
+%      Q16 $\frac12\left(\frac s r+\frac t r+\frac r s+\frac t s+\frac s t+\frac r t\right)
+%      -\frac32$ 与三重根式放缩式、Q19 $\frac{910}{2\sqrt{v\cdot\frac{1800}v}+1}
+%      =\frac{910}{60\sqrt2+1}$ 与 $\frac{910}{60\times1.414+1}\approx10.6$、
+%      Q20 (3) $\left(\frac52,3\right)\cup\left(3,\frac72\right]\cup\{4\}$ 逐段、
+%      Q21 $a_1\times a_2\times\cdots\times a_n$ 与
+%      $n-(n-1)(n-2)=-n^2+4n-2=-(n-2)^2+2<0$；
+%      \left…\right 不得拆到不同 $…$ 组；cases／方程组块整体算一个印刷行；
+%   ⑫ 子题标号 (1)(2)(3) 半角（Q17—Q21 三问、Q15 四命题）；
+%      Q15 四命题与解析"对于 (1)"的括号原卷印半角括号且数字两侧留空"( 1 )"，
+%      本稿按全稿惯例排半角 (1)、未补空格（见 ⑤ 5）；
+%      Q12／Q16／Q20 解析的圈数字 ①②／①②③ 为印刷字符、文本模式照录、
+%      不塞进数学模式（Q20 ①②③ 且作不等式编号与"由②+③消去 $k$"引用）；
+%      Q16 题干 ①② 两说法、Q12 解析 ①② 两种情况同；
+%   ⑬ 一条 \step = 原卷解析的一个印刷行；别并折行、别拆行；跨页续印
+%      按题合并（Q8 的 01—02 页、Q11 的 02—03 页、Q12 的 03—04 页、
+%      Q14 的 04—05 页、Q15 的 05—06 页、Q16 的 06—07 页、
+%      Q17 的 07—08 页、Q19 的 08—09 页、Q20 的 09—10 页、
+%      Q21 的 10—12 页）；跨半页重叠行（各 hi 裁片上下半页交界处重复出现的行，
+%      如 Q12"令 $f(x)=...$"行、Q16"$\frac a{b+c}+...$"行、
+%      Q18"$f(x)=x^{-\frac12}$"行、Q20"由②+③消去 $k$"行、
+%      Q21"(3) 不妨设"行）只算一个印刷行；
+%   ⑭ 配图：仅 Q9 一幅题目配图，三版都出，放 \item 内题干之后
+%      \begin{center}\includegraphics[width=0.40\textwidth]{...}\end{center}，
+%      \needvspace{8cm} 守卫放 \item 之前（照 高一150 Q11 成例）；
+%      无解析内配图、无 \ans{} 内配图；
+%
+% ③ 行数复核：一条 \step = 原卷解析的一个印刷行，cases 块作一个印刷行计。
+%   逐题数（逐页核对定稿）：Q3：1；Q4：1；Q5：3；Q6：1；Q7：3；
+%   Q8：3；Q9：2；Q10：6；Q11：5；Q12：18；Q13：3；Q14：6；
+%   Q15：17；Q16：16；Q17：9；Q18：7；Q19：7；Q20：21；Q21：19。
+%   合计 148 行（148 条 \step ＋ 0 条 \stepm），与原卷逐题印刷行相等。
+%   全卷 19 题：0 处 \ans{} ＋ 19 题设 \solbegin…\solend，
+%   答案版【答案】/【解析】标记数 = 19 = 全卷题数。
+%
+% ④ 页码分布（供回原图复核）：
+%   卷首标题＋"一、填空题"＋Q3 题干＋解析 1 行＋Q4 题干＋解析 1 行＋
+%   Q5 题干＋解析 3 行＋Q6 题干＋解析 1 行＋Q7 题干＋解析 3 行＋
+%   Q8 题干＋解析首行 在 01 页（2560×3620）；
+%   Q8 解析后 2 行＋Q9 题干＋配图（右侧）＋解析 2 行＋Q10 题干＋
+%   解析 6 行＋Q11 题干首段 在 02 页（2560×3620）；
+%   Q11 题干续＋解析 5 行＋Q12 题干＋解析前 13 行 在 03 页（4762×6735）；
+%   Q12 解析后 5 行＋"二、选择题"＋Q13 题干＋四选项＋解析 3 行＋
+%   Q14 题干＋四选项＋解析 5 行 在 04 页（4762×6735）；
+%   Q14 解析末行"故选 $B$."＋Q15 题干四命题＋四选项＋解析前 13 行
+%   在 05 页（4762×6735）；
+%   Q15 解析后 4 行＋Q16 题干＋四选项＋解析前 10 行
+%   在 06 页（2560×3620）；
+%   Q16 解析后 6 行＋"三、解答题"＋Q17 题干 (1)(2)＋解析前 7 行
+%   在 07 页（2560×3620）；
+%   Q17 解析后 2 行＋Q18 题干 (1)(2)＋解析 7 行＋Q19 题干 (1)(2)
+%   在 08 页（4762×6735）；
+%   Q19 解析 7 行＋Q20 题干＋(1)(2)(3) 三问＋解析 (1) 3 行＋(2) 前 3 行
+%   在 09 页（2560×3620）；
+%   Q20 解析 (2) 收尾 4 行＋(3) 前 11 行＋Q21 题干＋(1)(2) 两问开头
+%   在 10 页（4762×6735）；
+%   Q21 (2) 问续"2；"＋(3) 问＋解析 (1)(2) 7 行＋(3) 前 9 行
+%   在 11 页（4762×6735）；
+%   Q21 解析 (3) 收尾 3 行（末行"综上，"完美集" $A$ 为 $\{1,2,3\}$."）
+%   在 12 页（2560×3620）；12 页下半仅水印、无正文。
+%   本稿按题连排，不丢行、不并折行；全卷末题为第 21 题，无附加题节。
+%
+% ⑤ 存疑照录（放大原图确认，照录未改、正文对应处另有 % 注）：
+%   1. 判别式三角两处**不同形状**、不得统一：Q12 解析（03 页）
+%      "$\Delta_1=a^2+16a\leqslant0$""$\Delta_2=(a-1)^2+8(a-1)=(a+7)(a-1)
+%      \leqslant0$"印等腰偏高三角（宽高比约 0.9、尖顶），
+%      Q21 解析 (2)（11 页）"$\triangle=t^2-4t>0$"印扁等边三角
+%      （宽高比约 1.4、底宽顶矮）。放大 03／11 页并排比对确认两处不同形，
+%      分别照录 \Delta_1／\Delta_2 与 \triangle、不互相统一、不订正；
+%   2. Q9 图与题干 A/B 坐标自相矛盾：题干"设点 $A(1,0), B(0,1)$"、
+%      解析亦作"点 $A(1,0)$，$B(0,1)$"，但 02 页右侧配图把 $A$ 标在
+%      $y$ 轴 $(0,1)$ 处、$B$ 标在 $x$ 轴 $(1,0)$ 处，且解析所得
+%      $M(\frac13,\frac23)$、$N(\frac23,\frac13)$ 恰与图中 $A(0,1),B(1,0)$
+%      一致。放大 02 页确认原卷如此，题干／解析／配图一律照录未改、未补造；
+%   3. Q9 解析 $\alpha,\beta$ 与代入点对应关系：印"分别代入 $y=x^\alpha$，
+%      $y=x^\beta$，$\alpha=\log_{\frac{2}{3}}\frac{1}{3},
+%      \beta=\log_{\frac{1}{3}}\frac{2}{3}$，$\alpha\beta=\log_{\frac{1}{3}}
+%      \frac{2}{3}\cdot\log_{\frac{2}{3}}\frac{1}{3}=1$"，乘积式两项顺序
+%      与 $\alpha,\beta$ 定义互换（但互为倒数、乘积仍为 1）。放大 02 页
+%      确认，照录未改；
+%   4. "图像／图象"全卷混用、逐处照录未统一：Q9 题干 2 处"图象"、
+%      Q15 题干 4 处"图像"（像，有亻）、Q15 解析"幂函数的图象不一定经过
+%      $(0,0)$""其图象不经过第四象限""两图象至多有三个公共点""$y=x^3$
+%      的图象恰有三个公共点"共 4 处"图象"、Q16 解析 2 处"图象"；
+%      Q15 题干"第四象限"用"象"（无亻）。放大 02/05/06 页逐处核实；
+%   5. Q15 四命题标号 (1)(2)(3)(4) 与解析"对于 (1)"原卷印半角括号、
+%      数字两侧留空"( 1 )"，本稿按全稿惯例"子题标号半角括号"排 (1)、
+%      未补空格、未改成全角（放大 05 页确认），照录括号类型；
+%   6. Q19 题干"求该时段内该公路的大车流量(车流量精确到：0.1 千辆/小时，
+%      并求出最大车流量时的汽车平均速度."：前印"大车流量"（疑漏"最"字），
+%      同问后文又作"最大车流量"；(车流量精确到：… 的半角左括号全句
+%      未见闭合右括号；"精确到："为全角冒号、"0.1 千辆/小时"数字与汉字间
+%      空一格；问末 (1) 用半角问号 `?`、行末句点 ASCII `.`。
+%      放大 08 页确认，一律照录未改、未补"最"字、未补右括号；
+%   7. Q21 解析 (2)"由根和系数的关系得 $a_1=2$ 和 $a_2$ 相当于
+%      $x^2-tx+t=0$ 的两根"：按上下文应为"$a_1$ 和 $a_2$"，$a_1=2$
+%      疑为原卷衍字／笔误。放大 11 页确认，照录未改；同行
+%      "解得 $t>4$ 或 $t<0$（舍去）"用全角括号，照录；
+%   8. Q21 解析 (3) 末段（12 页）"所以当 $n\geqslant4$ 时不存在完美集 $A$"
+%      此处"完美集"未加引号，与全卷其余加弯引号的"完美集"不同，
+%      放大 12 页确认，照录未补引号；末行"综上，"完美集" $A$ 为
+%      $\{1,2,3\}$."照录；
+%   9. Q20 解析 (3) 结论"$k$ 的取值范围是 $\left(\frac52,3\right)\cup
+%      \left(3,\frac72\right]\cup\{4\}$"第二个区间右端为**闭**、与上文
+%      "所以 $3<k<\frac72$"开区间不一致（右端点来自"$2k\in Z$"情形的
+%      $k=\frac72$）。放大 10 页确认原卷印法，照录未改；
+%   10. 同一印刷行内半角逗号（并列数学式组／数字字母列举）与全角逗号
+%      （中文叙述停顿）并存、逐处照录未统一：Q11"元素 $1$, $2$, $3$,
+%      $4$, $5$, $6$ 在集合 $W$ 的…"与 Q21"当 $n=3$ 时，$a_1a_2<3$，
+%      故只能 $a_1=1$, $a_2=2$, 求得 $a_3=3$，"及 Q13"对 $A$, $B$, $C$
+%      选项，当 $a=1,b=-2$ 时，"，放大 03/04/11 页确认两者不同；
+%   11. 数集符号归一：Q10 $n\in Z$、Q12 $a\in R$、Q16 $(r,s,t\in R^+)$、
+%      Q18 $m\in R$、Q20 $k,m\in R$／$C=A\cap Z$／$k\in Z$／$2k\in Z$／
+%      $k\notin Z$／$t\in Z$、Q21 $n\in N$ 原卷印正体粗体/斜体 R/Z/N，
+%      按全稿惯例归一 \R／\Z／\N（$R^+$ 照录上标 + 排 \R^+）；
+%   12. Q20 解析 (3) 圈数字①／②／③ 紧接不等式作公式编号
+%      （"则 $t-2<k<t-1$①且 $t+1<2k<t+2$②""由①得…③""由②+③
+%      消去 $k$"），与 Q12 解析①②、Q16 题干①②及解析"故①对""故②错"
+%      同为文本模式印刷字符照录，未改成 (1)(2)(3)。
+%   全卷除此 12 类外未发现其它笔误／自相矛盾处；19 题均印【解析】、
+%   无只印【答案】或答案印题干括号内的题（见 ② ②）。
+%
+\documentclass[a4paper,11pt]{article}
+\usepackage{common}
+
+\begin{document}
+
+\examtitlest[3]{2026--2027 年华师大一附中高一上期中}{集合与常用逻辑用语、不等式、函数}
+
+\bigsec{一、填空题}
+
+\begin{enumerate}
+\setcounter{enumi}{2}
+
+% === Q3 === 分数指数幂化简；\times 乘号、复杂式照录（见 ⑤ 无）；解析 1 行
+\item 若 $a>0$，化简：$\left(a^{\frac{\sqrt7}{2}}\right)^{\sqrt7}\cdot\sqrt a=$\blankline[4.4em].
+
+\ifanswer
+\solbegin
+\step{原式 $=a^{\frac{\sqrt7}{2}\times\sqrt7}\cdot a^{\frac12}=a^{\frac{7}{2}}\cdot a^{\frac12}=a^{\frac{7}{2}+\frac{1}{2}}=a^4$.}
+\solend
+\fi
+
+% === Q4 === 对数方程；解析 1 行
+\item 若 $\log_3(\log_2 x)=0$，则 $x$ 的值为\blankline[4.4em].
+
+\ifanswer
+\solbegin
+\step{因为 $\log_3(\log_2 x)=0$，所以 $\log_2 x=3^0=1$，所以 $x=2$.}
+\solend
+\fi
+
+% === Q5 === 绝对值方程（三角不等式）；\lvert…\rvert；解析 3 行
+\item 设 $x\in\R$，则方程 $\lvert x-1\rvert+\lvert 2x-4\rvert=\lvert 3x-5\rvert$ 的解集为\blankline[4.4em].
+
+\ifanswer
+\solbegin
+\step{由三角不等式得 $\lvert x-1\rvert+\lvert 2x-4\rvert\geqslant\lvert x-1+2x-4\rvert=\lvert 3x-5\rvert$，}
+\step{当且仅当 $(x-1)(2x-4)\geqslant0$，即 $x\leqslant1$ 或 $x\geqslant2$ 时取等号，}
+\step{所以 $x\in(-\infty,1]\cup[2,+\infty)$.}
+\solend
+\fi
+
+% === Q6 === 对数换底；解析 1 行
+\item 已知 $\log_3 2=a$，用 $a$ 表示 $\log_2 96=$\blankline[4.4em].
+
+\ifanswer
+\solbegin
+\step{$\log_2 96=\log_2 32+\log_2 3=5+\dfrac1a$.}
+\solend
+\fi
+
+% === Q7 === 指数式与对数换底；解析 3 行
+\item 若 $2^a=5^b=m$，且 $\dfrac1a+\dfrac1b=2$，则实数 $m=$\blankline[4.4em].
+
+\ifanswer
+\solbegin
+\step{因为 $2^a=5^b=m$，所以 $a=\log_2 m$，$b=\log_5 m$，}
+\step{所以 $\dfrac1a+\dfrac1b=\log_m 2+\log_m 5=\log_m 10=2$，所以 $m^2=10$，}
+\step{因为 $m>0$，所以 $m=\sqrt{10}$.}
+\solend
+\fi
+
+% === Q8 === 对数恒等式与一元二次齐次式；半角逗号照录；解析 3 行，跨 01—02 页
+\item 已知 $\lg x+\lg y=2\lg(x-2y)$，则 $\log_2\dfrac xy$ 的值为\blankline[4.4em].
+
+\ifanswer
+\solbegin
+\step{由 $\lg x+\lg y=2\lg(x-2y)$，得 $xy=(x-2y)^2$，即 $x^2-5xy+4y^2=0$，}
+\step{化为 $\left(\dfrac xy\right)^2-5\dfrac xy+4=0$，解得 $\dfrac xy=4$ 或 $\dfrac xy=1$，又 $x>0,y>0,x-2y>0$，}
+\step{所以 $\dfrac xy>2$，所以 $\dfrac xy=4$，所以 $\log_2\dfrac xy=\log_2 4=2$.}
+\solend
+\fi
+
+% === Q9 === 幂函数曲线族三等分线段；题目配图（三版都出）；"图象"、A/B 矛盾（见 ⑤ 2/3/4）；解析 2 行
+\needvspace{8cm}
+\item 幂函数 $y=x^\alpha$，当 $\alpha$ 取不同的正数时，在区间 $[0,1]$ 上它们的图象是一族美丽的曲线（如图）. 设点 $A(1,0), B(0,1)$，连接 $AB$，线段 $AB$ 恰好被其中的两个幂函数 $y=x^\alpha, y=x^\beta$ 的图象三等分，即有 $BM=MN=NA$，那么 $\alpha\beta=$\blankline[4.4em].
+
+\begin{center}
+% 幂函数曲线族与线段 AB 三等分配图取 02 页右侧，去粉色水印、去色、4× LANCZOS 放大；三版都出
+\includegraphics[width=0.40\textwidth]{figures/gao176_q9.png}
+\end{center}
+
+\ifanswer
+\solbegin
+\step{$BM=MN=NA$，点 $A(1,0)$，$B(0,1)$，所以 $M\left(\dfrac13,\dfrac23\right)$，$N\left(\dfrac23,\dfrac13\right)$，}
+\step{分别代入 $y=x^\alpha$，$y=x^\beta$，$\alpha=\log_{\frac{2}{3}}\frac{1}{3}, \beta=\log_{\frac{1}{3}}\frac{2}{3}$，$\alpha\beta=\log_{\frac{1}{3}}\frac{2}{3}\cdot\log_{\frac{2}{3}}\frac{1}{3}=1$.}% \alpha,\beta 与乘积式两项顺序互换，原卷如此，照录，见 ⑤ 3
+\solend
+\fi
+
+% === Q10 === 科学记数法与常用对数估算最高位；\Z、\times、\approx；解析 6 行
+\item 17 世纪初，约翰·纳皮尔为了简化计算而发明了对数，对数的发明是数学史上的重大事件，恩格斯曾经把笛卡尔的坐标系、纳皮尔的对数、牛顿和莱布尼兹的微积分共同称为 17 世纪的三大数学发明. 我们知道，任何一个正实数 $N$ 可以表示成 $N=a\times10^n(1\leqslant a<10,n\in\Z)$ 的形式，这便是科学记数法，若两边取常用对数，有 $\lg N=n+\lg a$，则可以估计 $3^{2026}$ 的最高位上的数值为\blankline[4.4em].
+
+\ifanswer
+\solbegin
+\step{设 $3^{2026}=a\times10^n(1\leqslant a<10,n\in\Z)$，则 $2026\lg3=n+\lg a$.}
+\step{用 $\lg3\approx0.4771$ 粗估，得 $2026\lg3\approx966.60$.}
+\step{为核验误差，用 $0.47712<\lg3<0.47713$，}
+\step{得 $966.64512<2026\lg3<966.66538$，因此 $n=966$.}
+\step{于是 $\lg4\approx0.60206<0.64512<\lg a<0.66538<\lg5\approx0.69897$，}
+\step{所以 $4<a<5$，最高位为 4，估算误差不影响结论.}
+\solend
+\fi
+
+% === Q11 === "交叉数"新定义；半角逗号与 \times 乘号照录；解析 5 行，跨 02—03 页
+\item 对非空集合 $A$ 中的每个元素 $t$，都乘以 $(-1)^t$ 再求和，称为集合 $A$ 的交叉数，例如 $A=\{2,3,6\}$，则集合 $A$ 的交叉数为 $(-1)^2\cdot2+(-1)^3\cdot3+(-1)^6\cdot6=5$. 若集合 $W=\{1,2,3,4,5,6\}$，则 $W$ 的所有非空子集的交叉数的总和为\blankline[4.4em].
+
+\ifanswer
+\solbegin
+\step{元素 $1$, $2$, $3$, $4$, $5$, $6$ 在集合 $W$ 的所有非空子集中分别出现次数是一样的，}
+\step{它们每一个出现的次数都相当于另外 $5$ 个元素组成的集合的子集个数，}
+\step{故其出现次数均为 $2^5$ 次，则这些交叉数的总和是}
+\step{$2^5[(-1)^1\times1+(-1)^2\times2+(-1)^3\times3+(-1)^4\times4+(-1)^5\times5+(-1)^6\times6]$}
+\step{$=2^5(-1+2-3+4-5+6)=96$.}
+\solend
+\fi
+
+% === Q12 === 两二次式乘积恒非负；\Delta_1/\Delta_2 等腰偏高（见 ⑤ 1）；圈数字①②文本模式；解析 18 行，跨 03—04 页
+\item 设 $a\in\R$，若对任意实数 $x$，不等式 $(2x^2+ax-2a)[x^2+(a-1)x-2(a-1)]\geqslant0$ 恒成立，则 $a$ 的取值范围为\blankline[4.4em].
+
+\ifanswer
+\solbegin
+\step{两个二次式的乘积恒大于等于 $0$ 对任意实数 $x$，}
+\step{等价于两种情况①两个二次式都恒大于等于 $0$，②两个二次式始终同号.}
+\step{令 $f(x)=2x^2+ax-2a, g(x)=x^2+(a-1)x-2(a-1)$.}
+\step{①两个二次式都恒大于等于 $0$ 时，$f(x)=2x^2+ax-2a$，开口向上，}
+\step{若 $f(x)\geqslant0$ 恒成立，则 $\Delta_1=a^2+16a\leqslant0$，解得 $-16\leqslant a\leqslant0$；}% \Delta_1 等腰偏高三角，放大 03 页确认，见 ⑤ 1
+\step{$g(x)=x^2+(a-1)x-2(a-1)$，开口向上，}
+\step{若 $g(x)\geqslant0$ 恒成立，则 $\Delta_2=(a-1)^2+8(a-1)=(a+7)(a-1)\leqslant0$，}% \Delta_2 同形，见 ⑤ 1
+\step{解得 $-7\leqslant a\leqslant1$.}
+\step{故此条件下，$a$ 的取值范围为 $-7\leqslant a\leqslant0$；}
+\step{②两个二次式始终同号，}
+\step{等价于 $f(x)=2x^2+ax-2a$ 和 $g(x)=x^2+(a-1)x-2(a-1)$ 的零点完全相同；}
+\step{此时由①，得 $a<-7$ 或 $a>0$；}
+\step{设 $f(x)=2x^2+ax-2a$ 的两个零点为 $x_1,x_2$，}
+\step{$g(x)=x^2+(a-1)x-2(a-1)$ 的两个零点为 $x_3,x_4$，}
+\step{由韦达定理得 $x_1+x_2=-\dfrac a2, x_1x_2=-a, x_3+x_4=-(a-1), x_3x_4=-2(a-1)$，}
+\step{故 $-(a-1)=-\dfrac a2, -2(a-1)=-a$，解得 $a=2$，}
+\step{故此条件下，$a$ 的取值范围为 $a=2$.}
+\step{综上，$a$ 的取值范围为 $[-7,0]\cup\{2\}$.}
+\solend
+\fi
+
+\end{enumerate}
+
+\bigsec{二、选择题}
+
+\begin{enumerate}
+\setcounter{enumi}{12}
+
+% === Q13 === 不等式性质；四选项一行；半角逗号照录；解析 3 行，故选 $D$
+\item 若 $a>b$，则下列不等式成立的是\mbox{（\quad）}
+
+\keepwithprev
+A. $\lvert a\rvert>\lvert b\rvert$\qquad B. $\dfrac1a<\dfrac1b$\qquad C. $a^2>b^2$\qquad D. $a^3>b^3$
+
+\ifanswer
+\solbegin
+\step{对 $A$, $B$, $C$ 选项，当 $a=1,b=-2$ 时，不等式 $\lvert a\rvert>\lvert b\rvert,\dfrac1a<\dfrac1b,a^2>b^2$ 不成立，}
+\step{则 $A$, $B$, $C$ 错误；}
+\step{对 $D$ 选项，将 $a>b$ 两边立方，所以 $a^3>b^3$，则 $D$ 正确. 故选 $D$.}
+\solend
+\fi
+
+% === Q14 === 对数式命题判断；四选项 2×2 两行；半角逗号照录；解析 6 行（末行 05 页），故选 $B$
+\item 设 $a>0$ 且 $a\ne1$，则下列说法正确的是\mbox{（\quad）}
+
+\keepwithprev
+A. 若 $M=N$，则 $\log_a M=\log_a N$\qquad B. 若 $\log_a M=\log_a N$，则 $M=N$
+
+C. 若 $\log_a M^2=\log_a N^2$，则 $M=N$\qquad D. $\log_a M^2=2\log_a M$
+
+\ifanswer
+\solbegin
+\step{对于 $A$，当 $M=N\leqslant0$ 时，$\log_a M$ 和 $\log_a N$ 均无意义，则选项 $A$ 错误；}
+\step{对于 $B$，若 $\log_a M=\log_a N$，则 $M=N>0$，则选项 $B$ 正确；}
+\step{对于 $C$，当 $M+N=0$，如当 $M=1,N=-1$ 时，$\log_a M^2=\log_a N^2$，}
+\step{但 $M=N$ 不成立，则选项 $C$ 错误；}
+\step{对于 $D$，若 $M<0$ 时，$\log_a M$ 无意义，则选项 $D$ 错误.}
+\step{故选 $B$.}
+\solend
+\fi
+
+% === Q15 === 幂函数图像四命题；题干"图像"／解析"图象"（见 ⑤ 4）；(1)(2)(3)(4) 半角括号；四选项一行；解析 17 行，跨 05—06 页，故选 $C$
+\item 关于幂函数的图像，下列选项描述正确的个数是\mbox{（\quad）}
+
+(1) 幂函数的图像一定经过 $(0,0)$
+
+(2) 幂函数的图像一定不可能经过第四象限
+
+(3) 幂函数 $y=f(x)=x^{-m^2+2m-3}(m\in\R)$ 在 $(0,+\infty)$ 上是严格减函数
+
+(4) 两个不同的幂函数的图像最多有三个公共点
+
+\keepwithprev
+A. 1 个\qquad B. 2 个\qquad C. 3 个\qquad D. 4 个
+
+\ifanswer
+\solbegin
+\step{对于 (1)，幂函数的图象不一定经过 $(0,0)$，例如 $y=x^0$ 在定义域内恒为 $1$，}% "图象"（象，无亻），题干用"图像"，见 ⑤ 4
+\step{故 (1) 错误；}
+\step{对于 (2)，当 $x>0$ 时，幂函数的函数值恒为正，因此其图象不经过第四象限，}
+\step{故 (2) 正确；}
+\step{对于 (3)，对任意 $m\in\R$，都有 $-m^2+2m-3=-(m-1)^2-2<0$，}
+\step{所以题给幂函数在 $(0,+\infty)$ 上是严格减函数，故 (3) 正确；}
+\step{对于 (4)，设两个不同的幂函数为 $y=x^a$ 和 $y=x^b$，不妨设 $a<b$.}
+\step{若 $x$ 是非零的公共横坐标，则 $x^a=x^b$，令 $t=\lvert x\rvert$.}
+\step{当 $x>0$ 时，$\lvert x^a\rvert=t^a$；}
+\step{当 $x<0$ 时，按整数次幂和分数指数幂的定义，对有实数值的幂取绝对值，}
+\step{可将底数换成其绝对值，故 $\lvert x^a\rvert=t^a$ 仍成立.}
+\step{同理 $\lvert x^b\rvert=t^b$，所以将 $x^a=x^b$ 两边取绝对值，得 $t^a=t^b$，即 $t^{a-b}=1$.}
+\step{因为 $a-b<0$，所以 $y=t^{a-b}$ 在 $(0,+\infty)$ 上严格递减，且 $1^{a-b}=1$，故 $t=1$，}
+\step{即 $x=-1$ 或 $x=1$.}
+\step{再计入 $x=0$ 时至多一个公共点，两图象至多有三个公共点.}
+\step{幂函数 $y=x$ 与 $y=x^3$ 的图象恰有三个公共点，故 (4) 正确.}
+\step{故选 $C$.}
+\solend
+\fi
+
+% === Q16 === 三角形三边代数式最小/最大值；\R^+、①②说法、半角逗号、连等式组照录；四选项 2×2 两行；解析 16 行，跨 06—07 页，故选 $C$
+\item 已知 $a,b,c$ 是三角形的三边，对于代数式 $\dfrac a{b+c}+\dfrac b{a+c}+\dfrac c{a+b}$，有下列说法：①有最小值 $\dfrac32$，②有最大值 3，则\mbox{（\quad）}
+
+\keepwithprev
+A. ①和②均为真命题\qquad B. ①和②均为假命题
+
+C. ①为真命题，②为假命题\qquad D. ①为假命题，②为真命题
+
+\ifanswer
+\solbegin
+\step{设 $b+c=r,a+c=s,a+b=t(r,s,t\in\R^+)$，}
+\step{则 $r+s+t=2(a+b+c),a=\dfrac12(s+t-r),b=\dfrac12(r+t-s),c=\dfrac12(r+s-t)$，}
+\step{$\dfrac a{b+c}+\dfrac b{a+c}+\dfrac c{a+b}=\dfrac12\cdot\dfrac{s+t-r}r+\dfrac12\cdot\dfrac{r+t-s}s+\dfrac12\cdot\dfrac{r+s-t}t$}
+\step{$=\dfrac12\left(\dfrac s r+\dfrac t r+\dfrac r s+\dfrac t s+\dfrac s t+\dfrac r t\right)-\dfrac32\geqslant\dfrac12\left(2\sqrt{\dfrac s r\times\dfrac r s}+2\sqrt{\dfrac t r\times\dfrac r t}+2\sqrt{\dfrac t s\times\dfrac s t}\right)-\dfrac32$}
+\step{$=\dfrac12(2+2+2)-\dfrac32=\dfrac32$，当且仅当 $r=s=t$ 即 $a=b=c$ 时取等号，}
+\step{$\dfrac a{b+c}+\dfrac b{a+c}+\dfrac c{a+b}$ 有最小值 $\dfrac32$，故①对，}
+\step{因为 $a,b,c$ 是三角形的三边，所以 $b+c>a,a+c>b,a+b>c$，}
+\step{$\dfrac{a+a}{a+b+c}-\dfrac a{b+c}=\dfrac{2a(b+c)-a(a+b+c)}{(a+b+c)(b+c)}=\dfrac{a(b+c-a)}{(a+b+c)(b+c)}>0$，}
+\step{即 $\dfrac a{b+c}<\dfrac{a+a}{a+b+c}$，}
+\step{$\dfrac{b+b}{a+b+c}-\dfrac b{a+c}=\dfrac{2b(a+c)-b(a+b+c)}{(a+b+c)(a+c)}=\dfrac{b(a+c-b)}{(a+b+c)(a+c)}>0$，}
+\step{即 $\dfrac b{a+c}<\dfrac{b+b}{a+b+c}$，}
+\step{$\dfrac{c+c}{a+b+c}-\dfrac c{a+b}=\dfrac{2c(a+b)-c(a+b+c)}{(a+b+c)(a+b)}=\dfrac{c(a+b-c)}{(a+b+c)(a+b)}>0$，}
+\step{即 $\dfrac c{a+b}<\dfrac{c+c}{a+b+c}$，}
+\step{所以 $\dfrac a{b+c}+\dfrac b{a+c}+\dfrac c{a+b}<\dfrac{a+a}{a+b+c}+\dfrac{b+b}{a+b+c}+\dfrac{c+c}{a+b+c}=2$，}
+\step{故 $\dfrac a{b+c}+\dfrac b{a+c}+\dfrac c{a+b}<2$，故②错，}
+\step{故选 $C$.}
+\solend
+\fi
+
+\end{enumerate}
+
+\bigsec{三、解答题}
+
+\begin{enumerate}
+\setcounter{enumi}{16}
+
+% === Q17 === 集合与充分条件；\subseteq 带下划线（见 ② ⑥）、\Rightarrow、半角逗号；解析 9 行，跨 07—08 页
+\item 已知集合 $A=\left\{x\mid\dfrac{x-2}{x+1}<0\right\}, B=\{x\mid\lvert x-a\rvert<2\}$.
+
+(1) 若 $a=2$，求 $A\cap B$；
+
+(2) 设 $\alpha:x\in A,\beta:x\in B,\alpha$ 是 $\beta$ 的充分条件，求实数 $a$ 的取值范围.
+
+\ifanswer
+\solbegin
+\step{(1) 由 $\dfrac{x-2}{x+1}<0$，等价于 $(x-2)(x+1)<0$，解得 $-1<x<2$，}
+\step{所以集合 $A=\{x\mid-1<x<2\}$.}
+\step{当 $a=2$ 时，$B=\{x\mid\lvert x-2\rvert<2\}=\{x\mid-2<x-2<2\}=\{x\mid0<x<4\}$.}
+\step{所以 $A\cap B=\{x\mid-1<x<2\}\cap\{x\mid0<x<4\}=\{x\mid0<x<2\}$.}
+\step{(2) 由 $\lvert x-a\rvert<2$，解得 $a-2<x<a+2$，所以 $B=\{x\mid a-2<x<a+2\}$.}
+\step{因为 $\alpha:x\in A$ 是 $\beta:x\in B$ 的充分条件，即 $\alpha\Rightarrow\beta$，所以 $A\subseteq B$.}
+\step{要使 $\{x\mid-1<x<2\}\subseteq\{x\mid a-2<x<a+2\}$，}
+\step{需满足 $\begin{cases}a-2\leqslant-1\\a+2\geqslant2\end{cases}$，解得 $\begin{cases}a\leqslant1\\a\geqslant0\end{cases}$，即 $0\leqslant a\leqslant1$，}
+\step{所以实数 $a$ 的取值范围是 $\{a\mid0\leqslant a\leqslant1\}$.}
+\solend
+\fi
+
+% === Q18 === 幂函数 $f(x)=(m^2-m-1)x^{\frac m2}$；cases 块整体算一个印刷行；解析 7 行
+\item 已知函数 $y=f(x)$ 的表达式为 $f(x)=(m^2-m-1)x^{\frac m2}(m\in\R)$.
+
+(1) 若幂函数 $y=f(x)$ 在 $(0,+\infty)$ 上是严格减函数，求 $m$ 的值；
+
+(2) 若 $m=-1$，求关于 $x$ 的不等式 $f(x^2+2x)<f(x+6)$ 的解集.
+
+\ifanswer
+\solbegin
+\step{(1) 因为 $f(x)=(m^2-m-1)x^{\frac m2}$ 为幂函数，且在 $(0,+\infty)$ 上严格递减，}
+\step{所以 $\begin{cases}m^2-m-1=1\\\frac m2<0\end{cases}$，解得 $m=-1$.}
+\step{(2) 当 $m=-1$ 时，$f(x)=x^{-\frac12}=\dfrac1{\sqrt x}$，}
+\step{其定义域为 $(0,+\infty)$，且在 $(0,+\infty)$ 上严格递减.}
+\step{由不等式 $f(x^2+2x)<f(x+6)$，得 $\begin{cases}x^2+2x>0\\x+6>0\\x^2+2x>x+6\end{cases}$，}
+\step{解得 $-6<x<-3$ 或 $x>2$，}
+\step{所以不等式 $f(x^2+2x)<f(x+6)$ 的解集为 $(-6,-3)\cup(2,+\infty)$.}
+\solend
+\fi
+
+% === Q19 === 车流量 $L=\frac{910v}{v^2+v+1800}$；"大车流量"笔误与半角括号（见 ⑤ 6）；\times、\approx；解析 7 行
+\item 经观测，某路段在某时段内的车流量 $L$（千辆/小时）与汽车平均速度 $v$（千米/小时）之间关系如下：$L=\dfrac{910v}{v^2+v+1800}(v>0)$.
+
+(1) 在该时段内车流至少为 10 千辆/小时，则汽车的平均速度应该控制在什么范围?
+
+(2) 求该时段内该公路的大车流量(车流量精确到：0.1 千辆/小时，并求出最大车流量时的汽车平均速度.
+
+\ifanswer
+\solbegin
+\step{(1) $L=\dfrac{910v}{v^2+v+1800}\geqslant10, v^2+v+1800>0$ 恒成立，}
+\step{即 $910v\geqslant10(v^2+v+1800)$，解得 $30\leqslant v\leqslant60$，}
+\step{则汽车的平均速度应该控制在 $[30,60]$.}
+\step{(2) $L=\dfrac{910v}{v^2+v+1800}=\dfrac{910}{v+\frac{1800}v+1}\leqslant\dfrac{910}{2\sqrt{v\cdot\frac{1800}v}+1}=\dfrac{910}{60\sqrt2+1}$}
+\step{$\approx\dfrac{910}{60\times1.414+1}\approx10.6$，}
+\step{当且仅当 $v=\dfrac{1800}{v}$，即 $v=30\sqrt2$ 时取等号，}
+\step{即当汽车平均速度为 $30\sqrt2$ 时，车流量最大为 10.6 千辆/小时.}
+\solend
+\fi
+
+% === Q20 === 集合 $A$、$B$ 与 $C=A\cap\Z$；\varnothing、\Z、圈数字①②③作公式编号；解析 21 行，跨 09—10 页
+\item 设 $k,m\in\R$，已知集合 $A=\left\{x\mid\left\lvert x-\dfrac{3k}2\right\rvert<\dfrac k2\right\}$. 集合 $B=\{x\mid x^2-(3m+1)x+2m^2+m<0\}$.
+
+(1) 若 $1\in A$，求 $k$ 的取值范围；
+
+(2) 若 $k=2$ 时，$A\cap B=\varnothing$，求 $m$ 的取值范围；
+
+(3) 设集合 $C=A\cap\Z$，若 $C$ 中元素个数恰为 3 个，求 $k$ 的取值范围.
+
+\ifanswer
+\solbegin
+\step{(1) 由 $\left\lvert x-\dfrac{3k}2\right\rvert<\dfrac k2$ 得 $-\dfrac k2<x-\dfrac{3k}2<\dfrac k2$，所以 $k<x<2k$，}
+\step{因为 $1\in A$，所以 $k<1<2k$，解得 $\dfrac12<k<1$，}
+\step{所以 $k$ 的取值范围是 $\left(\dfrac12,1\right)$；}
+\step{(2) 若 $k=2$，则 $A=(2,4)$，}
+\step{由 $x^2-(3m+1)x+2m^2+m<0$ 得 $[x-(2m+1)](x-m)<0$，}
+\step{①当 $m>-1$ 时，$B=(m,2m+1)$，若 $A\cap B=\varnothing$，}
+\step{则 $2m+1\leqslant2$ 或 $m\geqslant4$，解得 $-1<m\leqslant\dfrac12$ 或 $m\geqslant4$；}
+\step{②当 $m=-1$ 时，$B=\varnothing$，满足题意；}
+\step{③当 $m<-1$ 时，$B=(2m+1,m)$，此时 $A\cap B=\varnothing$，满足题意；}
+\step{综上，$m$ 的取值范围是 $(-\infty,\dfrac12]\cup[4,+\infty)$；}
+\step{(3) 因为集合 $C=A\cap\Z$，$C$ 中元素个数恰为 3 个，而 $A=(k,2k)$，}
+\step{若 $k\in\Z$，则 $k+4=2k$，解得 $k=4$，}
+\step{若 $2k\in\Z$，则 $2k-4<k<2k-3$，解得 $3<k<4$，所以 $k=\dfrac72$，}
+\step{若 $k\notin\Z$ 且 $2k\notin\Z$，令三个整数解为 $t-1,t,t+1(t\in\Z)$，}
+\step{则 $t-2<k<t-1$①且 $t+1<2k<t+2$②，}% 圈数字①/②紧接不等式作公式编号，文本模式照录，见 ⑤ 12
+\step{由①得 $2-2t<-2k<4-2t$③，}
+\step{由②+③消去 $k$ 得 $3-t<0<6-t$，解得 $3<t<6$，}
+\step{所以 $t=4$ 或 $t=5$，}
+\step{当 $t=4$ 时，由①②得 $2<k<3$ 且 $5<2k<6$，所以 $\dfrac52<k<3$，}
+\step{当 $t=5$ 时，由①②得 $3<k<4$ 且 $6<2k<7$，所以 $3<k<\dfrac72$，}
+\step{综上，$k$ 的取值范围是 $\left(\dfrac52,3\right)\cup\left(3,\dfrac72\right]\cup\{4\}$.}% 第二区间右端闭，与上文开区间不一致，原卷如此，照录，见 ⑤ 9
+\solend
+\fi
+
+% === Q21 === "完美集"新定义三问；\triangle 扁等边（见 ⑤ 1）、\N、\times、"完美集"弯引号；解析 19 行，跨 10—12 页
+\item 已知有限集 $A=\{a_1,a_2,\cdots,a_n\}(n\geqslant2,n\in\N)$，如果 $A$ 中的元素 $a_i(i=1,2,\cdots,n)$ 满足 $a_1+a_2+\cdots+a_n=a_1\times a_2\times\cdots\times a_n$，就称 $A$ 为 “完美集”.
+
+(1) 判断：集合 $\{-1-\sqrt3,-1+\sqrt3\}$ 是否是 “完美集” 并说明理由；
+
+(2) $a_1$、$a_2$ 是两个不同的正数，且 $\{a_1,a_2\}$ 是 “完美集”，求证：$a_1$、$a_2$ 至少有一个大于 2；
+
+(3) 若 $a_i$ 为正整数，求：“完美集” $A$.
+
+\ifanswer
+\solbegin
+\step{(1) 由 $(-1-\sqrt3)+(-1+\sqrt3)=-2$，$(-1-\sqrt3)(-1+\sqrt3)=-2$，}
+\step{则集合 $\{-1-\sqrt3,-1+\sqrt3\}$ 是 “完美集”，}
+\step{(2) 若 $a_1$、$a_2$ 是两个不同的正数，且 $\{a_1,a_2\}$ 是 “完美集”，}
+\step{设 $a_1+a_2=a_1\cdot a_2=t>0$，}
+\step{由根和系数的关系得 $a_1=2$ 和 $a_2$ 相当于 $x^2-tx+t=0$ 的两根，}% 原卷印 $a_1=2$ 和 $a_2$，疑衍字笔误，放大 11 页确认，照录未改，见 ⑤ 7
+\step{由 $\triangle=t^2-4t>0$，解得 $t>4$ 或 $t<0$（舍去），}% \triangle 扁等边三角，与 Q12 的 \Delta_1/\Delta_2 不同形，放大 11 页确认，见 ⑤ 1
+\step{所以 $a_1\cdot a_2>4$，又 $a_1$、$a_2$ 均为正数，所以 $a_1$、$a_2$ 至少有一个大于 2.}
+\step{(3) 不妨设 $A$ 中 $a_1<a_2<a_3<\cdots<a_n$，}
+\step{由 $a_1a_2\cdots a_n=a_1+a_2+\cdots+a_n<na_n$，得 $a_1a_2\cdots a_{n-1}<n$，}
+\step{当 $n=2$ 时，即有 $a_1<2$，又 $a_i$ 为正整数，所以 $a_1=1$，}
+\step{于是 $1+a_2=1\times a_2$，则 $a_2$ 无解，即不存在满足条件的 “完美集”；}
+\step{当 $n=3$ 时，$a_1a_2<3$，故只能 $a_1=1$, $a_2=2$, 求得 $a_3=3$，}
+\step{于是 “完美集” $A$ 只有一个，为 $\{1,2,3\}$.}
+\step{当 $n\geqslant4$ 时，由 $a_1a_2\cdots a_{n-1}\geqslant1\times2\times3\times\cdots\times(n-1)$，}
+\step{即有 $n>1\times2\times3\times\cdots\times(n-1)$，}
+\step{而 $n-(n-1)(n-2)=-n^2+4n-2=-(n-2)^2+2<0$，}
+\step{又 $(n-1)(n-2)\leqslant1\times2\times3\times\cdots\times(n-1)$，}
+\step{因此 $n<1\times2\times3\times\cdots\times(n-1)$，矛盾，所以当 $n\geqslant4$ 时不存在完美集 $A$，}% 此处"完美集"原卷未加引号，照录未补，见 ⑤ 8
+\step{综上，“完美集” $A$ 为 $\{1,2,3\}$.}
+\solend
+\fi
+
+\end{enumerate}
+
+\end{document}

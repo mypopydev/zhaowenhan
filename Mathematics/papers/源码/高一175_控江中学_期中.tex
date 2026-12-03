@@ -1,0 +1,498 @@
+% 高一175_控江中学_期中.tex
+%   —— 高一上数学"2026-2027 年控江中学高一上期中"（试卷版/答案版/紧凑版）
+% 试卷版：xelatex 高一175_控江中学_期中.tex
+% 答案版：xelatex "\def\isanswer{1}\input{高一175_控江中学_期中.tex}"
+% 紧凑版：xelatex "\def\iscompact{1}\input{高一175_控江中学_期中.tex}"
+%
+% ① 原始材料：微信公众号"魔都数学加油站"连载"27学年高一175"，本地编号
+% 高一175_控江中学_期中（与连载号 175 一致、无编号例外），原文标题
+% "27学年高一175——2026-2027年上海市控江中学高一上期中"，
+% 原文链接 https://mp.weixin.qq.com/s/tacXK0CFnl9IdEQg5_aZAQ ，公众号
+% "魔都数学加油站"，发布 2026-12-03。原卷卷面标题"2026-2027 年控江中学高一上期中"
+% （卷面未印副标题、未印连载号），年份区间按全稿惯例排 en dash。
+% 正文为 9 张 PNG 页：01/03/07/09 为 2560×3620，02/04/05/06/08 为 4762×6735，
+% 同一篇各页分辨率混排，逐页按各自分辨率放大核对、别按预览比例换算裁框。
+% 09 页上半仅 Q21 解析收尾 8 行、下半仅水印，仍是试卷页、要入库。
+% 体例：讲评版——填空 3—12（10 题，01 页"一、填空题"自 Q3 起）、
+% 选择 13—16（4 题，03 页中部"二、选择题"自 Q13 起）、
+% 解答 17—21（5 题，04 页下部"三、解答题"自 Q17 起），共 19 题，
+% 自第 3 题起编（1、2 未印在本篇）。Q3—Q12、Q14—Q21 共 18 题逐题印【解析】；
+% Q13 只把答案"C"印在题干括号内、题下无【答案】/【解析】段（混合体例，见 ② ②、⑤ 2）；
+% 题目、答案、解析均据原图转录；卷面粉红色斜水印"魔都数学加油站"及公众号页脚未录入。
+% 全卷插图清单（逐页放大通读 9 页确认）：1 幅——
+%   · Q19 题目配图（十字形区域示意图，06 页右侧：中央正方形标 x、四个矩形通道、
+%     四个等腰直角三角形绿化区、顶点 H/G/C/B/F/E/A/D），"如图"处，三版都出，
+%     裁 figures/gao175_q19.png；去粉色水印、二值化、4× LANCZOS 放大。
+%   缩略总览疑似处逐页放大复核：03 页 Q13 的"（ C ）"是印了答案的题干括号、
+%     非 Venn 图；05 页 Q18 (2) 的 cases 大括号与集合大括号、Q19 题干的集合括号
+%     均为排版数学式、非数轴/方框示意图；06 页的方框示意图即上列 Q19 真插图；
+%     07 页 Q19/Q20 解析的长根号横杠与分式线均为排版数学式、非"集合关系小图"
+%     （对 9 页全分辨率做长直线段扫描：仅 06 页有 692px 的图形横/竖线，其余各页
+%     最长 ≤409px 且均为分式线/根号/大括号，客观印证仅 06 页含真插图，见 ② ⑭）。
+%
+% ② 与原卷的排版差异／照录项清单：
+%   ① 原文从第 3 题起，本稿保留原题号；共 19 题三节，解答题 5 题到 21；
+%      三节各自一个 enumerate + \setcounter{enumi}{2}/{12}/{16}（不贯穿），
+%      用 \examtitlest[3] 起手；三节节首题号 3／13／17 逐页放大确认；
+%   ② 讲评版混合体例：18 题逐题印【解析】，用 \ifanswer → \solbegin →
+%      \step → \solend → \fi；Q13 原卷把答案"$C$"直接印在题干括号内、
+%      题下无【答案】/【解析】段，按 高一01 Q13／高一114 Q14／高一142 Q14
+%      成例：试卷版括号 \mbox{（\quad）} 留空、答案版另提 \ans{$C$}
+%      （不计入 \step 账）。全卷 1 处 \ans{} ＋ 18 处 \solbegin…\solend，
+%      答案版【答案】/【解析】标记数 = 19 = 全卷题数；
+%   ③ 原卷卷面未印副标题，本稿按同期中卷知识模块口径补出
+%      "集合与常用逻辑用语、不等式、函数"；
+%   ④ 原卷填空横线按全稿惯例排 \blankline[4.4em]（Q3—Q12）；选择题括号
+%      \mbox{（\quad）} 一律留空，选项段前按惯例各加 \keepwithprev；选项行数
+%      按原卷实际印刷：Q13 四选项各占一行，Q14 为 2×2 两行，Q15 为 4 个横排
+%      一行，Q16 为 2×2 两行；解答题不留作答区、不加 \anspace（原卷为讲评版）；
+%   ⑤ 数集正体粗体逐处归一：Q3"$a\in R$"、Q8"$a$、$b\in R$"、Q10"$k\in R$"、
+%      Q16 四个集合"$x\in R$"及"$a$、$b\in R$"、Q17"$U=R$""$a\in R$"及解析
+%      "$U=R$"、Q18"$k\in R$""$a\in R$" 原卷印 R，归一 \R；Q12"$x\in Z$"、
+%      "$\frac{x+y}{8}\notin Z$" 印 Z，归一 \Z；Q21"自然数集 N"、"$k\in N$"
+%      "$m,n\in N$""$m+n\in N$""$T$ 是 N 的有限子集"等印 N，归一 \N；
+%      绝对值排 \lvert…\rvert（Q9、Q14、Q15、Q17、Q19 等），集合描述竖线
+%      排 \mid（Q12、Q16、Q17、Q18、Q21 等），空集 \varnothing（Q11、Q18），
+%      不等号按全稿惯例一律 \leqslant／\geqslant（禁 \le/\ge/\leq/\geq）；
+%   ⑥ 子集符号逐处放大确认：Q4 题干"$\{1\}\subseteq M\subseteq\{1,2,3\}$"、
+%      Q12 题干"$S\subseteq A_m$"、Q16 两命题"$A\subseteq B$""$C\subseteq D$"
+%      及解析"$A\subseteq B$""$C\subseteq D$ 不成立"、Q18 解析"$B\subseteq A$"
+%      （两处）、Q21 解析"$S\subseteq N$""$T\subseteq N$"均印带下划线 ⊆，
+%      照录 \subseteq；本卷无单线 \subset、无 \subsetneq 用例；
+%   ⑦ 判别式／三角形记号 \Delta／\triangle：Q11 解析"记 $\Delta=a^2-4a$"
+%      "当 $\Delta<0$ 时""当 $\Delta\geqslant0$ 时""$v-u=\sqrt{\Delta}$"
+%      "$\Delta<1$"共 5 处，Q19 题干"$\Delta DHQ$"等 4 处及解析
+%      "以 $\Delta DHQ$ 为例"共 5 处，合计 10 处；放大 02／06 页逐处并排
+%      比对：两处字形 identical（归一化掩膜 IoU≈0.91、实测宽高比 0.877／0.879，
+%      即等腰偏高），与 高一162 等腰偏高 $\Delta$（约 0.82）同族、不同于
+%      高一170 扁等边 $\triangle$（约 1.04／1.11），照录 \Delta、不统一为
+%      \triangle；本卷无 \triangle 用例（详见 ⑤ 1）；
+%   ⑧ 红字：逐页扫描 9 页，粉红水印与黑字交界的抗锯齿橙像素不构成红色加粗
+%      小标题，全卷无"法一／法二"类红字小标题，故无 \stepm、无红字定义；
+%   ⑨ "图像"／"图象"：逐页扫描 9 页，全卷无"图像"／"图象"用例（Q19 题干
+%      作"如图"，非图像词），无需照录；中文弯引号照录：Q13 结论引文、
+%      Q20"比序关系"，正文一律弯引号（U+201C/U+201D）；注释里一律 ASCII 引号；
+%      全角冒号"对结论：""已知集合：""设命题：""证明："照录；
+%   ⑩ 半角逗号在并列数学式组之间逐处照录（Q4"$\{1\},\{1,2\},\{1,3\},\{1,2,3\}$"、
+%      Q12 题干"$(x-m)(x-m-99)\leqslant0,x\in\Z$"、Q16 四集合"$>0,x\in\R$"、
+%      Q18"$2b=10,2+b=k-1$"、Q21"$2,4\in A$""$m,n\in\N$"
+%      "$0\cdot1=0,0\cdot m=0,1\cdot m=m$""$(m\in\N,m\geqslant2)$"）；
+%      中文叙述里的全角逗号／顿号照录（Q7"$m$、$n$""$m=1$、$n=\frac13$"、
+%      Q8"$a$、$b$"、Q12"$x$、$y$""$(1,7)$、$(2,6)$、$(3,5)$"、
+%      Q16"$a$、$b\in\R$"、Q19"$HGPQ$、$DQMA$、$PCBN$ 和 $MNFE$"、
+%      Q21"$a$、$b$""$0\cdot1=0$、$0\cdot3=0$、$1\cdot3=3$"）；
+%      行末西文句点 ASCII `.`（Q3、Q4、Q5、Q6、Q7 末句、Q8—Q21 各解析末句）；
+%      中文与半角数字间空一格照录（Q4"共 4 个"、Q7"最小值为 6"、
+%      Q12"除以 8 的余数""出现 13 次""余 0、余 4""再选取 8、12"、
+%      Q19"288 平方米""700 元/平方米""54 元""16 元""设计为 4 米""35136 元"）；
+%   ⑪ 复杂式照录别简化：Q3 $a^{\frac83}=\sqrt[3]{a^8}=a^2\sqrt[3]{a^2}$、
+%      Q7 $\frac12(m+3n)\left(\frac3m+\frac1n\right)$ 与 $3+\frac12\cdot2\sqrt9=6$、
+%      Q10/Q18 的 cases 块、Q11 $\sqrt{\Delta}$、Q18 $\left(x+\frac12\right)^2+\frac{39}{4}$、
+%      Q19 $\frac{288-x^2}{4x}$、$32\left(\frac{72}{x}-\frac x4\right)^2$、
+%      $2\sqrt{648x^2\cdot\frac{165888}{x^2}}+14400=35136$、Q20 连分数比较、
+%      Q21 $5^m\cdot5^n=5^{m+n}$；\left…\right 不得拆到不同 $…$ 组；
+%      cases／方程组块整体算一个印刷行；\Leftrightarrow 按原卷印法照录；
+%   ⑫ 子题标号 (1)(2)(3) 半角（Q17—Q21）；圈数字 ①② 为印刷字符、文本模式
+%      照录（Q16 两命题、四选项与解析，Q21 无圈数字），不塞进数学模式；
+%      Q17 补集 $\overline{A}$ 照原卷上划线排 \overline{A}（题干 (1) 与解析 (1) 共 2 处）；
+%   ⑬ 一条 \step = 原卷解析的一个印刷行；别并折行、别拆行；跨页续印按题合并
+%      （Q12 的 02—03 页、Q15 的 03—04 页、Q17 的 04—05 页、
+%      Q19 的 06—07 页、Q20 的 07—08 页、Q21 的 08—09 页）；
+%      跨半页重叠行（各半页裁片交界处重复出现的行）只算一个印刷行；
+%   ⑭ 配图：仅 Q19 一幅题目配图，三版都出，\includegraphics 放题干与两问之后
+%      \begin{center}，守卫 \needvspace{8cm} 放 \item 之前（高一150 Q11/Q14 成例）；
+%      全卷无解析内配图、无 \ans{} 之外的答案版专用图。
+%
+% ③ 行数复核：一条 \step = 原卷解析的一个印刷行，cases 块作一个印刷行计。
+%   逐题数（逐页核对定稿）：Q3：1；Q4：1；Q5：1；Q6：1；Q7：2；
+%   Q8：2；Q9：2；Q10：2；Q11：5；Q12：7；Q13：0（\ans{}，不计 \step）；
+%   Q14：2；Q15：3；Q16：5；Q17：5；Q18：10；Q19：15；Q20：11；Q21：17。
+%   合计 92 行（92 条 \step ＋ 0 条 \stepm），与原卷逐题印刷行相等。
+%   全卷 19 题：1 处 \ans{} ＋ 18 题设 \solbegin…\solend，
+%   答案版【答案】/【解析】标记数 = 19 = 全卷题数。
+%
+% ④ 页码分布（供回原图复核）：
+%   卷首标题＋"一、填空题"＋Q3 题干＋解析 1 行＋Q4 题干＋解析 1 行＋
+%   Q5 题干＋解析 1 行＋Q6 题干＋解析 1 行＋Q7 题干＋解析 2 行＋
+%   Q8 题干＋解析 2 行在 01 页（2560×3620）；
+%   Q9 题干＋解析 2 行＋Q10 题干＋解析 2 行＋Q11 题干＋解析 5 行＋
+%   Q12 题干＋解析前 3 行在 02 页（4762×6735）；
+%   Q12 解析后 4 行＋"二、选择题"＋Q13 题干（括号内印答案 C）＋四选项＋
+%   Q14 题干＋四选项＋解析 2 行＋Q15 题干＋四选项＋解析首行在 03 页（2560×3620）；
+%   Q15 解析后 2 行＋Q16 题干（两命题）＋四选项＋解析 5 行＋"三、解答题"＋
+%   Q17 题干＋两问＋解析前 3 行在 04 页（4762×6735）；
+%   Q17 解析后 2 行＋Q18 题干＋两问＋解析 10 行＋Q19 题干首段
+%   在 05 页（4762×6735）；
+%   Q19 题干续段（四三角形名、造价、两问）＋Q19 配图（右侧）＋解析 (1) 2 行＋
+%   (2) 前 9 行在 06 页（4762×6735）；
+%   Q19 解析 (2) 后 4 行＋Q20 题干＋三问＋解析 (1)(2)(3) 前 5 行
+%   在 07 页（2560×3620）；
+%   Q20 解析 (3) 后 6 行＋Q21 题干＋三问＋解析 (1)(2)(3) 前 9 行
+%   在 08 页（4762×6735）；
+%   Q21 解析 (3) 后 8 行（末行"所以所有的 $T$ 为 $\{0,1\},\{0,m\},\{1,m\},\{0,1,m\}(m\in\N,m\geqslant2)$."）
+%   在 09 页（2560×3620）上半；09 页下半仅粉红水印、无正文。
+%   本稿按题连排，不丢行、不并折行；全卷末题为第 21 题，无附加题节。
+%
+% ⑤ 存疑照录（放大原图确认，照录未改、正文对应处另有 % 注）：
+%   1. 三角记号 \Delta／\triangle：Q11 判别式 5 处、Q19 几何三角形记号
+%      （题干 4 处＋解析 1 处）共 10 处，放大 02／06 页并排比对确认同形、
+%      均印等腰偏高三角（实测宽高比约 0.88、归一化掩膜 IoU≈0.91），与
+%      高一162 $\Delta$（约 0.82）同族、不同于 高一170 $\triangle$
+%      （约 1.04／1.11），本卷统一照录 \Delta、无 \triangle 用例、
+%      无 \Delta／\triangle 混用（预扫线索曾疑 Q19 为扁 \triangle，
+%      此处按放大并排结果订正）；
+%   2. Q13 答案印在题干括号内：原卷 03 页 Q13 括号印"（ C ）"、
+%      题下无【答案】/【解析】段，四个选项各占一行；放大 03 页确认，
+%      按 高一01／高一114／高一142 成例试卷版括号留空、答案版另提
+%      \ans{$C$}，未补造解析、未擅自订正；
+%   3. Q17 补集：题干 (1)"求集合 $\overline{A}$"与解析 (1)
+%      "$\overline{A}=(-\infty,-2)\cup(4,+\infty)$"两处原卷印上划线，
+%      放大 04 页确认，照录 \overline{A}（非补集记号 \complement）；
+%   4. Q9 解析两处"$\Leftrightarrow$"（"解集为空集 $\Leftrightarrow a+2\leqslant-7
+%      \Leftrightarrow a\leqslant-9$"）、Q10 解析两处、Q11 解析三处、
+%      Q14/Q18/Q20/Q21 解析多处等价箭头，原卷均印双向箭头 ⇔，
+%      按 \Leftrightarrow 照录；Q21 解析"$am\in T\Rightarrow am\leqslant m
+%      \Rightarrow a\leqslant1$"印单向箭头 ⇒，照录 \Rightarrow，两者不混用；
+%   5. 半角逗号在并列数学式组之间是原卷印法、逐处照录（Q4 四集合、
+%      Q12 题干集合描述符、Q16 四集合描述符、Q18"$2b=10,2+b=k-1$"、
+%      Q21"$2,4\in A$""$0\cdot1=0,0\cdot m=0,1\cdot m=m$"等）；
+%      Q7/Q8/Q12/Q16/Q19/Q21 中文叙述里的全角逗号／顿号分别照录、未统一；
+%   6. Q19 题干"四个矩形通道分别为矩形 $HGPQ$、$DQMA$、$PCBN$ 和 $MNFE$"
+%      的字母为正体斜体混排的数学式、照录未改；造价"700 元/平方米"
+%      "54 元/平方米""16 元/平方米"数字与单位间无空格，逐处照录；
+%   7. Q20 题干"称有序数对满足"比序关系"，记作 $(a,b)<(c,d)$"的
+%      弯引号与 Q13"对结论："引文，引号外留空格按原卷照录；
+%   8. Q21 题干"自然数集 $\N$ 的非空子集"与解析"$S\subseteq\N$"
+%      "$T\subseteq\N$"等原卷印正体粗体 N，按全稿惯例归一 \N；
+%      Q12"$x\in\Z$"印 Z、归一 \Z；各卷"$R$"印 R、归一 \R；
+%   9. 全卷除此 8 类外未发现其它笔误／自相矛盾处；Q19 配图 06 页右侧
+%      去粉色水印后中央正方形标 $x$ 与 A—H 八个顶点标记完整，照录裁图。
+%
+\documentclass[a4paper,11pt]{article}
+\usepackage{common}
+
+\begin{document}
+
+\examtitlest[3]{2026--2027 年控江中学高一上期中}{集合与常用逻辑用语、不等式、函数}
+
+\bigsec{一、填空题}
+
+\begin{enumerate}
+\setcounter{enumi}{2}
+
+% === Q3 === 分数指数幂化根式；解析 1 行
+\item 已知 $a\in\R$，将 $a^{\frac83}$ 化为根式，结果为\blankline[4.4em].
+
+\ifanswer
+\solbegin
+\step{$a^{\frac83}=\sqrt[3]{a^8}=a^2\sqrt[3]{a^2}$.}
+\solend
+\fi
+
+% === Q4 === 子集个数；\subseteq 带下划线；解析 1 行，半角逗号照录
+\item 所有满足 $\{1\}\subseteq M\subseteq\{1,2,3\}$ 的集合 $M$ 共有\blankline[4.4em]个.
+
+\ifanswer
+\solbegin
+\step{$M$ 可以是 $\{1\},\{1,2\},\{1,3\},\{1,2,3\}$，共 4 个.}
+\solend
+\fi
+
+% === Q5 === 对数运算；解析 1 行
+\item 设 $\lg2=a$，有 $\lg5=$\blankline[4.4em]（用含 $a$ 的代数式表示）.
+
+\ifanswer
+\solbegin
+\step{$\lg5=\lg10-\lg2=1-a$.}
+\solend
+\fi
+
+% === Q6 === 恒等式赋值；解析 1 行
+\item 已知等式 $6x^2+7x+1=a(x+1)^2+b(x+1)$，对任意实数 $x$ 恒成立，则 $a+b=$\blankline[4.4em].
+
+\ifanswer
+\solbegin
+\step{令 $x=0$，得 $a+b=1$.}
+\solend
+\fi
+
+% === Q7 === 基本不等式；解析 2 行
+\item 若正实数 $m$、$n$ 满足 $m+3n=2$，则 $\dfrac3m+\dfrac1n$ 的最小值为\blankline[4.4em].
+
+\ifanswer
+\solbegin
+\step{$\dfrac3m+\dfrac1n=\dfrac12(m+3n)\left(\dfrac3m+\dfrac1n\right)=3+\dfrac12\left(\dfrac mn+\dfrac{9n}m\right)\geqslant3+\dfrac12\cdot2\sqrt9=6$，}
+\step{等号成立当且仅当 $m=3n$，即 $m=1$、$n=\dfrac13$，所以最小值为 6.}
+\solend
+\fi
+
+% === Q8 === 韦达定理；解析 2 行
+\item 已知 $a$、$b\in\R$，且 $a\ne b$. 若 $a^2-5a+3=0$，$b^2-5b+3=0$，则 $(3+a^2)(3+b^2)=$\blankline[4.4em].
+
+\ifanswer
+\solbegin
+\step{$a$、$b$ 是方程 $x^2-5x+3=0$ 的两个不同的根，由韦达定理得 $ab=3$.}
+\step{又 $a^2+3=5a$，$b^2+3=5b$，所以 $(3+a^2)(3+b^2)=25ab=75$.}
+\solend
+\fi
+
+% === Q9 === 绝对值三角不等式；\lvert…\rvert；解析 2 行
+\item 若不等式 $\lvert x-2\rvert-\lvert x+5\rvert<a+2$ 的解集为空集，则实数 $a$ 的取值范围是\blankline[4.4em].
+
+\ifanswer
+\solbegin
+\step{由 $\lvert x+5\rvert\leqslant\lvert x-2\rvert+7$，得 $\lvert x-2\rvert-\lvert x+5\rvert\geqslant-7$，当 $x\geqslant2$ 时取等号，}
+\step{原不等式的解集为空集 $\Leftrightarrow a+2\leqslant-7\Leftrightarrow a\leqslant-9$.}
+\solend
+\fi
+
+% === Q10 === 不等式组与补集；cases 块整体算一个印刷行；解析 2 行
+\item 设 $k\in\R$，关于 $x$ 的不等式组 $\begin{cases}3x+k<5\\\lvert2x-1\rvert\leqslant k+2\end{cases}$ 的解集为 $A$，若 $1\notin A$，则 $k$ 的取值范围是\blankline[4.4em].
+
+\ifanswer
+\solbegin
+\step{$1\in A\Leftrightarrow\begin{cases}3+k<5\\1\leqslant k+2\end{cases}\Leftrightarrow-1\leqslant k<2$.}
+\step{因此 $1\notin A\Leftrightarrow k<-1$ 或 $k\geqslant2$，即 $k\in(-\infty,-1)\cup[2,+\infty)$.}
+\solend
+\fi
+
+% === Q11 === 两不等式解集不交；\Delta 等腰偏高（见 ⑤ 1）；\varnothing；解析 5 行
+\item 已知 $a$ 为实数，设不等式 $x^2+ax+a\leqslant0$ 的解集为 $A$，不等式 $(x-1)^2+a(x-1)+a\leqslant0$ 的解集为 $B$. 若 $A\cap B=\varnothing$，则 $a$ 的取值范围为\blankline[4.4em].
+
+\ifanswer
+\solbegin
+\step{记 $\Delta=a^2-4a$.}
+\step{当 $\Delta<0$ 时，$A=B=\varnothing$，符合题意.}
+\step{当 $\Delta\geqslant0$ 时，设 $A=[u,v]$，则 $v-u=\sqrt{\Delta}$，$B=[u+1,v+1]$，}
+\step{因此 $A\cap B=\varnothing\Leftrightarrow v<u+1\Leftrightarrow\Delta<1$.}
+\step{两种情形合并得 $a^2-4a<1\Leftrightarrow(a-2)^2<5\Leftrightarrow2-\sqrt5<a<2+\sqrt5$.}
+\solend
+\fi
+
+% === Q12 === 新定义 f(m) 最大值；\Z、\subseteq、\lvert S\rvert；\times；解析 7 行，跨 02—03 页
+\item 设 $m$ 为正整数，且 $2\leqslant m<100$，集合 $A_m=\{x\mid(x-m)(x-m-99)\leqslant0,x\in\Z\}$. 若集合 $S\subseteq A_m$，且对于 $S$ 中任意两个不同的元素 $x$、$y$，均有 $\dfrac{x+y}{8}\notin\Z$，记满足上述条件的集合 $S$ 中元素个数的最大值为 $f(m)$，则 $f(m)$ 的最大值为\blankline[4.4em].
+
+\ifanswer
+\solbegin
+\step{$A_m=\{m,m+1,\cdots,m+99\}$ 含 $100=12\times8+4$ 个连续整数，}
+\step{每种除以 8 的余数至多出现 13 次.}
+\step{$S$ 中余 0、余 4 的元素各至多选 1 个；}
+\step{余数对 $(1,7)$、$(2,6)$、$(3,5)$ 中，每对只能从其中一类选取，}
+\step{因而 $\lvert S\rvert\leqslant1+1+3\times13=41$.}
+\step{取 $m=8$，从 $A_8=\{8,9,\cdots,107\}$ 中选取所有除以 8 余 1、2、3 的元素，}
+\step{再选取 8、12，共 $3\times13+2=41$ 个元素.}
+\solend
+\fi
+
+\end{enumerate}
+
+\bigsec{二、选择题}
+
+\begin{enumerate}
+\setcounter{enumi}{12}
+
+% === Q13 === 反证法假设；原卷把答案 $C$ 印在题干括号内、题下无【答案】/【解析】段，
+%     按 高一01 Q13／高一114 Q14／高一142 Q14 成例：括号留空、另提 \ans{$C$}（见 ⑤ 2）
+\item 用反证法证明某命题时，对结论：“集合 $A$ 中的所有元素都大于 0” 的正确假设为\mbox{（\quad）}% 原卷把答案"$C$"印在题干括号内、无【解析】
+
+\keepwithprev
+A. 集合 $A$ 中的所有元素都小于或等于 0
+
+B. 集合 $A$ 中至少有一个元素大于 0
+
+C. 集合 $A$ 中至少有一个元素小于或等于 0
+
+D. 集合 $A$ 中不存在小于或等于 0 的元素
+
+\ifanswer
+\ans{$C$}
+\fi
+
+% === Q14 === 绝对值等式与充分必要性；\lvert…\rvert；2×2 选项；解析 2 行，故选 $B$
+\item 若 $x$、$y$ 为实数，则 $\lvert x+2y\rvert=\lvert x\rvert+\lvert 2y\rvert$ 是 $xy>0$ 的\mbox{（\quad）}
+
+\keepwithprev
+A. 充分非必要条件\qquad B. 必要非充分条件
+
+C. 充要条件\qquad D. 既非充分又非必要条件
+
+\ifanswer
+\solbegin
+\step{两边平方，$\lvert x+2y\rvert=\lvert x\rvert+\lvert 2y\rvert\Leftrightarrow x^2+4xy+4y^2=x^2+4\lvert xy\rvert+4y^2$}
+\step{$\Leftrightarrow xy=\lvert xy\rvert\Leftrightarrow xy\geqslant0$，故选 $B$.}
+\solend
+\fi
+
+% === Q15 === 不等式性质；四选项一行；解析 3 行，跨 03—04 页，故选 $D$
+\item 已知实数 $a$、$b$、$c$ 满足 $a>b$，则下列不等式成立的是\mbox{（\quad）}
+
+\keepwithprev
+A. $a^2>b^2$\qquad B. $\lvert a+1\rvert>\lvert b+1\rvert$\qquad C. $a\lvert c\rvert>b\lvert c\rvert$\qquad D. $\dfrac{2a-3}{c^2+1}>\dfrac{2b-3}{c^2+1}$
+
+\ifanswer
+\solbegin
+\step{$\dfrac{2a-3}{c^2+1}-\dfrac{2b-3}{c^2+1}=\dfrac{2(a-b)}{c^2+1}>0$，D 正确.}
+\step{取 $a=-1$，$b=-2$，A、B 均不成立；取 $c=0$，C 两边相等，也不成立；}
+\step{故选 $D$.}
+\solend
+\fi
+
+% === Q16 === 四集合两命题；圈数字 ①② 文本模式；\subseteq；2×2 选项；解析 5 行，故选 $B$
+\item 已知集合：$A=\{x\mid x^2+ax+1>0,x\in\R\}$，$B=\{x\mid x^2+ax+a>0,x\in\R\}$，$C=\{x\mid x^2+2x+b>0,x\in\R\}$，$D=\{x\mid x^2+4x+b>0,x\in\R\}$. 其中 $a$、$b\in\R$. 设命题：①对任意 $a\geqslant1$，都有 $A\subseteq B$；②存在 $b<4$，使得 $C\subseteq D$.
+
+则下列说法正确的是\mbox{（\quad）}
+
+\keepwithprev
+A. ①为真命题，②为真命题\qquad B. ①为真命题，②为假命题
+
+C. ①为假命题，②为真命题\qquad D. ①为假命题，②为假命题
+
+\ifanswer
+\solbegin
+\step{①对任意 $a\geqslant1$，若 $x\in A$，则 $x^2+ax+a=(x^2+ax+1)+(a-1)>0$，}
+\step{所以 $A\subseteq B$，①为真.}
+\step{②对任意 $b<4$，取 $x_0=-2-\sqrt{4-b}<0$，则 $x_0^2+4x_0+b=0$，}
+\step{而 $x_0^2+2x_0+b=-2x_0>0$. 因此 $x_0\in C$ 且 $x_0\notin D$，$C\subseteq D$ 不成立，②为假.}
+\step{故选 $B$.}
+\solend
+\fi
+
+\end{enumerate}
+
+\bigsec{三、解答题}
+
+\begin{enumerate}
+\setcounter{enumi}{16}
+
+% === Q17 === 集合补集与交集；\overline{A} 上划线（见 ⑤ 3）；解析 5 行，跨 04—05 页
+\item 已知全集 $U=\R$，集合 $A=\{x\mid\lvert x-1\rvert\leqslant a\}$，其中 $a\in\R$.
+
+(1) 当 $a=3$ 时，求集合 $\overline{A}$；
+
+(2) 已知集合 $B=\left\{x\mid\dfrac{2x+1}{x-2}>1\right\}$，当 $a=2$ 时，求 $A\cap B$.
+
+\ifanswer
+\solbegin
+\step{(1) $\lvert x-1\rvert\leqslant3\Leftrightarrow-2\leqslant x\leqslant4$，即 $A=[-2,4]$.}
+\step{全集 $U=\R$，所以 $\overline{A}=(-\infty,-2)\cup(4,+\infty)$.}
+\step{(2) 当 $a=2$ 时，$\lvert x-1\rvert\leqslant2\Leftrightarrow-1\leqslant x\leqslant3$，即 $A=[-1,3]$.}
+\step{$\dfrac{2x+1}{x-2}>1\Leftrightarrow\dfrac{x+3}{x-2}>0\Leftrightarrow x<-3$ 或 $x>2$，所以 $B=(-\infty,-3)\cup(2,+\infty)$，}
+\step{从而 $A\cap B=(2,3]$.}
+\solend
+\fi
+
+% === Q18 === 分式不等式解集与并集；cases 块整体算一个印刷行；\varnothing；解析 10 行
+\item 已知集合 $A=\left\{x\mid\dfrac{kx}{x^2+x+10}\geqslant1\right\}$，$k\in\R$，$B=\{x\mid a\leqslant x<2a+1\}$，$a\in\R$.
+
+(1) 若 $A=[2,b]$，求实数 $k$ 与 $b$；
+
+(2) 当 $k=12$ 时，若 $A\cup B=A$，求实数 $a$ 的取值范围.
+
+\ifanswer
+\solbegin
+\step{(1) 因为 $x^2+x+10=\left(x+\dfrac12\right)^2+\dfrac{39}{4}>0$，}
+\step{所以 $A=\{x\mid x^2+(1-k)x+10\leqslant0\}$，}
+\step{由 $A=[2,b]$，得 $2,b$ 为方程 $x^2+(1-k)x+10=0$ 的两根，}
+\step{韦达定理给出 $2b=10,2+b=k-1$，解得 $b=5$，$k=8$.}
+\step{(2) 当 $k=12$ 时，$A=\{x\mid(x-1)(x-10)\leqslant0\}=[1,10]$，}
+\step{$A\cup B=A\Leftrightarrow B\subseteq A$，分两种情况讨论：}
+\step{若 $a\geqslant2a+1$，即 $a\leqslant-1$，则 $B=\varnothing$，满足条件.}
+\step{若 $a<2a+1$，即 $a>-1$，则 $B=[a,2a+1)$，}
+\step{此时 $B\subseteq A\Leftrightarrow\begin{cases}a\geqslant1\\2a+1\leqslant10\end{cases}\Leftrightarrow1\leqslant a\leqslant\dfrac92$；}
+\step{因此 $a$ 的取值范围为 $(-\infty,-1]\cup\left[1,\dfrac92\right]$.}
+\solend
+\fi
+
+% === Q19 === 十字形场地造价；题目配图（三版都出，见 ①／② ⑭）；\Delta 几何三角形（见 ⑤ 1）；
+%     复杂式照录；解析 15 行，跨 06—07 页
+\needvspace{8cm}
+\item 某市计划举办科技嘉年华，拟建设一处无人机体验场地. 如图，场地由一个正方形体验区、四个全等的矩形通道和四个全等的等腰直角三角形绿化区组成. 其中，正方形体验区为正方形 $QPNM$，四个矩形通道分别为矩形 $HGPQ$、$DQMA$、$PCBN$ 和 $MNFE$，四个三角形绿化区分别为 $\Delta DHQ$、$\Delta GCP$、$\Delta AME$ 和 $\Delta BNF$. 设正方形体验区的边长为 $x$ 米，每个矩形通道的两条邻边边长分别为 $x$ 米和 $y$ 米，其中 $x>0$，$y>0$. 已知十字形区域（即正方形体验区与四个矩形通道组成的区域）的面积为 288 平方米. 正方形体验区铺设智能互动地面，造价为 700 元/平方米；四条矩形通道铺设防滑地面，造价为 54 元/平方米；四个三角形绿化区铺设草皮，造价为 16 元/平方米. 设全部建设费用为 $W$ 元.
+
+(1) 用 $x$ 表示 $y$，并求 $x$ 的取值范围；
+
+(2) 如何设计正方形体验区的边长 $x$，才能使全部建设费用最低？求最低建设费用.
+
+\begin{center}
+% 十字形区域图取 06 页右侧，去粉色水印、二值化、4× LANCZOS 放大；三版都出
+\includegraphics[width=0.40\textwidth]{figures/gao175_q19.png}
+\end{center}
+
+\ifanswer
+\solbegin
+\step{(1) 十字形区域的面积满足 $x^2+4xy=288$，所以 $y=\dfrac{288-x^2}{4x}$，}
+\step{由 $x>0$、$y>0$，得 $288-x^2>0$，所以 $x\in(0,12\sqrt2)$.}
+\step{(2) 以 $\Delta DHQ$ 为例，直角边 $HQ$、$DQ$ 分别是矩形通道 $HGPQ$、$DQMA$ 中}
+\step{长为 $y$ 的边（这两个通道与正方形公共的边 $QP$、$QM$ 长为 $x$），}
+\step{所以每个等腰直角三角形绿化区的两条直角边均长 $y$ 米，}
+\step{四个绿化区的总面积为 $4\cdot\dfrac12y^2=2y^2$ 平方米.}
+\step{由 $xy=\dfrac{288-x^2}{4}$，}
+\step{全部建设费用 $W=700x^2+54\cdot4xy+16\cdot2y^2$}
+\step{$=700x^2+54(288-x^2)+32\left(\dfrac{72}{x}-\dfrac x4\right)^2$}
+\step{$=700x^2+15552-54x^2+\dfrac{165888}{x^2}-1152+2x^2$}
+\step{$=648x^2+\dfrac{165888}{x^2}+14400$，}
+\step{因为 $x>0$，$W\geqslant2\sqrt{648x^2\cdot\dfrac{165888}{x^2}}+14400=20736+14400=35136$，}
+\step{等号成立当且仅当 $648x^2=\dfrac{165888}{x^2}$，即 $x^4=256$，由 $x>0$ 得 $x=4$，}
+\step{此时 $4\in(0,12\sqrt2)$，且 $y=17>0$，}
+\step{所以正方形体验区的边长设计为 4 米时，最低建设费用为 35136 元.}
+\solend
+\fi
+
+% === Q20 === 比序关系新定义；弯引号"比序关系"；\times；解析 11 行，跨 07—08 页
+\item 对于两个有序数对 $(a,b)$、$(c,d)$，其中 $a$、$b$、$c$、$d$ 均为正实数. 若 $ad<bc$，则称有序数对满足“比序关系”，记作 $(a,b)<(c,d)$.
+
+(1) 对于有序数对 $(3,8)$ 与 $(5,13)$，判断是否有 $(3,8)<(5,13)$，并说明理由；
+
+(2) 已知 $(a,b)<(c,d)$，试比较 $\dfrac ab$、$\dfrac{2a+3c}{2b+3d}$、$\dfrac cd$ 的大小，并说明理由；
+
+(3) 设 $S=\{1,2,\cdots,33\}$，证明：对每个 $m\in S$，存在唯一的正整数 $k$，使得 $(m,35)<(k,34)$ 且 $(k,34)<(m+1,35)$.
+
+\ifanswer
+\solbegin
+\step{(1) 因为 $3\times13=39<40=8\times5$，所以 $(3,8)<(5,13)$.}
+\step{(2) 已知 $ad<bc$，且各数均为正，则 $\dfrac{2a+3c}{2b+3d}-\dfrac ab=\dfrac{3(bc-ad)}{b(2b+3d)}>0$，}
+\step{$\dfrac cd-\dfrac{2a+3c}{2b+3d}=\dfrac{2(bc-ad)}{d(2b+3d)}>0$，所以 $\dfrac ab<\dfrac{2a+3c}{2b+3d}<\dfrac cd$.}
+\step{(3) 任取 $m\in S$，题中两条件等价于 $34m<35k<34(m+1)$，}
+\step{即 $\dfrac{34m}{35}<k<\dfrac{34(m+1)}{35}$，}
+\step{由 $1\leqslant m\leqslant33$，有 $m-1<\dfrac{34m}{35}<m<\dfrac{34(m+1)}{35}<m+1$}
+\step{（其中 $\dfrac{34m}{35}>m-1\Leftrightarrow m<35$，$m<\dfrac{34(m+1)}{35}\Leftrightarrow m<34$，}
+\step{$\dfrac{34(m+1)}{35}<m+1$ 显然，均由 $1\leqslant m\leqslant33$ 成立. ）}
+\step{因此 $k=m$ 满足条件；}
+\step{而满足条件的整数 $k$ 必有 $m-1<k<m+1$，只能为 $m$.}
+\step{又 $m\geqslant1$，所以所求正整数存在且唯一，为 $k=m$.}
+\solend
+\fi
+
+% === Q21 === 乘法封闭数集；\N；\subseteq；半角逗号照录；解析 17 行，跨 08—09 页
+\item 设数集 $I$ 是自然数集 $\N$ 的非空子集，且 $I$ 中至少含有两个元素. 如果对于任意 $a$、$b\in I$ 且 $a\ne b$，都有 $ab\in I$，则称数集 $I$ 对于乘法封闭.
+
+(1) 判断集合 $A=\{1,2,4\}$，$B=\{0,1,3\}$ 是否对于乘法封闭，并说明理由；
+
+(2) 证明：集合 $S=\{x\mid x=5^k,k\in\N\}$ 对于乘法封闭；
+
+(3) 若集合 $T$ 是 $\N$ 的有限子集，$T$ 中至少含有两个元素，且对于乘法封闭，求所有的 $T$.
+
+\ifanswer
+\solbegin
+\step{(1) $2,4\in A$ 且 $2\ne4$，但 $2\cdot4=8\notin A$，所以 $A$ 对于乘法不封闭.}
+\step{$B$ 中不同元素的乘积为 $0\cdot1=0$、$0\cdot3=0$、$1\cdot3=3$，均属于 $B$，}
+\step{所以 $B$ 对于乘法封闭.}
+\step{(2) $S\subseteq\N$，且 $1,5\in S$，所以 $S$ 至少含有两个元素.}
+\step{任取 $a,b\in S$ 且 $a\ne b$，可设 $a=5^m$、$b=5^n$，其中 $m,n\in\N$，}
+\step{则 $ab=5^m\cdot5^n=5^{m+n}\in S$，因为 $m+n\in\N$，所以 $S$ 对于乘法封闭.}
+\step{(3) 设 $m$ 为 $T$ 的最大元素.}
+\step{因为 $T\subseteq\N$ 且至少含有两个元素，所以 $m\geqslant1$.}
+\step{当 $m=1$ 时，$T$ 只能为 $\{0,1\}$.}
+\step{当 $m\geqslant2$ 时，任取 $a\in T$ 且 $a\ne m$，由乘法封闭性及 $m$ 的最大性，}
+\step{$am\in T\Rightarrow am\leqslant m\Rightarrow a\leqslant1$，又 $a\in\N$，所以 $a=0$ 或 $a=1$.}
+\step{因此，除 $m$ 外，$T$ 中的元素只能为 0 或 1；}
+\step{结合 $T$ 至少含有两个元素，得到 $T=\{0,m\},\{1,m\}$ 或 $\{0,1,m\}$，}
+\step{反过来，上述各集合均为 $\N$ 的有限子集且至少含有两个元素.}
+\step{由 $0\cdot1=0,0\cdot m=0,1\cdot m=m$，}
+\step{得各集合中任意两个不同元素的乘积仍属于该集合，均对于乘法封闭，}
+\step{所以所有的 $T$ 为 $\{0,1\},\{0,m\},\{1,m\},\{0,1,m\}(m\in\N,m\geqslant2)$.}
+\solend
+\fi
+
+\end{enumerate}
+
+\end{document}
