@@ -1,0 +1,532 @@
+% 高一182_上师嘉高_期中.tex
+%   —— 高一上数学"2026-2027 年上师嘉高高一上期中"（试卷版/答案版/紧凑版）
+% 试卷版：xelatex 高一182_上师嘉高_期中.tex
+% 答案版：xelatex "\def\isanswer{1}\input{高一182_上师嘉高_期中.tex}"
+% 紧凑版：xelatex "\def\iscompact{1}\input{高一182_上师嘉高_期中.tex}"
+%
+% ① 原始材料：微信公众号"魔都数学加油站"连载试卷（连载号 182、本地编号
+% 高一182_上师嘉高_期中），原文标题"27学年高一182——2026-2027年上海市上师嘉高高一上期中"，
+% 原文链接 https://mp.weixin.qq.com/s/F_CfylVbFW_W3-pwBt9WQQ ，发布日 2026-12-04。
+% 原卷卷面标题"2026-2027 年上师嘉高高一上期中"（卷面未印副标题、未印连载号）。
+% 正文为 9 张 PNG 页（01/04/05 为 4762×6735，02/03/06/07/08/09 为 2560×3620，
+% 同一篇各页分辨率混排，逐页按各自分辨率裁片放大核对，别按预览比例换算裁框）。
+% 09 页仅收尾几行、仍是试卷页，内容已全部录入；09 页下半仅水印、无正文。
+% 体例：讲评版——填空 3—12（10 题，01 页"一、填空题"自 Q3 起）、
+% 选择 13—16（4 题，03 页下部"二、选择题"自 Q13 起）、
+% 解答 17—21（5 题，05 页下部"三、解答题"自 Q17 起），共 19 题，
+% 自第 3 题起编（1、2 未印在本篇）。
+% 混合体例（9 页逐页放大排查定稿）：Q3"集合 A∩B="只印【答案】
+% $\{x\mid 0<x\leqslant3\}$、无【解析】，用 \ans{}（放在 \ifanswer…\fi 内）；
+% 其余 Q4—Q21 共 18 题逐题印【解析】，用 \solbegin…\solend。
+% 逐页排查确认无第二道只印【答案】而无【解析】的题、无把答案印在题干括号内、
+% 题下无【答案】/【解析】的题（9 页全部题目与解析逐页放大核实，见 ② ②）。
+% 四道选择题答案均在解析末句"故选 $B$"（Q13、Q14、Q15、Q16 逐个放大复核）；
+% 题目、答案、解析均据原图转录；卷面粉红色斜水印"魔都数学加油站"及公众号页脚未录入。
+% 全卷插图清单（逐页放大通读 9 页确认）：2 幅，三版都出——
+%   · Q14 题目配图（韦恩图，03 页右下角：矩形全集框标 R，两圆 A／B 交叠、
+%     左圆标 B、右圆标 A，矩形内两圆外为灰色阴影），裁 figures/gao182_q14.png；
+%   · Q20 题目配图（矩形展台示意图，07 页右侧：大矩形内三块竖直白色矩形特色展台、
+%     四周与中间斜线阴影观赏通道，中间竖条标"观赏道"、底部箭头标"展台宽"），
+%     裁 figures/gao182_q20.png；
+%   缩略总览里 04 页底部那个灰圆形图标即 03 页右下角这张韦恩图（拼接偏移），
+%   04 页不重复裁。其余 01／02／05／06／08 页缩略里疑似小图或方框，逐页放大
+%   确认均为排版数学式或可用数学环境重排的式子、非插图：01 页 Q7 集合大括号
+%   与 Q6 分式、02 页 Q10 分式与区间大括号、05 页 Q16 解析集合大括号
+%   $\{2,3,4\}$ 等、06 页 Q18 (2) 的 cases 不等式组大括号与 Q19 区间括号、
+%   08 页 Q21 绝对值式与分数；全卷无表格、无"如图"之外的图形。
+%   2 图均取自原卷截图，去粉色水印、去色（灰度）、4× LANCZOS 放大。
+%
+% 卷首标题：原卷印作"2026-2027 年上师嘉高高一上期中"，年份区间按全稿惯例排 en dash；
+% 原卷卷面未印副标题，本稿按同期中卷知识模块口径补出"集合与常用逻辑用语、不等式、函数"。
+%
+% ② 与原卷的排版差异／照录项清单：
+%   ① 原文从第 3 题起，本稿保留原题号；共 19 题三节，解答题 5 题到 21；
+%      三节各自一个 enumerate + \setcounter{enumi}{2}/{12}/{16}（不贯穿），
+%      用 \examtitlest[3] 起手；三节节首题号 3／13／17 逐页放大确认；
+%   ② 混合体例：Q3 只印【答案】→ 1 处 \ans{}；Q4—Q21 共 18 题逐题【解析】，
+%      用 \ifanswer → \solbegin → \step → \solend → \fi；四道选择题括号
+%      \mbox{（\quad）} 一律留空，答案在解析末句"故选 $B$"，不另提 \ans{}；
+%      答案版【答案】/【解析】标记数 = 1 + 18 = 19 = 全卷题数；
+%   ③ 原卷卷面未印副标题，本稿按知识模块口径补出；
+%   ④ 原卷填空横线按全稿惯例排 \blankline[4.4em]（Q3—Q12）；选择题选项
+%      段前按惯例各加 \keepwithprev；选项行数按原卷实际印刷：Q13 为
+%      2×2 两行，Q14 为 4 个横排一行，Q15 为 2×2 两行，Q16 为 4 个横排一行；
+%      解答题不留作答区、不加 \anspace（原卷为讲评版）；
+%   ⑤ 数集：Q7 题干"$x\in R$"、Q14 题干"$U=R$"、Q15 题干"$x$、$y$、$z\in R$"
+%      原卷印斜体 R，Q19 题干"$(a\in\mathbf{R})$"原卷印正体粗体 R，
+%      按全稿惯例一律归一 \R；Q16 命题③与解析③"$a\in N$"原卷印斜体 N，
+%      归一 \N；绝对值排 \lvert…\rvert（Q7、Q12、Q13、Q16、Q19、Q21 等），
+%      集合描述竖线排 \mid（Q3、Q7、Q14、Q16、Q17、Q18、Q21 等），空集
+%      \varnothing（Q16 题干与解析、Q19 解析），补集照原卷上划线排
+%      \overline{A\cup B}（Q14 解析 1 处）；不等号按全稿惯例一律
+%      \leqslant／\geqslant（禁 \le/\ge/\leq/\geq）；
+%   ⑥ 子集符号逐处放大核对、卷内混用、照录未统一：Q5 解析
+%      "$(2,5]\subseteq(m,+\infty)$"印带下划线 ⊆，照录 \subseteq；
+%      Q18 (2) 解析"$A\subset B$"与 Q16 解析③"$\{2,3,4\}\subset S_M$"
+%      两处均印单线 ⊂（无下划线），照录 \subset（并排放大比对，见 ⑤ 2）；
+%   ⑦ 判别式 \triangle／\Delta 逐处放大核对、卷内混用、照录未统一：
+%      Q7 解析"$\triangle=1^2-4a=0$"（01 页）印扁等边三角（黑像素包围盒
+%      宽高比约 1.24），照录 \triangle；Q9 解析"$\Delta=m^2-8m\geqslant0$"
+%      （02 页）印等腰偏高三角（宽高比约 0.74），照录 \Delta；
+%      两处并排放大比对确认不同形、不混用、不统一（见 ⑤ 1）；
+%   ⑧ 圈数字 ①②③④ 为印刷字符、走文本模式、不塞进数学模式：Q16 四命题、
+%      四选项（①③／①④／②③／②④）、解析①—④ 与"所以正确的是①④"，
+%      按 common.sty 已划入 CJK 字符类渲染；
+%   ⑨ "图像／图象"：逐页扫描 9 页，全卷无"图像"／"图象"用例（Q20 只印
+%      "如图所示"），无需照录；中文弯引号照录：Q13"$a<b<0$""$\frac1a>\frac1b$"、
+%      Q18"$x\in A$""$x\in B$"，正文一律弯引号（U+201C/U+201D）；注释里
+%      一律 ASCII 引号；全角冒号"不等式：""满足："照录（Q17、Q19 等）；
+%   ⑩ 半角逗号与全角逗号逐处照录、两者不互相统一：并列数学式组之间原卷印
+%      紧贴的半角 `,`——Q14 题干与解析行 1 的
+%      "$A=\{x\mid x\geqslant2\}$,$B=\{x\mid x<-2$ 或 $x>3\}$"、
+%      Q16 解析①"=\{2,3,4\}$,$T_M=\{0,1\}$"、②"=\{2,3,4,5,6\}$,$T_M=\{0,1,2\}$"、
+%      ③"=\{2,3,4,a+1,a+2,2a\}$,$T_M=\{0,1,a-2,a-1\}$"、
+%      ④"=\{0,2,4,6\}$,$T_M=\{0,2,4,6\}=M$"，以及数学模式内的
+%      "ax^2+x+1=0,x\in\R"（Q7）、"$x\in A,y\in A$"（Q16）、
+%      "$a,b\ne0$"（Q17）、"$a=3,4,5$"（Q16）、
+%      "$\frac12,1,\frac32,2,\frac52,3$"（Q21），逐处照录半角；
+%      中文叙述里的全角逗号照录（Q4"相加，得""5，x-y 的范围是"、
+%      Q9"由韦达定理，""-m，""2m，"、Q12"取 $x=a$ 时两次等号同时成立，"、
+%      Q13"例如 $a=1$，$b=-1$，及必要性不成立"、Q15"≥-3，"、
+%      Q17"=0，又 m=4^a>0，所以 m=3，"、Q20"至少多 5 米，""由基本不等式得"等）；
+%      放大 01／02／03／04／05 页逐处对比确认紧贴小逗号与占一格逗号不同；
+%      行末西文句点 ASCII `.`（Q3 题干、Q5 解析、Q14 解析"故选 $B$."
+%      等），中文与半角数字间空一格照录（Q20"150 平方米""2 米""10 米"
+%      "722 平方米"、Q17"4^1=4"等）；
+%   ⑪ 复杂式照录别简化：Q6 $\dfrac{\lg2+\lg3}{\lg10-\lg2}=\dfrac{a+b}{1-a}$、
+%      Q10 $\dfrac{bx+a}{x-3}<0\Leftrightarrow\dfrac{2x+1}{x-3}>0$、
+%      Q11 $\dfrac{(2x+y)(x+2y)}{2xy}=\dfrac52+\dfrac xy+\dfrac yx$、
+%      Q12 绝对值链与 $\dfrac1{a-1}$、Q17 $\dfrac1{2a}+\dfrac3{2a}=\dfrac2a$、
+%      Q20 $S=(3x+8)\left(\dfrac{150}{x}+4\right)=482+12x+\dfrac{1200}{x}$
+%      与 $2\sqrt{12x\cdot\dfrac{1200}{x}}$、Q21 (3) 六个绝对值之和与
+%      $2\left(\left\lvert x-\dfrac12\right\rvert+\cdots+\lvert x-3\rvert\right)$；
+%      \left…\right 不得拆到不同 $…$ 组；cases／方程组块整体算一个印刷行；
+%   ⑫ 子题标号 (1)(2)(3) 半角括号（Q17—Q21）；Q16 四命题与解析的圈数字
+%      ①②③④ 文本模式照录；Q20 (1) 里"在 (1) 的条件下"的 (1) 照录；
+%   ⑬ 一条 \step = 原卷解析的一个印刷行，别并折行、别拆行；跨页续印
+%      按题合并（Q8 的 01—02 页、Q14 的 03—04 页、Q16 的 04—05 页、
+%      Q17 的 05—06 页、Q19 的 06—07 页、Q20 的 07—08 页、
+%      Q21 的 08—09 页）；跨半页重叠行只算一个印刷行；Q21 (3) 09 页收尾句
+%      "故 $M(2,6)=2(\cdots)$ 的 / 最小值为 9." 原卷因公式过长折成两个印刷行，
+%      本稿按语义句合并为一条 \step（见 ⑤ 9）；
+%   ⑭ 全卷真插图清单（逐页放大通读 9 页确认，仅 2 幅、三版都出）：
+%      · figures/gao182_q14.png —— Q14 韦恩图，03 页右下角（矩形全集框标 R、
+%        两圆 A／B 交叠、左 B 右 A、矩形内两圆外为灰色阴影）；04 页底部缩略
+%        总览里那个灰圆形图标即此图的拼接偏移，04 页不重复裁；
+%      · figures/gao182_q20.png —— Q20 矩形展台示意图，07 页右侧（大矩形内
+%        三块竖直白色矩形特色展台＋四周与中间斜线阴影观赏通道，中间竖条标
+%        "观赏道"、底部箭头标"展台宽"）；
+%      两图均放 \item 内题干之后 \begin{center}、\includegraphics[width=0.40\textwidth]，
+%      \needvspace{8cm} 守卫放 \item 之前（照 高一150 Q11/Q14 成例）；
+%      两题均无解析内配图，故 \ifanswer 内不放图；两图所在页码分布见 ④；
+%   ⑮ 红字：逐页扫描 9 页，全卷无红色加粗小标题（粉红斜水印不构成小标题），
+%      故无 \stepm、无红字定义。
+%
+% ③ 行数复核：一条 \step = 原卷解析的一个印刷行，cases 块作一个印刷行计。
+%   逐题数（逐页核对定稿）：Q3：0（\ans）；Q4：1；Q5：1；Q6：1；Q7：5；
+%   Q8：2；Q9：4；Q10：3；Q11：2；Q12：7；Q13：3；Q14：3；Q15：2；
+%   Q16：19；Q17：4；Q18：3；Q19：6；Q20：10；Q21：18。
+%   合计 94 条 \step（本卷无 \stepm），与原卷逐题印刷行相等。
+%   全卷 19 题：1 处 \ans{} ＋ 18 题设 \solbegin…\solend，
+%   答案版【答案】/【解析】标记数 = 1 + 18 = 19 = 全卷题数。
+%
+% ④ 页码分布（供回原图复核）：
+%   卷首标题＋"一、填空题"＋Q3 题干＋【答案】＋Q4 题干＋解析 1 行＋
+%   Q5 题干＋解析 1 行＋Q6 题干＋解析 1 行＋Q7 题干＋解析 5 行＋
+%   Q8 题干＋解析首行，在 01 页；
+%   Q8 解析末行＋Q9 题干＋解析 4 行＋Q10 题干＋解析 3 行＋
+%   Q11 题干＋解析 2 行，在 02 页；
+%   Q12 题干＋解析 7 行＋"二、选择题"＋Q13 题干＋四选项＋
+%   解析 3 行＋Q14 题干（＋韦恩图配图，03 页右下角）在 03 页；
+%   Q14 四选项＋解析 3 行＋Q15 题干＋四选项＋解析 2 行＋
+%   Q16 题干（两行）＋①②③④ 四命题＋四选项＋解析① 2 行在 04 页；
+%   Q16 解析②③④ 共 17 行＋"三、解答题"＋Q17 题干＋(1) 问在 05 页；
+%   Q17 (2) 问＋解析 4 行＋Q18 题干＋(1)(2) 两问＋解析 3 行＋
+%   Q19 题干＋(1)(2) 两问＋解析 (1) 2 行＋(2) 首行在 06 页；
+%   Q19 解析 (2) 后 3 行＋Q20 题干（背景＋(1)(2) 两问，＋展台配图，
+%   07 页右侧）＋解析 (1) 4 行＋(2) 前 4 行在 07 页；
+%   Q20 解析 (2) 收尾 2 行＋Q21 题干＋(1)(2)(3) 三问＋解析 (1) 5 行＋
+%   (2) 3 行＋(3) 前 7 行在 08 页；
+%   Q21 (3) 收尾 4 行（末行"故 $M(2,6)=2(\cdots)$ 的最小值为 9."）
+%   在 09 页上半；09 页下半仅水印、无正文。
+%   本稿按题连排，不丢行、不并折行；全卷末题为第 21 题，无附加题节。
+%
+% ⑤ 存疑照录（放大原图确认，照录未改、正文对应处另有 % 注）：
+%   1. 判别式三角卷内混用：Q7 解析"$\triangle=1^2-4a=0$"（01 页）印扁等边
+%      三角、Q9 解析"$\Delta=m^2-8m\geqslant0$"（02 页）印等腰偏高三角；
+%      裁两处符号 6× 放大并排比对、并测黑像素包围盒宽高比（约 1.24／0.74），
+%      确认不同形，分别照录 \triangle／\Delta、不统一、不互换；
+%   2. 子集符号卷内混用：Q5 解析"$(2,5]\subseteq(m,+\infty)$"印带下划线 ⊆，
+%      Q18 (2) 解析"$A\subset B$"与 Q16 解析③"$\{2,3,4\}\subset S_M$"
+%      两处印单线 ⊂；三处并排放大比对确认，分别照录 \subseteq／\subset、不统一；
+%   3. Q12 解析"由三角不等式得 $(x-a)^2+\lvert x-a\rvert-\left\lvert x+\frac1{a-1}\right\rvert-a
+%      \geqslant(x-a)^2-2a-\frac1{a-1}$""$\geqslant-2a-\frac1{a-1}$，取 $x=a$ 时
+%      两次等号同时成立，"及"故题设等价于对任意 $a>1$，均有
+%      $m\geqslant-2a-\frac1{a-1}$." 逐字照录，未补造、未订正；
+%   4. Q14 解析"由韦恩图得图中阴影部分所表示的集合为
+%      $\overline{A\cup B}=\{x\mid -2\leqslant x<2\}$. 故选 $B$." 照录：
+%      补集上划线覆在 $A\cup B$ 上（放大 04 页确认横线覆盖 A∪B 而非单字母），
+%      末句原卷印 ASCII 句点"." 后空一格接"故选 $B$."（放大 04 页
+%      /tmp/gao182/chk_q14_tail2.png 确认，非全角逗号），照录未改；
+%   5. Q16 四命题①②③④（圈数字文本模式）与解析①—④ 全部照录，
+%      命题③"$a\in N$"（斜体 N，归一 \N）、解析③"又 $a\in N$、$a\geqslant1$"、
+%      "而 $a=6$ 并不满足性质 $P$——命题③把临界值写成 6，实为 7，③错误."
+%      的破折号与"实为 7"照录，未订正；
+%   6. Q20 题干"进博会期间""三块完全相同的矩形特色展台""三块展台是沿水平
+%      方向并排""已知观赏通道宽度相同""三块展台面积均为 150 平方米"逐字照录，
+%      "长比宽（如图，水平方向为展台宽）至少多 5 米""整个展示区域（展示区域
+%      包含三块展台和四周的观赏通道）"全角括号照录，未简化；
+%   7. Q13 解析"若 $\frac1a>\frac1b$ 成立，$a<b<0$ 不一定成立，例如 $a=1$，
+%      $b=-1$，及必要性不成立." 中的"及"（原卷如此，疑"则"之笔误）照录未改；
+%   8. 半角逗号在并列数学式组之间是原卷印法、逐处照录（见 ② ⑩）：Q14 题干
+%      与解析行 1 的"$A=\{...\}$,$B=\{...\}$"、Q16 解析①②③④ 的
+%      "$S_M=\{...\}$,$T_M=\{...\}$"紧贴无空白；中文叙述里的全角逗号
+%      （Q4、Q9、Q12、Q13、Q15、Q17、Q18、Q20、Q21 等）分别照录，未统一；
+%   9. Q21 (3) 09 页收尾"故 $M(2,6)=2(\cdots)$ 的 / 最小值为 9." 原卷因公式
+%      过长折成两个印刷行；本稿按语义句合并为一条 \step（跨页续印按题合并、
+%      不丢字），09 页仅此收尾几行、仍是试卷页、内容已全部录入；
+%      Q21 (3) 08 页"综上，当 $x\in[\frac32,2]$ 时，<六项绝对值之和>"与
+%      "取得最小值，最小值为 $3-\frac12+\frac52-1+2-\frac32=\frac92$，"
+%      两句按原卷印刷行分为两条 \step；
+%  10. 数集符号 Q7"$x\in R$"、Q14"$U=R$"、Q15"$x$、$y$、$z\in R$"、
+%      Q16"$a\in N$"、Q19"$(a\in\mathbf{R})$"按全稿惯例归一 \R／\N
+%      （斜体 R／N 与正体粗体 R 混排），未订正；
+%  11. 全卷无"图像"／"图象"用例、无红色小标题、无 \stepm、无表格；
+%      Q14／Q20 两幅插图为全卷仅有的图形；9 页逐页放大确认 01／02／05／06／08
+%      页疑似小图或方框均为排版数学式（集合大括号、分式、cases、区间括号、
+%      绝对值式），非插图。
+%   全卷除此 11 类外未发现其它笔误／自相矛盾处；Q3 为唯一只印【答案】的题，
+%   已逐页排查无第二道混合体例题（见 ② ②）。
+%
+\documentclass[a4paper,11pt]{article}
+\usepackage{common}
+
+\begin{document}
+
+\examtitlest[3]{2026--2027 年上师嘉高高一上期中}{集合与常用逻辑用语、不等式、函数}
+
+\bigsec{一、填空题}
+
+\begin{enumerate}
+\setcounter{enumi}{2}
+
+% === Q3 === 只印【答案】、无【解析】→ \ans{}（混合体例，见 ② ②、⑤）
+\item 集合 $A=\{x\mid -1<x\leqslant3\}$，$B=\{x\mid 0<x<4\}$，则 $A\cap B=$\blankline[4.4em].
+
+\ifanswer
+\ans{$\{x\mid 0<x\leqslant3\}$}
+\fi
+
+% === Q4 === 不等式相加求范围；解析 1 行
+\item 已知 $2<x<4$，$-1<y<3$，则 $x-y$ 的范围是\blankline[4.4em].
+
+\ifanswer
+\solbegin
+\step{由 $-3<-y<1$ 与 $2<x<4$ 相加，得 $-1<x-y<5$，$x-y$ 的范围是 $(-1,5)$.}
+\solend
+\fi
+
+% === Q5 === 充分条件、\subseteq 带下划线（放大 01 页确认，见 ⑤ 2）；解析 1 行
+\item 设 $\alpha: 2<x\leqslant5$，$\beta: x>m$，若 $\alpha$ 是 $\beta$ 的充分条件，则实数 $m$ 的取值范围是\blankline[4.4em].
+
+\ifanswer
+\solbegin
+\step{$\alpha$ 是 $\beta$ 的充分条件 $\Leftrightarrow(2,5]\subseteq(m,+\infty)\Leftrightarrow m\leqslant2$.}
+\solend
+\fi
+
+% === Q6 === 换底公式；解析 1 行
+\item 已知 $\lg2=a$，$10^b=3$，用 $a$、$b$ 表示 $\log_5 6=$\blankline[4.4em].
+
+\ifanswer
+\solbegin
+\step{$\lg3=b$，由换底公式，$\log_5 6=\dfrac{\lg2+\lg3}{\lg10-\lg2}=\dfrac{a+b}{1-a}$.}
+\solend
+\fi
+
+% === Q7 === 集合单元素、\triangle 扁等边三角（见 ⑤ 1）；x\in R 归一 \R；解析 5 行
+\item 若集合 $A=\{x\mid ax^2+x+1=0,x\in\R\}$，且 $A$ 中只有一个元素，则 $a=$\blankline[4.4em].
+
+\ifanswer
+\solbegin
+\step{因为 $A=\{x\mid ax^2+x+1=0,x\in\R\}$，表示关于 $x$ 的方程 $ax^2+x+1=0$ 的解集，}
+\step{当 $a=0$ 时，由 $x+1=0$，解得 $x=-1$，所以 $A=\{-1\}$，符合题意；}
+\step{当 $a\ne0$ 时，要使 $A$ 中只有一个元素，则 $\triangle=1^2-4a=0$，解得 $a=\dfrac14$，}% 扁等边三角 \triangle，见 ⑤ 1
+\step{此时方程 $\dfrac14x^2+x+1=0$，解得 $x_1=x_2=-2$，所以 $A=\{-2\}$，符合题意；}
+\step{综上，$a=0$ 或 $a=\dfrac14$.}
+\solend
+\fi
+
+% === Q8 === 恒等式比较系数；解析 2 行，跨 01—02 页
+\item 已知等式 $2x^2+3x+5=a(2x+1)(x+1)+c$ 恒成立，其中 $a$、$c$ 为常数，则 $a^2+c=$\blankline[4.4em].
+
+\ifanswer
+\solbegin
+\step{右边展开为 $2ax^2+3ax+a+c$，比较系数得 $a=1$，$a+c=5$，}
+\step{所以 $c=4$，$a^2+c=5$.}
+\solend
+\fi
+
+% === Q9 === 韦达定理、\Delta 等腰偏高三角（见 ⑤ 1）；解析 4 行
+\item 已知关于 $x$ 的方程 $x^2+mx+2m=0$ 的两个实数根分别为 $\alpha$、$\beta$，若 $\alpha^2+\beta^2=5$，则实数 $m=$\blankline[4.4em].
+
+\ifanswer
+\solbegin
+\step{由韦达定理，$\alpha+\beta=-m$，$\alpha\beta=2m$，}
+\step{于是 $\alpha^2+\beta^2=m^2-4m=5$，解得 $m=-1$ 或 $m=5$.}
+\step{两实数根要求 $\Delta=m^2-8m\geqslant0$，其中 $m=5$ 不满足，$m=-1$ 满足，}% 等腰偏高三角 \Delta，见 ⑤ 1
+\step{因此 $m=-1$.}
+\solend
+\fi
+
+% === Q10 === 分式不等式；解析 3 行
+\item 若关于 $x$ 的不等式 $ax-b<0$ 的解集是 $(2,+\infty)$，则关于 $x$ 的不等式 $\dfrac{bx+a}{x-3}<0$ 的解集是\blankline[4.4em].
+
+\ifanswer
+\solbegin
+\step{由已知解集得 $a<0$，$\dfrac ba=2$，即 $b=2a$，}
+\step{于是 $\dfrac{bx+a}{x-3}<0\Leftrightarrow\dfrac{2x+1}{x-3}>0\Leftrightarrow x<-\dfrac12$ 或 $x>3$，}
+\step{故解集为 $\left(-\infty,-\dfrac12\right)\cup(3,+\infty)$.}
+\solend
+\fi
+
+% === Q11 === 基本不等式；解析 2 行
+\item 若正实数 $x$、$y$ 满足 $2x+y=2$，则 $\dfrac{x+2y}{xy}$ 的最小值为\blankline[4.4em].
+
+\ifanswer
+\solbegin
+\step{$\dfrac{x+2y}{xy}=\dfrac{(2x+y)(x+2y)}{2xy}=\dfrac52+\dfrac xy+\dfrac yx\geqslant\dfrac52+2=\dfrac92$，}
+\step{当且仅当 $x=y$，即 $x=y=\dfrac23$ 时取等号，最小值为 $\dfrac92$.}
+\solend
+\fi
+
+% === Q12 === 三角不等式与恒成立；"取 x=a 时两次等号同时成立"照录（见 ⑤ 3）；解析 7 行
+\item 若对任意 $a\in(1,+\infty)$，存在实数 $x$，使得 $\lvert x-a\rvert-\left\lvert x+\dfrac1{a-1}\right\rvert+x^2+a^2\leqslant2ax+a+m$ 成立，则实数 $m$ 的最小值是\blankline[4.4em].
+
+\ifanswer
+\solbegin
+\step{原不等式等价于 $(x-a)^2+\lvert x-a\rvert-\left\lvert x+\dfrac1{a-1}\right\rvert-a\leqslant m$，}
+\step{由三角不等式得 $(x-a)^2+\lvert x-a\rvert-\left\lvert x+\dfrac1{a-1}\right\rvert-a\geqslant(x-a)^2-2a-\dfrac1{a-1}$}
+\step{$\geqslant-2a-\dfrac1{a-1}$，取 $x=a$ 时两次等号同时成立，}
+\step{故题设等价于对任意 $a>1$，均有 $m\geqslant-2a-\dfrac1{a-1}$.}
+\step{$2a+\dfrac1{a-1}=2+2(a-1)+\dfrac1{a-1}\geqslant2+2\sqrt2$，}
+\step{等号当且仅当 $2(a-1)=\dfrac1{a-1}$，即 $a=1+\dfrac1{\sqrt2}$ 时成立，}
+\step{因此 $m$ 的最小值为 $-2-2\sqrt2$.}
+\solend
+\fi
+
+\end{enumerate}
+
+\bigsec{二、选择题}
+
+\begin{enumerate}
+\setcounter{enumi}{12}
+
+% === Q13 === 充分非必要条件；中文弯引号；"及必要性不成立"照录（见 ⑤ 7）；解析 3 行，故选 $B$
+\item 设 $a$、$b$ 为实数，则 “$a<b<0$” 是 “$\dfrac1a>\dfrac1b$” 的\mbox{（\quad）}条件
+
+\keepwithprev
+A. 充要\qquad B. 充分不必要
+
+C. 必要不充分\qquad D. 既不充分也不必要
+
+\ifanswer
+\solbegin
+\step{若 $a<b<0$，则 $\dfrac1a>\dfrac1b$ 一定成立，即充分性成立；}
+\step{若 $\dfrac1a>\dfrac1b$ 成立，$a<b<0$ 不一定成立，例如 $a=1$，$b=-1$，及必要性不成立.}% 原卷"及"字照录，见 ⑤ 7
+\step{故选 $B$.}
+\solend
+\fi
+
+% === Q14 === 韦恩图题目配图（三版都出）；补集上划线 \overline{A\cup B}；解析 3 行，故选 $B$
+\needvspace{8cm}
+\item 若全集 $U=\R$，集合 $A=\{x\mid x\geqslant2\}$,$B=\{x\mid x<-2$ 或 $x>3\}$，则图中阴影部分所表示的集合为\mbox{（\quad）}
+
+\begin{center}
+% 韦恩图取 03 页右下角，去粉色水印、去色、4× LANCZOS 放大；三版都出
+\includegraphics[width=0.40\textwidth]{figures/gao182_q14.png}
+\end{center}
+
+\keepwithprev
+A. $\{x\mid -2<x\leqslant2\}$\qquad B. $\{x\mid -2\leqslant x<2\}$\qquad C. $\{x\mid x<-2$ 或 $x\geqslant2\}$\qquad D. $\{x\mid x<2\}$
+
+\ifanswer
+\solbegin
+\step{由集合 $A=\{x\mid x\geqslant2\}$,$B=\{x\mid x<-2$ 或 $x>3\}$，}% 半角逗号照录，见 ② ⑩
+\step{得 $A\cup B=\{x\mid x<-2$ 或 $x\geqslant2\}$，}
+\step{由韦恩图得图中阴影部分所表示的集合为 $\overline{A\cup B}=\{x\mid -2\leqslant x<2\}$. 故选 $B$.}% 上划线与末句照录，见 ⑤ 4
+\solend
+\fi
+
+% === Q15 === 三个数至少有一个不小于 -1；x、y、z\in R 归一 \R；解析 2 行，故选 $B$
+\item 已知 $x$、$y$、$z\in\R$，且 $a=x^2+2y$，$b=y^2+2z$，$c=z^2+2x$，则 $a$、$b$、$c$ 三个数\mbox{（\quad）}
+
+\keepwithprev
+A. 都小于 $-1$\qquad B. 至少有一个不小于 $-1$
+
+C. 都大于 $-1$\qquad D. 至少有一个不大于 $-1$
+
+\ifanswer
+\solbegin
+\step{$a+b+c=x^2+y^2+z^2+2x+2y+2z=(x+1)^2+(y+1)^2+(z+1)^2-3\geqslant-3$，}
+\step{所以 $a$、$b$、$c$ 三个数中至少有一个不小于 $-1$. 故选 $B$.}
+\solend
+\fi
+
+% === Q16 === 性质 P 新定义四命题；圈数字文本模式；\varnothing；\subset 单线；半角逗号；解析 19 行，跨 04—05 页，故选 $B$
+\item 对于给定的非空集合 $A$，定义集合 $S_A=\{\lvert x+y\rvert\mid x\in A,y\in A\}$，$T_A=\{\lvert x-y\rvert\mid x\in A,y\in A\}$，若 $S_A\cap T_A=\varnothing$，则称集合 $A$ 满足性质 $P$，则下列命题成立的是\mbox{（\quad）}
+
+①集合 $M=\{1,2\}$ 满足性质 $P$；
+
+②集合 $M=\{1,2,3\}$ 满足性质 $P$；
+
+③若集合 $M=\{1,2,a\}$ 满足性质 $P$ 且 $a\in\N$，$a\geqslant1$，则 $a\geqslant6$；
+
+④若集合 $M=\{0,2,a,b\}=T_M$，且 $b>a>2$，则 $b-a=2$.
+
+\keepwithprev
+A. ①③\qquad B. ①④\qquad C. ②③\qquad D. ②④
+
+\ifanswer
+\solbegin
+\step{①当 $M=\{1,2\}$ 时，$S_M=\{1+1,1+2,2+2\}=\{2,3,4\}$,$T_M=\{0,1\}$，}% 半角逗号照录，见 ② ⑩
+\step{$S_M\cap T_M=\varnothing$，满足性质 $P$，①正确.}
+\step{②当 $M=\{1,2,3\}$ 时，$S_M=\{2,3,4,5,6\}$,$T_M=\{0,1,2\}$，$S_M\cap T_M=\{2\}\ne\varnothing$，}
+\step{②错误.}
+\step{③由元素的互异性得 $a\ne1$、$a\ne2$，又 $a\in\N$、$a\geqslant1$，故 $a\geqslant3$，}
+\step{此时 $S_M=\{2,3,4,a+1,a+2,2a\}$,$T_M=\{0,1,a-2,a-1\}$.}
+\step{要使 $S_M\cap T_M=\varnothing$，需 $a-2\notin S_M$ 且 $a-1\notin S_M$：}
+\step{当 $a=3,4,5$ 时 $a-1\in\{2,3,4\}\subset S_M$；当 $a=6$ 时 $a-2=4\in S_M$，都不满足；}% 单线 \subset，见 ⑤ 2
+\step{当 $a\geqslant7$ 时 $a-2\geqslant5>4$，}
+\step{且 $S_M$ 中其余元素 $a+1$、$a+2$、$2a$ 都大于 $a-1>a-2$，}
+\step{故 $a-2$、$a-1$ 都不属于 $S_M$，满足性质 $P$.}
+\step{所以满足性质 $P$ 的 $a$ 都必须满足 $a\geqslant7$，}
+\step{而 $a=6$ 并不满足性质 $P$——命题③把临界值写成 6，实为 7，③错误.}% 破折号与"实为 7"照录，见 ⑤ 5
+\step{④由 $b>a>2$ 得 $T_M$ 中 $a-2$、$b-2$、$b-a$ 都是正数，}
+\step{由 $M=T_M$ 得它们都属于 $M=\{0,2,a,b\}$.}
+\step{因为 $a-2>0$、$a-2\ne a$ 且 $a-2<b$，所以只能 $a-2=2$，得 $a=4$；}
+\step{因为 $b-2>2$ 且 $b-2\ne b$，所以只能 $b-2=a=4$，得 $b=6$.}
+\step{此时 $M=\{0,2,4,6\}$,$T_M=\{0,2,4,6\}=M$，且 $b-a=2$，④正确.}
+\step{所以正确的是①④. 故选 $B$.}
+\solend
+\fi
+
+\end{enumerate}
+
+\bigsec{三、解答题}
+
+\begin{enumerate}
+\setcounter{enumi}{16}
+
+% === Q17 === 指数与对数两问；解析 4 行，跨 05—06 页
+\item 已知实数 $a$、$b$、$m$ 满足：$4^a=8^b=m$.
+
+(1) 若 $m$ 满足方程 $m^2+m-12=0$，求 $a$ 的值；
+
+(2) 若 $\dfrac1{2a}+\dfrac1b=2$，求 $m$ 的值.
+
+\ifanswer
+\solbegin
+\step{(1) $(m+4)(m-3)=0$，又 $m=4^a>0$，所以 $m=3$，}
+\step{因此 $4^a=3$，得 $a=\log_4 3$.}
+\step{(2) $4^a=8^b$，得 $2a=3b$，且题设要求 $a,b\ne0$，}% 数学模式内半角逗号照录
+\step{于是 $\dfrac1{2a}+\dfrac1b=\dfrac1{2a}+\dfrac3{2a}=\dfrac2a=2$，得 $a=1$，所以 $m=4^1=4$.}
+\solend
+\fi
+
+% === Q18 === 集合与充分非必要条件；A\subset B 单线（见 ⑤ 2）；cases 块整体一个印刷行；解析 3 行
+\item 已知集合 $A=\{x\mid 1\leqslant x\leqslant3\}$，集合 $B=\{x\mid 2m<x<1-m\}$.
+
+(1) 当 $m=-1$ 时，求 $A\cup B$；
+
+(2) 若 “$x\in A$” 是 “$x\in B$” 的充分非必要条件，求实数 $m$ 取值范围组成的集合.
+
+\ifanswer
+\solbegin
+\step{(1) 当 $m=-1$ 时，$B=\{x\mid -2<x<2\}$，$A\cup B=\{x\mid -2<x\leqslant3\}$；}
+\step{(2) 由题意得 $A\subset B$，则 $\begin{cases}2m<1\\1-m>3\end{cases}$，解得 $m<-2$，}% 单线 \subset，见 ⑤ 2；cases 块整体一个印刷行
+\step{所以实数 $m$ 取值范围组成的集合 $\{m\mid m<-2\}$.}
+\solend
+\fi
+
+% === Q19 === 含参二次不等式；(a\in\mathbf{R}) 原卷正体粗体 R 归一 \R；\varnothing；解析 6 行，跨 06—07 页
+\item 已知关于 $x$ 的不等式：$ax^2-(a+1)x+1<0\ (a\in\R)$.
+
+(1) 当 $a=-2$ 时，求不等式的解集；
+
+(2) $a>0$ 时，求不等式的解集.
+
+\ifanswer
+\solbegin
+\step{(1) 当 $a=-2$ 时，原不等式为 $-2x^2+x+1<0\Leftrightarrow(2x+1)(x-1)>0$，}
+\step{得 $x<-\dfrac12$ 或 $x>1$，解集为 $\left(-\infty,-\dfrac12\right)\cup(1,+\infty)$.}
+\step{(2) 原不等式可化为 $(x-1)(ax-1)<0$，$a>0$，得 $(x-1)\left(x-\dfrac1a\right)<0$，}
+\step{当 $0<a<1$ 时，$1<\dfrac1a$，解集为 $\left(1,\dfrac1a\right)$.}
+\step{当 $a=1$ 时，不等式为 $(x-1)^2<0$，解集为 $\varnothing$.}
+\step{当 $a>1$ 时，$\dfrac1a<1$，解集为 $\left(\dfrac1a,1\right)$.}
+\solend
+\fi
+
+% === Q20 === 展台示意图题目配图（三版都出）；进博会／三块完全相同矩形特色展台／观赏通道宽度相同照录（见 ⑤ 6）；解析 10 行，跨 07—08 页
+\needvspace{8cm}
+\item 如图所示，进博会期间，展馆在展厅内搭建三块完全相同的矩形特色展台，三块展台是沿水平方向并排、在三块展台四周（斜线部分）铺设观赏通道. 已知观赏通道宽度相同，三块展台面积均为 150 平方米.
+
+\begin{center}
+% 矩形展台示意图取 07 页右侧，去粉色水印、去色、4× LANCZOS 放大；三版都出
+\includegraphics[width=0.40\textwidth]{figures/gao182_q20.png}
+\end{center}
+
+(1) 若矩形特色展台的长比宽（如图，水平方向为展台宽）至少多 5 米，求展台宽的取值范围；
+
+(2) 若矩形特色展台四周及中间观赏通道的宽度均为 2 米，在 (1) 的条件下，求矩形特色展台宽为多少时，整个展示区域（展示区域包含三块展台和四周的观赏通道）面积最小，并求其最小值.
+
+\ifanswer
+\solbegin
+\step{(1) 设展台宽为 $x$ 米，则 $x>0$，展台长为 $\dfrac{150}{x}$ 米.}
+\step{由长比宽至少多 5 米，}
+\step{$\dfrac{150}{x}-x\geqslant5\Leftrightarrow x^2+5x-150\leqslant0\Leftrightarrow(x+15)(x-10)\leqslant0$，}
+\step{结合 $x>0$，得展台宽的取值范围为 $(0,10]$ 米.}
+\step{(2) 展示区域的水平边长为 $3x+4\times2=3x+8$ 米，}
+\step{竖直边长为 $\dfrac{150}{x}+2\times2=\dfrac{150}{x}+4$ 米.}
+\step{其面积为 $S=(3x+8)\left(\dfrac{150}{x}+4\right)=482+12x+\dfrac{1200}{x}$，}
+\step{由于 $x>0$，由基本不等式得 $S\geqslant482+2\sqrt{12x\cdot\dfrac{1200}{x}}=722$，}
+\step{当且仅当 $12x=\dfrac{1200}{x}$，即 $x=10$ 时取等号，且 $10\in(0,10]$，}
+\step{因此，展台宽为 10 米时，展示区域面积最小，最小值为 722 平方米.}
+\solend
+\fi
+
+% === Q21 === 曼哈顿扩张距离 M(a,n) 三问；解析 18 行，跨 08—09 页
+\item 若设 $M(a,n)=\lvert ax-1\rvert+\lvert ax-2\rvert+\cdots+\lvert ax-n\rvert$ 为曼哈顿扩张距离，它由 $n$ 个绝对值之和组成，其中 $n$ 为正整数.
+
+(1) 若 $M(1,2)\leqslant5$，求 $x$ 的取值范围；
+
+(2) 若 $M(3,2)\geqslant m$ 对一切实数 $x$ 恒成立，求实数 $m$ 的取值范围；
+
+(3) $M(2,6)$ 是否存在最小值？若存在，求出该最小值，若不存在，说明理由.
+
+\ifanswer
+\solbegin
+\step{(1) $M(1,2)=\lvert x-1\rvert+\lvert x-2\rvert\leqslant5$，}
+\step{当 $x<1$ 时，$1-x+2-x\leqslant5$，解得 $x\geqslant-1$，得 $-1\leqslant x<1$，}
+\step{当 $1\leqslant x\leqslant2$ 时，$x-1+2-x=1\leqslant5$，故 $1\leqslant x\leqslant2$，}
+\step{当 $x>2$ 时，$x-1+x-2\leqslant5$，解得 $x\leqslant4$，得 $2<x\leqslant4$，}
+\step{综上，$x$ 的取值范围是 $\{x\mid -1\leqslant x\leqslant4\}$；}
+\step{(2) $M(3,2)=\lvert 3x-1\rvert+\lvert 3x-2\rvert\geqslant m$ 对一切实数 $x$ 恒成立，}
+\step{因为 $\lvert 3x-1\rvert+\lvert 3x-2\rvert\geqslant\lvert 3x-1-3x+2\rvert=1$，故 $m\leqslant1$，}
+\step{所以实数 $m$ 的取值范围为 $(-\infty,1]$.}
+\step{(3) $M(2,6)=\lvert 2x-1\rvert+\lvert 2x-2\rvert+\lvert 2x-3\rvert+\lvert 2x-4\rvert+\lvert 2x-5\rvert+\lvert 2x-6\rvert$}
+\step{$=2\left(\left\lvert x-\dfrac12\right\rvert+\lvert x-1\rvert+\left\lvert x-\dfrac32\right\rvert+\lvert x-2\rvert+\left\lvert x-\dfrac52\right\rvert+\lvert x-3\rvert\right)$，}
+\step{其中 $\left\lvert x-\dfrac12\right\rvert+\lvert x-1\rvert+\left\lvert x-\dfrac32\right\rvert+\lvert x-2\rvert+\left\lvert x-\dfrac52\right\rvert+\lvert x-3\rvert$ 的几何意义为}
+\step{在数轴上一点 $x$ 到 $\dfrac12,1,\dfrac32,2,\dfrac52,3$ 的距离之和，}
+\step{要想距离之和最小，其中 $x\in\left[\dfrac12,3\right]$ 时，$\left\lvert x-\dfrac12\right\rvert+\lvert x-3\rvert$ 取得最小值，}
+\step{当 $x\in\left[1,\dfrac52\right]$ 时，$\lvert x-1\rvert+\left\lvert x-\dfrac52\right\rvert$ 取得最小值，}
+\step{当 $x\in\left[\dfrac32,2\right]$ 时，$\left\lvert x-\dfrac32\right\rvert+\lvert x-2\rvert$ 取得最小值，}
+\step{综上，当 $x\in\left[\dfrac32,2\right]$ 时，$\left\lvert x-\dfrac12\right\rvert+\lvert x-1\rvert+\left\lvert x-\dfrac32\right\rvert+\lvert x-2\rvert+\left\lvert x-\dfrac52\right\rvert+\lvert x-3\rvert$}
+\step{取得最小值，最小值为 $3-\dfrac12+\dfrac52-1+2-\dfrac32=\dfrac92$，}
+\step{故 $M(2,6)=2\left(\left\lvert x-\dfrac12\right\rvert+\lvert x-1\rvert+\left\lvert x-\dfrac32\right\rvert+\lvert x-2\rvert+\left\lvert x-\dfrac52\right\rvert+\lvert x-3\rvert\right)$ 的最小值为 9.}% 09 页收尾折行按语义句合并，见 ⑤ 9
+\solend
+\fi
+
+\end{enumerate}
+
+\end{document}

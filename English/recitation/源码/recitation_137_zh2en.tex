@@ -1,0 +1,72 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{xeCJK}
+\usepackage{fontspec}
+\usepackage{xcolor}
+\usepackage{geometry}
+\usepackage[protrusion=true]{microtype}
+\geometry{margin=1.8cm,top=1.9cm}
+\linespread{1.25}
+
+\setmainfont{Baskerville}
+\setCJKmainfont{Songti SC}
+
+\definecolor{tipblue}{RGB}{0,95,160}
+\definecolor{rulegray}{RGB}{190,190,190}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+% 极长的英文单句（如第 135 期第 3 条）偶尔会差 <1pt 排不进一行、
+% 且落在 \hangindent 悬挂段落里（\emergencystretch 对悬挂缩进无效）。
+% \hfuzz 只抑制 <1pt 的、视觉不可见的水平溢出警告，不改变任何排版。
+\hfuzz=1pt
+\newcommand{\num}[1]{\makebox[1.9em][r]{#1.}\hspace{0.3em}}
+\newcommand{\wline}{\noindent\rule{\linewidth}{0.4pt}}
+% 中文题干：宋体粗体；提示词：蓝色小字；英文句子：Baskerville 正体
+\newcommand{\prompt}[1]{\emph{\textcolor{tipblue}{\small（#1）}}}
+
+\begin{document}
+\pagestyle{plain}
+\begin{center}
+{\LARGE\bfseries 上海高考高分翻译背诵 \quad 137}\\[0.25em]
+{\large 24二模　2026-12-01 \quad\ 默写（中 $\to$ 英）}\\[0.35em]
+{\footnotesize 来源：微信公众号「发现之旅 速来记单词」· 2026-12-01 · 赵文瀚}
+\end{center}
+
+\vspace{0.4em}
+\noindent\begin{tabular}{@{}p{0.33\textwidth}@{}p{0.34\textwidth}@{}p{0.33\textwidth}@{}}
+姓名：\underline{\hspace{2.0cm}} & 日期：\underline{\hspace{2.0cm}} & 得分：\underline{\hspace{1.4cm}}\,/\enspace 4 \\
+\end{tabular}
+
+\vspace{0.5em}
+\noindent{\small 根据中文句子与提示词写出英文翻译，题号沿用原文。}
+
+\vspace{0.8em}
+\num{1}\textbf{玛丽把不需要的物品收拾起来，为上课作准备。}\prompt{put}
+
+\vspace{0.3em}
+
+\wline\vspace{0.3em}
+\wline
+
+\num{2}\textbf{他考试的时候太紧张了，完全想不起这个单词。}\prompt{escape}
+
+\vspace{0.3em}
+
+\wline\vspace{0.3em}
+\wline
+
+\num{3}\textbf{由于大量接触到当地人的语言，约翰不知不觉就学会了当地口音。}\prompt{before}
+
+\vspace{0.3em}
+
+\wline\vspace{0.3em}
+\wline
+
+\num{4}\textbf{当我们在互联网上发布信息时，必须考虑潜在的后果，因为某些细节可能会被媒体误解或夸大。}\prompt{likely}
+
+\vspace{0.3em}
+
+\wline\vspace{0.3em}
+\wline
+
+\end{document}

@@ -1,0 +1,552 @@
+% 高一181_向明中学_期中.tex
+%   —— 高一上数学"2026-2027 年向明中学高一上期中"（试卷版/答案版/紧凑版）
+% 试卷版：xelatex 高一181_向明中学_期中.tex
+% 答案版：xelatex "\def\isanswer{1}\input{高一181_向明中学_期中.tex}"
+% 紧凑版：xelatex "\def\iscompact{1}\input{高一181_向明中学_期中.tex}"
+%
+% ① 原始材料：微信公众号"魔都数学加油站"连载"27学年高一181"（连载号 181，
+% 本地编号 181），原文标题"27学年高一181——2026-2027年上海市向明中学高一上期中"，
+% 原文链接 https://mp.weixin.qq.com/s/TukBjiSHEAvlkntcNMTfUg ，发布 2026-12-04。
+% 原卷卷面标题"2026-2027 年向明中学高一上期中"（卷面未印副标题、未印连载号）。
+% 正文为 9 张 PNG 页，同一篇分辨率混排、逐页按各自分辨率核对：
+% 02/03/05/07/08 页为 4762×6735，01/04/06/09 页为 2560×3620
+% （缩略总览与局部放大均按各页自身分辨率生成，不按预览比例换算裁框）。
+% 体例：讲评版——一、填空题 3—12（10 题，01 页"一、填空题"自 Q3 起）、
+% 二、选择题 13—16（4 题，03 页中部"二、选择题"自 Q13 起）、
+% 三、解答题 17—21（5 题，05 页下部"三、解答题"自 Q17 起），共 19 题，
+% 自第 3 题起编（1、2 未印在本篇）。
+% **纯【解析】体例**：9 页逐页放大排查，Q3—Q21 共 19 题逐题印【解析】，
+% 全卷无只印【答案】而无【解析】的题、无把答案印在题干括号内的题
+% （Q13／Q14／Q15／Q16 四道选择题括号均为空白，答案在解析末句"故选 X"，
+% 即 Q13 选 B、Q14 选 A、Q15 选 C、Q16 选 B，逐个放大复核）；
+% 题目、答案、解析均据原图转录；卷面粉红色斜水印"魔都数学加油站"及公众号
+% 页脚未录入。09 页仅上半收尾 3 行（Q21 解析 (3) 必要性续），仍是试卷页、
+% 照常入库；09 页下半仅水印、无正文。
+% 全卷插图清单（逐页放大通读 9 页确认）：**1 幅，属 1 题**——
+%   · Q15 题目配图（04 页中部，"函数 $y=x^a$ 和 $y=ax-\frac1a$ 的图像可能是"
+%     的 A/B/C/D 四个选项，四幅坐标曲线图横排一行，各带 x/y 轴、原点 O
+%     与图下 A./B./C./D. 标签：A 递减曲线＋正斜率直线、B 递减直线＋上翘曲线、
+%     C 开口向上抛物线＋正斜率直线、D 递减曲线＋负斜率直线），
+%     按 高一154 Q15 四选项合图成例合并为一张，三版都出，
+%     裁 figures/gao181_q15.png，去粉色水印、二值化、4× LANCZOS 放大。
+%   其余 8 页逐页放大确认无插图、无表格、无"如图"处：01 页底部 Q8 解析的
+%     $\frac1{16}$ 分式、02 页 Q9 的根式 $\sqrt a+\sqrt b\le\sqrt2$ 与
+%     $\frac1a+\frac1b$、Q12 题干的 $x_1,x_2$ 与区间、03 页 Q12 解析
+%     $d=\max\{a-1,a^2-2\}$ 与 $[1-a^2,a-2]\cup[-d,d]\cup[2-a,a^2-1]$、
+%     Q13 题干括号、05 页 Q16 解析的绝对值竖线、07 页 Q19 解析
+%     $\sqrt{x\cdot\frac{49}x}$、08 页 Q20 解析二次函数式与 Q21 解析
+%     $\log_{\frac12}\frac{(ax)(ay)}{axy}$ 多层分式，均为**排版数学式、非插图**
+%     （缩略总览疑似的"函数图象／数轴／树状图"逐页放大确认，见 ⑤ 11）。
+%
+% 卷首标题：原卷印作"2026-2027 年向明中学高一上期中"，年份区间按全稿惯例排 en dash；
+% 原卷卷面未印副标题，本稿按同期中卷知识模块口径补出"集合与常用逻辑用语、不等式、函数"。
+%
+% ② 与原卷的排版差异／照录项清单：
+%   ① 原文从第 3 题起，本稿保留原题号；共 19 题三节，解答题 5 题到 21；
+%      三节各自一个 enumerate + \setcounter{enumi}{2}/{12}/{16}（不贯穿），
+%      用 \examtitlest[3] 起手；三节节首题号 3／13／17 逐页放大确认；
+%   ② 讲评版纯【解析】体例：Q3—Q21 共 19 题逐题印【解析】，用
+%      \ifanswer → \solbegin → \step → \solend → \fi；全卷无 \ans{}；
+%      四道选择题括号 \mbox{（\quad）} 一律留空，答案在解析末句
+%      "故选 $B$"（Q13）、"故选 $A$"（Q14）、"故选 $C$"（Q15）、"故选 $B$"（Q16），
+%      不另提 \ans{}；答案版【答案】/【解析】标记数 = 19 = 全卷题数
+%      （0 个 \ans ＋ 19 个 \solbegin）；
+%   ③ 原卷卷面未印副标题，本稿按知识模块口径补出；
+%   ④ 原卷填空横线按全稿惯例排 \blankline[4.4em]（Q3—Q12）；选择题选项
+%      段前按惯例各加 \keepwithprev；选项行数按原卷实际印刷：Q13 为
+%      2×2 两行，Q14／Q16 为 4 个横排一行，Q15 为**四幅图像横排一行**
+%      （合并为一张插图，每幅自带 A./B./C./D. 标签，见 ① 与 ② ⑫）；
+%      解答题不留作答区、不加 \anspace（原卷为讲评版）；
+%   ⑤ 数集：Q3"$x\in Z$"、Q10"$m\in Z$"、Q19"$x\in N$"原卷印正体粗体 Z／N，
+%      归一 \Z／\N；Q16"$b\in R$"、Q17 题干两处"$x\in R$"、Q18"$(m\in R)$"、
+%      Q21 (3)"$(a>0,a\in R)$"、Q21 解析 (2)"$x,y\in R$"、
+%      09 页"$y=\log_a(a^2+1)\in R$"原卷印正体粗体 R，归一 \R；
+%      绝对值排 \lvert…\rvert（Q11、Q16、Q17、Q18、Q21 等），
+%      集合描述竖线排 \mid（Q3、Q12、Q17），空集 \varnothing（Q11 题干），
+%      不等号按全稿惯例一律 \leqslant／\geqslant（禁 \le/\ge/\leq/\geq）；
+%      补集照原卷上划线排 \overline{A}（Q17 (2) 题干与解析共 3 处）；
+%      子集 \subseteq 带下划线（Q17 解析 (2)"所以 $B\subseteq\overline{A}$"，
+%      放大 05 页确认，见 ⑤ 6），本卷无 \subset／\subsetneq 用例；
+%   ⑥ 判别式 \Delta／\triangle：Q18 三处——解析 (1)"$\Delta=(2m-1)^2-4(m^2-1)
+%      =5-4m\geqslant0$"、解析 (2)"$\frac{\sqrt{\Delta}}{\lvert m^2-1\rvert}$"、
+%      "检验：$\Delta=169>0$"——逐点放大 06 页并排比对，三处同形、
+%      均印等腰偏高三角（宽高比不足 1），统一照录 \Delta、不引入 \triangle
+%      （详见 ⑤ 5）；全卷无其它判别式／三角形记号；
+%   ⑦ 红字：Q21 解析 (3) 内"充分性：""必要性："为红色加粗小标题（放大
+%      08 页确认，与粉红斜水印的浅粉不同、为实红字），按全库加粗小标题
+%      口径（高一174 Q19"法一／法二"成例）用 \stepm{(3) 充分性：}{…}、
+%      \stepm{必要性：}{…}；common.sty 无红字小标题命令，按规范不改 common.sty；
+%      其余各页逐页扫描无红色小标题（粉红斜水印与黑字交界的抗锯齿橙像素
+%      不构成红字）；
+%   ⑧ "图像"／"图象"／"图示"逐处放大核：Q10 题干"的图像关于 $y$ 轴成轴对称"
+%      与解析"图像关于 $y$ 轴对称"、Q15 题干"的图像可能是"共 3 处印"图像"
+%      （有亻，放大 02／04 页确认）；Q20 解析"二次函数 $y=t^2-(m+5)t+6$
+%      的图象开口向上"印"图象"（无亻，放大 08 页确认）；Q15 解析末段
+%      "与图示矛盾"印"图示"。逐处照录、未统一改动（见 ⑤ 4）；
+%      中文弯引号照录：Q13"$a^3<b^3$""2026^a<2026^b<1"、
+%      Q21 (3)"函数 $y=h(x)$ 是 QB 函数""$a=1$"，正文一律弯引号
+%      （U+201C/U+201D）；注释里一律 ASCII 引号；全角冒号"证明："照录；
+%   ⑨ 半角逗号在并列数学式组之间逐处照录（Q3 题干"$>0,x\in\Z$"、
+%      Q12 题干"$x_1,x_2\in A$"、Q12 解析"$\max\{a-1,a^2-2\}$"、
+%      Q14 题干四命题内"$m=n$，则"为全角逗号而解析"$m=n=-1$，②取"、
+%      Q16 解析"$x=t$ 或 $x=t+1$"为中文、Q17 题干"$\le2,x\in\R$"、
+%      Q18 解析"$m^2-1\ne0,\Delta=$"、Q20 题干"$a>0$，$a\ne1$"、
+%      Q21 题干"$x,y$"、Q21 (3)"$a>0,a\in\R$"、Q21 解析"$x,y>0$"
+%      "$x,y\in\R$"、09 页"$x=2$，$y=\log_a(a^2+1)$"）；
+%      中文叙述里的全角逗号／顿号照录（Q5"$x-1>0$、$x-1\ne1$"、
+%      Q12 解析"$a-1<\frac12$、$a^2-2<\frac14$"、Q19"49 万元""40 万元"
+%      "2026 年"、Q20 解析"因此，实数 $a$ 的取值范围"）；
+%      行末西文句点 ASCII `.`（Q3"得 $A=\{0,1\}$."、各解析末句）；
+%      中文与半角数字间空一格照录（Q19"2026 年""49 万元""40 万元"
+%      "18 年后""275 万元""22 万元"、Q21"共 1 个"、Q14"正确命题共 1 个"）；
+%   ⑩ 复杂式照录别简化：Q4 $\sqrt[3]{a^{\frac92}\cdot\sqrt{a^{-3}}}$ 与
+%      解析 $(a^{\frac92}\cdot a^{-\frac32})^{\frac13}=(a^3)^{\frac13}=a$、
+%      Q7 $\log_{18}4=\frac{\log_2 4}{\log_2(2\cdot3^2)}=\frac2{1+2\log_2 3}
+%      =\frac2{1+2a}$、Q9 $ab=\frac{(a+b)^2-(a-b)^2}{4}=1-\frac{(a-b)^2}{4}$、
+%      Q12 $d=\max\{a-1,a^2-2\}$ 与三区间并集、Q15 $-\frac1a>0$ 与
+%      $x=1\pm\frac{\sqrt2}{2}>0$、Q16 $\frac{t+1}{t}>4$、
+%      Q18 $\frac{\sqrt{\Delta}}{\lvert m^2-1\rvert}=\frac{13}{m^2-1}$、
+%      Q19 $\frac yx=36-\left(x+\frac{49}x\right)\le36-2\sqrt{x\cdot\frac{49}x}=22$、
+%      Q20 $6>2\log_a 2+\log_a 16$ 与 $y=t^2-(m+5)t+6$、
+%      Q21 $\log_{\frac12}\frac{(ax)(ay)}{axy}=\log_{\frac12}a$ 与
+%      $h(xy)=a^{2y}=(a^y)^2=(a^2+1)^2=2a^2+1+a^4$；
+%      \left…\right 不得拆到不同 $…$ 组；数学式内 CJK 用 \text{}
+%      （Q12 题干 \text{，其中 }、Q17 解析 \text{ 或 }，照 高一11／高一150 成例）；
+%   ⑪ 子题标号 (1)(2)(3) 半角括号（Q17—Q21）；圈数字 ①②③④⑤ 为印刷
+%      字符、文本模式照录、不塞进数学模式（Q9 题干五命题与解析
+%      "故正确的是①②④."、Q14 题干四命题与解析"①②错误""③错误""④正确"）；
+%      Q19 (2) 括号内全角等号"＝"与除号"÷"为印刷字符、文本模式照录（见 ⑤ 10）；
+%   ⑫ 配图：Q15 四幅坐标曲线图选项合并成一张 figures/gao181_q15.png，
+%      放 \item 内题干之后、\ifanswer 之前（三版都出），\item 前加
+%      \needvspace{8cm} 守卫把整块推走、选项块前加 \keepwithprev
+%      （照 高一179 Q15、高一154 Q15 成例）；全卷仅此 1 幅插图；
+%   ⑬ 一条 \step = 原卷解析的一个印刷行；别并折行、别拆行；跨页续印
+%      按题合并（Q12 的 02—03 页、Q14 的 03—04 页、Q16 的 04—05 页、
+%      Q17 的 05—06 页、Q19 的 06—07 页、Q20 的 07—08 页、
+%      Q21 的 08—09 页）；跨半页重叠行（各 band 裁片交界处重复出现的行，
+%      如 Q12"若 $a<\frac32$"行、Q14"③取 $m=1$"行、Q16"交点横坐标"
+%      行、Q17"即实数 $a$ 的取值范围"行、Q20"所以 $\log_a2<1$"行、
+%      Q21"对任意 $x,y>0$"行）只算一个印刷行；
+%
+% ③ 行数复核：一条 \step／\stepm = 原卷解析的一个印刷行，cases 块作一个印刷行计
+%   （本卷无 cases 块）。逐题数（逐页放大核对定稿）：
+%   Q3：1；Q4：1；Q5：1；Q6：1；Q7：1；Q8：2；Q9：4；Q10：3；Q11：2；Q12：8；
+%   Q13：3；Q14：4；Q15：6；Q16：11；Q17：6；Q18：8；Q19：6；Q20：16；Q21：11。
+%   合计 95 条（93 条 \step ＋ 2 条 \stepm，\stepm 均在 Q21 解析 (3)），
+%   与原卷逐题印刷行相等。全卷 19 题：0 处 \ans{} ＋ 19 题设
+%   \solbegin…\solend，答案版【答案】/【解析】标记数 = 19 = 全卷题数。
+%
+% ④ 页码分布（供回原图复核）：
+%   卷首标题＋"一、填空题"＋Q3—Q8 题干与各自解析（Q3/Q4/Q5/Q6/Q7 各 1 行、
+%   Q8 2 行）在 01 页；01 页下半无正文小图、仅 Q8 解析末行与水印；
+%   Q9 题干（跨两行）＋解析 4 行、Q10 题干＋解析 3 行、Q11 题干＋解析 2 行、
+%   Q12 题干＋解析首行"由区间端点条件…"在 02 页；
+%   Q12 解析续 7 行（"当 $a\ge2$ 时"至"因此 $a$ 的取值范围为 $[\frac32,+\infty)$."）
+%   ＋"二、选择题"＋Q13 题干＋四选项（2×2）＋解析 3 行＋Q14 题干＋
+%   四命题（2 行）＋四选项＋解析首行在 03 页；
+%   Q14 解析续 3 行＋Q15 题干＋四幅图像选项（横排一行）＋解析 6 行＋
+%   Q16 题干＋四选项（横排一行）＋解析首行"因为对数函数的定义域为
+%   $(0,+\infty)$，所以 $t>0$，"在 04 页；
+%   Q16 解析续 10 行（末行"所以 $t$ 的取值范围为 $(0,\frac13)$. 故选 $B$."）
+%   ＋"三、解答题"＋Q17 题干＋(1)(2) 两问＋解析 5 行在 05 页；
+%   Q17 解析末行"即实数 $a$ 的取值范围为 $\{a\mid a\le-3$ 或 $a>4\}$."＋
+%   Q18 题干＋(1)(2) 两问＋解析 8 行＋Q19 题干＋(1) 问在 06 页；
+%   Q19 (2) 问＋解析 6 行＋Q20 题干＋(1)(2) 两问＋解析前 11 行
+%   （至"令 $t=\log_2 x$，因为 $x\in[1,8]$，所以 $t\in[0,3]$，"）在 07 页；
+%   Q20 解析续 5 行（"则函数可化为"至"因此，当 $m\le-2$ 时，最大值为
+%   $-3m$；当 $m>-2$ 时，最大值为 6."）＋Q21 题干＋(1)(2)(3) 三问＋
+%   解析 8 行（含红字"充分性：""必要性："两行）在 08 页；
+%   Q21 解析 (3) 必要性续 3 行（"取 $x=2$，$y=\log_a(a^2+1)\in\R$"至
+%   "这与 $h(x)+h(y)\ge h(xy)$ 矛盾，因此 $a=1$."）在 09 页上半；
+%   09 页下半仅粉红斜水印、无正文。
+%   本稿按题连排，不丢行、不并折行；全卷末题为第 21 题，无附加题节。
+%
+% ⑤ 存疑照录（放大原图确认，照录未改、正文对应处另有 % 注）：
+%   1. Q4 根式化简：预扫线索记作"将 $\sqrt[3]{a^2}\cdot\sqrt{a^3}$ 化简为
+%      指数幂的形式"且疑题干与解析 $=a$ 相矛盾；放大 01 页
+%      /tmp/gao181/z/01_q4_stem.png、01_q4_full.png 确认原卷题干实为
+%      $\sqrt[3]{a^{\frac92}\cdot\sqrt{a^{-3}}}$（三次根号内 $a^{\frac92}$
+%      乘以 $\sqrt{a^{-3}}$，负号照录），解析
+%      $(a^{\frac92}\cdot a^{-\frac32})^{\frac13}=(a^3)^{\frac13}=a$
+%      两处括号上标均印 $\frac13$（逐点放大确认，非 3）、与题干自洽，
+%      原卷无笔误；照原图录入、未按线索简化或订正（预扫线索此处按放大
+%      结果订正，参照 高一170 头注 ⑤ 1 的处理口径）；
+%   2. Q10 解析第 3 行"$m^2-4m\leqslant0\leqslant0\leqslant m\leqslant4$"
+%      原卷连印两个 0（应为 $\leqslant0$ 即 $0\leqslant m\leqslant4$，
+%      中间 0 疑衍字），放大 02 页 /tmp/gao181/z/02_q10.png 确认，
+%      照录未改、未补造；
+%   3. Q8 解析照录"$p$ 为真 $\Leftrightarrow m^2-4>0$ 且 $-m<0
+%      \Leftrightarrow m>2$；$q$ 为真 $\Leftrightarrow1-16m<0
+%      \Leftrightarrow m>\frac1{16}$"及末句"$p$ 为真时 $q$ 必为真，
+%      因此只能 $q$ 真、$p$ 假，得 $\frac1{16}<m\le2$."，逐字未改；
+%      Q15 解析照录"纵截距 $-\frac1a>0$""取 $a=2$，两函数为 $y=x^2$ 与
+%      $y=2x-\frac12$""交点横坐标满足 $x^2=2x-\frac12\Leftrightarrow
+%      x=1\pm\frac{\sqrt2}{2}>0$，两个交点均在第一象限""与图示矛盾"
+%      "符合 C，故选 $C$."，逐字未改；
+%   4. "图像／图象／图示"：逐处放大 02 页 /tmp/gao181/z/z_tx_q10.png、
+%      04 页 /tmp/gao181/z/04_q15_region.png、08 页
+%      /tmp/gao181/z/z_tx_q20.png 确认 Q10（题干＋解析）、Q15 题干共 3 处
+%      印"图像"（有亻），Q20 解析印"图象"（无亻），Q15 解析印"图示"；
+%      逐处照录、未统一（同卷不统一，见 ② ⑧）；
+%   5. 判别式三角：Q18 三处 $\Delta$ 逐点放大 06 页
+%      /tmp/gao181/z/z_dc1b.png、z_dc2.png、z_dc3.png 并与
+%      高一170 扁等边 \triangle 的原图形状比对，确认本卷三处同形、
+%      均为等腰偏高三角（$\Delta$），照录 \Delta、不统一为 \triangle
+%      （本卷无 \triangle 用例）；全卷无几何三角形符号；
+%   6. 子集符号：Q17 解析 (2)"因为 $B\cap\overline{A}=B$，所以
+%      $B\subseteq\overline{A}$"放大 05 页 /tmp/gao181/z/z_q17_sub2.png
+%      确认子集符号带下划线（\subseteq），照录 \subseteq；补集上划线
+%      \overline{A}（Q17 (2) 题干与解析共 3 处）照原卷排；
+%   7. 数集符号：Q3／Q10 原卷印正体粗体 Z、Q19 印 N、Q16／Q17／Q18／
+%      Q21／09 页印正体粗体 R，按全稿惯例归一 \Z／\N／\R（斜体与
+%      正体粗体混排）；
+%   8. 括号宽窄：Q15"($a\ne0$)"、Q18"($m\in\R$)"为半角圆括号，
+%      Q10"（$m\in\Z$）"、Q21 (3)"（$a>0,a\in\R$）"、Q7"（用 $a$ 表示）"、
+%      Q9"（写出所有正确命题的序号）"、Q19 (2)"（年平均盈利额＝…）"、
+%      Q20 (2)"（用实数 $m$ 表示）"为全角圆括号，逐处放大 01／02／04／
+%      06／07／08 页确认，分别照录未统一；
+%   9. 红字小标题：Q21 解析 (3)"充分性：""必要性："为实红字加粗小标题
+%      （放大 08 页 /tmp/gao181/band_08_c.png 确认，与浅粉斜水印不同），
+%      按全库口径用 \stepm 呈现（\stepm 把标号着深钢蓝、非原卷红色，
+%      common.sty 无红字命令、按规范不改 common.sty，详见 ② ⑦）；
+%   10. Q19 (2) 括号内"年平均盈利额＝盈利总额÷使用年数"的全角等号
+%      "＝"（U+FF1D）与除号"÷"（U+00F7）为原卷印刷字符，放大 07 页
+%      /tmp/gao181/z/z_q19_stem2b.png 确认，文本模式照录；全库
+%      高一101／130／137／139／144／145／159／164／177 等卷有同类用例，
+%      不缺字形；
+%   11. 疑似插图排查结论：01 页底部、02／03／07／08 页缩略总览疑似的
+%      "函数图象／数轴／树状图"逐页按各页分辨率放大（每页三带
+%      /tmp/gao181/band_NN_{a,b,c}.png，带间重叠 260 原像素）确认，
+%      均为 cases 式区间并集、根式、分式线、$\max\{\cdots\}$ 与
+%      $\log_{\frac12}\frac{(ax)(ay)}{axy}$ 等**排版数学式**，非插图；
+%      全卷仅 04 页 Q15 四幅坐标曲线图为真插图（见 ①）；
+%   12. Q20 解析"因为 $f(2)>f(16)$ 所以 $(\log_a 2-2)\cdots$"中
+%      "所以"前原卷未印逗号，照录未补；Q20 解析"所以
+%      $6>2\log_a 2+\log_a 16$"、Q21 解析 (2)"充要条件为
+%      $\log_{\frac12}a\ge0\Leftrightarrow0<a\le1$"、09 页
+%      "$h(xy)=a^{2y}=(a^y)^2=(a^2+1)^2=2a^2+1+a^4>2a^2+1$"
+%      逐字照录，未发现其它需订正的原卷笔误。
+%   全卷除此 12 类外未发现其它笔误／自相矛盾处。
+%
+\documentclass[a4paper,11pt]{article}
+\usepackage{common}
+
+\begin{document}
+
+\examtitlest[3]{2026--2027 年向明中学高一上期中}{集合与常用逻辑用语、不等式、函数}
+
+\bigsec{一、填空题}
+
+\begin{enumerate}
+\setcounter{enumi}{2}
+
+% === Q3 === 集合描述法转列举法；\Z；解析 1 行
+\item 已知集合 $A=\left\{x\mid\dfrac{x+1}{2-x}>0,x\in\Z\right\}$，用列举法表示集合 $A$ 为\blankline[4.4em].
+
+\ifanswer
+\solbegin
+\step{$\dfrac{x+1}{2-x}>0\Leftrightarrow-1<x<2$，结合 $x\in\Z$，得 $A=\{0,1\}$.}
+\solend
+\fi
+
+% === Q4 === 根式化简为指数幂；预扫线索与放大结果见头注 ⑤ 1；照录未改；解析 1 行
+\item 将 $\sqrt[3]{a^{\frac92}\cdot\sqrt{a^{-3}}}$ 化简为指数幂的形式：\blankline[4.4em].
+
+\ifanswer
+\solbegin
+\step{原式有意义时 $a>0$，原式 $=(a^{\frac92}\cdot a^{-\frac32})^{\frac13}=(a^3)^{\frac13}=a$.}
+\solend
+\fi
+
+% === Q5 === 对数函数定义域；顿号照录；解析 1 行
+\item 函数 $f(x)=\log_{x-1}(5-x)$ 中 $x$ 的取值范围是\blankline[4.4em].
+
+\ifanswer
+\solbegin
+\step{由 $x-1>0$、$x-1\ne1$ 且 $5-x>0$，得 $1<x<5$ 且 $x\ne2$，即 $x\in(1,2)\cup(2,5)$.}
+\solend
+\fi
+
+% === Q6 === 不等式性质求取值范围；解析 1 行
+\item 已知实数 $x,y$ 满足 $-1<x\leqslant2$，$-3\leqslant y<5$，则 $x-y$ 的取值范围\blankline[4.4em].
+
+\ifanswer
+\solbegin
+\step{由 $-5<-y\leqslant3$，得 $-6<x-y\leqslant5$，因此取值范围为 $(-6,5]$.}
+\solend
+\fi
+
+% === Q7 === 换底公式；全角括号"（用 $a$ 表示）"照录；解析 1 行
+\item 若 $\log_2 3=a$，则 $\log_{18}4=$\blankline[4.4em]（用 $a$ 表示）.
+
+\ifanswer
+\solbegin
+\step{$\log_{18}4=\dfrac{\log_2 4}{\log_2(2\cdot3^2)}=\dfrac{2}{1+2\log_2 3}=\dfrac{2}{1+2a}$.}
+\solend
+\fi
+
+% === Q8 === p／q 命题真假；\Leftrightarrow；照录见头注 ⑤ 3；解析 2 行
+\item 已知 $p: x^2+mx+1=0$ 有两个不相等的负根，$q: 4x^2-x+m=0$ 无实根. 若 $p$ 和 $q$ 有且只有一个为真命题，则实数 $m$ 的取值范围是\blankline[4.4em].
+
+\ifanswer
+\solbegin
+\step{$p$ 为真 $\Leftrightarrow m^2-4>0$ 且 $-m<0\Leftrightarrow m>2$；$q$ 为真 $\Leftrightarrow1-16m<0\Leftrightarrow m>\dfrac1{16}$.}
+\step{$p$ 为真时 $q$ 必为真，因此只能 $q$ 真、$p$ 假，得 $\dfrac1{16}<m\leqslant2$.}
+\solend
+\fi
+
+% === Q9 === 五个不等式恒成立判断；圈数字 ①—⑤ 文本模式；解析 4 行
+\item 已知 $a>0$，$b>0$，$a+b=2$，则在下列不等式 ① $ab\leqslant1$；② $a^2+b^2\geqslant2$；③ $\sqrt a+\sqrt b\leqslant\sqrt2$；④ $\dfrac1a+\dfrac1b\geqslant2$；⑤ $a^3+b^3\geqslant3$ 中恒成立的是\blankline[4.4em]（写出所有正确命题的序号）.
+
+\ifanswer
+\solbegin
+\step{$ab=\dfrac{(a+b)^2-(a-b)^2}{4}=1-\dfrac{(a-b)^2}{4}\leqslant1$，①正确.}
+\step{$a^2+b^2=4-2ab\geqslant2$，$\dfrac1a+\dfrac1b=\dfrac2{ab}\geqslant2$，②④正确.}
+\step{取 $a=b=1$，则 $\sqrt a+\sqrt b=2>\sqrt2$，$a^3+b^3=2<3$，③⑤不恒成立.}
+\step{故正确的是①②④.}
+\solend
+\fi
+
+% === Q10 === 幂函数图像关于 y 轴对称；"图像"照录（见 ⑤ 4）；\Z；"≤0≤0≤m≤4"两个 0 照录（见 ⑤ 2）；解析 3 行
+\item 幂函数 $y=x^{m^2-4m}$（$m\in\Z$）的图像关于 $y$ 轴成轴对称，且与 $x$ 轴、$y$ 轴均无公共点，则 $m$ 的值为\blankline[4.4em].
+
+\ifanswer
+\solbegin
+\step{图像关于 $y$ 轴对称，指数须为偶数；与两坐标轴均无公共点，}
+\step{指数须非正（注意 $y=x^0=1$ 的定义域为 $(-\infty,0)\cup(0,+\infty)$）.}
+\step{$m^2-4m\leqslant0\leqslant0\leqslant m\leqslant4$，又 $m^2-4m$ 为偶数等价于 $m$ 为偶数，得 $m=0,2,4$.}% 原卷连印两个 0，照录未改，见头注 ⑤ 2
+\solend
+\fi
+
+% === Q11 === 绝对值不等式解集为空；\varnothing；解析 2 行
+\item 关于 $x$ 的不等式 $\lvert x-1\rvert-\lvert x-2\rvert<k$ 的解集为 $\varnothing$，则实数 $k$ 的取值范围\blankline[4.4em].
+
+\ifanswer
+\solbegin
+\step{$\lvert x-2\rvert\leqslant\lvert x-1\rvert+1$，所以 $\lvert x-1\rvert-\lvert x-2\rvert\geqslant-1$，当 $x\leqslant1$ 时取等号.}
+\step{因此原不等式无解当且仅当 $k\leqslant-1$，即 $k\in(-\infty,-1]$.}
+\solend
+\fi
+
+% === Q12 === 集合差成闭区间；\text{，其中 } 照录；解析 8 行，跨 02—03 页
+\item 已知集合 $M=[1,a]$，集合 $N=[2,a^2]$，集合 $A$ 为集合 $M$ 与集合 $N$ 的并集，集合 $B=\{x\mid x=x_1-x_2\text{，其中 }x_1,x_2\in A\}$. 若集合 $B$ 恰好是一个闭区间，则实数 $a$ 的取值范围为\blankline[4.4em].
+
+\ifanswer
+\solbegin
+\step{由区间端点条件，$a\geqslant1$ 且 $a^2\geqslant2$，即 $a\geqslant\sqrt2$.}
+\step{当 $a\geqslant2$ 时，$A=[1,a^2]$，$B=[1-a^2,a^2-1]$，符合题意.}
+\step{当 $\sqrt2\leqslant a<2$ 时，记 $d=\max\{a-1,a^2-2\}$，}
+\step{则 $B=[1-a^2,a-2]\cup[-d,d]\cup[2-a,a^2-1]$，}
+\step{上述三个区间连成一个闭区间，当且仅当 $d\geqslant2-a$.}
+\step{若 $a\geqslant\dfrac32$，则 $d\geqslant a-1\geqslant2-a$；}
+\step{若 $a<\dfrac32$，则 $a-1<\dfrac12$、$a^2-2<\dfrac14$，从而 $d<\dfrac12<2-a$.}% 顿号照录
+\step{因此 $a$ 的取值范围为 $\left[\dfrac32,+\infty\right)$.}
+\solend
+\fi
+
+\end{enumerate}
+
+\bigsec{二、选择题}
+
+\begin{enumerate}
+\setcounter{enumi}{12}
+
+% === Q13 === 充分/必要条件；中文弯引号；选项 2×2；解析 3 行，故选 $B$
+\item “$a^3<b^3$”是“$2026^a<2026^b<1$”成立的\mbox{（\quad）}条件
+
+\keepwithprev
+A. 充分不必要条件\qquad B. 必要不充分条件
+
+C. 充要条件\qquad D. 既不充分也不必要条件
+
+\ifanswer
+\solbegin
+\step{$a^3<b^3\Leftrightarrow a<b$，而 $2026^a<2026^b<1\Leftrightarrow a<b<0$.}
+\step{后者能推出前者；取 $a=0$，$b=1$，前者成立而后者不成立；}
+\step{因此前者是后者的必要不充分条件，故选 $B$.}
+\solend
+\fi
+
+% === Q14 === 对数命题四选一；圈数字 ①②③④ 文本模式；解析 4 行，跨 03—04 页，故选 $A$
+\item 若 $a>0$，$a\ne1$，则下列命题中正确个数有\mbox{（\quad）}
+
+①若 $m=n$，则 $\log_a m=\log_a n$；②若 $m=n$，则 $\log_a m^2=\log_a n^2$；
+
+③若 $\log_a m^2=\log_a n^2$，则 $m=n$；④若 $\log_a m=\log_a n$，则 $m=n$.
+
+\keepwithprev
+A. 1\qquad B. 2\qquad C. 3\qquad D. 4
+
+\ifanswer
+\solbegin
+\step{①取 $m=n=-1$，②取 $m=n=0$，相应对数均无意义，①②错误.}
+\step{③取 $m=1$，$n=-1$，则 $\log_a m^2=\log_a n^2=0$，但 $m\ne n$，③错误.}
+\step{对数函数严格单调，相等的函数值对应相等的自变量，④正确.}
+\step{正确命题共 1 个，故选 $A$.}
+\solend
+\fi
+
+% === Q15 === y=x^a 与 y=ax-1/a 图像四选项（横排一行配图，三版都出）；\needvspace 守卫；
+%     "图像"照录（见 ⑤ 4）；半角括号 ($a\ne0$)；解析 6 行，故选 $C$
+\needvspace{8cm}
+\item 在同一坐标系内，函数 $y=x^a$ ($a\ne0$) 和 $y=ax-\dfrac1a$ 的图像可能是\mbox{（\quad）}
+
+\keepwithprev
+\begin{center}
+% 四幅坐标曲线图选项取 04 页中部，按原卷横排一行合并为一张，去粉色水印、二值化、4× LANCZOS 放大；三版都出
+\includegraphics[width=0.86\textwidth]{figures/gao181_q15.png}
+\end{center}
+
+\ifanswer
+\solbegin
+\step{A 中曲线在 $(0,+\infty)$ 上严格减，要求 $a<0$，与直线斜率为正矛盾.}
+\step{B 中曲线在 $(0,+\infty)$ 上严格增，要求 $a>0$，与直线斜率为负矛盾.}
+\step{D 中直线斜率为负，则 $a<0$，纵截距 $-\dfrac1a>0$，与图示矛盾.}
+\step{取 $a=2$，两函数为 $y=x^2$ 与 $y=2x-\dfrac12$，}
+\step{交点横坐标满足 $x^2=2x-\dfrac12\Leftrightarrow x=1\pm\dfrac{\sqrt2}{2}>0$，两个交点均在第一象限，}
+\step{符合 C，故选 $C$.}
+\solend
+\fi
+
+% === Q16 === |log_2 x+b| 在 [t,t+1] 上最大值；\R；四选项一行；解析 11 行，跨 04—05 页，故选 $B$
+\item 已知任意 $b\in\R$，函数 $y=\left\lvert\log_2 x+b\right\rvert$ 在 $[t,t+1]$ 上的最大值大于 1 恒成立，则 $t$ 的取值范围为\mbox{（\quad）}
+
+\keepwithprev
+A. $\left(0,\dfrac12\right)$\qquad B. $\left(0,\dfrac13\right)$\qquad C. $\left(0,\dfrac14\right)$\qquad D. $\left(0,\dfrac15\right)$
+
+\ifanswer
+\solbegin
+\step{因为对数函数的定义域为 $(0,+\infty)$，所以 $t>0$，}
+\step{且 $y=\log_2 x+b$ 在定义域内严格增，}
+\step{结合绝对值的性质得，当 $x=t$ 或 $x=t+1$ 时，$y=\left\lvert\log_2 x+b\right\rvert$ 取到最大值，}
+\step{若 $\left\lvert\log_2 t+b\right\rvert>1$，则 $\log_2 t+b>1$ 或 $\log_2 t+b<-1$，}
+\step{即 $b>1-\log_2 t$ 或 $b<-1-\log_2 t$；}
+\step{若 $\left\lvert\log_2(t+1)+b\right\rvert>1$，则 $\log_2(t+1)+b>1$ 或 $\log_2(t+1)+b<-1$，}
+\step{即 $b>1-\log_2(t+1)$ 或 $b<-1-\log_2(t+1)$；}
+\step{显然 $\log_2 t<\log_2(t+1)$，得 $b>1-\log_2(t+1)$ 或 $b<-1-\log_2 t$，}
+\step{又因为 $b\in\R$，所以 $1-\log_2(t+1)<-1-\log_2 t$，}
+\step{得 $\log_2(t+1)-\log_2 t=\log_2\dfrac{t+1}{t}>2$，则 $\dfrac{t+1}{t}>4$，解得 $0<t<\dfrac13$，}
+\step{所以 $t$ 的取值范围为 $\left(0,\dfrac13\right)$. 故选 $B$.}
+\solend
+\fi
+
+\end{enumerate}
+
+\bigsec{三、解答题}
+
+\begin{enumerate}
+\setcounter{enumi}{16}
+
+% === Q17 === 分式不等式解集与补集；\overline{A}、\subseteq（见 ⑤ 6）、\R、\text{ 或 }；解析 6 行，跨 05—06 页
+\item 已知集合 $A=\left\{x\mid\dfrac{2x-1}{x+1}\leqslant1,x\in\R\right\}$，集合 $B=\{x\mid\lvert x-a\rvert\leqslant2,x\in\R\}$.
+
+(1) 求集合 $A$；
+
+(2) 若 $B\cap\overline{A}=B$，求实数 $a$ 的取值范围.
+
+\ifanswer
+\solbegin
+\step{(1) 因为 $\dfrac{2x-1}{x+1}\leqslant1$，所以 $\dfrac{2x-1}{x+1}-1\leqslant0$，即 $\dfrac{x-2}{x+1}\leqslant0$，故 $-1<x\leqslant2$，}
+\step{即 $A=\{x\mid-1<x\leqslant2\}$；}
+\step{(2) $B=\{x\mid\lvert x-a\rvert\leqslant2,x\in\R\}=\{x\mid a-2\leqslant x\leqslant a+2\}$，}
+\step{$\overline{A}=\{x\mid x\leqslant-1\text{ 或 }x>2\}$，因为 $B\cap\overline{A}=B$，所以 $B\subseteq\overline{A}$，}% 子集符号带下划线，放大 05 页确认，见头注 ⑤ 6
+\step{即 $a+2\leqslant-1$ 或 $a-2>2$，故 $a\leqslant-3$ 或 $a>4$；}
+\step{即实数 $a$ 的取值范围为 $\{a\mid a\leqslant-3$ 或 $a>4\}$.}
+\solend
+\fi
+
+% === Q18 === 一元二次方程两根；\Delta 等腰偏高（三处，见 ⑤ 5）；解析 8 行
+\item 已知关于 $x$ 的一元二次方程 $(m^2-1)x^2+(2m-1)x+1=0$ ($m\in\R$) 的两个实根是 $x_1,x_2$.
+
+(1) 求 $\dfrac1{x_1}+\dfrac1{x_2}$ 的取值范围；
+
+(2) 是否存在 $m$，使得 $\lvert x_1-x_2\rvert=\dfrac{13}{m^2-1}$？若存在，求 $m$ 的值；若不存在，说明理由.
+
+\ifanswer
+\solbegin
+\step{(1) 方程为一元二次方程且有实根，}
+\step{要求 $m^2-1\ne0,\Delta=(2m-1)^2-4(m^2-1)=5-4m\geqslant0$，即 $m\leqslant\dfrac54$ 且 $m\ne\pm1$.}% 半角逗号照录；\Delta 等腰偏高，见头注 ⑤ 5
+\step{由韦达定理，$x_1+x_2=-\dfrac{2m-1}{m^2-1}$，$x_1x_2=\dfrac1{m^2-1}\ne0$，}
+\step{因此 $\dfrac1{x_1}+\dfrac1{x_2}=\dfrac{x_1+x_2}{x_1x_2}=1-2m\in\left[-\dfrac32,-1\right)\cup(-1,3)\cup(3,+\infty)$.}
+\step{(2) 等式左侧非负，右侧不为 0，必须有 $m^2-1>0$.}
+\step{结合两根之差，原等式即 $\dfrac{\sqrt{\Delta}}{\lvert m^2-1\rvert}=\dfrac{13}{m^2-1}\Leftrightarrow\sqrt{5-4m}=13\Leftrightarrow m=-41$，}
+\step{检验：$m=-41$ 时，$m^2-1=1680>0$，$\Delta=169>0$，}
+\step{且等式两侧均为 $\dfrac{13}{1680}$，因此存在 $m=-41$ 满足条件.}
+\solend
+\fi
+
+% === Q19 === 设备盈利总额与年平均盈利额；\N；中文与数字间空一格；＝／÷ 照录（见 ⑤ 10）；解析 6 行，跨 06—07 页
+\item 某企业 2026 年年初花费 49 万元购进一台新的设备，并立即投入使用，该设备使用后，每年的总收入预计为 40 万元. 设备使用 $x(x\in\N)$ 年后该设备的总维修保养费用为 $(x^2+4x)$ 万元，盈利总额为 $y$ 万元.
+
+(1) 问多少年后该企业盈利总额最大，并求出最大值；
+
+(2) 求该设备的年平均盈利额的最大值（年平均盈利额＝盈利总额÷使用年数）.
+
+\ifanswer
+\solbegin
+\step{(1) 盈利总额为 $y=40x-49-(x^2+4x)=275-(x-18)^2\leqslant275$，}
+\step{当且仅当 $x=18$ 时取等号，故 18 年后盈利总额最大，最大值为 275 万元.}
+\step{(2) 使用年数 $x>0$，}
+\step{年平均盈利额为 $\dfrac yx=36-\left(x+\dfrac{49}x\right)\leqslant36-2\sqrt{x\cdot\dfrac{49}x}=22$，}
+\step{当且仅当 $x=\dfrac{49}x$，即 $x=7$ 时取等号，}
+\step{故年平均盈利额的最大值为 22 万元.}
+\solend
+\fi
+
+% === Q20 === 对数型函数 f(x) 两问；"图象"照录（见 ⑤ 4）；解析 16 行，跨 07—08 页
+\item 设常数 $a>0$，$a\ne1$，$f(x)=(\log_a x-2)(\log_2 x-3)$.
+
+(1) 若 $f(2)>f(16)$ 成立，求实数 $a$ 的取值范围；
+
+(2) 当 $a=2$ 时，求函数 $y=f(x)-m\cdot\log_2 x$，$x\in[1,8]$ 的最大值（用实数 $m$ 表示）.
+
+\ifanswer
+\solbegin
+\step{(1) 已知 $f(x)=(\log_a x-2)(\log_2 x-3)$，}
+\step{因为 $f(2)>f(16)$ 所以 $(\log_a 2-2)(\log_2 2-3)>(\log_a 16-2)(\log_2 16-3)$，}% "所以"前原卷未印逗号，照录，见头注 ⑤ 12
+\step{所以 $(\log_a 2-2)(1-3)>(\log_a 16-2)(4-3)$，}
+\step{所以 $-2(\log_a 2-2)>(\log_a 16-2)$，所以 $6>2\log_a 2+\log_a 16$，}
+\step{所以 $\log_a 2<1=\log_a a$，}
+\step{当 $a>1$ 时，对数函数 $y=\log_a x$ 严格增，则 $a>2$；}
+\step{当 $0<a<1$ 时，对数函数 $y=\log_a x$ 严格减，则 $a<2$，所以 $0<a<1$，}
+\step{因此，实数 $a$ 的取值范围是 $(0,1)\cup(2,+\infty)$；}
+\step{(2) 当 $a=2$ 时，$f(x)=(\log_2 x-2)(\log_2 x-3)$，}
+\step{则 $y=f(x)-m\cdot\log_2 x=(\log_2 x-2)(\log_2 x-3)-m\cdot\log_2 x$.}
+\step{令 $t=\log_2 x$，因为 $x\in[1,8]$，所以 $t\in[0,3]$，}
+\step{则函数可化为 $y=(t-2)(t-3)-mt=t^2-(m+5)t+6$，}
+\step{二次函数 $y=t^2-(m+5)t+6$ 的图象开口向上，对称轴为 $t=\dfrac{m+5}{2}$.}% "图象"无亻，逐处照录，见头注 ⑤ 4
+\step{当 $\dfrac{m+5}{2}\leqslant\dfrac32$，即 $m\leqslant-2$ 时，函数在 $t=3$ 处取得最大值，$y_{max}=-3m$；}
+\step{当 $\dfrac{m+5}{2}>\dfrac32$，即 $m>-2$ 时，函数在 $t=0$ 处取得最大值，$y_{max}=6$；}
+\step{因此，当 $m\leqslant-2$ 时，最大值为 $-3m$；当 $m>-2$ 时，最大值为 6.}
+\solend
+\fi
+
+% === Q21 === QB 函数新定义三问；\R；中文弯引号与全角冒号；红字"充分性：""必要性："用 \stepm（见 ⑤ 9）；
+%     解析 11 行（9 条 \step ＋ 2 条 \stepm），跨 08—09 页
+\item 已知函数 $y=f(x)$，$x\in D$，若对于定义域 $D$ 内任意实数 $x,y$，不等式 $f(x)+f(y)\geqslant f(xy)$ 都成立，则称函数 $y=f(x)$，$x\in D$ 是 QB 函数.
+
+(1) 判断函数 $f(x)=-x^2$ 是否是 QB 函数，并说明理由；
+
+(2) $D=(0,+\infty)$，若函数 $g(x)=\log_{\frac12}(ax)$ 是 QB 函数，求实数 $a$ 的取值范围；
+
+(3) 已知函数 $h(x)=a^x$（$a>0,a\in\R$），证明：“函数 $y=h(x)$ 是 QB 函数”的充要条件是“$a=1$”.
+
+\ifanswer
+\solbegin
+\step{(1) 取 $x=y=1$，则 $f(1)+f(1)=-2<-1=f(1\cdot1)$，}
+\step{所以 $f(x)=-x^2$ 不是 QB 函数.}
+\step{(2) 函数在 $(0,+\infty)$ 上有意义，要求 $a>0$.}
+\step{对任意 $x,y>0$，$g(x)+g(y)-g(xy)=\log_{\frac12}\dfrac{(ax)(ay)}{axy}=\log_{\frac12}a$，}
+\step{因此 $g(x)$ 是 QB 函数的充要条件为 $\log_{\frac12}a\geqslant0\Leftrightarrow0<a\leqslant1$.}
+\stepm{(3) 充分性：}{当 $a=1$ 时，对任意 $x,y\in\R$，都有 $h(x)+h(y)=2\geqslant1=h(xy)$，}% 原卷"充分性："为红色加粗小标题，按全库口径用 \stepm，见头注 ⑤ 9
+\step{所以 $h(x)$ 是 QB 函数.}
+\stepm{必要性：}{假设 $h(x)$ 是 QB 函数且 $a\ne1$.}% 原卷"必要性："为红色加粗小标题，按全库口径用 \stepm，见头注 ⑤ 9
+\step{取 $x=2$，$y=\log_a(a^2+1)\in\R$，则 $h(x)+h(y)=a^2+(a^2+1)=2a^2+1$，}
+\step{而 $h(xy)=a^{2y}=(a^y)^2=(a^2+1)^2=2a^2+1+a^4>2a^2+1$，}
+\step{这与 $h(x)+h(y)\geqslant h(xy)$ 矛盾，因此 $a=1$.}
+\solend
+\fi
+
+\end{enumerate}
+
+\end{document}

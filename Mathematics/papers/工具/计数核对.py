@@ -668,7 +668,7 @@ def _nohit_batch(key):
         return 'H'
     n = int(vol)
     if n == 1:
-        return 'Z'   # 高一01（连载 159 补录、按用户指定编号为 01），与 69—179 批次同
+        return 'Z'   # 高一01（连载 159 补录、按用户指定编号为 01），与 69—182 批次同
     if 2 <= n <= 9:
         return 'A'
     if 10 <= n <= 15:
@@ -717,7 +717,7 @@ def _nohit_batch(key):
         return 'X'
     if n == 68:
         return 'Y'
-    if 69 <= n <= 179:
+    if 69 <= n <= 182:
         return 'Z'
     return None
 
