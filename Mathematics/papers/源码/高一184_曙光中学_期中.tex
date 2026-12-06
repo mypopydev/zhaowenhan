@@ -1,0 +1,524 @@
+% 高一184_曙光中学_期中.tex
+%   —— 高一上数学"2026-2027 年曙光中学高一上期中"（试卷版/答案版/紧凑版）
+% 试卷版：xelatex 高一184_曙光中学_期中.tex
+% 答案版：xelatex "\def\isanswer{1}\input{高一184_曙光中学_期中.tex}"
+% 紧凑版：xelatex "\def\iscompact{1}\input{高一184_曙光中学_期中.tex}"
+%
+% ① 原始材料：微信公众号"魔都数学加油站"连载"27学年高一184——2026-2027年
+% 上海市曙光中学高一上期中"（发布 2026-12-05，本地编号 184 与连载号一致），
+% 原卷卷面标题"2026-2027 年曙光中学高一上期中"（卷面未印副标题、未印连载号）。
+% 正文为 9 张 PNG 页，两种分辨率混排，逐页按各自分辨率核对：
+% 01／02／04／06／08／09 为 2560×3620；03／05／07 为 4762×6735。
+% 体例：讲评版混合体例——填空 3—12（10 题，01 页"一、填空题"自 Q3 起）、
+% 选择 13—16（4 题，03 页下半"二、选择题"自 Q13 起）、
+% 解答 17—21（5 题，05 页上半"三、解答题"自 Q17 起），共 19 题，
+% 自第 3 题起编（1、2 未印在本篇）；Q3、Q4、Q6—Q21 逐题印【解析】，
+% 仅 Q5 只印【答案】$0$、无【解析】；无把答案印在题干括号内的题
+% （9 页逐页放大核实，见 ② ③ ⑤）。四道选择题答案均在解析末句
+% "故选 $B$""故选 $D$""故选 $C$""故选 $D$"（03—05 页逐个放大复核）；
+% 题目、答案、解析均据原图转录；
+% 卷面粉红色斜水印"魔都数学加油站"及公众号页脚未录入；09 页仅 Q21 解析末行
+% "当 $x=0$ 时，$2^x=3^x=1$，故 $g(2^x)=g(3^x)$."＋粉红水印，仍是试卷页，
+% 该行照录入库。
+% 全卷插图清单（逐页放大通读 9 页确认）：仅 Q16 一幅题目配图
+% ——04 页 Q16 四幅坐标曲线图选项 A／B／C／D 横排一行，
+% 含虚线渐近线、坐标轴、$O$ 标记，取 04 页裁出 figures/gao184_q16.png，
+% 三版都出；其余 8 页缩略总览里疑似小图或放射状线条逐页放大确认均为
+% 排版数学式，非插图：Q3 的集合大括号与分式、Q5 (3) 绝对值竖线、
+% Q6 的 $\left(\frac12\right)^{x^2}$、Q10 的 $\sqrt{4+(m-3)(m+2)}$ 根号、
+% Q12 的 $\frac{10}k$ 分式、Q14／Q15 区间选项、Q15 解析的 cases 大括号、
+% Q18 题干的大括号与分式、Q20 解析的 cases 大括号、Q21 的 $\sqrt[3]{x^2}$，
+% 均非插图、无需裁图、无需 tabular 重排；全卷无解析内配图、无表格。
+%
+% 卷首标题：原卷印作"2026-2027 年曙光中学高一上期中"，年份区间按全稿惯例排 en dash；
+% 原卷卷面未印副标题，本稿按同期中卷知识模块口径补出"集合与常用逻辑用语、不等式、函数"。
+%
+% ② 与原卷的排版差异／照录项清单：
+%   ① 原文从第 3 题起，本稿保留原题号；共 19 题三节，解答题 5 题到 21；
+%      三节各自一个 enumerate + \setcounter{enumi}{2}/{12}/{16}（不贯穿），
+%      用 \examtitlest[3] 起手；三节节首题号 3／13／17 逐页放大确认；
+%   ② 讲评版混合体例：Q5 原卷只印【答案】0、题下无【解析】，用
+%      \ifanswer → \ans{$0$} → \fi，不补造解析；其余 18 题用
+%      \ifanswer → \solbegin → \step → \solend → \fi；全卷 1 处 \ans{}；
+%      四道选择题括号 \mbox{（\quad）} 一律留空，答案在解析末句
+%      "故选 $B$"（Q13）、"故选 $D$"（Q14）、"故选 $C$"（Q15）、
+%      "故选 $D$"（Q16），不另提 \ans{}；答案版【答案】/【解析】标记数
+%      = 19 = 全卷题数（1 个 \ans ＋ 18 个 \solbegin）；
+%   ③ 原卷卷面未印副标题，本稿按知识模块口径补出；
+%   ④ 原卷填空横线按全稿惯例排 \blankline[4.4em]（Q3—Q12）；选择题选项
+%      段前按惯例各加 \keepwithprev；选项行数按原卷实际印刷：Q13 为
+%      4 个横排一行，Q14 为 2×2 两行，Q15 为 4 个横排一行，
+%      Q16 的四幅坐标曲线图选项横排一行（整幅插图）；
+%      解答题不留作答区、不加 \anspace（原卷为讲评版）；
+%   ⑤ 数集：Q3 题干"$x\in\mathbf{N}$""$\frac8{x+1}\in\mathbf{N}$"、
+%      Q5 (4)"$x,y\in\mathbf{R}$"、Q9 题干"任意 $x\in\mathbf{R}$"、
+%      Q21 解析"定义域为 $\mathbf{R}$""在 $\mathbf{R}$ 上严格递增"
+%      原卷印正体粗体 N／R，归一 \N／\R；Q12 题干与解析
+%      "$x\in Z$"原卷印数学斜体 Z，按全稿惯例归一 \Z；
+%      绝对值排 \lvert…\rvert（Q4、Q5 (3)、Q10、Q11、Q19 等），
+%      集合描述竖线排 \mid（Q3、Q5 (2)(4)、Q12、Q18 等），空集 \varnothing
+%      （Q3 题干与解析），不等号按全稿惯例一律 \leqslant／\geqslant
+%      （禁 \le/\ge/\leq/\geq）；
+%   ⑥ 子集符号：Q3 题干"$\varnothing\subset B\subset A$"两处原卷印
+%      单线 ⊂，放大 01 页确认，按 高一180 Q7／高一154 成例照录 \subset；
+%      Q18 解析"$[a,b]\subseteq[-1,4]$""$[3,4]\subseteq[a,b]$"、
+%      "$B\subseteq A$"带下划线，放大 06 页确认，照录 \subseteq；
+%      本卷无 \subsetneq 用例；
+%   ⑦ 判别式 \Delta／\triangle：Q9 解析"$\Delta=m^2-4<0$"、
+%      Q10 解析"$\Delta=4(m^2-m-2)>0$"、Q17 解析
+%      "$\Delta=(2a-4)^2-4a^2=16(1-a)$"三处原卷均印等腰偏高三角，
+%      放大 02／05 页并排比对（宽高比约 0.8，高一170 扁等边 \triangle
+%      约 1.04），确认本卷三处同形、无 \triangle／\Delta 混用，照录 \Delta；
+%      全卷无几何三角形记号 \triangle；
+%   ⑧ 红字：逐页扫描 9 页，粉红斜水印与黑字交界的抗锯齿橙像素不构成
+%      红色加粗小标题，全卷无红色小标题，故无 \stepm、无红字定义；
+%   ⑨ "图像"／"图象"逐处照录不统一：Q15 题干"的图像"、
+%      Q16 题干"的图像可能是"用"图像"；Q6 解析"指数函数的图象与单调性"、
+%      Q17 题干"的图象总在 $x$ 轴上方"、Q17 解析"$f(x)=x$ 的图象不关于
+%      $y$ 轴对称"、Q21 题干"的图象关于 $y$ 轴对称"用"图象"，
+%      放大 01／04／05／08 页逐处确认，照录未统一；
+%      中文弯引号：本卷无中文弯引号用例；全角冒号
+%      "已知条件 $p$：""（注：年利润=年销售收入-固定成本-流动成本）"照录；
+%   ⑩ 半角逗号在并列数学式组之间逐处照录（Q5 (4)"$xy\leqslant0, x,y\in\R$"、
+%      Q7"用 $a,b$ 表示"与 Q18 (1)"求实数 $a,b$ 满足条件"、
+%      Q8"即包含 $3,4,5$ 而不包含 6"、Q11"$x+y=2$, $x-y=3$"、
+%      Q12"$(kx-k^2-10)(x-1)>0, x\in Z$"、Q19 (1)"$a>0,a\ne1$"、
+%      Q20 解析"$24, y=40-\left(x+\frac{144}x\right)\leqslant16$"、
+%      Q20 cases 两行的条件逗号）；中文叙述里的全角逗号／顿号照录
+%      （Q5 (3)"$1$、$\frac32$、$\frac64$、$\left\lvert-\frac12\right\rvert$、
+%      $0.5$，这些数"、Q5 (4)"是指第二和第四象限内的点集"、
+%      Q10"$x_1$、$x_2$"、Q17"命题①、②中有且仅有一个命题为真"）；
+%      行末西文句点 ASCII `.`（Q3—Q21 各解析末句）；
+%      中文与半角数字间空一格照录（Q5"有 5 个元素"、Q8"恰有 3 个正整数"
+%      "至多有 1 个正整数"、Q20"年固定成本 3 万元""售价为 8 元"
+%      "8 万斤""最大年利润为 16 万元"、Q21"当且仅当 $x=5$ 时"等）；
+%   ⑪ 复杂式照录别简化：Q3 $x+1\in\{1,2,4,8\}$ 得 $A=\{0,1,3,7\}$ 与
+%      $2^4-2=14$、Q4 等价链 $x^2-3>2\lvert x\rvert\Leftrightarrow
+%      (\lvert x\rvert-3)(\lvert x\rvert+1)>0\Leftrightarrow\lvert x\rvert>3$、
+%      Q7 $\log_{49}48=\frac{\log_7(3\cdot2^4)}{\log_7 49}$ 推导、
+%      Q10 $2\sqrt{m^2-m-2}=2\sqrt{4+(m-3)(m+2)}>4$、
+%      Q11 $2+2\times3=8$（乘号 ×）、Q12
+%      $-\left[(-k)+\left(-\frac{10}k\right)\right]\leqslant-2\sqrt{10}$、
+%      Q14 $(1-3x)^{-\frac56}=\frac1{\sqrt[6]{(1-3x)^5}}$、
+%      Q15 cases 不等式组、Q16 $g(x)=1+\frac{1-a}{x-1}$、
+%      Q19 $(3^x)^2-10\cdot3^x+9<0$、Q20 cases 两行与
+%      $x+\frac{144}x\geqslant2\sqrt{x\cdot\frac{144}x}=24$、
+%      Q21 $g(2^x)-g(3^x)=a[(2^x-1)^2-(3^x-1)^2]$；
+%      \left…\right 不得拆到不同 $…$ 组；cases／方程组块整体算一个印刷行；
+%   ⑫ 子题标号 (1)(2)(3) 半角（原卷印宽括号样式，按全稿惯例排半角），
+%      Q5 四个命题编号 (1)(2)(3)(4)、Q17—Q21 各问；中文叙述附注括号
+%      照录原卷全角样式（Q7"（用 $a,b$ 表示）"、Q9"（填一个即可）"、
+%      Q15"（$\alpha$ 为常数）"、Q18 (1) 与 Q20 (1) 的"（万元）""（万斤）"、
+%      Q20 (1)"（注：…）"、Q19 (1)"（$a>0,a\ne1$）"）；
+%      数学式内联附注照录半角（Q21 (3)"$+c\ (b<0)$"）；
+%      圈数字 ①② 为印刷字符、文本模式照录、不塞进数学模式（Q17 题干与解析）；
+%      本卷无公式编号 (1)(2)(3)(4) 及其引用；
+%   ⑬ 一条 \step = 原卷解析的一个印刷行；别并折行、别拆行；跨页续印
+%      按题合并（Q7 的 01—02 页、Q9 的 02 页、Q11 的 02—03 页、
+%      Q12 的 03 页、Q16 的 04—05 页、Q17 的 05 页、Q19 的 06 页、
+%      Q20 的 07 页、Q21 的 08—09 页）；跨半页重叠行
+%      （各 hi 裁片上下半页交界处重复出现的行，如 Q12 第 6 行、
+%      Q20 题干行）只算一个印刷行；
+%   ⑭ 配图：仅 Q16 一幅题目配图，三版都出，\includegraphics 放题干之后
+%      \begin{center}，宽 0.92\textwidth，守卫 \needvspace{1cm} 放 \item 之前
+%      （高一150 Q11/Q14、高一175 Q19 成例）；守卫取 1cm —— 本卷 Q16 落在
+%      enumerate 内、上一题由 \keepwithprev 推到次页，取 4cm 及以上会把
+%      Q16 整块再推一页、留下大半页空白，逐值编译比对后取 1cm，
+%      题干＋图不分家由 \keepwithprev 保证；图内已含 A.／B.／C.／D. 标注，
+%      不再另排文字选项，\keepwithprev 放插图之前；
+%      去粉色水印、去色二值化、2× LANCZOS 放大；全卷无解析内配图、
+%      无答案版专用图。
+%
+% ③ 行数复核：一条 \step = 原卷解析的一个印刷行，cases 块作一个印刷行计。
+%   逐题数（逐页核对定稿）：Q3：2；Q4：2；Q5：0（\ans{}，不计 \step）；
+%   Q6：1；Q7：1；Q8：4；Q9：2；Q10：4；Q11：3；Q12：9；
+%   Q13：2；Q14：1；Q15：2；Q16：5；Q17：9；Q18：9；Q19：6；
+%   Q20：11；Q21：14。
+%   合计 87 行（87 条 \step ＋ 0 条 \stepm），与原卷逐题印刷行相等。
+%   全卷 19 题：1 处 \ans{}（Q5）＋ 18 题设 \solbegin…\solend，
+%   答案版【答案】/【解析】标记数 = 19 = 全卷题数。
+%
+% ④ 页码分布（供回原图复核）：
+%   卷首标题＋"一、填空题"＋Q3 题干＋解析 2 行＋Q4 题干＋解析 2 行＋
+%   Q5 题干＋四命题＋【答案】0＋Q6 题干＋解析 1 行＋Q7 题干
+%   在 01 页（2560×3620）；
+%   Q7 解析 1 行＋Q8 题干＋解析 4 行＋Q9 题干＋解析首行＋
+%   Q10 题干＋解析 4 行＋Q11 题干＋解析首行在 02 页（2560×3620）；
+%   Q11 解析后 2 行＋Q12 题干＋解析前 6 行在 03 页上半，
+%   Q12 解析后 3 行＋"二、选择题"＋Q13 题干＋四选项＋解析 2 行
+%   在 03 页下半（4762×6735）；
+%   Q14 题干＋四选项＋解析 1 行＋Q15 题干＋四选项＋解析首行＋
+%   Q16 题干＋四幅插图＋解析前 2 行在 04 页（2560×3620）；
+%   Q16 解析后 3 行＋"三、解答题"＋Q17 题干＋(1)(2) 两问＋解析前 2 行
+%   在 05 页上半；Q17 解析后 7 行＋Q18 题干＋(1)(2) 两问
+%   在 05 页下半（4762×6735）；
+%   Q18 解析 9 行＋Q19 题干＋(1)(2) 两问＋解析 6 行
+%   在 06 页（2560×3620）；
+%   Q20 题干＋(1)(2)(3) 三问＋解析 (1) 2 行（含 cases 块）在 07 页上半；
+%   Q20 解析后 9 行在 07 页下半（4762×6735）；
+%   Q21 题干＋(1)(2)(3) 三问＋解析前 13 行在 08 页（2560×3620）；
+%   Q21 解析末行"当 $x=0$ 时…"在 09 页上半，09 页其余为粉红水印、无正文
+%   （2560×3620）；
+%   本稿按题连排，不丢行、不并折行；全卷末题为第 21 题，无附加题节。
+%
+% ⑤ 存疑照录（放大原图确认，照录未改、正文对应处另有 % 注）：
+%   1. 判别式三角：Q9／Q10／Q17 三处原卷均印等腰偏高三角，放大
+%      02／05 页并与 高一170 扁等边 \triangle 口径并排比对，确认本卷
+%      无 \triangle／\Delta 混用，照录 \Delta、不统一为 \triangle；
+%   2. Q5 只印【答案】0、无【解析】：放大 01 页确认四个命题后直接印
+%      "【答案】0"、题下无解析段，按规范用 \ans{$0$} 放在 \ifanswer 内，
+%      未补造解析、未擅自订正；全卷逐页排查其余 7—21 题，
+%      无第二道只印【答案】的题、无答案印在题干括号内的题；
+%   3. 原卷笔误／特殊写法照录：Q3 解析"$x+1\in\{1,2,4,8\}$，得
+%      $A=\{0,1,3,7\}$""每个元素有选与不选两种情况，除去 $\varnothing$
+%      和 $A$，非空真子集共有 $2^4-2=14$ 个"；Q4 等价链
+%      "$x^2-3>2\lvert x\rvert\Leftrightarrow(\lvert x\rvert-3)
+%      (\lvert x\rvert+1)>0\Leftrightarrow\lvert x\rvert>3
+%      \Leftrightarrow x<-3$ 或 $x>3$"与"解集为
+%      $(-\infty,-3)\cup(3,+\infty)$"；Q6"$x^2$ 的取值范围为
+%      $[0,+\infty)$，由指数函数的图象与单调性，得值域为 $(0,1]$"；
+%      Q14"$(1-3x)^{-\frac56}=\frac1{\sqrt[6]{(1-3x)^5}}$，有意义须满足
+%      $1-3x>0$，即 $x<\frac13$，故选 $D$"；Q15"$16^\alpha=2
+%      \Rightarrow\alpha=\frac14$，$f(x)=\sqrt[4]x$ 在 $[0,+\infty)$
+%      上严格递增"＋cases 不等式组；Q16"$a>0$ 且 $a\ne1$，记
+%      $g(x)=1+\frac{1-a}{x-1}$，则 $g(0)=a$。当 $0<a<1$ 时，
+%      指数函数递减；$x<1$ 时 $g(x)<1$，排除 A"；
+%      Q21 末行"当 $x=0$ 时，$2^x=3^x=1$，故 $g(2^x)=g(3^x)$."；
+%      均未订正、未简化；
+%   4. "图像"／"图象"逐处照录不统一（见 ② ⑨），不统一为同一种；
+%   5. 数集符号归一：Q3 题干 $x\in\mathbf{N}$、Q5 (4) $x,y\in\mathbf{R}$
+%      原卷印正体粗体，归一 \N／\R；Q12 题干与解析"$x\in Z$"原卷印
+%      数学斜体 Z，归一 \Z；\varnothing 空集、\lvert…\rvert 绝对值、
+%      \Leftrightarrow 等价链、圈数字文本模式照录；
+%   6. 半角逗号与全角逗号逐处照录、两者不互相统一（见 ② ⑩）：
+%      Q5 (3)"$0.5$，这些数"印全角逗号，Q5 (4) 与 Q12 集合描述、
+%      Q8"$3,4,5$"、Q11"$x+y=2$, $x-y=3$"、Q20 解析"$24, y=$"、
+%      Q20 cases 条件处印半角逗号；Q20 题干"$W=9x+\frac{144}x-43$；"
+%      印全角分号，而 Q20 cases 块行末印半角分号 ";"，分别照录；
+%   7. 原卷中文附注括号印宽括号样式、子题标号按全稿惯例排半角 ( )，
+%      数学式内联附注（Q21 (3)"$(b<0)$"）照录半角，见 ② ⑫；
+%   8. 09 页仅 Q21 解析末行＋粉红水印，逐处放大确认该行照录入库、
+%      水印与公众号页脚不录入；
+%   9. Q16 四幅图选项为真插图、其余 8 页疑似小图均为排版数学式，
+%      逐页放大确认，见 ①；本卷无 tabular 重排的表格。
+%   全卷除此 9 类外未发现其它笔误／自相矛盾处。
+%
+\documentclass[a4paper,11pt]{article}
+\usepackage{common}
+
+\begin{document}
+
+\examtitlest[3]{2026--2027 年曙光中学高一上期中}{集合与常用逻辑用语、不等式、函数}
+
+\bigsec{一、填空题}
+
+\begin{enumerate}
+\setcounter{enumi}{2}
+
+% === Q3 === 集合与真子集个数；\N、\varnothing、单线 \subset；解析 2 行
+\item 已知集合 $A=\left\{x\in\N\mid\dfrac8{x+1}\in\N\right\}$，如果 $\varnothing\subset B\subset A$，那么满足条件的集合 $B$ 的个数是\blankline[4.4em].
+
+\ifanswer
+\solbegin
+\step{$x+1\in\{1,2,4,8\}$，得 $A=\{0,1,3,7\}$.}
+\step{每个元素有选与不选两种情况，除去 $\varnothing$ 和 $A$，非空真子集共有 $2^4-2=14$ 个.}
+\solend
+\fi
+
+% === Q4 === 绝对值不等式；\Leftrightarrow 等价链；解析 2 行
+\item 不等式 $x^2-3>2\lvert x\rvert$ 的解集是\blankline[4.4em].
+
+\ifanswer
+\solbegin
+\step{$x^2-3>2\lvert x\rvert\Leftrightarrow(\lvert x\rvert-3)(\lvert x\rvert+1)>0\Leftrightarrow\lvert x\rvert>3\Leftrightarrow x<-3$ 或 $x>3$，}
+\step{解集为 $(-\infty,-3)\cup(3,+\infty)$.}
+\solend
+\fi
+
+% === Q5 === 下列命题正确的个数；只印【答案】$0$、无【解析】→ \ans{}；四命题各占一行
+\item 下列命题正确的个数\blankline[4.4em].
+
+(1) 很小的实数可以构成集合；
+
+(2) 集合 $\{y\mid y=x^2-1\}$ 与集合 $\{(x,y)\mid y=x^2-1\}$ 是同一个集合；
+
+(3) $1$、$\dfrac32$、$\dfrac64$、$\left\lvert-\dfrac12\right\rvert$、$0.5$，这些数组成的集合有 5 个元素；
+
+(4) 集合 $\{(x,y)\mid xy\leqslant0, x,y\in\R\}$ 是指第二和第四象限内的点集.
+
+\ifanswer
+\ans{$0$}
+\fi
+
+% === Q6 === 指数型函数值域；"图象"照录；解析 1 行
+\item 函数 $y=\left(\dfrac12\right)^{x^2}$ 的值域为\blankline[4.4em].
+
+\ifanswer
+\solbegin
+\step{$x^2$ 的取值范围为 $[0,+\infty)$，由指数函数的图象与单调性，得值域为 $(0,1]$.}
+\solend
+\fi
+
+% === Q7 === 对数换底；解析 1 行，跨 01—02 页
+\item 已知 $7^a=3$，$\log_7 2=b$，则 $\log_{49}48=$\blankline[4.4em]（用 $a,b$ 表示）.
+
+\ifanswer
+\solbegin
+\step{$\log_{49}48=\dfrac{\log_7(3\cdot2^4)}{\log_7 49}=\dfrac{\log_7 3+4\log_7 2}{2}=\dfrac{a+4b}{2}$.}
+\solend
+\fi
+
+% === Q8 === 不等式解集中恰有 3 个正整数；半角逗号照录；解析 4 行
+\item 若关于 $x$ 的不等式 $x^2-(m+2)x+2m<0$ 的解集中恰有 3 个正整数，则实数 $m$ 的取值范围为\blankline[4.4em].
+
+\ifanswer
+\solbegin
+\step{原不等式为 $(x-2)(x-m)<0$.}
+\step{当 $m\leqslant2$ 时，解集中至多有 1 个正整数，不合题意.}
+\step{当 $m>2$ 时，解集为 $(2,m)$，其中恰有 3 个正整数，即包含 $3,4,5$ 而不包含 6，}
+\step{所以 $5<m\leqslant6$.}
+\solend
+\fi
+
+% === Q9 === 必要不充分条件；\Delta 等腰偏高；解析 2 行
+\item 已知条件 $p$：任意 $x\in\R$，$x^2-mx+1>0$，写出 $p$ 的一个必要不充分条件为\blankline[4.4em]（填一个即可）.
+
+\ifanswer
+\solbegin
+\step{$p\Leftrightarrow\Delta=m^2-4<0\Leftrightarrow-2<m<2$.}% \Delta 等腰偏高三角，放大 02 页确认，见头注 ⑤ 1
+\step{$p$ 的一个必要不充分条件为 $-2\leqslant m\leqslant2$.}
+\solend
+\fi
+
+% === Q10 === 两根异号与绝对值；\Delta、\sqrt、复杂式照录；解析 4 行
+\item 已知方程 $x^2+2mx+m+2=0$ 的两根 $x_1$、$x_2$ 满足 $x_1<0<x_2$，$\lvert x_1\rvert+\lvert x_2\rvert>4$，则实数 $m$ 的取值范围为\blankline[4.4em].
+
+\ifanswer
+\solbegin
+\step{由 $x_1x_2=m+2<0$，得 $m<-2$.}
+\step{反之，当 $m<-2$ 时，$\Delta=4(m^2-m-2)>0$，两根异号，}% \Delta 等腰偏高三角，放大 02 页确认，见头注 ⑤ 1
+\step{且 $\lvert x_1\rvert+\lvert x_2\rvert=x_2-x_1=2\sqrt{m^2-m-2}=2\sqrt{4+(m-3)(m+2)}>4$，}
+\step{因此 $m$ 的取值范围为 $(-\infty,-2)$.}
+\solend
+\fi
+
+% === Q11 === 绝对值不等式最大值；\times 乘号、半角逗号照录；解析 3 行，跨 02—03 页
+\item 已知对于实数 $x,y$，满足 $\lvert x+y\rvert\leqslant2$ 且 $\lvert x-y\rvert\leqslant3$，则 $\lvert 3x-y\rvert$ 的最大值为\blankline[4.4em].
+
+\ifanswer
+\solbegin
+\step{$\lvert 3x-y\rvert=\lvert(x+y)+2(x-y)\rvert\leqslant\lvert x+y\rvert+2\lvert x-y\rvert\leqslant2+2\times3=8$，}
+\step{当 $x=\dfrac52$，$y=-\dfrac12$ 时，$x+y=2$, $x-y=3$，且 $\lvert 3x-y\rvert=8$，}% 半角逗号照录，见头注 ② ⑩
+\step{所以最大值为 8.}
+\solend
+\fi
+
+% === Q12 === 集合中元素个数最少；\Z、复杂式照录；解析 9 行（全在 03 页）
+\item 若使集合 $A=\{x\mid(kx-k^2-10)(x-1)>0, x\in\Z\}$ 中的元素个数最少，则实数 $k$ 的取值范围是\blankline[4.4em].
+
+\ifanswer
+\solbegin
+\step{由题意集合 $A=\{x\mid(kx-k^2-10)(x-1)>0, x\in\Z\}$，}
+\step{$k=0$ 时，不等式解得 $x<1$，有无数个整数解；}
+\step{$k\ne0$ 时，则不等式变形为 $k\left(x-k-\dfrac{10}{k}\right)(x-1)>0$，}
+\step{当 $k>0$ 时，$k+\dfrac{10}{k}\geqslant2\sqrt{10}$，仅当 $k=\sqrt{10}$ 时等号成立，}
+\step{此时不等式解得 $x>k+\dfrac{10}{k}$ 或 $x<1$，有无数个整数解；}
+\step{当 $k<0$ 时，$k+\dfrac{10}{k}=-\left[(-k)+\left(-\dfrac{10}{k}\right)\right]\leqslant-2\sqrt{10}$，仅当 $k=-\sqrt{10}$ 时等号成立，}
+\step{此时不等式解得 $k+\dfrac{10}{k}<x<1$，}
+\step{由 $x\in\Z$，$-7<-2\sqrt{10}<-6$，要使集合 $A$ 中的元素最少，则 $k+\dfrac{10}{k}\geqslant-7$，}
+\step{即 $k^2+7k+10\leqslant0$，解得 $-5\leqslant k\leqslant-2$，故实数 $k$ 的取值范围是 $[-5,-2]$.}
+\solend
+\fi
+
+\end{enumerate}
+
+\bigsec{二、选择题}
+
+\begin{enumerate}
+\setcounter{enumi}{12}
+
+% === Q13 === 韦达定理与指数式；4 个横排一行；解析 2 行，故选 $B$
+\item 已知方程 $x^2+x\log_2 6+\log_2 3=0$ 的两个实数根为 $\alpha,\beta$，则 $\left(\dfrac14\right)^\alpha\cdot\left(\dfrac14\right)^\beta=$\mbox{（\quad）}
+
+\keepwithprev
+A. $\dfrac{10}{3}$\qquad B. 36\qquad C. $-6$\qquad D. 6
+
+\ifanswer
+\solbegin
+\step{由韦达定理得 $\alpha+\beta=-\log_2 6$，于是 $\left(\dfrac14\right)^\alpha\cdot\left(\dfrac14\right)^\beta=2^{-2(\alpha+\beta)}=2^{2\log_2 6}=36$，}
+\step{故选 $B$.}
+\solend
+\fi
+
+% === Q14 === 分数指数幂有意义；2×2 选项；解析 1 行，故选 $D$
+\item 若 $(1-3x)^{-\frac56}$ 有意义，则 $x$ 的取值范围是\mbox{（\quad）}
+
+\keepwithprev
+A. $\left(-\infty,\dfrac13\right]$\qquad B. $\left(-\infty,\dfrac13\right)\cup\left(\dfrac13,+\infty\right)$
+
+C. $\left(\dfrac13,+\infty\right)$\qquad D. $\left(-\infty,\dfrac13\right)$
+
+\ifanswer
+\solbegin
+\step{$(1-3x)^{-\frac56}=\dfrac1{\sqrt[6]{(1-3x)^5}}$，有意义须满足 $1-3x>0$，即 $x<\dfrac13$，故选 $D$.}
+\solend
+\fi
+
+% === Q15 === 幂函数与 cases 不等式组；"图像"照录；4 个横排一行；解析 2 行，故选 $C$
+\item 已知幂函数 $f(x)=x^\alpha$（$\alpha$ 为常数）的图像经过点 $(16,2)$，且 $f(-2m)>f(m+1)$，则实数 $m$ 的取值范围是\mbox{（\quad）}
+
+\keepwithprev
+A. $[-1,0]$\qquad B. $\left(-\dfrac13,0\right)$\qquad C. $\left[-1,-\dfrac13\right)$\qquad D. $\left(-1,-\dfrac13\right)$
+
+\ifanswer
+\solbegin
+\step{$16^\alpha=2\Rightarrow\alpha=\dfrac14$，$f(x)=\sqrt[4]{x}$ 在 $[0,+\infty)$ 上严格递增，}
+\step{因此 $f(-2m)>f(m+1)\Leftrightarrow\begin{cases}-2m\geqslant0,\\m+1\geqslant0,\\-2m>m+1\end{cases}\Leftrightarrow-1\leqslant m<-\dfrac13$，故选 $C$.}
+\solend
+\fi
+
+% === Q16 === 四幅坐标曲线图选项（唯一真插图，三版都出）；"图像"照录；解析 5 行，跨 04—05 页，故选 $D$
+\needvspace{1cm}
+\item 在同一直角坐标系中，函数 $y=a^x$ 与 $y=1+\dfrac{1-a}{x-1}$ 的图像可能是\mbox{（\quad）}
+
+\keepwithprev
+\begin{center}
+% Q16 四幅坐标曲线图选项取 04 页，去粉色水印、去色二值化、2× LANCZOS 放大；三版都出
+\includegraphics[width=0.92\textwidth]{figures/gao184_q16.png}
+\end{center}
+
+\ifanswer
+\solbegin
+\step{$a>0$ 且 $a\ne1$，记 $g(x)=1+\dfrac{1-a}{x-1}$，则 $g(0)=a$.}
+\step{当 $0<a<1$ 时，指数函数递减；$x<1$ 时 $g(x)<1$，排除 A；}
+\step{又 $g(0)=a>0$，排除 B.}
+\step{当 $a>1$ 时，指数函数递增；$x<1$ 时 $g(x)>1$，$x>1$ 时 $g(x)<1$，排除 C.}
+\step{此时 $g(0)=a>1$，且 $g(a)=0$、$a>1$，符合 D，故选 $D$.}
+\solend
+\fi
+
+\end{enumerate}
+
+\bigsec{三、解答题}
+
+\begin{enumerate}
+\setcounter{enumi}{16}
+
+% === Q17 === 命题①与②；圈数字①②文本模式、\Delta 等腰偏高；解析 9 行（全在 05 页）
+\item 已知命题①函数 $y=ax^2-2ax+a+1$ 的图象总在 $x$ 轴上方；命题②关于 $x$ 的方程 $x^2+(2a-4)x+a^2=0$ 有两个不相等的实数根.
+
+(1) 若命题①为真，求 $a$ 的取值范围；
+
+(2) 若命题①、②中有且仅有一个命题为真，求 $a$ 的取值范围.
+
+\ifanswer
+\solbegin
+\step{(1) 配方得 $y=a(x-1)^2+1$.}
+\step{当 $a\geqslant0$ 时，$y\geqslant1>0$；}
+\step{当 $a<0$ 时，抛物线开口向下，不可能总在 $x$ 轴上方.}
+\step{因此，命题①为真时，$a$ 的取值范围为 $[0,+\infty)$.}
+\step{(2) 方程的判别式为 $\Delta=(2a-4)^2-4a^2=16(1-a)$，}% \Delta 等腰偏高三角，放大 05 页确认，见头注 ⑤ 1
+\step{所以命题②为真当且仅当 $a<1$.}
+\step{①真、②假时，$a\geqslant0$ 且 $a\geqslant1$，得 $a\geqslant1$.}
+\step{①假、②真时，$a<0$ 且 $a<1$，得 $a<0$.}
+\step{因此，$a$ 的取值范围为 $(-\infty,0)\cup[1,+\infty)$.}
+\solend
+\fi
+
+% === Q18 === 集合并集与子集；\subseteq 带下划线；解析 9 行（全在 06 页）
+\item 已知集合 $A=\left\{x\mid\dfrac{x+1}{x-3}\leqslant0\right\}$，$B=\{x\mid x^2-(m-1)x+m-2\leqslant0\}$.
+
+(1) 若 $A\cup[a,b]=[-1,4]$，求实数 $a,b$ 满足的条件；
+
+(2) 若 $A\cup B=A$，求实数 $m$ 的取值范围.
+
+\ifanswer
+\solbegin
+\step{(1) 解不等式得 $A=[-1,3)$.}
+\step{要使 $A\cup[a,b]=[-1,4]$，须且只须 $[a,b]\subseteq[-1,4]$ 且 $[3,4]\subseteq[a,b]$，}
+\step{因此 $-1\leqslant a\leqslant3$，$b=4$.}
+\step{(2) 因为 $x^2-(m-1)x+m-2=(x-1)(x-m+2)$，}
+\step{所以当 $m=3$ 时 $B=\{1\}$，}
+\step{当 $m\ne3$ 时 $B$ 是以 1 和 $m-2$ 为端点的闭区间；}
+\step{两种情形下 $B$ 都由 1 与 $m-2$ 之间（含端点）的实数组成.}
+\step{由 $1\in A=[-1,3)$，}
+\step{得 $A\cup B=A\Leftrightarrow B\subseteq A\Leftrightarrow-1\leqslant m-2<3\Leftrightarrow1\leqslant m<5$.}
+\solend
+\fi
+
+% === Q19 === 指数不等式两问；\Leftrightarrow 等价链；解析 6 行（全在 06 页）
+\item 解出下列 $x$ 的取值范围.
+
+(1) 如果 $a^{-5x}>a^{x+7}$（$a>0,a\ne1$），求 $x$ 的取值范围.
+
+(2) 设 $f(x)=3^x$，$g(x)=10-\dfrac9{3^x}$，如果 $f(x)<g(x)$，那么 $x$ 的取值范围是多少？
+
+\ifanswer
+\solbegin
+\step{(1) 当 $a>1$ 时，指数函数严格增，原不等式等价于 $-5x>x+7\Leftrightarrow x<-\dfrac76$；}
+\step{当 $0<a<1$ 时，指数函数严格减，}
+\step{原不等式等价于 $-5x<x+7\Leftrightarrow x>-\dfrac76$；}
+\step{(2) 因为 $3^x>0$，原不等式两边同乘 $3^x$，}
+\step{得 $(3^x)^2-10\cdot3^x+9<0\Leftrightarrow(3^x-1)(3^x-9)<0\Leftrightarrow1<3^x<9$，}
+\step{函数 $y=3^x$ 严格增，且 $1=3^0$，$9=3^2$，所以 $0<x<2$.}
+\solend
+\fi
+
+% === Q20 === 有机蔬菜年利润三问；cases 块整体算一个印刷行、半角分号照录；解析 11 行（全在 07 页）
+\item 高小新参加振兴乡村种植有机蔬菜的调研，根据市场调查数据，种植有机蔬菜需投入年固定成本 3 万元，每生产 $x$ 万斤有机蔬菜，需另投入流动成本 $W$ 万元. 在年产量不足 8 万斤时，$W=x^2-2x+6$；在年产量不小于 8 万斤时，$W=9x+\dfrac{144}{x}-43$；
+
+每斤有机蔬菜售价为 8 元，假设种植的有机蔬菜当年能全部售完.
+
+(1) 写出年利润 $y$（万元）关于年产量 $x$（万斤）的函数解析式（注：年利润=年销售收入-固定成本-流动成本）；
+
+(2) 高小新利用所学的知识提醒农民要注意控制年产量规模，以免亏损. 根据他的判断，求出年产量的范围；
+
+(3) 年产量为多少万斤时，农民在这一年种植有机蔬菜获得年利润最大. 最大年利润是多少？
+
+\ifanswer
+\solbegin
+\step{(1) 年销售收入为 $8x$ 万元，年利润为 $y=8x-3-W$，}
+\step{所以 $y=\begin{cases}8x-3-(x^2-2x+6)=-x^2+10x-9,&0<x<8\\8x-3-\left(9x+\dfrac{144}{x}-43\right)=40-x-\dfrac{144}{x},&x\geqslant8\end{cases}$;}% 行末原卷印半角分号 ";"，照录，见头注 ⑤ 6
+\step{(2) 不亏损要求 $y\geqslant0$.}
+\step{当 $0<x<8$ 时，$y\geqslant0\Leftrightarrow(x-1)(x-9)\leqslant0$，结合本段范围得 $1\leqslant x<8$.}
+\step{当 $x\geqslant8$ 时，$y\geqslant0\Leftrightarrow x^2-40x+144\leqslant0\Leftrightarrow(x-4)(x-36)\leqslant0$，}
+\step{结合本段范围得 $8\leqslant x\leqslant36$.}
+\step{因此，年产量范围为 $[1,36]$ 万斤.}
+\step{(3) 当 $0<x<8$ 时，$y=16-(x-5)^2\leqslant16$，当且仅当 $x=5$ 时取等号.}
+\step{当 $x\geqslant8$ 时，$x+\dfrac{144}{x}\geqslant2\sqrt{x\cdot\dfrac{144}{x}}=24, y=40-\left(x+\dfrac{144}{x}\right)\leqslant16$，}% 半角逗号照录，见头注 ② ⑩
+\step{当且仅当 $x=\dfrac{144}{x}$，即 $x=12$ 时取等号，且 $12\geqslant8$，}
+\step{因此，年产量为 5 万斤或 12 万斤时，最大年利润为 16 万元.}
+\solend
+\fi
+
+% === Q21 === 幂函数对称轴与 g(2^x)、g(3^x) 比较；\R、\sqrt[3]{}；解析 14 行，跨 08—09 页
+\item 已知幂函数 $f(x)=(m^2-3m+3)x^m$ 的图象关于 $y$ 轴对称.
+
+(1) 求实数 $m$ 的值；
+
+(2) 若关于 $x$ 不等式 $(2x+1)^{\frac m3}<(3-x)^{\frac m3}$ 成立，求实数 $x$ 的取值范围；
+
+(3) 设 $g(x)=af(x)+bx+c\ (b<0)$ 满足对称轴为直线 $x=1$，试比较 $g(2^x)$ 与 $g(3^x)$ 的大小.
+
+\ifanswer
+\solbegin
+\step{(1) 由幂函数的定义，$m^2-3m+3=1$，即 $(m-1)(m-2)=0$，}
+\step{得 $m=1$ 或 $m=2$.}
+\step{$m=1$ 时，$f(x)=x$ 的图象不关于 $y$ 轴对称；}
+\step{$m=2$ 时，$f(x)=x^2$ 符合题意，因此 $m=2$.}
+\step{(2) $m=2$ 时不等式为 $(2x+1)^{\frac23}<(3-x)^{\frac23}$.}
+\step{幂函数 $y=x^{\frac23}=\sqrt[3]{x^2}$ 的定义域为 $\R$，又 $y=\sqrt[3]t$ 在 $\R$ 上严格递增，}
+\step{所以原不等式等价于 $(2x+1)^2<(3-x)^2$，即 $(3x-2)(x+4)<0$，}
+\step{解得 $-4<x<\dfrac23$.}
+\step{(3) $g(x)=ax^2+bx+c$ 有对称轴 $x=1$，因此 $a\ne0$，}
+\step{且由 $-\dfrac b{2a}=1$ 得 $b=-2a$，故 $a=-\dfrac b2>0$，于是 $g(x)=a(x-1)^2+c-a$，}
+\step{作差得 $g(2^x)-g(3^x)=a[(2^x-1)^2-(3^x-1)^2]=a(2^x-3^x)(2^x+3^x-2)$，}
+\step{当 $x>0$ 时，$1<2^x<3^x$，两因式分别为负、正，故 $g(2^x)<g(3^x)$.}
+\step{当 $x<0$ 时，$0<3^x<2^x<1$，两因式分别为正、负，仍有 $g(2^x)<g(3^x)$.}
+\step{当 $x=0$ 时，$2^x=3^x=1$，故 $g(2^x)=g(3^x)$.}% 09 页仅此行＋粉红水印，照录入库，见头注 ⑤ 8
+\solend
+\fi
+
+\end{enumerate}
+
+\end{document}
