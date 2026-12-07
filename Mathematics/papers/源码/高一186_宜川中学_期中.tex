@@ -1,0 +1,551 @@
+% 高一186_宜川中学_期中.tex
+%   —— 高一上数学"2026-2027 年宜川中学高一上期中"（试卷版/答案版/紧凑版）
+% 试卷版：xelatex 高一186_宜川中学_期中.tex
+% 答案版：xelatex "\def\isanswer{1}\input{高一186_宜川中学_期中.tex}"
+% 紧凑版：xelatex "\def\iscompact{1}\input{高一186_宜川中学_期中.tex}"
+%
+% ① 原始材料：微信公众号"魔都数学加油站"连载"27学年高一186"，原文标题
+% "27学年高一186——2026-2027年上海市宜川中学高一上期中"，发布 2026-12-06；
+% 原文链接：https://mp.weixin.qq.com/s/aeF0nW1HFdMDQ3Vz-a6X7A 。
+% 原卷卷面标题"2026-2027 年宜川中学高一上期中"（卷面未印副标题、未印连载号）。
+% 正文为 10 张 PNG 页，同一篇各页分辨率混排，逐页按各自分辨率核对：
+%   03／07 为 4762×6735；01／02／04／05／06／08／09／10 为 2560×3620。
+% 体例：2026-2027 学年高一上期中讲评版——题干下方直接印【解析】；
+%   一、填空题 3—12（10 题，01 页"一、填空题"自 Q3 起）、
+%   二、选择题 13—16（4 题，03 页下半"二、选择题"自 Q13 起）、
+%   三、解答题 17—21（5 题，05 页下半"三、解答题"自 Q17 起），共 19 题；
+%   填空题自第 3 题起编（1、2 未印在本篇）。
+% 混合体例排查结论（10 页逐页放大核实，见 ② ②、⑤ 1）：Q3—Q21 共 19 题
+%   逐题印【解析】，全卷无只印【答案】而无【解析】的题、无把答案印在题干
+%   括号内的题；四道选择题括号均印空括号、答案在解析末句
+%   （Q13"故选 $C$"、Q14"故选 $B$"、Q15"故选 $D$"、Q16"故选 $D$"）。
+%   10 页为 Q21 解析 (3) 收尾页＋粉红水印，仍是试卷页、解析照录；
+%   卷面粉红斜水印"魔都数学加油站"及公众号页脚未录入。
+% 全卷插图清单（逐页放大通读 10 页确认）：3 幅，均为题目配图、三版都出，
+%   无解析内配图、无表格图——
+%   · figures/gao186_q11.png —— Q11 题目配图，03 页右上：八边形休闲场所
+%     主体平面图，两个相同矩形 ABCD 与 EFGH 构成的十字形地域，中心正方形
+%     MNPQ（白色）、四个灰色阴影矩形、四个空角三角形，标 A—H／M—Q／P／N；
+%   · figures/gao186_q14.png —— Q14 题目配图即四幅选项图，04 页中部：
+%     A／B／C／D 四幅坐标曲线图横排一行，各含 y 轴、x 轴、O 标记与
+%     选项标签 A. B. C. D.（四幅合成一张横排长图，不拆成 4 个文件）；
+%   · figures/gao186_q18.png —— Q18 题目配图，06 页右侧：教室内药含量
+%     y 随时间 x 变化曲线图，含 y 轴刻度 1、x 轴刻度 1/5 与 1、虚线、
+%     点 A、B(1,1/16)、O 与 x/y 轴箭头。
+%   三图均取自原卷截图，去粉色水印、去色、4× LANCZOS 放大。
+% 缩略总览疑点（逐页放大后排除，非插图）：03 页"六边形／立体线框图"即
+%   上列 Q11 八边形十字形配图；05 页顶部"小表格或数据图"实为 Q16 的
+%   A. 17  B. 20  C. 22  D. 25 四个数字选项横排一行（无表格），
+%   "右侧坐标曲线图"是 06 页 Q18 配图在缩略拼图中的偏移、05 页右侧无图；
+%   08 页"小图"是 Q20 解析里的区间方括号与分式线等排版数学式、无插图。
+%   Q15 cases 大括号、Q17 cases 不等式组、Q19 cases 不等式组、
+%   Q10 集合大括号、Q15 区间选项、Q8 判别式与根式、Q21 根式长式
+%   均为排版数学式，非插图、无需 tabular 重排。
+%
+% 卷首标题：年份区间按全稿惯例排 en dash；原卷卷面未印副标题，本稿按同期中卷
+% 知识模块口径补出"集合与常用逻辑用语、不等式、函数"。
+%
+% ② 与原卷的排版差异／照录项清单：
+%   ① 原文从第 3 题起，本稿保留原题号；共 19 题三节，三节各自一个
+%      enumerate + \setcounter{enumi}{2}/{12}/{16}（不贯穿），
+%      用 \examtitlest[3] 起手；三节节首题号 3／13／17 逐页放大确认；
+%   ② 讲评版纯【解析】体例：Q3—Q21 共 19 题逐题印【解析】，用
+%      \ifanswer → \solbegin → \step → \solend → \fi；全卷无 \ans{}；
+%      10 页逐页放大逐题排查 8—21 题，无只印【答案】的题、无答案印在
+%      题干括号内的题（故无需 高一175 Q13 式括号留空＋\ans{} 的成例）；
+%      四道选择题括号 \mbox{（\quad）} 一律留空，答案在解析末句，
+%      解析末句"故选 $X$"不另提 \ans{}；
+%      答案版【答案】/【解析】标记数 = 19 = 全卷题数
+%      （0 个 \ans ＋ 19 个 \solbegin）；
+%   ③ 原卷卷面未印副标题，本稿按知识模块口径补出；
+%   ④ 原卷填空横线按全稿惯例排 \blankline[4.4em]（Q3—Q12）；
+%      选择题四选项均按原卷实际印 4 个横排一行、段前各加 \keepwithprev
+%      （Q13 四式、Q14 四幅图、Q15 四区间、Q16 四个数字），
+%      Q14 的图自带 A. B. C. D. 标签即选项本身，不另排文字选项；
+%      解答题不留作答区、不加 \anspace（原卷为讲评版）；
+%   ⑤ 数集：Q3"$a\in R$"、Q8"$(b\in R)$"、Q9"定义在 R 上"、
+%      Q15"在 R 上是严格减函数"、Q16"$\subseteq N$"与解析"$\subseteq N$"、
+%      Q20"其中 $a\in R$"、Q21"定义域为 R""$x_1,x_2\in R$"及解析多处"$\in R$"
+%      原卷印正体粗体 R／N，归一 \R／\N；绝对值排 \lvert…\rvert
+%      （Q5、Q9、Q14、Q19 等），集合描述竖线排 \mid（Q8、Q10、Q16、Q19、
+%      Q20 等），空集 \varnothing（Q8、Q19），不等号按全稿惯例一律
+%      \leqslant／\geqslant（禁 \le/\ge/\leq/\geq）；本卷无补集上划线用例；
+%   ⑥ 子集符号：Q16 题干与解析首行"$\{x_1,x_2,\cdots,x_9\}\subseteq\N$"、
+%      Q19 解析 (2)"$A\subseteq B$"两处（共 4 处）逐处放大 04／05／07 页
+%      确认均印带下划线 ⊆、照录 \subseteq，无单线 \subset 用例；
+%   ⑦ 判别式 \triangle／\Delta：全卷仅 Q8 解析
+%      "$\Delta=(2b-1)^2-4(1-b)=4b^2-3<0$"一处判别式算式，
+%      放大 02 页并与 高一170（扁等边 \triangle，宽/高约 1.23）、
+%      高一162（等腰偏高 \Delta）的原三角符号并排比对，本卷印
+%      等腰偏高三角（宽/高约 0.98，腰陡顶尖），照录 \Delta，
+%      全卷无 \triangle 用例、无两者混用（详见 ⑤ 2）；
+%   ⑧ 红字：逐页扫描 10 页，粉红斜水印与黑字交界的抗锯齿橙像素不构成
+%      红色加粗小标题，全卷无红色小标题，故无 \stepm、无红字定义；
+%   ⑨ "图像"／"图象"：逐处放大 01／02／04／06 页核对 7 处
+%      （Q6 题干"图像位于直线 $y=x$ 的上方"、Q10 题干"$y=f(x)$ 图像关于
+%      $y$ 轴对称"、Q10 解析"图像关于 $y$ 轴对称，即函数为偶函数"、
+%      Q14 题干"的图像大致是"、Q14 解析"图像持续上升且不会逐渐变平"、
+%      Q18 题干"其图像经过"、Q18 解析"由图像经过 $A$、$B$ 得"），
+%      7 处均印"图像"（像，有亻）、无"图象"用例，逐处照录未统一改动；
+%      中文弯引号照录：Q21 题干、三问与解析多处"$J$ 形函数"
+%      （引号外留空格、引号内 $J$ 后留空格，照 高一150 Q20 成例），
+%      正文一律弯引号（U+201C/U+201D）；注释里一律 ASCII 引号；
+%      全角冒号"证明："（Q21 (2)）、"理由如下："照录；
+%   ⑩ 半角逗号在并列数学式组之间逐处照录（Q10 解析
+%      "$k=-1,-\frac13,1$ 时""$k=0,\frac23,2$ 时"、Q13 解析末句
+%      "$cb^2=0>ca^2=-1$"前的并列、Q16 解析"$i=1,2,3,4,5$"
+%      与"$(1,36),(2,18),(3,12),(4,9),(6,6)$"、
+%      "$c_1=1+36=37,c_2=2+18=20,c_3=3+12=15$"、
+%      "$c_4=4+9=13,c_5=6+6=12$"、Q17 解析"只能为 0,1"、
+%      Q18 解析"$a^{\frac15-b}=1,a^{1-b}=\frac1{16}$"、
+%      Q19 解析"$A=(2-a,2+a),B=(-2,3)$"、Q20 解析
+%      "$m=\frac{t^2-2}t=t-\frac2t,t\in[2,\frac52]$"、
+%      Q21 解析"$x_1,x_2\in\R$"与三根式组、$(3)$ 长式）；
+%      中文叙述里的全角逗号／顿号照录（Q13 解析"$ab>ac$、$c(b-a)>0$、
+%      $ac(a-c)<0$ 均成立""取 $a=1$、$b=0$、$c=-1$"、
+%      Q14 解析"排 C、D."、Q16 解析"零点之积为 36，零点之和为 $c_i$"、
+%      Q18 解析"由图像经过 $A$、$B$ 得"、Q18 题干"（$a$、$b$ 为常数）"、
+%      Q11"图中阴影部分""图中四个三角形"）；行末西文句点 ASCII `.`；
+%      中文与半角数字间空一格照录（Q11"造价为 4200 元""11.8 万"、
+%      Q18"30 分钟""36 分钟""才低于安全标准"处、Q17"两个整数解"）；
+%   ⑪ 复杂式照录别简化：Q4 $\ln\left(a-\dfrac6{x+3}\right)$ 与
+%      $\left(\dfrac6a-3,+\infty\right)$、$\ln\left(\dfrac{x+3}{x-3}\right)$、
+%      Q11 $S=\dfrac{4200x^2+210\cdot4xy+80\cdot2y^2}{10000}$
+%      与 $2\sqrt{\dfrac25x^2\cdot\dfrac{40}{x^2}}+\dfrac{19}5$、
+%      Q12 $e^{\frac14-\left(t-\frac12\right)^2}\leqslant e^{\frac14}=\sqrt[4]e$、
+%      Q14 $(x_2-x_1)\left(1+\dfrac1{x_1x_2}\right)$、
+%      Q15 两处 cases 与 $\sqrt[3]3$、Q16 五个二次因式连乘积、
+%      Q17 $\dfrac{(a+b)(a-b)-(a^2+b^2)}{(a^2+b^2)(a-b)}=\dfrac{-2b^2}{(a^2+b^2)(a-b)}$、
+%      Q18 $\left(\dfrac1{32}\right)^{x-\frac15}=2^{1-5x}$、
+%      Q20 $(2^{x_2}-2^{x_1})(1-2^{-(x_1+x_2)})$ 与 $\dfrac{m+\sqrt{m^2+8}}2$、
+%      Q21 (2) 展开式与 (3) 三重根式长式；
+%      \left…\right 不得拆到不同 $…$ 组；cases／方程组块整体算一个印刷行；
+%   ⑫ 子题标号 (1)(2)(3) 半角（Q17—Q21 题干与解析，Q17 原卷 (1) 紧接
+%      题号"17.（1）已知…"，本稿按全稿惯例另起行）；本卷无圈数字
+%      ①②③④ 用例、无公式编号 (1)(2)(3)(4) 及引用；
+%      单位照录：Q11 $200\mathrm{m}^2$、4200／210／80 元/$\mathrm{m}^2$
+%      （原卷印正体 m 与上标 2，照 高一148 Q20 成例），
+%      Q18"（单位：mg）"印正体 mg、"（单位：$h$）"印斜体 $h$、
+%      "0.25mg"印正体，逐处照录不统一；
+%   ⑬ 一条 \step = 原卷解析的一个印刷行；别并折行、别拆行；跨页续印
+%      按题合并（Q13 的 03—04 页、Q16 的 04—05 页、Q17 的 05—06 页、
+%      Q18 的 06—07 页、Q20 的 07—08 页、Q21 的 09—10 页）；
+%      跨半页重叠行（各 hi 裁片上下半页交界处重复出现的行，如 Q11
+%      "$\geqslant2\sqrt{\cdots}$"行、Q18"【解析】(1) 释放过程中"行、
+%      Q20"记 $g(t)=t-\frac2t$"行、Q21"因为 $x_1,x_2\in\R$"行与
+%      "不能得出"行）只算一个印刷行；
+%   ⑭ 配图：3 幅均为题目配图，放 \item 内题干之后 \begin{center}，
+%      Q11／Q18 用 \includegraphics[width=0.40\textwidth]、
+%      Q14 横排长图用 [width=0.92\textwidth]，三版都出；
+%      \needvspace{8cm} 守卫放 \item 之前（照 高一150 Q11/Q14、
+%      高一182 Q14/Q20 成例）；全卷无解析内配图，\ifanswer 内不放图；
+%      Q14 图块前加 \keepwithprev 防题干与图分家。
+%
+% ③ 行数复核：一条 \step = 原卷解析的一个印刷行，cases 块作一个印刷行计。
+%   逐题数（逐页核对定稿）：Q3：2；Q4：4；Q5：1；Q6：1；Q7：2；
+%   Q8：2；Q9：3；Q10：5；Q11：6；Q12：2；Q13：2；Q14：4；
+%   Q15：1；Q16：7；Q17：6；Q18：10；Q19：6；Q20：15；Q21：24。
+%   合计 103 行（103 条 \step ＋ 0 条 \stepm），与原卷逐题印刷行相等。
+%   全卷 19 题：0 处 \ans{} ＋ 19 题设 \solbegin…\solend，
+%   答案版【答案】/【解析】标记数 = 19 = 全卷题数。
+%
+% ④ 页码分布（供回原图复核）：
+%   卷首标题＋"一、填空题"＋Q3 题干＋解析 2 行＋Q4 题干＋解析 4 行＋
+%   Q5 题干＋解析 1 行＋Q6 题干＋解析 1 行＋Q7 题干＋解析 2 行在 01 页；
+%   Q8 题干＋解析 2 行＋Q9 题干＋解析 3 行＋Q10 题干＋解析 5 行在 02 页；
+%   Q11 题干（5 行）＋右侧八边形配图＋解析前 5 行＋Q12 题干＋解析 2 行＋
+%   "二、选择题"＋Q13 题干＋四选项＋解析首行在 03 页；
+%   Q13 解析末行＋Q14 题干＋四幅选项配图（横排一行）＋解析 4 行＋
+%   Q15 题干＋四选项＋解析 1 行＋Q16 题干（长式 3 行）在 04 页；
+%   Q16 四选项＋解析 7 行＋"三、解答题"＋Q17 题干两问＋解析前 5 行
+%   在 05 页；
+%   Q17 解析末行＋Q18 题干＋右侧曲线配图＋两问＋解析前 7 行在 06 页；
+%   Q18 解析末 3 行＋Q19 题干＋两问＋解析 6 行＋Q20 题干＋三问＋
+%   解析 (1) 2 行在 07 页；
+%   Q20 解析 (2)(3) 共 13 行＋Q21 题干首行在 08 页；
+%   Q21 题干续行＋(1)(2)(3) 三问＋解析 (1) 6 行＋(2) 9 行＋(3) 首行
+%   在 09 页；
+%   Q21 解析 (3) 后 9 行（末行"综上，$a\geqslant1$ 或 $a=0$."）在 10 页
+%   上半，10 页下半仅粉红水印、无正文。
+%   本稿按题连排，不丢行、不并折行；全卷末题为第 21 题，无附加题节。
+%
+% ⑤ 存疑照录（放大原图确认，照录未改、正文对应处另有 % 注）：
+%   1. 混合体例排查：10 页逐页放大逐题核对 8—21 题，Q8—Q21 每道题
+%      题干下方均印【解析】，无一题只印【答案】、无一题把答案印在题干
+%      括号内；四道选择题括号均印空括号，答案在解析末句
+%      （Q13 C、Q14 B、Q15 D、Q16 D 逐个放大复核）。故 0 个 \ans{}、
+%      19 个 \solbegin，答案版 19 个【解析】标记 = 全卷 19 题；
+%   2. 判别式三角：Q8 解析"$\Delta=(2b-1)^2-4(1-b)=4b^2-3<0$"
+%      原卷印等腰偏高三角（放大 02 页，宽/高约 0.98）；与 高一170 02 页
+%      扁等边 \triangle（宽/高约 1.23）、高一162 02 页等腰偏高 \Delta
+%      并排比对（/tmp/gao186/z/delta3.png），确认照录 \Delta、
+%      本卷无 \triangle 用例、无 \Delta／\triangle 混用；
+%   3. 原卷笔误／不合常规表述，逐处放大确认、一律照录未改：
+%      Q3"因为 $\sqrt3\ne3$，所以 $a^2=3$ 或 $a=3$，得 $a=\pm\sqrt3$
+%      或 $a=3$。由集合元素的互异性，舍去 $a=\sqrt3$，得 $a=-\sqrt3$
+%      或 $a=3$"；Q4"若 $a\leqslant0$，定义域中只有负数，不关于原点对称，
+%      故 $a>0$""此时定义域为 $(-\infty,-3)\cup\left(\frac6a-3,+\infty\right)$，
+%      由对称性得 $\frac6a-3=3$，解得 $a=1$""当 $a=1$ 时，定义域为
+%      $(-\infty,-3)\cup(3,+\infty)$，且 $f(-x)=\ln\left(\frac{x+3}{x-3}\right)
+%      =-f(x)$，符合题意，故 $a=1$"；Q5"解集为 $(0,3)$"；
+%      Q6"$x^s>x\Leftrightarrow x^{s-1}>1\Leftrightarrow s>1$"；
+%      Q7"由已知解集得 $a<0$，$b=2a$"与 "$(-\infty,-2)\cup(1,+\infty)$"；
+%      Q14"排 C、D.""图像持续上升且不会逐渐变平，排除 A，故选 $B$"；
+%      Q16"则 $c_1-c_5$ 为"自定义名词与五个二次因式连乘积长式；
+%      Q16 解析"其零点个数为 1 个或 2 个""零点之和为 $c_i,i=1,2,3,4,5$"
+%      行末无标点；Q17 解析"只能为 0,1"半角逗号；
+%      Q21 (3)"综上，$a\geqslant1$ 或 $a=0$"，均照录、不订正、不补造；
+%   4. 半角逗号在并列数学式组之间是原卷印法、逐处照录
+%      （Q10"$k=-1,-\frac13,1$ 时"、Q16"$i=1,2,3,4,5$"、
+%      Q17"只能为 0,1"、Q18"$a^{\frac15-b}=1,a^{1-b}=\frac1{16}$"、
+%      Q21"$x_1,x_2\in\R$"与三根式组）；中文叙述用全角逗号「，」
+%      与顿号「、」（Q13"取 $a=1$、$b=0$、$c=-1$"、
+%      Q16"零点之积为 36，零点之和为 $c_i$"），
+%      放大 03／04／05／07 页对比确认两者不同，分别照录；
+%   5. "图像"／"图象"：7 处逐处放大 01／02／04／06 页核对，均印
+%      "图像"（有亻）、无"图象"用例，照录未统一（见 ② ⑨）；
+%      "图像"与"象限"类用字不混；
+%   6. 数集符号 Q3／Q8／Q9／Q15／Q16／Q20／Q21 的正体粗体 R、
+%      Q16 的正体粗体 N 按全稿惯例归一 \R／\N；Q19 解析
+%      "$A\subseteq B$"的 ⊆ 带下划线，照录 \subseteq；
+%   7. 单位与自定义记号照录：Q11 正体 $\mathrm{m}^2$、Q18 正体 mg 与
+%      斜体 $h$、Q21"$J$ 形函数"的 $J$ 印斜体；Q16 解析
+%      "$\{x_1,x_2,\cdots,x_9\}\subseteq\N$"的居中省略号照录 \cdots；
+%      全卷无圈数字、无公式编号、无红字小标题。
+%   全卷除此 7 类外未发现其它笔误／自相矛盾处。
+%
+\documentclass[a4paper,11pt]{article}
+\usepackage{common}
+
+\begin{document}
+
+\examtitlest[3]{2026--2027 年宜川中学高一上期中}{集合与常用逻辑用语、不等式、函数}
+
+\bigsec{一、填空题}
+
+\begin{enumerate}
+\setcounter{enumi}{2}
+
+% === Q3 === 集合元素互异性；原卷笔误照录（见 ⑤ 3）；解析 2 行
+\item 设 $a\in\R$，若 $3\in\{\sqrt3,a^2,a\}$，则 $a=$\blankline[4.4em].
+
+\ifanswer
+\solbegin
+\step{因为 $\sqrt3\ne3$，所以 $a^2=3$ 或 $a=3$，得 $a=\pm\sqrt3$ 或 $a=3$.}
+\step{由集合元素的互异性，舍去 $a=\sqrt3$，得 $a=-\sqrt3$ 或 $a=3$.}
+\solend
+\fi
+
+% === Q4 === 对数型奇函数定义域；\left…\right 配平、复杂式照录；解析 4 行
+\item 已知 $f(x)=\ln\left(a-\dfrac6{x+3}\right)$ 是奇函数，则实数 $a$ 的值为\blankline[4.4em].
+
+\ifanswer
+\solbegin
+\step{若 $a\leqslant0$，定义域中只有负数，不关于原点对称，故 $a>0$.}
+\step{此时定义域为 $(-\infty,-3)\cup\left(\dfrac6a-3,+\infty\right)$，由对称性得 $\dfrac6a-3=3$，解得 $a=1$.}
+\step{当 $a=1$ 时，定义域为 $(-\infty,-3)\cup(3,+\infty)$，且 $f(-x)=\ln\left(\dfrac{x+3}{x-3}\right)=-f(x)$，}
+\step{符合题意，故 $a=1$.}
+\solend
+\fi
+
+% === Q5 === 绝对值不等式；\lvert…\rvert、\Leftrightarrow 等价链；解析 1 行
+\item 不等式 $\lvert x^2-3x\rvert>x^2-3x$ 的解集为\blankline[4.4em].
+
+\ifanswer
+\solbegin
+\step{$\lvert x^2-3x\rvert>x^2-3x\Leftrightarrow x^2-3x<0\Leftrightarrow x(x-3)<0\Leftrightarrow 0<x<3$，解集为 $(0,3)$.}
+\solend
+\fi
+
+% === Q6 === 幂函数图像；"图像"照录（见 ② ⑨）；解析 1 行
+\item 若幂函数 $y=x^s$ 在 $x>1$ 时的图像位于直线 $y=x$ 的上方，则 $s$ 的取值范围为\blankline[4.4em].
+
+\ifanswer
+\solbegin
+\step{当 $x>1$ 时，$x^s>x\Leftrightarrow x^{s-1}>1\Leftrightarrow s>1$.}
+\solend
+\fi
+
+% === Q7 === 由解集定系数再解不等式；\Leftrightarrow 等价链；解析 2 行
+\item 关于 $x$ 的不等式 $ax-b<0$ 的解集为 $(2,+\infty)$，则关于 $x$ 不等式 $(ax+b)(x-1)<0$ 的解集为\blankline[4.4em].
+
+\ifanswer
+\solbegin
+\step{由已知解集得 $a<0$，$b=2a$，因此 $(ax+b)(x-1)<0\Leftrightarrow a(x+2)(x-1)<0$}
+\step{$\Leftrightarrow(x+2)(x-1)>0$，解得 $x<-2$ 或 $x>1$，解集为 $(-\infty,-2)\cup(1,+\infty)$.}
+\solend
+\fi
+
+% === Q8 === 集合交集为空与判别式；\Delta 等腰偏高（见 ⑤ 2）、\varnothing；解析 2 行
+\item 设集合 $M=\{(x,y)\mid y=x^2+2bx+1\}$，$N=\{(x,y)\mid y=x+b\}(b\in\R)$，若 $M\cap N=\varnothing$，则实数 $b$ 的取值范围为\blankline[4.4em].
+
+\ifanswer
+\solbegin
+\step{联立两式得 $x^2+(2b-1)x+1-b=0$，交集为空等价于该方程无实数根.}
+\step{$\Delta=(2b-1)^2-4(1-b)=4b^2-3<0\Leftrightarrow-\dfrac{\sqrt3}2<b<\dfrac{\sqrt3}2$.}
+\solend
+\fi
+
+% === Q9 === 偶函数单调性与分式条件；\lvert…\rvert、\R；解析 3 行
+\item 已知定义在 $\R$ 上的偶函数 $f(x)$，若对于任意不等实数 $x_1,x_2\in[0,+\infty)$ 都满足 $\dfrac{f(x_1)-f(x_2)}{x_1-x_2}>0$，则不等式 $f(2x)>f(x-1)$ 的解集为\blankline[4.4em].
+
+\ifanswer
+\solbegin
+\step{$f(x)$ 在 $[0,+\infty)$ 上严格递增，且为偶函数，}
+\step{因此 $f(2x)>f(x-1)\Leftrightarrow\lvert2x\rvert>\lvert x-1\rvert\Leftrightarrow4x^2>(x-1)^2\Leftrightarrow(3x-1)(x+1)>0$，}
+\step{解得 $x<-1$ 或 $x>\dfrac13$，解集为 $(-\infty,-1)\cup\left(\dfrac13,+\infty\right)$.}
+\solend
+\fi
+
+% === Q10 === 幂函数奇偶性与定义域；集合大括号、半角逗号照录；解析 5 行
+\item 已知集合 $A=\left\{-1,-\dfrac12,-\dfrac13,0,\dfrac23,1,2\right\}$，$B=\{y=f(x)\mid f(x)=x^k$，$k\in A$ 且 $y=f(x)$ 图像关于 $y$ 轴对称\}，则集合 $B$ 中的元素个数为\blankline[4.4em].
+
+\ifanswer
+\solbegin
+\step{图像关于 $y$ 轴对称，即函数为偶函数.}
+\step{$k=-1,-\dfrac13,1$ 时 $f(x)$ 是奇函数；}% 半角逗号照录，见头注 ② ⑩
+\step{$k=-\dfrac12$ 时定义域为 $(0,+\infty)$，不关于原点对称；}
+\step{$k=0,\dfrac23,2$ 时定义域关于原点对称且 $f(-x)=f(x)$，对应 3 个不同的函数，}% 半角逗号照录，见头注 ② ⑩
+\step{所以集合 $B$ 中的元素个数为 3.}
+\solend
+\fi
+
+% === Q11 === 八边形十字形地域造价最小；题目配图（三版都出）；单位 \mathrm{m}^2；解析 6 行，跨 03 页上下半
+\needvspace{8cm}
+\item 如图，某社区要建一座八边形的休闲场所，它的主体平面图是由两个相同的矩形 $ABCD$ 和 $EFGH$ 构成的面积为 $200\mathrm{m}^2$ 的十字形地域. 计划在正方形 $MNPQ$ 上建一座花坛，造价为 4200 元/$\mathrm{m}^2$；在四个相同的矩形（图中阴影部分）上铺花岗岩地坪，造价为 210 元/$\mathrm{m}^2$；在四个空角（图中四个三角形）上铺草坪，造价为 80 元/$\mathrm{m}^2$，则总造价 $S$ 的最小值为\blankline[4.4em]万元.
+
+\begin{center}
+% 八边形十字形配图取 03 页右上，去粉色水印、去色、4× LANCZOS 放大；三版都出
+\includegraphics[width=0.40\textwidth]{figures/gao186_q11.png}
+\end{center}
+
+\ifanswer
+\solbegin
+\step{设中心正方形边长为 $x$ 米，阴影矩形另一边长为 $y$ 米，}
+\step{则 $x^2+4xy=200$，$y=\dfrac{200-x^2}{4x}>0$.}
+\step{四块草坪均为直角边长为 $y$ 的等腰直角三角形，总面积为 $2y^2$，}
+\step{总造价（万元）为 $S=\dfrac{4200x^2+210\cdot4xy+80\cdot2y^2}{10000}=\dfrac25x^2+\dfrac{40}{x^2}+\dfrac{19}5$}
+\step{$\geqslant2\sqrt{\dfrac25x^2\cdot\dfrac{40}{x^2}}+\dfrac{19}5=\dfrac{59}5=11.8$，当且仅当 $\dfrac25x^2=\dfrac{40}{x^2}$，即 $x^2=10$ 时取等号，}
+\step{此时 $y=\dfrac{19\sqrt{10}}4>0$，满足题意，故总造价 $S$ 的最小值为 11.8 万.}
+\solend
+\fi
+
+% === Q12 === 复合幂函数最值；\sqrt[4]e、复杂指数式照录；解析 2 行
+\item 函数 $y=x^{1-\ln x}$，$x\in(1,e)$ 的最大值为\blankline[4.4em].
+
+\ifanswer
+\solbegin
+\step{令 $t=\ln x\in(0,1)$，则 $y=e^{t(1-t)}=e^{\frac14-\left(t-\frac12\right)^2}\leqslant e^{\frac14}=\sqrt[4]e$，}
+\step{当且仅当 $t=\dfrac12$，即 $x=\sqrt e\in(1,e)$ 时取等，最大值为 $\sqrt[4]e$.}
+\solend
+\fi
+
+\end{enumerate}
+
+\bigsec{二、选择题}
+
+\begin{enumerate}
+\setcounter{enumi}{12}
+
+% === Q13 === 不等式性质反例；顿号照录、C 正体／$C$ 斜体不统一；解析 2 行，跨 03—04 页
+\item 已知 $a$、$b$、$c$ 满足 $c<b<a$ 且 $ac<0$，则下列选项中不一定能成立的是\mbox{（\quad）}
+
+\keepwithprev
+A. $ab>ac$\qquad B. $c(b-a)>0$\qquad C. $cb^2<ca^2$\qquad D. $ac(a-c)<0$
+
+\ifanswer
+\solbegin
+\step{由条件得 $c<0<a$，所以 $ab>ac$、$c(b-a)>0$、$ac(a-c)<0$ 均成立.}
+\step{取 $a=1$、$b=0$、$c=-1$，则 $cb^2=0>ca^2=-1$，C 不成立，故选 $C$.}
+\solend
+\fi
+
+% === Q14 === 四幅坐标曲线图选项（题目配图，三版都出）；\lvert…\rvert；解析 4 行，故选 $B$
+\needvspace{8cm}
+\item 函数 $f(x)=\dfrac{\lvert x^2-1\rvert}{x}$ 的图像大致是\mbox{（\quad）}
+
+\keepwithprev
+\begin{center}
+% 四幅选项图取 04 页中部（A/B/C/D 横排一行，各含 x/y 轴与 O），
+% 去粉色水印、去色、4× LANCZOS 放大；三版都出
+\includegraphics[width=0.92\textwidth]{figures/gao186_q14.png}
+\end{center}
+
+\ifanswer
+\solbegin
+\step{$f(-x)=-f(x)$，且 $x>0$ 时 $f(x)\geqslant0$，排 C、D.}
+\step{当 $x>1$ 时，$f(x)=x-\dfrac1x$；}
+\step{对 $1<x_1<x_2$，有 $f(x_2)-f(x_1)=(x_2-x_1)\left(1+\dfrac1{x_1x_2}\right)>x_2-x_1$，}
+\step{图像持续上升且不会逐渐变平，排除 A，故选 $B$.}
+\solend
+\fi
+
+% === Q15 === cases 分段函数与四区间选项；cases 块整体算一个印刷行；解析 1 行，故选 $D$
+\item 已知函数 $f(x)=\begin{cases}\log_{\frac13}x,&x>\dfrac13\\ a\cdot\left(\dfrac13\right)^x,&x\leqslant\dfrac13\end{cases}$，若函数 $f(x)$ 在 $\R$ 上是严格减函数，则实数 $a$ 的取值范围是\mbox{（\quad）}
+
+\keepwithprev
+A. $(\sqrt[3]3,+\infty)$\qquad B. $(0,+\infty)$\qquad C. $[\sqrt[3]3,3)$\qquad D. $[\sqrt[3]3,+\infty)$
+
+\ifanswer
+\solbegin
+\step{由题意得 $\begin{cases}a>0\\ a\cdot\left(\dfrac13\right)^{\frac13}\geqslant\log_{\frac13}\dfrac13\end{cases}$，故 $a\geqslant\sqrt[3]3$，故选 $D$.}
+\solend
+\fi
+
+% === Q16 === 五个二次因式连乘积与正整数零点；\subseteq、\N、\cdots；解析 7 行，跨 04—05 页
+\item 设函数 $f(x)=(x^2-c_1x+36)(x^2-c_2x+36)(x^2-c_3x+36)(x^2-c_4x+36)$ $(x^2-c_5x+36)$，设集合 $M=\{x\mid f(x)=0\}=\{x_1,x_2,\cdots,x_9\}\subseteq\N$，设 $c_1\geqslant c_2\geqslant c_3\geqslant c_4\geqslant c_5$，则 $c_1-c_5$ 为\mbox{（\quad）}
+
+\keepwithprev
+A. 17\qquad B. 20\qquad C. 22\qquad D. 25
+
+\ifanswer
+\solbegin
+\step{由 $M=\{x\mid f(x)=0\}=\{x_1,x_2,\cdots,x_9\}\subseteq\N$ 得函数 $f(x)$ 有 9 个正整数零点，}
+\step{对于函数 $y=x^2-c_ix+36,i=1,2,3,4,5$，其零点个数为 1 个或 2 个，}% 半角逗号照录，见头注 ② ⑩
+\step{其对称轴为 $x=\dfrac{c_i}2,i=1,2,3,4,5$，}% 半角逗号照录，见头注 ② ⑩
+\step{由韦达定理得其零点之积为 36，零点之和为 $c_i,i=1,2,3,4,5$}% 原卷此行末无标点，照录，见头注 ⑤ 3
+\step{则符合要求的有 $(1,36),(2,18),(3,12),(4,9),(6,6)$，又 $c_1\geqslant c_2\geqslant c_3\geqslant c_4\geqslant c_5$，}
+\step{所以 $c_1=1+36=37,c_2=2+18=20,c_3=3+12=15$，}% 半角逗号照录，见头注 ② ⑩
+\step{$c_4=4+9=13,c_5=6+6=12$，所以 $c_1-c_5=37-12=25$. 故选 $D$.}
+\solend
+\fi
+
+\end{enumerate}
+
+\bigsec{三、解答题}
+
+\begin{enumerate}
+\setcounter{enumi}{16}
+
+% === Q17 === 比较大小与不等式组整数解；cases、复杂分式照录；解析 6 行，跨 05—06 页
+\item (1) 已知 $a>b>0$，比较 $\dfrac{a+b}{a^2+b^2}$ 与 $\dfrac1{a-b}$ 的大小，并说明理由；
+
+(2) 若关于 $x$ 的不等式组 $\begin{cases}3x+1>0\\x+\dfrac1a\leqslant2\end{cases}$ 恰好有两个整数解，求实数 $a$ 的取值范围.
+
+\ifanswer
+\solbegin
+\step{(1) 因为 $a>b>0$，}
+\step{所以 $\dfrac{a+b}{a^2+b^2}-\dfrac1{a-b}=\dfrac{(a+b)(a-b)-(a^2+b^2)}{(a^2+b^2)(a-b)}=\dfrac{-2b^2}{(a^2+b^2)(a-b)}<0$，}
+\step{因此 $\dfrac{a+b}{a^2+b^2}<\dfrac1{a-b}$.}
+\step{(2) $a\ne0$，不等式组等价于 $-\dfrac13<x\leqslant2-\dfrac1a$，}
+\step{恰有两个整数解，则这两个整数解只能为 0,1，}% 半角逗号照录，见头注 ② ⑩
+\step{因此 $1\leqslant2-\dfrac1a<2\Leftrightarrow0<\dfrac1a\leqslant1\Leftrightarrow a\geqslant1$，所以 $a$ 的取值范围为 $[1,+\infty)$.}
+\solend
+\fi
+
+% === Q18 === 水痘消毒药物含量；题目配图（三版都出）；单位 mg／$h$ 照录；解析 10 行，跨 06—07 页
+\needvspace{8cm}
+\item 为了做好水痘防控工作，某学校要求全校各班级每天利用课间操时间对各班教室进行消毒. 现有一种备选药物，根据测定，教室内每立方米空气中的药含量 $y$（单位：mg）随时间 $x$（单位：$h$）的变化情况如图所示，在药物释放的过程中 $y$ 与 $x$ 成正比，药物释放完毕后，$y$ 与 $x$ 的函数关系为 $y=a^{x-b}$（$a$、$b$ 为常数），其图像经过 $A\left(\dfrac15,1\right)$、$B\left(1,\dfrac1{16}\right)$，根据图中提供的信息，解决下面的问题：
+
+\begin{center}
+% 药含量变化曲线图取 06 页右侧，去粉色水印、去色、4× LANCZOS 放大；三版都出
+\includegraphics[width=0.40\textwidth]{figures/gao186_q18.png}
+\end{center}
+
+(1) 求从药物释放开始，$y$ 与 $x$ 的函数关系式；
+
+(2) 据测定，当空气中每立方米的药物含量降低到 0.25mg 以下时，才能保证对人身无害，若该校课间操时间为 30 分钟，据此判断，学校能否选用这种药物在课间操时间段用于教室消毒？请说明理由.
+
+\ifanswer
+\solbegin
+\step{(1) 释放过程中，设 $y=kx$，则 $k\cdot\dfrac15=1$，得 $k=5$，故 $y=5x$，}
+\step{其中 $0\leqslant x\leqslant\dfrac15$.}
+\step{释放完毕后，指数函数的底数满足 $a>0$ 且 $a\ne1$，}
+\step{由图像经过 $A$、$B$ 得 $a^{\frac15-b}=1,a^{1-b}=\dfrac1{16}$，}% 半角逗号照录，见头注 ② ⑩
+\step{第一式得 $b=\dfrac15$，代入第二式得 $a^{\frac45}=\dfrac1{16}$，即 $a=\dfrac1{32}$，}
+\step{因此释放完毕后，$y=\left(\dfrac1{32}\right)^{x-\frac15}=2^{1-5x}$，其中 $x>\dfrac15$.}
+\step{(2) 在药物含量下降阶段，$y<0.25\Leftrightarrow2^{1-5x}<2^{-2}\Leftrightarrow1-5x<-2\Leftrightarrow x>\dfrac35$，}
+\step{$\dfrac35$ 小时为 36 分钟，故须从开始释放起经过超过 36 分钟，}
+\step{药物含量才低于安全标准.}
+\step{课间操仅有 30 分钟，学校不能选用这种药物在课间操时间段用于教室消毒.}
+\solend
+\fi
+
+% === Q19 === 集合并／包含；\lvert…\rvert、\subseteq、\varnothing、cases；解析 6 行
+\item 已知集合 $A=\{x\mid\lvert x-2\rvert<a\}$，集合 $B=\left\{x\mid\dfrac{2x-1}{x+2}<1\right\}$.
+
+(1) 若 $a=2$，求 $A\cup B$；
+
+(2) 若 $A\cap B=A$，求实数 $a$ 的取值范围.
+
+\ifanswer
+\solbegin
+\step{(1) 由题意得 $A=(0,4),B=(-2,3)$，所以 $A\cup B=(-2,4)$；}% 半角逗号照录，见头注 ② ⑩
+\step{(2) 因为 $A\cap B=A$，所以 $A\subseteq B$，}% \subseteq 带下划线，放大 07 页确认，见头注 ② ⑥
+\step{当 $a>0$ 时，$A=(2-a,2+a),B=(-2,3)$，}% 半角逗号照录，见头注 ② ⑩
+\step{因为 $A\subseteq B$，所以 $\begin{cases}-2\leqslant2-a\\3\geqslant2+a\end{cases}$，解得 $a\leqslant1$，即 $0<a\leqslant1$.}
+\step{当 $a\leqslant0$ 时，$A=\varnothing$，满足条件.}
+\step{因此，实数 $a$ 的取值范围为 $(-\infty,1]$.}
+\solend
+\fi
+
+% === Q20 === 指数型函数三问；\left…\right 配平、复杂式照录；解析 15 行，跨 07—08 页
+\item 已知函数 $f(x)=2^x+2^{-x}a$，其中 $a\in\R$.
+
+(1) 若 $a=-4$，且 $f(x)>3$，求 $x$ 的取值范围；
+
+(2) 若 $a=1$，判断函数 $y=f(x)$ 在区间 $(0,+\infty)$ 上的单调性，并说明理由；
+
+(3) 若函数 $y=f(x)$ 为偶函数，且方程 $f(2x)=m\cdot f(x)$ 在 $x\in[-1,1]$ 上有解，求实数 $m$ 的取值范围.
+
+\ifanswer
+\solbegin
+\step{(1) 令 $u=2^x>0$，则 $f(x)>3\Leftrightarrow u-\dfrac4u>3\Leftrightarrow(u-4)(u+1)>0\Leftrightarrow u>4$，}
+\step{因此 $2^x>2^2$，得 $x>2$，取值范围为 $(2,+\infty)$.}
+\step{(2) 任取 $0<x_1<x_2$，则 $f(x_2)-f(x_1)=2^{x_2}-2^{x_1}+2^{-x_2}-2^{-x_1}$}
+\step{$=(2^{x_2}-2^{x_1})(1-2^{-(x_1+x_2)})>0$，因此 $f(x)$ 在 $(0,+\infty)$ 上严格递增.}
+\step{(3) 由偶函数得 $f(1)=f(-1)$，即 $2+\dfrac a2=\dfrac12+2a$，解得 $a=1$，}
+\step{此时 $f(-x)=f(x)$.}
+\step{由 (2) 及偶函数 $x\in[-1,1]$ 时，$t=f(x)$ 满足 $f(0)=2\leqslant t\leqslant f(1)=\dfrac52$，}
+\step{又 $f(2x)=2^{2x}+2^{-2x}=(2^x+2^{-x})^2-2=t^2-2$，}
+\step{原方程等价于 $m=\dfrac{t^2-2}t=t-\dfrac2t,t\in\left[2,\dfrac52\right]$，}% 半角逗号照录，见头注 ② ⑩
+\step{记 $g(t)=t-\dfrac2t$，任取 $2\leqslant t_1<t_2\leqslant\dfrac52$，}
+\step{有 $g(t_2)-g(t_1)=(t_2-t_1)\left(1+\dfrac2{t_1t_2}\right)>0$，}
+\step{因此 $g(t)$ 严格递增，且 $g(2)=1,g\left(\dfrac52\right)=\dfrac{17}{10}$，}% 半角逗号照录，见头注 ② ⑩
+\step{对任意 $m\in\left[1,\dfrac{17}{10}\right]$，}
+\step{方程 $t^2-mt-2=0$ 的正根 $t=\dfrac{m+\sqrt{m^2+8}}2$ 均在 $\left[2,\dfrac52\right]$ 内，}
+\step{因而原方程有解，所以 $m\in\left[1,\dfrac{17}{10}\right]$.}
+\solend
+\fi
+
+% === Q21 === "J 形函数" 三问；中文弯引号、\forall、根式长式照录；解析 24 行，跨 09—10 页
+\item 若函数 $f(x)$ 的定义域为 $\R$，且对任意的 $x_1,x_2\in\R$，都有 $f(x_1+x_2)\leqslant f(x_1)\cdot f(x_2)$，则称 $f(x)$ 为 “$J$ 形函数”.
+
+(1) 当 $f(x)=x+1$ 时，判断 $f(x)$ 是否为 “$J$ 形函数”，并说明理由；
+
+(2) 当 $f(x)=x^2+2$ 时，证明：$f(x)$ 是 “$J$ 形函数”；
+
+(3) 如果函数 $f(x)=\sqrt{2^x+a}$ 为 “$J$ 形函数”，求实数 $a$ 的取值范围.
+
+\ifanswer
+\solbegin
+\step{(1) $f(x)$ 不是 “$J$ 形函数”，理由如下：}
+\step{当 $f(x)=x+1$ 时，}
+\step{有 $f(x_1)=x_1+1,f(x_2)=x_2+1,f(x_1+x_2)=x_1+x_2+1$，}% 半角逗号照录，见头注 ② ⑩
+\step{则 $f(x_1+x_2)-f(x_1)\cdot f(x_2)=x_1+x_2+1-(x_1+1)(x_2+1)=-x_1x_2$.}
+\step{因为 $x_1,x_2\in\R$，所以 $-x_1x_2$ 与 0 的关系不确定，}
+\step{不能得出 $f(x_1+x_2)-f(x_1)\cdot f(x_2)\leqslant0$，所以 $f(x)$ 不是 “$J$ 形函数”.}
+\step{(2) 当 $f(x)=x^2+2$ 时，有 $f(x_1)=x_1^2+2,f(x_2)=x_2^2+2$，}% 半角逗号照录，见头注 ② ⑩
+\step{$f(x_1+x_2)=(x_1+x_2)^2+2=x_1^2+x_2^2+2x_1x_2+2$，}
+\step{则 $f(x_1)\cdot f(x_2)=(x_1^2+2)(x_2^2+2)=x_1^2x_2^2+2x_1^2+2x_2^2+4$，}
+\step{所以 $f(x_1+x_2)-f(x_1)\cdot f(x_2)=2x_1x_2-x_1^2x_2^2-x_1^2-x_2^2-2$}
+\step{$=-(x_1-x_2)^2-x_1^2x_2^2-2$，}
+\step{显然有 $f(x_1+x_2)-f(x_1)\cdot f(x_2)\leqslant-2\leqslant0$ 对 $\forall x_1,x_2\in\R$ 恒成立，}% 半角逗号照录，见头注 ② ⑩
+\step{所以有 $f(x_1+x_2)\leqslant f(x_1)\cdot f(x_2)$ 对 $\forall x_1,x_2\in\R$ 恒成立，}
+\step{所以 $f(x)$ 是 “$J$ 形函数”.}
+\step{(3) 由已知得 $f(x_1)=\sqrt{2^{x_1}+a},f(x_2)=\sqrt{2^{x_2}+a},f(x_1+x_2)=\sqrt{2^{x_1+x_2}+a}$，}% 半角逗号照录，见头注 ② ⑩
+\step{所以 $f(x_1)\cdot f(x_2)=\sqrt{2^{x_1}+a}\cdot\sqrt{2^{x_2}+a}=\sqrt{2^{x_1+x_2}+a(2^{x_1}+2^{x_2})+a^2}$.}
+\step{因为函数 $f(x)=\sqrt{2^x+a}$ 为 “$J$ 形函数”，}
+\step{所以有 $\sqrt{2^{x_1+x_2}+a}\leqslant\sqrt{2^{x_1+x_2}+a(2^{x_1}+2^{x_2})+a^2}$，}
+\step{即 $0\leqslant2^{x_1+x_2}+a\leqslant2^{x_1+x_2}+a(2^{x_1}+2^{x_2})+a^2$.}
+\step{由 $2^{x_1+x_2}+a\geqslant0$，得 $a\geqslant0$；}
+\step{由 $2^{x_1+x_2}+a\leqslant2^{x_1+x_2}+a(2^{x_1}+2^{x_2})+a^2$ 得 $a\leqslant a(2^{x_1}+2^{x_2})+a^2$.}
+\step{当 $a=0$ 时，该式恒成立，满足；}
+\step{当 $a>0$ 时，有 $a\geqslant1-(2^{x_1}+2^{x_2})$ 恒成立. 因为 $2^{x_1}+2^{x_2}>0$，所以 $a\geqslant1$.}
+\step{综上，$a\geqslant1$ 或 $a=0$.}
+\solend
+\fi
+
+\end{enumerate}
+
+\end{document}

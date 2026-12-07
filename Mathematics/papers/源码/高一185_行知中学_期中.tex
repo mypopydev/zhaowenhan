@@ -1,0 +1,528 @@
+% 高一185_行知中学_期中.tex
+%   —— 高一上数学"2026-2027 年行知中学高一上期中"（试卷版/答案版/紧凑版）
+% 试卷版：xelatex 高一185_行知中学_期中.tex
+% 答案版：xelatex "\def\isanswer{1}\input{高一185_行知中学_期中.tex}"
+% 紧凑版：xelatex "\def\iscompact{1}\input{高一185_行知中学_期中.tex}"
+%
+% ① 原始材料：微信公众号"魔都数学加油站"连载试卷（连载号 185，本地编号
+% 高一185_行知中学_期中，与连载号一致），原文
+% https://mp.weixin.qq.com/s/SPsoS-kXcgGq93d4RyfbIg ，
+% 标题"27学年高一185——2026-2027年上海市行知中学高一上期中"，
+% 发布 2026-12-06；原卷卷面标题"2026-2027 年行知中学高一上期中"
+% （卷面未印副标题、未印连载号）。正文为 11 张 PNG 页，混排分辨率逐页：
+% 01／02／03／08／11 为 2560×3620，04／05／06／07／09／10 为 4762×6735，
+% 逐页按各自分辨率放大核对。11 页为 Q21 解析 (3) 收尾页＋粉红水印，
+% 仍是试卷页、解析照录入库。
+% 体例：2026-2027 学年高一上期中"讲评版"——填空 3—12（10 题，01 页
+% "一、填空题"自 Q3 起）、选择 13—16（4 题，04 页"二、选择题"自 Q13 起）、
+% 解答 17—21（5 题，06 页"三、解答题"自 Q17 起），共 19 题，自第 3 题
+% 起编（1、2 未印在本篇）；混合体例：Q3、Q4、Q6—Q21 逐题印【解析】，
+% 仅 Q5 只印【答案】而无【解析】。8—21 题逐页放大排查（见 ② ②、⑤ 3）：
+% Q8—Q21 无第二道只印【答案】的题、无把答案印在题干括号内的题，
+% 四道选择题括号内原卷一律留空，答案在解析末句"故选"给出。
+% 题目、答案、解析均据原图转录；卷面粉红色斜水印"魔都数学加油站"及
+% 公众号页脚未录入。
+% 全卷插图清单（逐页放大通读 11 页确认）：仅 1 幅真插图——Q11 解析内
+% 坐标图（分段函数与直线 $y=a$，含 $x_1$—$x_4$、$-2$、$0$、$1$、$y=4$ 等
+% 标记），在 03 页右侧，属解析内配图、仅答案版出，裁
+% figures/gao185_q11.png；其余 10 页无插图：04 页底部缩略总览里的
+% "四个菱形／圆圈符号"放大确认为 Q14 四个区间选项的缩略，05 页 Q15 四个
+% 区间选项、06 页 Q16 四个根式选项、03 页 Q11 题干与 09 页 Q20 (2) 解析的
+% cases 大括号、09／10／11 页的分式线与集合大括号、07 页 Q18 上划线等
+% 均为排版数学式或可用 tabular 重排的选项行，非插图、不裁图。
+%
+% 卷首标题：原卷印作"2026-2027 年行知中学高一上期中"，年份区间按全稿
+% 惯例排 en dash；原卷卷面未印副标题，本稿按同期中卷知识模块口径补出
+% "集合与常用逻辑用语、不等式、函数"。
+%
+% ② 与原卷的排版差异／照录项清单：
+%   ① 原文从第 3 题起，本稿保留原题号；共 19 题三节，解答题 5 题到 21；
+%      三节各自一个 enumerate + \setcounter{enumi}{2}/{12}/{16}（不贯穿），
+%      用 \examtitlest[3] 起手；三节节首题号 3／13／17 逐页放大确认；
+%   ② 讲评版混合体例：Q3、Q4、Q6—Q21 共 18 题逐题印【解析】，用
+%      \ifanswer → \solbegin → \step → \solend → \fi；Q5 原卷只印
+%      【答案】"$x\geqslant1$ 且 $y\geqslant1$"、无【解析】，按规范用
+%      \ans{…}（放在 \ifanswer…\fi 内），未补造解析；
+%      逐题排查结论：Q8—Q21（含 Q13—Q16 四道选择题）全部印【解析】，
+%      再无只印【答案】的题；Q13／Q14／Q15／Q16 题干括号内原卷均空白，
+%      不存在"答案印在题干括号内、题下无【答案】/【解析】"的题，故不按
+%      高一175 Q13 成例另提 \ans{}；四道选择题括号 \mbox{（\quad）} 一律
+%      留空，选项段前各加 \keepwithprev，答案在解析末句
+%      "故选 $A$"（Q13，末句不另提 \ans{}）、"故选 $B$"（Q14）、
+%      "故选 $C$"（Q15）、"故选 $D$"（Q16）；
+%      答案版【答案】/【解析】标记数 = 1 个 \ans ＋ 18 个 \solbegin
+%      = 19 = 全卷题数（详见 ③）；
+%   ③ 原卷卷面未印副标题，本稿按知识模块口径补出；
+%   ④ 原卷填空横线按全稿惯例排 \blankline[4.4em]（Q3—Q12）；选项行数
+%      按原卷实际印刷：Q13 为 2×2 两行，Q14／Q15／Q16 为 4 个横排一行；
+%      解答题不留作答区、不加 \anspace（原卷为讲评版）；
+%   ⑤ 数集：Q6"$x\in R$"、Q8"在 R 上"、Q10"$x\in R$"、Q17"$U=R$"、
+%      Q19"$a\in R$"原卷印正体粗体 R，归一 \R；Q18"$m\in Z$"印 Z，
+%      归一 \Z；本卷无 \N 用例；绝对值排 \lvert…\rvert（Q6、Q11、Q13
+%      选项外的解析、Q16、Q18、Q20、Q21 等），集合描述竖线排 \mid
+%      （Q9、Q17、Q19 等），不等号按全稿惯例一律 \leqslant／\geqslant
+%      （禁 \le/\ge/\leq/\geq）；
+%   ⑥ 子集符号逐处照录：Q3 解析"$(1,3)\subset(0,a)$"原卷印单线 ⊂，
+%      照录 \subset；Q12 解析"$\left[\frac2v,\frac2u\right]\subseteq[u,v]$"
+%      与 Q17 (2)"$\overline{C\cup D}\subseteq E$"带下划线，放大 04／06 页
+%      确认是 \subseteq、照录 \subseteq；Q12"$0\notin[u,v]$"照录 \notin；
+%      本卷无 \subsetneq 用例；Q17 补集上划线 \overline A、
+%      \overline{C\cup D} 照录（高一175 成例）；
+%   ⑦ 判别式 \Delta／\triangle：Q7 解析"要求 $\Delta=(1-c)^2-4c\geqslant0$"
+%      "$c=3$ 时 $\Delta=-8<0$，$c=-2$ 时 $\Delta=17>0$"与 Q19 解析
+%      "要求 $\Delta=a^2-8(2a+10)=(a+4)(a-20)\geqslant0$"共 4 处原卷均
+%      印等腰偏高三角，放大 01／08 页并与 高一170 扁等边 \triangle 的
+%      原图并排比对确认（宽高比约 0.7，扁等边约 1.04），照录 \Delta、
+%      全卷无 \triangle、无两形混用（详见 ⑤ 2）；
+%   ⑧ 红字：逐页扫描 11 页，粉红斜水印与黑字交界的抗锯齿橙像素不构成
+%      红色加粗小标题，全卷无红色小标题，故无 \stepm、无红字定义；
+%   ⑨ "图像"／"图象"逐处照录：Q11 解析"作出 $f(x)$ 的图象与直线 $y=a$，
+%      如图."、Q18 解析"由 $f(x)$ 的图象关于 $y$ 轴对称""其图象关于
+%      $y$ 轴对称"共 3 处均印"图象"，全卷无"图像"用例，照录未统一；
+%      中文弯引号照录：Q5"若 $x+y<2$，则 $x<1$ 或 $y<1$"，正文
+%      一律弯引号（U+201C/U+201D）；注释里一律 ASCII 引号；
+%      全角冒号"如果满足："照录（Q21 题干）；
+%   ⑩ 半角逗号在并列数学式组之间逐处照录（Q7"$x_1,x_2$"、
+%      Q8"正实数 $a,b$"、Q11"$x_1,x_2,x_3,x_4$"、Q12"$u,v$ 同号"、
+%      Q16"$x_1,x_2\in D$""$x_1,x_2\in(0,a]$"、Q18"$f(2)>f(3),m\in\Z$"
+%      "则 $m$ 的值为 1,2,3"、Q19"$x_1,x_2$"、Q20"$f(x^2)=3-4t,f(\sqrt x)=3-t$"
+%      "有 $t-1\geqslant0$，$4t-9<0$"、Q20 (2) cases 内"$3-2t,$""$t,$"）；
+%      中文叙述里的全角逗号／顿号照录（Q5、Q6、Q9、Q11"$x=2^{-a}$、$2^a$"、
+%      Q15"$x_1$、$x_2$、$x_3$"、Q17"求 $A\cup B$、$\overline A\cap B$"、
+%      Q21"因此，存在满足条件的 $x$"）；行末西文句点 ASCII "."
+%      （Q3"实数 $a$ 的取值范围是 $[3,+\infty)$."、Q4、Q6、Q7 各处、
+%      Q10—Q21 各解析末句）；中文与半角数字间空一格照录
+%      （Q14"恰有 3 个整数"、Q21"上界为 4"）；
+%   ⑪ 复杂式照录别简化：Q4 $\frac{\lg(2^3\cdot3^2)}{\lg10-\lg2}=\frac{3a+2b}{1-a}$、
+%      Q6 $\lvert u\rvert+\lvert v\rvert=\lvert u+v\rvert\Leftrightarrow uv\geqslant0$、
+%      Q8 $\frac3a+\frac2b=2\left(\frac3a+\frac2b\right)(2a+3b)$ 与
+%      $2\sqrt{\frac{4a}b\cdot\frac{9b}a}=48$、Q10 $t+\frac3t\geqslant2\sqrt3$、
+%      Q11 $x_4(x_1+x_2)+\frac{32}{x_3x_4^2}=-4t+\frac{32}t\geqslant-64+2=-62$、
+%      Q12 $\left[\frac2v,\frac2u\right]\subseteq[u,v]$ 与 $(u+v)^2=(v-u)^2+4uv=9$、
+%      Q13 $\log_a\sqrt[N]{M}=\log_a M^{\frac1N}=\frac1N\log_a M$、
+%      Q15 $t-2=\frac{(a-1)^2}a$ 与 $\frac52-t=\frac{(2-a)(2a-1)}{2a}$、
+%      Q16 $\frac{x_1^2}2=\frac{(x_1^2+2)^2}{4x_1^2}$、Q17 $\frac{2x-5}{x-3}>2
+%      \Leftrightarrow\frac1{x-3}>0$、Q18 $f(\lvert a+2\rvert)<f(\lvert1-2a\rvert)$、
+%      Q19 $8+2\sqrt{2t\cdot\frac{27}t}=8+6\sqrt6$、Q20 $\frac{(3-4t)(3-t)}t
+%      =4t-15+\frac9t$ 与 $-2+\frac{(t-1)(4t-9)}t\leqslant-2$、
+%      Q21 $\left(t+\frac12\right)^2+\frac34$、$-4+(1-t)(5-t)\geqslant-4$、
+%      $\max\left\{\frac{1-m}{1+m},\frac{2m-1}{2m+1}\right\}$ 与
+%      $\frac{2(1-2m^2)}{(1+m)(2m+1)}$；
+%      \left…\right 不得拆到不同 $…$ 组；cases／方程组块整体算一个印刷行
+%      （Q11 题干、Q20 (2) 解析各一块）；
+%   ⑫ 子题标号 (1)(2)(3) 半角（Q17—Q21 题干与解析）；本卷无圈数字
+%      ①②③④ 用例、无公式编号 (1)(2)(3)(4) 用例；
+%   ⑬ 一条 \step = 原卷解析的一个印刷行；别并折行、别拆行；跨页续印
+%      按题合并（Q11 的 03 页、Q12 的 03—04 页、Q14 的 04—05 页、
+%      Q15 的 05 页、Q16 的 05—06 页、Q17 的 06—07 页、
+%      Q18 的 07—08 页、Q20 的 09 页、Q21 的 10—11 页）；
+%      11 页下半仅水印、无正文，Q21 解析 (3) 收尾 6 行在 11 页上半；
+%   ⑭ 配图：仅 Q11 一幅解析内配图，从 03 页右侧裁出、去粉色水印、
+%      去色、4× LANCZOS 放大存 figures/gao185_q11.png，
+%      \includegraphics[width=0.40\textwidth] 放在 \solbegin 内"故 $0<a\leqslant4$"
+%      一行之后的 \begin{center}…\end{center}，仅答案版出、无需
+%      \needvspace 守卫（非题目配图）；全卷无题目配图、无其它解析内配图。
+%
+% ③ 行数复核：一条 \step = 原卷解析的一个印刷行，cases 块作一个印刷行计。
+%   逐题数（逐页核对定稿）：Q3：2；Q4：1；Q5：0（\ans{}，不计 \step）；
+%   Q6：2；Q7：4；Q8：4；Q9：7；Q10：3；Q11：6；Q12：6；
+%   Q13：5；Q14：3；Q15：8；Q16：9；Q17：7；Q18：10；Q19：12；
+%   Q20：11；Q21：17。
+%   合计 117 行（117 条 \step ＋ 0 条 \stepm），与原卷逐题印刷行相等。
+%   全卷 19 题：1 处 \ans{}（Q5）＋ 18 题设 \solbegin…\solend，
+%   答案版【答案】/【解析】标记数 = 19 = 全卷题数。
+%
+% ④ 页码分布（供回原图复核）：
+%   01 页（2560×3620）：卷首标题＋"一、填空题"＋Q3 题干＋解析 2 行＋
+%   Q4 题干＋解析 1 行＋Q5 题干＋【答案】＋Q6 题干＋解析 2 行＋
+%   Q7 题干＋解析 4 行；
+%   02 页（2560×3620）：Q8 题干＋解析 4 行＋Q9 题干＋解析 7 行；
+%   03 页（2560×3620）：Q10 题干＋解析 3 行＋Q11 题干＋解析 6 行
+%   （解析内坐标图在右侧）＋Q12 题干＋解析首行；
+%   04 页（4762×6735）：Q12 解析后 5 行＋"二、选择题"＋Q13 题干＋
+%   四选项＋解析 5 行＋Q14 题干＋四选项；
+%   05 页（4762×6735）：Q14 解析 3 行＋Q15 题干＋四选项＋解析前 3 行＋
+%   Q16 题干（末行"的最小值为（ ）"）；
+%   06 页（4762×6735）：Q16 四选项＋解析前 7 行＋"三、解答题"＋
+%   Q17 题干＋两问＋解析首行；
+%   07 页（4762×6735）：Q17 解析后 6 行＋Q18 题干＋两问＋解析前 9 行；
+%   08 页（2560×3620）：Q18 解析末行＋Q19 题干＋两问＋解析 12 行；
+%   09 页（4762×6735）：Q20 题干＋三问＋解析 11 行；
+%   10 页（4762×6735）：Q21 题干＋三问＋解析前 11 行；
+%   11 页（2560×3620）：Q21 解析 (3) 后 6 行，下半仅水印、无正文。
+%   本稿按题连排，不丢行、不并折行；全卷末题为第 21 题，无附加题节。
+%
+% ⑤ 存疑照录（放大原图确认，照录未改、正文对应处另有 % 注）：
+%   1. Q3 解析"$\alpha$ 是 $\beta$ 的充分非必要条件 $\Leftrightarrow(1,3)
+%      \subset(0,a)\Leftrightarrow a\geqslant3$"用单线 ⊂（放大 01 页确认，
+%      与 Q12／Q17 带下划线的 \subseteq 不同），"实数 $a$ 的取值范围
+%      是 $[3,+\infty)$."照录未订正，子集符号照录 \subset、不统一；
+%   2. 判别式三角：Q7 解析 3 处、Q19 解析 1 处共 4 处均印等腰偏高三角，
+%      放大 01／08 页并与 高一170 扁等边 \triangle 原图并排比对（本卷
+%      宽高比约 0.7、扁等边约 1.04），照录 \Delta、不统一为 \triangle，
+%      全卷无 \Delta／\triangle 混用、无三角形记号 \triangle；
+%   3. Q13 解析"对于 $B$，$(\log_a M)^N\ne N\log_a M=\log_a M^n$，故 $B$
+%      错误；"末式指数印小写 $n$（与同行的 $N$ 不一致），放大 04 页确认
+%      原卷如此，属原卷笔误，照录未订正；
+%   4. 混合体例逐题排查：Q5 只印【答案】"$x\geqslant1$ 且 $y\geqslant1$"、
+%      无【解析】（01 页放大确认），按规范用 \ans{}、未补造解析；
+%      Q8—Q21 逐页放大确认全印【解析】，Q13—Q16 题干括号内原卷空白、
+%      无答案内印；Q13 解析末句"故选 $A$."不另提 \ans{}；
+%   5. "图像"／"图象"逐处核对：Q11 解析、Q18 解析共 3 处均印"图象"，
+%      全卷无"图像"用例，分别照录未统一（见 ② ⑨）；
+%   6. 半角逗号与全角逗号逐处照录未统一（Q7"$x_1,x_2$"、
+%      Q12"$u,v$ 同号"、Q16"$x_1,x_2\in D$"、Q18"$f(2)>f(3),m\in\Z$"、
+%      Q19"$x_1,x_2$"、Q20"$f(x^2)=3-4t,f(\sqrt x)=3-t$"为半角，
+%      Q5、Q6、Q9、Q11、Q15、Q17、Q21 中文叙述为全角／顿号）；
+%   7. Q12 解析"$0\notin[u,v]$ 且 $\left[\frac2v,\frac2u\right]\subseteq[u,v]$"
+%      的 \notin 与 \subseteq、Q17 题干与解析的 \overline A 与
+%      \overline{C\cup D} 上划线、Q17 (2)"$\overline{C\cup D}\subseteq E$"
+%      放大 04／06／07 页确认，照录未改；
+%   8. Q21 自定义名词"有界函数""上界"、cases 块（Q11 题干、
+%      Q20 (2) 解析）、Q11 解析"$\geqslant-64+2=-62$"与
+%      "等号当且仅当 $t=16$，即 $a=4$ 时成立"、Q15 解析
+%      "$M=\frac{17}4+\frac52k$"、Q20 (3)"必须有 $k<-2$"等
+%      逐字照录，未发现其它需订正的原卷笔误；
+%   9. 数集符号 Q6／Q8／Q10／Q17／Q19 的 R、Q18 的 Z 原卷印正体粗体，
+%      按全稿惯例归一 \R／\Z；本卷无 N、无红字小标题、无圈数字。
+%   全卷除此 9 类外未发现其它笔误／自相矛盾处。
+%
+\documentclass[a4paper,11pt]{article}
+\usepackage{common}
+
+\begin{document}
+
+\examtitlest[3]{2026--2027 年行知中学高一上期中}{集合与常用逻辑用语、不等式、函数}
+
+\bigsec{一、填空题}
+
+\begin{enumerate}
+\setcounter{enumi}{2}
+
+% === Q3 === 充分非必要条件；\subset 单线（见 ⑤ 1）；解析 2 行
+\item 设 $\alpha:1<x<3$，$\beta:0<x<a$，若 $\alpha$ 是 $\beta$ 的充分非必要条件，则实数 $a$ 的取值范围是\blankline[4.4em].
+
+\ifanswer
+\solbegin
+\step{$\alpha$ 是 $\beta$ 的充分非必要条件 $\Leftrightarrow(1,3)\subset(0,a)\Leftrightarrow a\geqslant3$，}% 原卷印单线 \subset，照录见头注 ⑤ 1
+\step{实数 $a$ 的取值范围是 $[3,+\infty)$.}
+\solend
+\fi
+
+% === Q4 === 对数换底；复杂式照录别简化；解析 1 行
+\item 若 $\lg2=a$，$\lg3=b$，则 $\log_5 72=$\blankline[4.4em].
+
+\ifanswer
+\solbegin
+\step{$\log_5 72=\dfrac{\lg(2^3\cdot3^2)}{\lg10-\lg2}=\dfrac{3a+2b}{1-a}$.}
+\solend
+\fi
+
+% === Q5 === 反证法假设；只印【答案】、无【解析】，用 \ans{}（见 ② ②、⑤ 4）
+\item 用反证法证明命题“若 $x+y<2$，则 $x<1$ 或 $y<1$”的过程中，应当作出的假设是\blankline[4.4em].
+
+\ifanswer
+\ans{$x\geqslant1$ 且 $y\geqslant1$}
+\fi
+
+% === Q6 === 绝对值方程；\R、\lvert…\rvert、\Leftrightarrow；解析 2 行
+\item 设 $x\in\R$，方程 $\lvert x-1\rvert+\lvert3x-1\rvert=\lvert4x-2\rvert$ 的解集为\blankline[4.4em].
+
+\ifanswer
+\solbegin
+\step{记 $u=x-1$，$v=3x-1$，则 $u+v=4x-2$. 由 $\lvert u\rvert+\lvert v\rvert=\lvert u+v\rvert\Leftrightarrow uv\geqslant0$，}
+\step{原方程等价于 $(x-1)(3x-1)\geqslant0$，即 $x\leqslant\dfrac13$ 或 $x\geqslant1$，解集为 $\left(-\infty,\dfrac13\right]\cup[1,+\infty)$.}
+\solend
+\fi
+
+% === Q7 === 韦达定理与判别式；\Delta 等腰偏高（见 ⑤ 2）；半角逗号；解析 4 行
+\item 方程 $x^2+(1-c)x+c=0$ 的两个实数根为 $x_1,x_2$，若 $x_1^2x_2+x_2^2x_1=6$，则实数 $c=$\blankline[4.4em].
+
+\ifanswer
+\solbegin
+\step{韦达定理得 $x_1+x_2=c-1$，$x_1x_2=c$，则 $x_1x_2(x_1+x_2)=c(c-1)=6$，}
+\step{解得 $c=3$ 或 $c=-2$.}
+\step{方程有两个实数根，要求 $\Delta=(1-c)^2-4c\geqslant0$；}% \Delta 等腰偏高，放大 01 页确认，见头注 ⑤ 2
+\step{$c=3$ 时 $\Delta=-8<0$，$c=-2$ 时 $\Delta=17>0$，所以 $c=-2$.}
+\solend
+\fi
+
+% === Q8 === 指数函数定义与基本不等式；\R、\left…\right；解析 4 行
+\item 已知指数函数 $f(x)=\left(m^2-2m+\dfrac74\right)\cdot m^x$ 在 $\R$ 上是严格减函数，正实数 $a,b$ 满足 $2a+3b=m$，则 $\dfrac3a+\dfrac2b$ 的最小值为\blankline[4.4em].
+
+\ifanswer
+\solbegin
+\step{由指数函数的定义，$m^2-2m+\dfrac74=1$，得 $m=\dfrac12$ 或 $m=\dfrac32$；}
+\step{又 $f(x)$ 严格递减，$0<m<1$，故 $m=\dfrac12$.}
+\step{$\dfrac3a+\dfrac2b=2\left(\dfrac3a+\dfrac2b\right)(2a+3b)=2\left(12+\dfrac{4a}b+\dfrac{9b}a\right)\geqslant2\left(12+2\sqrt{\dfrac{4a}b\cdot\dfrac{9b}a}\right)=48$，}
+\step{当且仅当 $2a=3b$，即 $a=\dfrac18$，$b=\dfrac1{12}$ 时取等号，最小值为 48.}
+\solend
+\fi
+
+% === Q9 === 二次不等式解集与系数比较；\mid、集合大括号；解析 7 行
+\item 已知关于 $x$ 的不等式 $ax^2+bx+c>0$ 的解集为 $\{x\mid1<x<2\}$，则关于 $x$ 的不等式 $bx^2-ax+c<0$ 的解集为\blankline[4.4em].
+
+\ifanswer
+\solbegin
+\step{已知关于 $x$ 的不等式 $ax^2+bx+c>0$ 的解集为 $\{x\mid1<x<2\}$，}
+\step{由解集为 $1<x<2$ 且二次函数在两根之间为正，得 $a<0$，两个根为 1，2，}
+\step{所以 $ax^2+bx+c=a(x-1)(x-2)=ax^2-3ax+2a$，}
+\step{比较系数得 $b=-3a$，$c=2a$.}
+\step{于是 $bx^2-ax+c=-3ax^2-ax+2a=-a(3x-2)(x+1)$，}
+\step{$a<0$，故 $bx^2-ax+c<0$ 等价于 $(3x-2)(x+1)<0$，解得 $-1<x<\dfrac23$，}
+\step{故 $bx^2-ax+c<0$ 的解集为 $\left\{x\mid-1<x<\dfrac23\right\}$.}
+\solend
+\fi
+
+% === Q10 === 指数换元与基本不等式；\R、\Leftrightarrow；解析 3 行
+\item 已知 $f(x)=3^{2x}-(k+1)\cdot3^x+3$，当 $x\in\R$ 时，$f(x)$ 的值恒大于零，则实数 $k$ 的取值范围\blankline[4.4em].
+
+\ifanswer
+\solbegin
+\step{令 $t=3^x>0$，则 $f(x)>0\Leftrightarrow k+1<t+\dfrac3t$.}
+\step{由 $t+\dfrac3t\geqslant2\sqrt3$，当且仅当 $t=\sqrt3$，即 $x=\dfrac12$ 时取等号，}
+\step{得 $k+1<2\sqrt3$，即 $k<2\sqrt3-1$，实数 $k$ 的取值范围是 $(-\infty,2\sqrt3-1)$.}
+\solend
+\fi
+
+% === Q11 === 分段函数四个解；cases、解析内配图（仅答案版出）；"图象"照录；解析 6 行
+\item 已知函数 $f(x)=\begin{cases}(x+2)^2,&x\leqslant0\\\lvert\log_2 x\rvert,&x>0\end{cases}$，若 $f(x)=a$ 有四个不同的解 $x_1,x_2,x_3,x_4$，且 $x_1<x_2<x_3<x_4$，则 $x_4(x_1+x_2)+\dfrac{32}{x_3x_4^2}$ 的最小值为\blankline[4.4em].
+
+\ifanswer
+\solbegin
+\step{作出 $f(x)$ 的图象与直线 $y=a$，如图.}
+\step{$(x+2)^2=a$ 在 $x\leqslant0$ 上有两个不同的解 $x=-2\pm\sqrt a$ 当且仅当 $0<a\leqslant4$；}
+\step{$\lvert\log_2 x\rvert=a$ 有两个不同的解 $x=2^{-a}$、$2^a$ 当且仅当 $a>0$.}
+\step{故 $0<a\leqslant4$，且 $x_1+x_2=-4$，$x_3=2^{-a}$，$x_4=2^a$.}
+\begin{center}
+% 分段函数图象与直线 y=a 图取 03 页右侧，去粉色水印、去色、4× LANCZOS 放大；仅答案版出
+\includegraphics[width=0.40\textwidth]{figures/gao185_q11.png}
+\end{center}
+\step{令 $t=2^a\in(1,16]$，则 $x_4(x_1+x_2)+\dfrac{32}{x_3x_4^2}=-4t+\dfrac{32}t\geqslant-64+2=-62$，}
+\step{等号当且仅当 $t=16$，即 $a=4$ 时成立，最小值为 $-62$.}
+\solend
+\fi
+
+% === Q12 === 对数函数值域与任意／存在；\notin、\subseteq、\pm；解析 6 行，跨 03—04 页
+\item 已知 $f(x)=\log_4 x$，若对任意 $x_1\in\left[\dfrac m2,2m\right]$，都存在 $x_2\in\left[\dfrac m2,2m\right]$，使得 $f(x_1)f(x_2)=2$，则实数 $m=$\blankline[4.4em].
+
+\ifanswer
+\solbegin
+\step{由定义域得 $m>0$，}
+\step{设 $u=\log_4\dfrac m2$，$v=\log_4(2m)$，则 $v-u=1$，函数的值域为 $[u,v]$.}
+\step{题意等价于 $0\notin[u,v]$ 且 $\left[\dfrac2v,\dfrac2u\right]\subseteq[u,v]$；}
+\step{$u,v$ 同号，端点条件 $u\leqslant\dfrac2v$、$\dfrac2u\leqslant v$ 等价于 $uv=2$，}
+\step{于是 $(u+v)^2=(v-u)^2+4uv=9$，即 $2\log_4 m=\pm3$，}
+\step{得 $m=8$ 或 $m=\dfrac18$，两者均满足题意.}
+\solend
+\fi
+
+\end{enumerate}
+
+\bigsec{二、选择题}
+
+\begin{enumerate}
+\setcounter{enumi}{12}
+
+% === Q13 === 对数运算四选项逐项排除；2×2 选项；解析 5 行，末句"故选 $A$."不另提 \ans{}
+\item 若 $a>0$，$a\ne1$，$M>0$，$N>0$，下列运算正确的是\mbox{（\quad）}
+
+\keepwithprev
+A. $\log_a\sqrt[N]{M}=\dfrac1N\log_a M$\qquad B. $(\log_a M)^N=N\log_a M$
+
+C. $(\log_a M)\div(\log_a N)=\log_a(M-N)$\qquad D. $\log_a M+\log_a N=\log_a(M+N)$
+
+\ifanswer
+\solbegin
+\step{对于 $A$，$\log_a\sqrt[N]{M}=\log_a M^{\frac1N}=\dfrac1N\log_a M$，故 $A$ 正确；}
+\step{对于 $B$，$(\log_a M)^N\ne N\log_a M=\log_a M^n$，故 $B$ 错误；}% 原卷印小写 n，笔误照录，见头注 ⑤ 3
+\step{对于 $C$，$(\log_a M)\div(\log_a N)\ne\log_a(M-N)$，故 $C$ 错误；}
+\step{对于 $D$，$\log_a M+\log_a N=\log_a MN\ne\log_a(M+N)$，故 $D$ 错误.}
+\step{故选 $A$.}
+\solend
+\fi
+
+% === Q14 === 解集中恰有 3 个整数；四选项横排一行（缩略总览里"四个菱形／圆圈"实为区间选项）；解析 3 行，跨 04—05 页
+\item 设 $a>0$，若关于 $x$ 的不等式 $x^2-(2a-1)x-2a<0$ 的解集中恰有 3 个整数，则实数 $a$ 的取值范围是\mbox{（\quad）}
+
+\keepwithprev
+A. $\left[1,\dfrac32\right]$\qquad B. $\left(1,\dfrac32\right]$\qquad C. $\left[\dfrac12,1\right]$\qquad D. $\left(\dfrac12,1\right]$
+
+\ifanswer
+\solbegin
+\step{已知关于 $x$ 的不等式 $x^2-(2a-1)x-2a<0$，则 $(x+1)(x-2a)<0$，}
+\step{则 $-1<x<2a$，又解集中恰有 3 个整数，则 $2<2a\leqslant3$，则 $1<a\leqslant\dfrac32$，}
+\step{则 $a$ 的取值范围为 $\left(1,\dfrac32\right]$. 故选 $B$.}
+\solend
+\fi
+
+% === Q15 === 三角形边长与函数值域；四选项横排一行；顿号、\left…\right；解析 8 行
+\item 已知函数 $f(x)=4^x+k\cdot2^x+k\cdot2^{-x}+4^{-x}$，若对于任意的 $x_1$、$x_2$、$x_3\in[-1,1]$，以 $f(x_1)$、$f(x_2)$、$f(x_3)$ 为长度的线段都可以围成三角形，则 $k$ 的取值范围为\mbox{（\quad）}
+
+\keepwithprev
+A. $\left(\dfrac12,+\infty\right)$\qquad B. $\left(\dfrac13,+\infty\right)$\qquad C. $\left(\dfrac16,+\infty\right)$\qquad D. $\left(\dfrac1{12},+\infty\right)$
+
+\ifanswer
+\solbegin
+\step{取 $x_1=x_2=x_3=0$，得 $f(0)=2+2k>0$，即 $k>-1$.}
+\step{令 $a=2^x\in\left[\dfrac12,2\right]$，$t=a+\dfrac1a$.}
+\step{由 $t-2=\dfrac{(a-1)^2}a\geqslant0$，$\dfrac52-t=\dfrac{(2-a)(2a-1)}{2a}\geqslant0$，得 $t\in\left[2,\dfrac52\right]$，}
+\step{两端均可取到，且 $f(x)=t^2+kt-2$.}
+\step{当 $2\leqslant t_1<t_2\leqslant\dfrac52$ 时，$(t_2^2+kt_2-2)-(t_1^2+kt_1-2)=(t_2-t_1)(t_1+t_2+k)>0$，}
+\step{因此最小值 $m=2+2k$，最大值 $M=\dfrac{17}4+\dfrac52k$.}
+\step{任意三个函数值都能作为三角形的边长，等价于 $m>0$ 且 $2m>M$，}
+\step{即 $k>-1$ 且 $2(2+2k)>\dfrac{17}4+\dfrac52k$，解得 $k>\dfrac16$，故选 $C$.}
+\solend
+\fi
+
+% === Q16 === 性质 M 自定义；\ne、\sqrt、\lvert…\rvert；四选项横排一行；解析 9 行，跨 05—06 页
+\item 定义域为 $D$ 的函数 $f(x)$，存在 $x_1,x_2\in D$ 且 $x_1\ne x_2$，使得 $f(x_1^2)=f(x_2^2)=2f(x_1+x_2)$，则称函数 $f(x)$ 具有性质 $M$，若函数 $g(x)=\lvert\log_2 x-1\rvert$，$x\in(0,a]$ 具有性质 $M$，则实数 $a$ 的最小值为\mbox{（\quad）}
+
+\keepwithprev
+A. $\sqrt2$\qquad B. $\sqrt{2+\sqrt3}$\qquad C. $\sqrt{2+2\sqrt3}$\qquad D. $\sqrt{2+2\sqrt2}$
+
+\ifanswer
+\solbegin
+\step{不妨设 $x_1>x_2>0$. 由 $\lvert2\log_2 x_1-1\rvert=\lvert2\log_2 x_2-1\rvert$ 且 $x_1^2\ne x_2^2$，}
+\step{得 $2\log_2 x_1-1=-(2\log_2 x_2-1)$，即 $x_1x_2=2$.}
+\step{从而 $x_1>\sqrt2>x_2$，$x_1+x_2>2\sqrt{x_1x_2}=2\sqrt2>2$，}
+\step{于是 $g(x_1^2)=2\log_2 x_1-1=\log_2\dfrac{x_1}{x_2}$，}
+\step{$2g(x_1+x_2)=2\log_2\dfrac{x_1+x_2}2=\log_2\dfrac{(x_1+x_2)^2}4$.}
+\step{由 $\dfrac{x_1}{x_2}=\dfrac{(x_1+x_2)^2}4$ 及 $x_2=\dfrac2{x_1}$，得 $\dfrac{x_1^2}2=\dfrac{(x_1^2+2)^2}{4x_1^2}$，即 $2x_1^4=(x_1^2+2)^2$，}
+\step{开方得 $\sqrt2 x_1^2=x_1^2+2$，$x_1^2=2+2\sqrt2$，}
+\step{所以 $x_1=\sqrt{2+2\sqrt2}$，$x_2=\sqrt{2\sqrt2-2}$.}
+\step{要使 $x_1,x_2\in(0,a]$，须 $a\geqslant\sqrt{2+2\sqrt2}$，故选 $D$.}
+\solend
+\fi
+
+\end{enumerate}
+
+\bigsec{三、解答题}
+
+\begin{enumerate}
+\setcounter{enumi}{16}
+
+% === Q17 === 集合运算与补集上划线；\R、\subseteq、\overline{}、\Leftrightarrow；解析 7 行，跨 06—07 页
+\item 设全集 $U=\R$，集合 $A=\{x\mid1\leqslant\log_2 x<2\}$，$B=\left\{x\mid\dfrac{2x-5}{x-3}>2\right\}$，$C=\{x\mid x\leqslant a-1\}$，$D=\{x\mid x>a+2\}$.
+
+(1) 求 $A\cup B$、$\overline A\cap B$；
+
+(2) 若集合 $E=\{x\mid x<0$ 或 $x\geqslant4\}$，且 $\overline{C\cup D}\subseteq E$，求实数 $a$ 的取值范围.
+
+\ifanswer
+\solbegin
+\step{(1) $1\leqslant\log_2 x<2\Leftrightarrow2\leqslant x<4$，所以 $A=[2,4)$，}
+\step{$\dfrac{2x-5}{x-3}>2\Leftrightarrow\dfrac1{x-3}>0\Leftrightarrow x>3$，所以 $B=(3,+\infty)$，}
+\step{从而 $A\cup B=[2,+\infty)$，又 $\overline A=(-\infty,2)\cup[4,+\infty)$，所以 $\overline A\cap B=[4,+\infty)$；}
+\step{(2) 因为 $C=(-\infty,a-1]$，$D=(a+2,+\infty)$，所以 $\overline{C\cup D}=(a-1,a+2]$，}
+\step{该区间包含于 $E=(-\infty,0)\cup[4,+\infty)$，}
+\step{当且仅当它完全包含于上述两个区间之一，即 $a+2<0$ 或 $a-1\geqslant4$，}
+\step{解得 $a<-2$ 或 $a\geqslant5$，实数 $a$ 的取值范围为 $(-\infty,-2)\cup[5,+\infty)$.}
+\solend
+\fi
+
+% === Q18 === 幂函数奇偶性与单调性；\Z、"图象"照录、半角逗号；解析 10 行，跨 07—08 页
+\item 已知幂函数 $f(x)=x^{m^2-4m}$ 为关于 $y$ 轴对称，且 $f(2)>f(3),m\in\Z$.
+
+(1) 求 $m$ 的值；
+
+(2) 若 $f(a+2)<f(1-2a)$，求实数 $a$ 的取值范围.
+
+\ifanswer
+\solbegin
+\step{(1) 由 $f(2)>f(3)$，得幂函数 $f(x)$ 在区间 $(0,+\infty)$ 上严格减，}
+\step{则 $m^2-4m<0$，解得 $0<m<4$，又 $m\in\Z$，则 $m$ 的值为 1,2,3，}
+\step{由 $f(x)$ 的图象关于 $y$ 轴对称，函数 $f(x)=x^{m^2-4m}$ 为偶函数，}
+\step{则 $m^2-4m$ 为偶数，所以 $m=2$.}
+\step{(2) 由 (1) 得函数 $f(x)=x^{-4}$ 定义域为 $(-\infty,0)\cup(0,+\infty)$，}
+\step{其图象关于 $y$ 轴对称，且在 $(0,+\infty)$ 上严格减，}
+\step{不等式 $f(a+2)<f(1-2a)\Leftrightarrow f(\lvert a+2\rvert)<f(\lvert1-2a\rvert)$，}
+\step{则 $0<\lvert2a-1\rvert<\lvert a+2\rvert$，故 $2a-1\ne0$，且 $(2a-1)^2<(a+2)^2$，}
+\step{即 $(a-3)(3a+1)<0$，解得 $-\dfrac13<a<\dfrac12$ 或 $\dfrac12<a<3$，}
+\step{所以 $a$ 的取值范围是 $\left(-\dfrac13,\dfrac12\right)\cup\left(\dfrac12,3\right)$.}
+\solend
+\fi
+
+% === Q19 === 二次方程根分布与恒成立；\Delta 等腰偏高（见 ⑤ 2）、\R、\sqrt；解析 12 行
+\item 设函数 $f(x)=2x^2-ax+2a+10$，$a\in\R$.
+
+(1) 若方程 $f(x)=0$ 有两个实数根分别为 $x_1,x_2$，且 $(x_1-1)(x_2-1)>0$，求实数 $a$ 的取值范围；
+
+(2) 当 $x\in[4,+\infty)$ 时，不等式 $f(x)\geqslant-9$ 恒成立，求 $a$ 的取值范围.
+
+\ifanswer
+\solbegin
+\step{(1) 方程有两个实数根，}
+\step{要求 $\Delta=a^2-8(2a+10)=(a+4)(a-20)\geqslant0\Leftrightarrow a\leqslant-4$ 或 $a\geqslant20$，}% \Delta 等腰偏高，放大 08 页确认，见头注 ⑤ 2
+\step{由韦达定理得 $x_1+x_2=\dfrac a2$，$x_1x_2=a+5$，}
+\step{于是 $(x_1-1)(x_2-1)=x_1x_2-(x_1+x_2)+1=\dfrac{a+12}2>0\Leftrightarrow a>-12$，}
+\step{两条件取交集，得 $a\in(-12,-4]\cup[20,+\infty)$.}
+\step{(2) 当 $x\geqslant4$ 时，$x-2>0$，}
+\step{因此 $f(x)\geqslant-9\Leftrightarrow a(x-2)\leqslant2x^2+19\Leftrightarrow a\leqslant2x+4+\dfrac{27}{x-2}$，}
+\step{令 $t=x-2\geqslant2$，}
+\step{则 $2x+4+\dfrac{27}{x-2}=8+2t+\dfrac{27}t\geqslant8+2\sqrt{2t\cdot\dfrac{27}t}=8+6\sqrt6$，}
+\step{当且仅当 $2t=\dfrac{27}t$，即 $t=\dfrac{3\sqrt6}2\geqslant2$ 时取等号，}
+\step{所以右式的最小值为 $8+6\sqrt6$.}
+\step{不等式恒成立等价于 $a\leqslant8+6\sqrt6$，即 $a\in(-\infty,8+6\sqrt6]$.}
+\solend
+\fi
+
+% === Q20 === 对数函数三问；cases 块整体一个印刷行、\lvert…\rvert、\sqrt；解析 11 行
+\item 已知函数 $f(x)=3-2\log_2 x$，$g(x)=\log_2 x$.
+
+(1) 如果 $x\in[1,8]$，求函数 $h(x)=[f(x)+1]g(x)$ 的值域；
+
+(2) 求函数 $M(x)=\dfrac{f(x)+g(x)+\lvert f(x)-g(x)\rvert}{2}$ 的最小值；
+
+(3) 如果存在 $x\in[2,4]$，使得不等式 $f(x^2)f(\sqrt x)>k\cdot g(x)$ 成立，求实数 $k$ 的取值范围.
+
+\ifanswer
+\solbegin
+\step{令 $t=\log_2 x$，则 $f(x)=3-2t$，$g(x)=t$.}
+\step{(1) $x\in[1,8]$ 时，$t\in[0,3]$，且 $h(x)=(4-2t)t=-2(t-1)^2+2$，}
+\step{当 $t=1$ 时取最大值 2，当 $t=3$ 时取最小值 $-6$，故值域为 $[-6,2]$.}
+\step{(2) $x>0$ 时，$t$ 可取任意实数，且 $M(x)=\dfrac{3-t+\lvert3-3t\rvert}2=\begin{cases}3-2t, & t\leqslant1\\t, & t>1\end{cases}$；}
+\step{当 $t\leqslant1$ 时，$3-2t\geqslant1$；当 $t>1$ 时，$M(x)=t>1$.}
+\step{因此 $M(x)$ 的最小值为 1，在 $t=1$，即 $x=2$ 时取得.}
+\step{(3) $x\in[2,4]$ 时，$t\in[1,2]$，且 $f(x^2)=3-4t,f(\sqrt x)=3-t$；}% 半角逗号照录，见头注 ② ⑩
+\step{由于 $t>0$，原不等式等价于 $k<\dfrac{(3-4t)(3-t)}t=4t-15+\dfrac9t$，}
+\step{对 $t\in[1,2]$，有 $t-1\geqslant0$，$4t-9<0$，}
+\step{于是 $4t-15+\dfrac9t=-2+\dfrac{(t-1)(4t-9)}t\leqslant-2$，等号当且仅当 $t=1$ 时成立.}
+\step{因此，存在满足条件的 $x$，必须有 $k<-2$，实数 $k$ 的取值范围为 $(-\infty,-2)$.}
+\solend
+\fi
+
+% === Q21 === "有界函数""上界"自定义名词三问；\left…\right、\max、cases；解析 17 行，跨 10—11 页
+\item 定义在 $D$ 上的函数 $f(x)$，如果满足：对任意 $x\in D$，存在常数 $M>0$，都有 $\lvert f(x)\rvert\leqslant M$ 成立，则称 $f(x)$ 是 $D$ 上的有界函数，其中 $M$ 称为函数 $f(x)$ 的上界. 已知函数 $f(x)=1+a\cdot2^x+4^x$，$g(x)=\dfrac{1-m\cdot2^x}{1+m\cdot2^x}$.
+
+(1) 当 $a=1$ 时，求函数 $f(x)$ 在 $(1,+\infty)$ 上的值域，并判断函数 $f(x)$ 在 $(1,+\infty)$ 上是否为有界函数，请说明理由；
+
+(2) 若 $f(x)$ 是 $(-\infty,0]$ 上的有界函数，且 $f(x)$ 的上界为 4，求实数 $a$ 的取值范围；
+
+(3) 若 $m>0$，求函数 $g(x)$ 在 $[0,1]$ 上的上界 $T$ 的取值范围.
+
+\ifanswer
+\solbegin
+\step{(1) 当 $a=1$ 时，令 $t=2^x$，则 $t\in(2,+\infty)$，且 $f(x)=t^2+t+1=\left(t+\dfrac12\right)^2+\dfrac34$，}
+\step{它在 $t\in(2,+\infty)$ 上严格递增，所以值域为 $(7,+\infty)$.}
+\step{对任意 $M>0$，取 $x=\log_2(M+2)>1$，}
+\step{则 $\lvert f(x)\rvert=1+2^x+4^x>2^x=M+2>M$，}
+\step{所以 $f(x)$ 在 $(1,+\infty)$ 上不是有界函数.}
+\step{(2) 令 $t=2^x$，则 $t\in(0,1]$，要求 $-4\leqslant t^2+at+1\leqslant4$ 对任意 $t\in(0,1]$ 成立.}
+\step{取 $t=1$，得 $-4\leqslant a+2\leqslant4$，即 $-6\leqslant a\leqslant2$.}
+\step{当 $-6\leqslant a\leqslant2$ 时，对任意 $t\in(0,1]$，}
+\step{均有 $t^2+at+1\geqslant t^2-6t+1=-4+(1-t)(5-t)\geqslant-4$，}
+\step{$t^2+at+1\leqslant t^2+2t+1=(t+1)^2\leqslant4$，因此 $a$ 的取值范围为 $[-6,2]$.}
+\step{(3) 因为 $m>0$，所以 $g(x)=\dfrac2{1+m\cdot2^x}-1$ 在 $[0,1]$ 上严格递减，}
+\step{从而 $\dfrac{1-2m}{1+2m}\leqslant g(x)\leqslant\dfrac{1-m}{1+m}$，}
+\step{$\lvert g(x)\rvert$ 在 $[0,1]$ 上的最大值为 $\max\left\{\dfrac{1-m}{1+m},\dfrac{2m-1}{2m+1}\right\}$（它总是正数），}
+\step{$T$ 是上界当且仅当 $T$ 不小于这个最大值.}
+\step{又 $\dfrac{1-m}{1+m}-\dfrac{2m-1}{2m+1}=\dfrac{(1-m)(2m+1)-(2m-1)(1+m)}{(1+m)(2m+1)}=\dfrac{2(1-2m^2)}{(1+m)(2m+1)}$，}
+\step{所以当 $0<m\leqslant\dfrac{\sqrt2}2$ 时，$T\in\left[\dfrac{1-m}{1+m},+\infty\right)$；}
+\step{当 $m>\dfrac{\sqrt2}2$ 时，$T\in\left[\dfrac{2m-1}{2m+1},+\infty\right)$.}
+\solend
+\fi
+
+\end{enumerate}
+
+\end{document}
