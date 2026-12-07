@@ -1,0 +1,520 @@
+% 高一187_复旦实验_期中.tex
+%   —— 高一上数学"2026-2027 年复旦实验高一上期中"（试卷版/答案版/紧凑版）
+% 试卷版：xelatex 高一187_复旦实验_期中.tex
+% 答案版：xelatex "\def\isanswer{1}\input{高一187_复旦实验_期中.tex}"
+% 紧凑版：xelatex "\def\iscompact{1}\input{高一187_复旦实验_期中.tex}"
+%
+% ① 原始材料：微信公众号"魔都数学加油站"连载试卷（连载号 187，本地编号
+% 与连载号一致），原文 https://mp.weixin.qq.com/s/8UfTeb5TyKqXJFTNRZCSnQ ，
+% 标题"27学年高一187——2026-2027年上海市复旦实验高一上期中"，
+% 发布日 2026-12-07；原卷卷面标题"2026-2027 年复旦实验高一上期中"
+% （卷面未印副标题、未印连载号）。正文为 9 张 PNG 页，混排两种分辨率：
+% 01／02／03／07 为 4762×6735，04／05／06／08／09 为 2560×3620，
+% 逐页按各自分辨率放大核对。09 页为 Q21 解析收尾页＋粉红斜水印，
+% 仍是试卷页，解析照录（下半页空白、无正文）。
+% 体例：讲评版——填空 3—12（10 题，01 页"一、填空题"自 Q3 起）、
+% 选择 13—16（4 题，03 页中部"二、选择题"自 Q13 起）、
+% 解答 17—21（5 题，04 页下部"三、解答题"自 Q17 起），共 19 题，
+% 自第 3 题起编（1、2 未印在本篇）。
+% 混合体例逐页排查结果（9 页逐页放大核实，见 ② ② 与 ⑤）：
+%   Q3—Q8 全印【解析】（01 页，含 Q5 的 cases 不等式组、Q8 的绝对值方程
+%   分三段讨论）；Q9—Q12 印【解析】；Q13、Q14 **把答案印在题干括号内**
+%   ("( B )"、" ( D ) ")，题下无【答案】/【解析】段；Q15、Q16 印【解析】
+%   且末句"故选 $A$""故选 $C$"；Q17—Q21 印【解析】。
+%   全卷无"只印【答案】而无【解析】"的题；共 2 处括号内联答案。
+% 卷面粉红色斜水印"魔都数学加油站"及公众号页脚未录入。
+% 全卷插图清单（逐页放大通读 9 页确认）：全卷无插图——9 页逐页放大确认
+% 无题目配图、无解析内配图、无表格、无"如图"处。缩略总览里 02 页疑似
+% 的"分数式／方框"实为 Q10 题干与解析的 cases 大括号不等式组、Q12 题干
+% $\dfrac1{\log_2(2ax^2-4x+a)}$ 的分式线；05 页疑似的"分数式／方框"实为
+% Q17 解析 $\{a\mid a\geqslant3\}$ 的集合大括号、Q18 的 $\dfrac{x^2+x+1}x$
+% 等分式线与 $2\sqrt{(-x)\cdot(-\frac1x)}=2$、
+% $2\sqrt{(x-1)\cdot\frac4{x-1}}+5=9$ 的根号上划线；
+% 07 页"综上，$x$ 的取值范围是 $[-\frac12,\frac32]$"的方括号区间同理。
+% Q5／Q10／Q12 的 cases 块、Q12／Q18／Q21 的嵌套分式、Q20 距离公式
+% $\sqrt{(x_1-x_2)^2+(y_1-y_2)^2}$ 的根号、Q16 五命题与 Q13—Q16 四选项
+% 均为排版数学式或可用行内文本重排者，非插图、无需裁图、无需 tabular。
+%
+% 卷首标题：原卷印作"2026-2027 年复旦实验高一上期中"，年份区间按全稿惯例排 en dash；
+% 原卷卷面未印副标题，本稿按同期中卷知识模块口径补出"集合与常用逻辑用语、不等式、函数"。
+%
+% ② 与原卷的排版差异／照录项清单：
+%   ① 原文从第 3 题起，本稿保留原题号；共 19 题三节，解答题 5 题到 21；
+%      三节各自一个 enumerate + \setcounter{enumi}{2}/{12}/{16}（不贯穿），
+%      用 \examtitlest[3] 起手；三节节首题号 3／13／17 逐页放大确认；
+%   ② 讲评版混合体例：Q13、Q14 原卷把答案"$B$""$D$"直接印在题干括号内
+%      （03 页"( B )""( D )"），题下无【答案】/【解析】段，按 高一169 Q13／
+%      高一114 Q14／高一175 Q13 成例：试卷版括号 \mbox{（\quad）} 留空、
+%      答案版另提 \ans{$B$}／\ans{$D$}（放在 \ifanswer…\fi 内，不计入 \step 账），
+%      未补造解析；其余 17 题逐题印【解析】，用
+%      \ifanswer → \solbegin → \step → \solend → \fi；
+%      Q15、Q16 括号留空，答案在解析末句"故选 $A$""故选 $C$"，不另提 \ans{}；
+%      全卷 2 处 \ans{} ＋ 17 处 \solbegin…\solend，答案版
+%      【答案】/【解析】标记数 = 19 = 全卷题数；
+%      9—21 题逐题排查结果（03—09 页逐页放大，勿臆断、勿补造解析）：
+%      Q9【解析】、Q10【解析】、Q11【解析】、Q12【解析】、
+%      Q13 括号内印 $B$／题下无标记 → \ans{$B$}、
+%      Q14 括号内印 $D$／题下无标记 → \ans{$D$}、
+%      Q15【解析】（末句"故选 $A$"）、Q16【解析】（末句"故选 $C$"）、
+%      Q17【解析】、Q18【解析】、Q19【解析】、Q20【解析】、Q21【解析】；
+%      即只印【答案】而无【解析】的题 0 道、答案印题干括号内的题 2 道
+%      （Q13、Q14），其余 17 道逐题印【解析】；首页 Q3—Q8 全【解析】
+%      （含 Q5 cases 不等式组、Q8 绝对值方程分三段讨论）；
+%   ③ 原卷卷面未印副标题，本稿按知识模块口径补出；
+%   ④ 原卷填空横线按全稿惯例排 \blankline[4.4em]（Q3—Q12）；选择题括号
+%      一律 \mbox{（\quad）} 留空，选项段前按惯例各加 \keepwithprev；
+%      选项行数按原卷实际印刷：Q13／Q14／Q15 为 2×2 两行，
+%      Q16 四个选项横排一行；解答题不留作答区、不加 \ansspace（原卷为讲评版）；
+%   ⑤ 数集：Q8 题干"$x\in R$"、Q12 题干与解析"$x\in \mathbf{R}$"（正体粗体 R）、
+%      Q16"$c\in R$"、Q17"全集 $U=R$"原卷印斜体或正体粗体 R，归一 \R；
+%      本卷无 \N 用例（Q10"两个整数解"未用 N）；绝对值排 \lvert…\rvert
+%      （Q8、Q15、Q16、Q17、Q20 多处），集合描述竖线排 \mid
+%      （Q3、Q12、Q17、Q21 等），不等号按全稿惯例一律 \leqslant／\geqslant
+%      （禁 \le/\ge/\leq/\geq）；补集上划线 Q17 (1) 题干"$\overline A\cap B$"
+%      与解析"$\overline A=(-\infty,-2]\cup[3,+\infty)$"照录 \overline{A}；
+%   ⑥ 子集／父集符号：Q5 解析"$[1-m,1+m]\supset[-2,10]$"原卷印开口
+%      朝左的单线 \supset（非 \supsetneq），Q17 (2) 解析"$A\subseteq C$"
+%      印带下划线的 \subseteq，放大 01／05 页分别确认、照录未统一；
+%      本卷无 \subsetneq／\supsetneq 用例；
+%   ⑦ 判别式 \triangle／\Delta：Q9 解析"则 $\triangle=a^2-36<0$"
+%      原卷印细线空心扁等边三角（宽高比约 1.0），Q12 解析
+%      "$\Delta=16-8a(a-1)<0$"原卷印粗黑实心等腰偏高三角（宽高比约 0.5）；
+%      02／03 页局部裁切并排放大比对确认两处**不同形**，故 Q9 照录
+%      \triangle、Q12 照录 \Delta，逐处核对、不混用、不统一（详见 ⑤ 1）；
+%   ⑧ 红字：逐页扫描 9 页，粉红斜水印与黑字交界的抗锯齿橙像素不构成
+%      红色加粗小标题，全卷无红色小标题，故无 \stepm、无红字定义；
+%   ⑨ "图像"／"图象"：逐页扫描 9 页，全卷无"图像"／"图象"用例，
+%      无需照录；中文弯引号照录：Q13""$A\cap B=A$""""$A=B$""、
+%      Q14""$a$、$b$、$c$ 至少有一个是正数""、Q16""$a>b$""""$a^3>b^3$""，
+%      正文一律弯引号（U+201C/U+201D）；注释里一律 ASCII 引号；
+%      全角冒号"阅读材料一：""阅读材料二：""证明：""记""结合阅读材料
+%      解析下列问题："照录；Q19"弗朗索瓦 · 韦达"的中文间隔号" · "
+%      文本模式照录；
+%   ⑩ 半角逗号在并列数学式组之间逐处照录（Q12 解析
+%      "$x\in\R$,$2ax^2-4x+a>0$"、Q18 (2)"$x-1>0$,$\dfrac4{x-1}>0$"、
+%      Q19 题干"$\alpha,\beta$"与解析"$2+x_1=3$,$2x_1=m$""$x_1=1$,$m=2$"
+%      "$\lg\alpha+\lg\beta=2$,$\lg\alpha\cdot\lg\beta=-2$"、
+%      Q20 题干与解析"$A(x_1,y_1)$,$B(x_2,y_2)$""$A(2x,1)$,$B(3,-2x)$"
+%      "$A(x,a)$,$B(3,x)$"）；中文叙述里的全角逗号／顿号照录
+%      （Q13"设 $A$、$B$ 是非空集合"、Q14"$a$、$b$、$c$ 至少有一个是正数"、
+%      Q16"设 $a$、$b$、$c\in\R$"、Q19 (1)"，所以 $x_1=1$,$m=2$"、
+%      Q21 材料"正实数 $a$，$b$ 满足 $ab=1$"与 (2)"正实数 $a$、$b$ 满足
+%      $ab=1$"两处标点不同、分别照录）；行末西文句点 ASCII `.`；
+%   ⑪ 复杂式照录别简化：Q5 $\begin{cases}m>0\\1-m\leqslant-2\\1+m\geqslant10\end{cases}$
+%      与"且等号不同时取得"、Q7 $\log_2 48=\log_2 3+\log_2 16=\dfrac1a+4$、
+%      Q10 两个 cases 块、Q12 的 $\dfrac1{\log_2(2ax^2-4x+a)}$ 与
+%      $\begin{cases}2a>0\\\Delta=16-8a(a-1)<0\end{cases}$、
+%      Q16 的 $(a-b)\left[(a+\frac12b)^2+\frac34b^2\right]>0$ 与 $\Leftrightarrow$、
+%      Q18 的 $2\sqrt{(-x)\cdot(-\frac1x)}=2$、
+%      $y=\dfrac{x^2+3x}{x-1}=\dfrac{(x-1)^2+5(x-1)+4}{x-1}$、
+%      Q20 的 $\lvert AB\rvert=\sqrt{(x_1-x_2)^2+(y_1-y_2)^2}$、
+%      Q21 材料与解析的嵌套分式 $\dfrac{a+\dfrac1a}{(1+a)\dfrac1a}$、
+%      $\dfrac1{1+\dfrac{2a}{a^2+2a+3}}$、$\dfrac2{a+\dfrac3a+2}$、
+%      $\dfrac1{\dfrac{\sqrt3+1}2}$ 逐字照录；
+%      \left…\right 不得拆到不同 $…$ 组；cases／方程组块整体算一个印刷行；
+%   ⑫ 子题标号 (1)(2)(3) 按全稿惯例排半角（Q17—Q21）；
+%      Q21 材料内"常用的途径有：(1) 整体观察；(2) 整体设元；(3) 整体代入；
+%      (4) 整体求和等."的列举编号亦按全稿惯例排半角；圈数字 ①②③④⑤
+%      为印刷字符、文本模式照录、不塞进数学模式（Q9 题干 ①②、
+%      Q16 题干 ①—⑤ 及解析"对于①""对于②"等、Q21 材料小问编号不用圈数字）；
+%   ⑬ 一条 \step = 原卷解析的一个印刷行；别并折行、别拆行；跨页续印
+%      按题合并（Q8 的 01—02 页、Q12 的 02—03 页、Q15 的 03—04 页、
+%      Q17 的 04—05 页、Q18 的 05—06 页、Q20 的 06—07 页、
+%      Q21 的 08—09 页）；跨三段裁片上下交界处重复出现的行只算一个印刷行；
+%      原卷折行的题干（Q5、Q9、Q12、Q19、Q20、Q21 材料）仍为一个题干；
+%   ⑭ 配图：全卷无插图，无 \includegraphics、无 \needvspace 守卫；
+%
+% ③ 行数复核：一条 \step = 原卷解析的一个印刷行，cases 块作一个印刷行计。
+%   逐题数（逐页核对定稿）：Q3：2；Q4：2；Q5：2；Q6：2；Q7：1；
+%   Q8：4；Q9：3；Q10：5；Q11：3；Q12：6；Q13：0（\ans{}，不计 \step）；
+%   Q14：0（\ans{}，不计 \step）；Q15：5；Q16：7；Q17：7；Q18：12；
+%   Q19：5；Q20：16；Q21：10。
+%   合计 92 行（92 条 \step ＋ 0 条 \stepm），与原卷逐题印刷行相等。
+%   全卷 19 题：2 处 \ans{}（Q13 $B$、Q14 $D$）＋ 17 题设 \solbegin…\solend，
+%   答案版【答案】/【解析】标记数 = 2 ＋ 17 = 19 = 全卷题数。
+%
+% ④ 页码分布（供回原图复核）：
+%   卷首标题＋"一、填空题"＋Q3 题干＋解析 2 行＋Q4 题干＋解析 2 行＋
+%   Q5 题干＋解析 2 行（含 cases 块）＋Q6 题干＋解析 2 行＋Q7 题干＋解析 1 行＋
+%   Q8 题干＋解析前 2 行在 01 页；
+%   Q8 解析后 2 行＋Q9 题干＋解析 3 行＋Q10 题干＋解析 5 行＋
+%   Q11 题干＋解析 3 行＋Q12 题干在 02 页；
+%   Q12 解析 6 行＋"二、选择题"＋Q13 题干＋四选项（括号内印 $B$）＋
+%   Q14 题干＋四选项（括号内印 $D$）＋Q15 题干＋四选项＋解析前 4 行
+%   在 03 页；
+%   Q15 解析末行（"综上 … 故选 $A$."）＋Q16 题干＋四选项＋解析 7 行＋
+%   "三、解答题"＋Q17 题干＋(1)(2) 两问＋解析前 4 行在 04 页；
+%   Q17 解析后 3 行＋Q18 (1)(2)(3) 三问＋解析 (1) 4 行＋(2) 前 2 行＋
+%   (3) 首行在 05 页；
+%   Q18 解析 (3) 后 3 行＋Q19 题干首段＋(1)(2) 两问＋解析 5 行＋
+%   Q20 题干首段（距离公式与曼哈顿距离定义）＋(1) 问在 06 页；
+%   Q20 (2) 问＋解析 (1) 9 行＋(2) 前 2 行在 07 页上半、
+%   (2) 后 5 行在 07 页下半；
+%   Q21 阅读材料一／例如／证明／阅读材料二／例如／材料推导／
+%   "结合阅读材料解析下列问题："＋(1)(2) 两问＋解析 (1) 前 2 行在 08 页；
+%   Q21 解析 (1) 末行＋(2) 全 7 行在 09 页上半，09 页下半仅粉红水印、无正文。
+%   本稿按题连排，不丢行、不并折行；全卷末题为第 21 题，无附加题节。
+%
+% ⑤ 存疑照录（放大原图确认，照录未改、正文对应处另有 % 注）：
+%   1. 判别式三角：Q9 解析"则 $\triangle=a^2-36<0$"印细线空心扁等边三角，
+%      Q12 解析"$\Delta=16-8a(a-1)<0$"印粗黑实心等腰偏高三角；
+%      02／03 页局部裁片并排放大比对确认两处不同形，本卷 \triangle／\Delta
+%      混用属原卷印法，逐处照录、不混用、不统一；
+%   2. Q13／Q14 答案印在题干括号内：03 页 Q13 括号印"( B )"、
+%      Q14 括号印"( D )"，两题题下均无【答案】/【解析】段；放大 03 页确认，
+%      按 高一169／高一114／高一175 成例试卷版括号留空、答案版另提
+%      \ans{$B$}／\ans{$D$}，未补造解析、未擅自订正；
+%   3. Q17 (1) 解析末行"所以 $A\cup b=(-\infty,3)\cup(5m+\infty)$，"
+%      原卷印作 $A\cup b$（小写 $b$）且端点作 $5m+\infty$（应为 5），
+%      放大 04 页确认是原卷笔误，照录 $A\cup b$ 与 $5m+\infty$ 未订正；
+%      紧接 05 页"$\overline A\cap B=(-\infty,-2]\cup(5,+\infty)$"却印 5，
+%      两处不一致亦照录；
+%   4. Q18 (3) 解析"所以 $x+2y=(x+2y)(\frac8x+\frac1y)=8+2+\frac xy+\frac{16y}x
+%      \geqslant10+2\sqrt{\frac xy\cdot\frac{16x}y}=18$"根号内第二个因式印
+%      $\frac{16x}y$，与前面相加项 $\frac{16y}x$ 不一致；放大 06 页确认
+%      原卷如此，照录未订正、未补造；
+%   5. Q21 (2) 解析"所以 $N+1\leqslant\frac{\sqrt3-1}2+1=\frac{\sqrt3+1}2$"
+%      与下一行"所以 $\frac1{1+N}\geqslant\frac1{\frac{\sqrt3+1}2}=\sqrt3-1$"
+%      中 $N+1$／$1+N$ 与 $N$ 的写法照录，放大 09 页确认原卷如此；
+%      "当且仅当 $a=\frac3a$，即 $a=\sqrt3$ 时取等号"照录；
+%   6. Q5 解析"$[1-m,1+m]\supset[-2,10]$"与 cases 三行
+%      （$m>0$／$1-m\leqslant-2$／$1+m\geqslant10$）后接
+%      "且等号不同时取得，所以实数 $m$ 的取值范围为 $[9,+\infty)$"，
+%      cases 块与同行中文整体算一个印刷行；放大 01 页确认，照录；
+%   7. Q20 题干"这样的距离称为欧几里得距离（简称欧氏距离）或直线
+%      距离现在关于 $A(x_1,y_1)$,$B(x_2,y_2)$ 两点给出一种新的距离的定义"
+%      中"距离现在关于"连写、无句读，放大 06 页确认原卷如此，照录未补标点；
+%   8. 半角逗号在并列数学式组之间是原卷印法、逐处照录（Q12、Q18、
+%      Q19、Q20 多处，详见 ② ⑩）；中文叙述用全角逗号"，"，两者
+%      分别照录、不可互相统一；Q21 材料"正实数 $a$，$b$"与小问
+%      "正实数 $a$、$b$"标点不同亦照录；
+%   9. 数集符号 Q8／Q12／Q16／Q17 的 R 归一 \R（斜体与正体粗体 R 混排），
+%      本卷无 \N；Q9 题干 ①② 与 Q16 题干／解析 ①—⑤ 的圈数字
+%      走文本模式（common.sty 已把 U+2460–U+24FF 划入 CJK 字符类）。
+%   全卷除此 9 类外未发现其它笔误／自相矛盾处。
+%
+\documentclass[a4paper,11pt]{article}
+\usepackage{common}
+
+\begin{document}
+
+\examtitlest[3]{2026--2027 年复旦实验高一上期中}{集合与常用逻辑用语、不等式、函数}
+
+\bigsec{一、填空题}
+
+\begin{enumerate}
+\setcounter{enumi}{2}
+
+% === Q3 === 集合相等与元素和；解析 2 行
+\item 若集合 $\{a,b\}=\{x\mid x^2-12x+32=0\}$，则 $a+b$ 的值为\blankline[4.4em].
+
+\ifanswer
+\solbegin
+\step{因为 $\{a,b\}=\{x\mid x^2-12x+32=0\}$，所以集合可表示为 $\{4,8\}$，}
+\step{所以 $a+b=12$.}
+\solend
+\fi
+
+% === Q4 === 不等式取值范围；解析 2 行
+\item 已知 $1\leqslant a\leqslant3$，$-2\leqslant b\leqslant0$，则 $a-2b$ 的取值范围为\blankline[4.4em].
+
+\ifanswer
+\solbegin
+\step{因为 $1\leqslant a\leqslant3$，$-2\leqslant b\leqslant0$，所以 $0\leqslant-2b\leqslant4$，所以 $1\leqslant a-2b\leqslant7$，}
+\step{故 $a-2b$ 的取值范围为 $[1,7]$.}
+\solend
+\fi
+
+% === Q5 === 充分不必要条件；\supset；cases 块整体算一个印刷行；解析 2 行
+\item 已知 $p:-2\leqslant x\leqslant10$，$q:1-m\leqslant x\leqslant1+m(m>0)$，若 $p$ 是 $q$ 的充分非必要条件，则实数 $m$ 的取值范围是\blankline[4.4em].
+
+\ifanswer
+\solbegin
+\step{因为 $p$ 是 $q$ 的充分不必要条件，所以 $[1-m,1+m]\supset[-2,10]$，}% \supset 单线父集，放大 01 页确认，见头注 ⑤ 6
+\step{所以 $\begin{cases}m>0\\1-m\leqslant-2\\1+m\geqslant10\end{cases}$ 且等号不同时取得，所以实数 $m$ 的取值范围为 $[9,+\infty)$.}
+\solend
+\fi
+
+% === Q6 === 集合交集与对数；解析 2 行
+\item 设集合 $A=\{5,\log_2(a+3)\}$，$B=\{a,b\}$，若 $A\cap B=\{2\}$，则 $a+b=$\blankline[4.4em].
+
+\ifanswer
+\solbegin
+\step{若 $A\cap B=\{2\}$，则 $2\in A$，故 $\log_2(a+3)=2$，解得 $a=1$，}
+\step{则 $2\in B=\{1,b\}$，故 $b=2$，即有 $a+b=1+2=3$.}
+\solend
+\fi
+
+% === Q7 === 对数换底；解析 1 行
+\item 已知 $\log_3 2=a$，则 $\log_2 48=$\blankline[4.4em]（请用含 $a$ 的代数式表示）.
+
+\ifanswer
+\solbegin
+\step{$\log_2 48=\log_2 3+\log_2 16=\dfrac1a+4$.}
+\solend
+\fi
+
+% === Q8 === \R；绝对值方程分三段讨论；解析 4 行，跨 01—02 页
+\item 已知 $x\in\R$，方程 $\lvert x+1\rvert+\lvert 2-x\rvert=3$ 的解集为\blankline[4.4em]（用区间表示）.
+
+\ifanswer
+\solbegin
+\step{当 $x<-1$ 时，则 $\lvert x+1\rvert+\lvert 2-x\rvert=-x-1+2-x=1-2x>3$；}
+\step{当 $-1\leqslant x\leqslant2$ 时，则 $\lvert x+1\rvert+\lvert 2-x\rvert=x+1+2-x=3$；}
+\step{当 $x>2$ 时，则 $\lvert x+1\rvert+\lvert 2-x\rvert=x+1+x-2=2x-1>3$.}
+\step{综上所述，原方程的解集为 $[-1,2]$.}
+\solend
+\fi
+
+% === Q9 === 两命题一真一假；圈数字文本模式；\triangle 扁等边三角；解析 3 行
+\item 设有两个命题：①方程 $x^2+ax+9=0$ 没有实数根；②实数 $a$ 为非负数. 如果这两个命题中有且只有一个是真命题，那么实数 $a$ 的取值范围是\blankline[4.4em].
+
+\ifanswer
+\solbegin
+\step{①方程 $x^2+ax+9=0$ 没有实数根；则 $\triangle=a^2-36<0$，解得 $-6<a<6$；}% \triangle 细线空心扁等边三角，放大 02 页确认，见头注 ⑤ 1
+\step{②实数 $a$ 为非负数，即 $a\geqslant0$；}
+\step{如果这两个命题中有且只有一个是真命题，则 $a\in(-6,0)\cup[6,+\infty)$.}
+\solend
+\fi
+
+% === Q10 === 不等式组两个整数解；两个 cases 块各算一个印刷行；解析 5 行
+\item 关于 $x$ 的不等式组 $\begin{cases}0\leqslant x\leqslant2-a\\x^2-3x-4>0\end{cases}$ 有两个整数解，则 $a$ 的取值范围是\blankline[4.4em].
+
+\ifanswer
+\solbegin
+\step{由 $x^2-3x-4>0$，得 $(x-4)(x+1)>0$，解得 $x>4$ 或 $x<-1$，}
+\step{又 $0\leqslant x\leqslant2-a$，所以 $x<-1$ 不成立，}
+\step{所以原不等式组等价于 $\begin{cases}0\leqslant x\leqslant2-a\\x>4\end{cases}$，即 $4<x\leqslant2-a$，}
+\step{因为不等式组有两个整数解，所以整数解为 5，6，}
+\step{所以 $6\leqslant2-a<7$，解得 $-5<a\leqslant-4$.}
+\solend
+\fi
+
+% === Q11 === 恒成立与基本不等式；解析 3 行
+\item 已知 $x>0$，$y>0$，若不等式 $x^3+y^3\geqslant kxy(x+y)$ 恒成立，则实数 $k$ 的最大值为\blankline[4.4em].
+
+\ifanswer
+\solbegin
+\step{因为 $x>0$，$y>0$，所以不等式 $x^3+y^3\geqslant kxy(x+y)$ 可化为 $x^2-xy+y^2\geqslant kxy$，}
+\step{即 $\dfrac xy+\dfrac yx-1\geqslant k$，由基本不等式得 $\dfrac xy+\dfrac yx\geqslant2$，所以 $k\leqslant2-1=1$，}
+\step{所以实数 $k$ 的最大值为 1.}
+\solend
+\fi
+
+% === Q12 === 代数式恒有意义；\R；半角逗号；\Delta 等腰偏高三角；解析 6 行，跨 02—03 页
+\item 若对于任意实数 $x$，代数式 $\dfrac1{\log_2(2ax^2-4x+a)}$ 均有意义，则实数 $a$ 的取值范围是\blankline[4.4em].
+
+\ifanswer
+\solbegin
+\step{对任意的 $x\in\R$，代数式 $\dfrac1{\log_2(2ax^2-4x+a)}$ 有意义，}
+\step{则对任意的 $x\in\R$,$2ax^2-4x+a>0$ 且 $2ax^2-4x+a\ne1$，}% 半角逗号照录，见头注 ② ⑩
+\step{当 $a=0$ 时，则 $-4x>0$ 且 $-4x\ne1$，解得 $x<0$ 且 $x\ne-\dfrac14$，不合乎题意；}
+\step{当 $a\ne0$ 时，必有 $2a>0$，则 $2ax^2-4x+a-1>0$，}
+\step{所以 $\begin{cases}2a>0\\\Delta=16-8a(a-1)<0\end{cases}$，解得 $a>2$.}% \Delta 粗黑实心等腰偏高三角，放大 03 页确认，见头注 ⑤ 1
+\step{因此，实数 $a$ 的取值范围是 $(2,+\infty)$.}
+\solend
+\fi
+
+\end{enumerate}
+
+\bigsec{二、选择题}
+
+\begin{enumerate}
+\setcounter{enumi}{12}
+
+% === Q13 === 充分非必要条件；答案"$B$"原卷印在题干括号内、题下无【答案】/【解析】；\ans{$B$}
+\item 设 $A$、$B$ 是非空集合，则“$A\cap B=A$”是“$A=B$”的\mbox{（\quad）}
+
+\keepwithprev
+A. 充分非必要条件\qquad B. 必要非充分条件
+
+C. 充分必要条件\qquad D. 既非充分条件也非必要条件
+
+\ifanswer
+\ans{$B$}
+\fi
+
+% === Q14 === 反证法假设；答案"$D$"原卷印在题干括号内、题下无【答案】/【解析】；\ans{$D$}
+\item 用反证法证明结论“$a$、$b$、$c$ 至少有一个是正数”时，应假设\mbox{（\quad）}
+
+\keepwithprev
+A. $a$、$b$、$c$ 都是正数\qquad B. $a$、$b$、$c$ 至多有两个正数
+
+C. $a$、$b$、$c$ 至多有一个正数\qquad D. $a$、$b$、$c$ 都不是正数
+
+\ifanswer
+\ans{$D$}
+\fi
+
+% === Q15 === 绝对值不等式；2×2 选项；解析 5 行，跨 03—04 页，故选 $A$
+\item 不等式 $(\lvert x\rvert-2)(x-1)\geqslant0$ 的解集为\mbox{（\quad）}
+
+\keepwithprev
+A. $[-2,1]\cup[2,+\infty)$\qquad B. $(-\infty,1]\cup[2,+\infty)$
+
+C. $[-2,0]\cup[2,+\infty)$\qquad D. $(-\infty,-2]\cup[1,+\infty)$
+
+\ifanswer
+\solbegin
+\step{当 $x>0$ 时，原不等式化为 $(x-2)(x-1)\geqslant0$，解得 $x\leqslant1$ 或 $x\geqslant2$，}
+\step{所以 $0<x\leqslant1$ 或 $x\geqslant2$；}
+\step{当 $x\leqslant0$ 时，原不等式化为 $(-x-2)(x-1)\geqslant0$，即 $(x+2)(x-1)\leqslant0$，}
+\step{解得 $-2\leqslant x\leqslant1$，所以 $-2\leqslant x\leqslant0$；}
+\step{综上，原不等式的解集是 $[-2,1]\cup[2,+\infty)$. 故选 $A$.}
+\solend
+\fi
+
+% === Q16 === \R；五命题圈数字文本模式；\Leftrightarrow；4 选项横排一行；解析 7 行，故选 $C$
+\item 设 $a$、$b$、$c\in\R$，给出下列命题：①若 $a>b$，则 $a^2>b^2$，②“$a>b$”是“$a^3>b^3$”的充要条件，③若 $a^2>b^2$，则 $\lvert a\rvert>\lvert b\rvert$，④若 $\dfrac ab>1$，则 $a>b$，⑤若 $a>b$，$c\ne0$，则 $\dfrac a{c^2}>\dfrac b{c^2}$，其中真命题的个数是\mbox{（\quad）}
+
+\keepwithprev
+A. 1 个\qquad B. 2 个\qquad C. 3 个\qquad D. 4 个
+
+\ifanswer
+\solbegin
+\step{对于①，取 $a=2$，$b=-2$，满足 $a>b$，而 $a^2=b^2$，故为假命题；}
+\step{对于②，$a>b\Leftrightarrow a^3-b^3=(a-b)(a^2+ab+b^2)=(a-b)\left[\left(a+\dfrac12b\right)^2+\dfrac34b^2\right]>0$}
+\step{$\Leftrightarrow a^3>b^3$，故为真命题；}
+\step{对于③，$a^2>b^2\Leftrightarrow\lvert a\rvert^2>\lvert b\rvert^2\Leftrightarrow\lvert a\rvert>\lvert b\rvert$，故为真命题；}
+\step{对于④，取 $a=-2$，$b=-1$，满足 $\dfrac ab>1$，而 $a<b$，故为假命题；}
+\step{对于⑤，由题意得 $c^2>0$，由 $a>b$，则 $\dfrac a{c^2}>\dfrac b{c^2}$，故为真命题.}
+\step{故选 $C$.}
+\solend
+\fi
+
+\end{enumerate}
+
+\bigsec{三、解答题}
+
+\begin{enumerate}
+\setcounter{enumi}{16}
+
+% === Q17 === 全集与补集上划线；\subseteq；\R；解析 7 行，跨 04—05 页
+\item 已知全集 $U=\R$，集合 $A=\left\{x\mid\dfrac{2+x}{3-x}>0\right\}$，集合 $B=\{x\mid\lvert x-2\rvert>3\}$.
+
+(1) 求 $A\cup B$ 和 $\overline A\cap B$.
+
+(2) 若集合 $C=\{x\mid x\leqslant a\}$，且 $A\cap C=A$，求实数 $a$ 的范围.
+
+\ifanswer
+\solbegin
+\step{(1) 由 $\lvert x-2\rvert>3$ 得 $x-2>3$ 或 $x-2<-3$，即 $x<-1$ 或 $x>5$，}
+\step{所以 $B=(-\infty,-1)\cup(5,+\infty)$，}
+\step{$A=\left\{x\mid\dfrac{2+x}{3-x}>0\right\}=\{x\mid(2+x)(3-x)>0\}=(-2,3)$，}
+\step{所以 $A\cup b=(-\infty,3)\cup(5m+\infty)$，}% 原卷笔误 $A\cup b$ 与 $5m+\infty$，放大 04 页确认，照录，见头注 ⑤ 3
+\step{$\overline A=(-\infty,-2]\cup[3,+\infty)$，$\overline A\cap B=(-\infty,-2]\cup(5,+\infty)$.}
+\step{(2) 因为 $A\cap C=A$，所以 $A\subseteq C$，}
+\step{因为 $A=(-2,3)$，所以实数 $a$ 的取值范围为 $\{a\mid a\geqslant3\}$.}
+\solend
+\fi
+
+% === Q18 === 三个最值小问；半角逗号；复杂分式与根号照录；解析 12 行，跨 05—06 页
+\item (1) 求 $y=\dfrac{x^2+x+1}{x}(x<0)$ 的最大值；
+
+(2) 已知 $x>1$，求 $y=\dfrac{x^2+3x}{x-1}$ 最小值；
+
+(3) 已知 $x>0$，$y>0$，且满足 $x+8y=xy$，求 $x+2y$ 的最小值.
+
+\ifanswer
+\solbegin
+\step{(1) $y=\dfrac{x^2+x+1}{x}=x+\dfrac1x+1(x<0)$，}
+\step{因为 $x<0$，所以 $-x>0$，得 $-x+\left(-\dfrac1x\right)\geqslant2\sqrt{(-x)\cdot\left(-\dfrac1x\right)}=2$，}
+\step{当且仅当 $-x=-\dfrac1x$，即 $x=-1$ 时取等号，所以 $y=-\left(-x-\dfrac1x\right)+1\leqslant-1$，}
+\step{即函数 $y=\dfrac{x^2+x+1}{x}(x<0)$ 的最大值为 $-1$；}
+\step{(2) 因为 $x>1$，所以 $x-1>0$,$\dfrac4{x-1}>0$，}% 半角逗号照录，见头注 ② ⑩
+\step{则 $y=\dfrac{x^2+3x}{x-1}=\dfrac{(x-1)^2+5(x-1)+4}{x-1}=x-1+\dfrac4{x-1}+5$}
+\step{$\geqslant2\sqrt{(x-1)\cdot\dfrac4{x-1}}+5=9$，}
+\step{当且仅当 $x-1=\dfrac4{x-1}$，即 $x=3$ 时取等号，所以 $y=\dfrac{x^2+3x}{x-1}$ 最小值为 9；}
+\step{(3) 由 $x+8y=xy$，得 $\dfrac8x+\dfrac1y=1$，又 $x>0$，$y>0$，}
+\step{所以 $x+2y=(x+2y)\left(\dfrac8x+\dfrac1y\right)=8+2+\dfrac xy+\dfrac{16y}x\geqslant10+2\sqrt{\dfrac xy\cdot\dfrac{16x}y}=18$，}% 根号内 $\frac{16x}y$ 与前面 $\frac{16y}x$ 不一致，放大 06 页确认，照录，见头注 ⑤ 4
+\step{当且仅当 $\dfrac{16y}x=\dfrac xy$，即 $x=12$，$y=3$ 时取等号，}
+\step{所以 $x+2y$ 的最小值为 18.}
+\solend
+\fi
+
+% === Q19 === 韦达定理；中文间隔号；半角逗号；\lg；解析 5 行
+\item 法国数学家弗朗索瓦 · 韦达最早发现一元二次方程的根与系数之间的关系，人们把这个关系称为韦达定理. 请用韦达定理解决下列问题：
+
+(1) 关于 $x$ 的方程 $x^2-3x+m=0$ 的一个实数根为 2，求另一实数根及实数 $m$ 的值；
+
+(2) 已知 $\alpha,\beta$ 是方程 $\lg^2 x-\lg x^2-2=0$ 的两个根，求 $\log_\alpha\beta+\log_\beta\alpha$ 的值.
+
+\ifanswer
+\solbegin
+\step{(1) 设另一根为 $x_1$，由韦达定理得 $2+x_1=3$,$2x_1=m$，所以 $x_1=1$,$m=2$；}% 半角逗号与全角逗号逐处照录，见头注 ② ⑩
+\step{(2) 令 $t=\lg x$，则原方程化为 $t^2-2t-2=0$，}
+\step{由韦达定理得 $\lg\alpha+\lg\beta=2$,$\lg\alpha\cdot\lg\beta=-2$，}
+\step{所以 $\log_\alpha\beta+\log_\beta\alpha=\dfrac{\lg\beta}{\lg\alpha}+\dfrac{\lg\alpha}{\lg\beta}=\dfrac{(\lg\alpha+\lg\beta)^2-2\lg\alpha\lg\beta}{\lg\alpha\lg\beta}$}
+\step{$=\dfrac{4+4}{-2}=-4$.}
+\solend
+\fi
+
+% === Q20 === 曼哈顿距离；半角逗号连接坐标点；\lvert…\rvert；解析 16 行，跨 06—07 页
+\item 在直角坐标平面上有两个点 $A(x_1,y_1)$,$B(x_2,y_2)$，我们知道两点之间的距离公式是 $\lvert AB\rvert=\sqrt{(x_1-x_2)^2+(y_1-y_2)^2}$，这样的距离称为欧几里得距离（简称欧氏距离）或直线距离现在关于 $A(x_1,y_1)$,$B(x_2,y_2)$ 两点给出一种新的距离的定义，记 $D(A,B)=\lvert x_1-x_2\rvert+\lvert y_1-y_2\rvert$，我们称这种距离为曼哈顿距离.
+
+(1) 已知 $A$,$B$ 两个点的坐标为 $A(2x,1)$,$B(3,-2x)$，如果它们之间的曼哈顿距离等于 4，求满足条件的 $x$ 的取值范围；
+
+(2) 已知 $A$,$B$ 两个点的坐标为 $A(x,a)$,$B(3,x)$，如果它们之间的曼哈顿距离要恒大于 4，那么 $a$ 的取值范围是多少.
+
+\ifanswer
+\solbegin
+\step{(1) 因为 $A(2x,1)$,$B(3,-2x)$，所以 $D(A,B)=\lvert2x-3\rvert+\lvert1+2x\rvert$，}
+\step{由曼哈顿距离等于 4，得 $\lvert2x-3\rvert+\lvert1+2x\rvert=4$，}
+\step{当 $x>\dfrac32$ 时，$\lvert2x-3\rvert+\lvert1+2x\rvert=2x-3+1+2x=4x-2=4$，}
+\step{解得 $x=\dfrac32$，不符合；}
+\step{当 $-\dfrac12\leqslant x\leqslant\dfrac32$ 时，$\lvert2x-3\rvert+\lvert1+2x\rvert=-2x+3+1+2x=4$ 恒成立，}
+\step{则 $-\dfrac12\leqslant x\leqslant\dfrac32$；}
+\step{当 $x<-\dfrac12$ 时，$\lvert2x-3\rvert+\lvert1+2x\rvert=-2x+3-1-2x=-4x+2=4$，}
+\step{解得 $x=-\dfrac12$，不符合；}
+\step{综上，$x$ 的取值范围是 $\left[-\dfrac12,\dfrac32\right]$.}
+\step{(2) 因为 $A(x,a)$,$B(3,x)$，所以 $D(A,B)=\lvert x-3\rvert+\lvert a-x\rvert$，}
+\step{由题意得 $\lvert x-3\rvert+\lvert a-x\rvert>4$ 恒成立，}
+\step{因为 $\lvert x-3\rvert+\lvert a-x\rvert\geqslant\lvert x-3+a-x\rvert=\lvert a-3\rvert$，}
+\step{当且仅当 $(x-3)(a-x)\geqslant0$ 时取等号，}
+\step{即 $\lvert x-3\rvert+\lvert a-x\rvert$ 的最小值为 $\lvert a-3\rvert$，}
+\step{所以 $\lvert a-3\rvert>4$，则 $a-3<-4$ 或 $a-3>4$，解得 $a<-1$ 或 $a>7$，}
+\step{故 $a$ 的取值范围是 $\{a\mid a<-1$ 或 $a>7\}$.}
+\solend
+\fi
+
+% === Q21 === 材料阅读题；题干含两则材料与推导（全数照录为题干）；嵌套分式；解析 10 行，跨 08—09 页
+\item 阅读材料一：利用整体思想解题，运用代数式的恒等变形，使不少依照常规思路难以解决的问题找到简便解决方法，常用的途径有：(1) 整体观察；(2) 整体设元；(3) 整体代入；(4) 整体求和等.
+
+例如，$ab=1$，求证 $\dfrac1{1+a}+\dfrac1{1+b}=1$.
+
+证明：$\dfrac1{1+a}+\dfrac1{1+b}=\dfrac{ab}{ab+a}+\dfrac1{1+b}=\dfrac b{b+1}+\dfrac1{1+b}=1$.
+
+阅读材料二：解决多元变量问题时，其中一种思路是运用消元思想将多元问题转化为一元问题，再结合一元问题处理方法进行研究.
+
+例如，正实数 $a$，$b$ 满足 $ab=1$，求 $\dfrac{a+b}{(1+a)b}$ 的最小值.
+
+由 $ab=1$，得 $b=\dfrac1a$，所以 $\dfrac{a+b}{(1+a)b}=\dfrac{a+\dfrac1a}{(1+a)\dfrac1a}=\dfrac{a^2+1}{a+1}=\dfrac{(a+1)^2-2(a+1)+2}{a+1}$
+
+$=(a+1)+\dfrac2{a+1}-2\geqslant2\sqrt{(a+1)\cdot\dfrac2{a+1}}-2=2\sqrt2-2$，
+
+当且仅当 $a+1=\sqrt2$，即 $a=\sqrt2-1$，$b=\sqrt2+1$ 时，等号成立，所以 $\dfrac{a+b}{(1+a)b}$ 的最小值为 $2\sqrt2-2$.
+
+结合阅读材料解析下列问题：
+
+(1) 已知 $ab=1$，求 $\dfrac1{1+a^2}+\dfrac1{1+b^2}$ 的值；
+
+(2) 若正实数 $a$、$b$ 满足 $ab=1$，求 $M=\dfrac1{1+a}+\dfrac1{1+3b}$ 的最小值.
+
+\ifanswer
+\solbegin
+\step{(1) 因为 $ab=1$，}
+\step{所以 $\dfrac1{1+a^2}+\dfrac1{1+b^2}=\dfrac{ab}{ab+a^2}+\dfrac{ab}{ab+b^2}=\dfrac{ab}{a(a+b)}+\dfrac{ab}{b(a+b)}$}
+\step{$=\dfrac{ab(a+b)}{ab(a+b)}=1$.}
+\step{(2) $M=\dfrac1{1+a}+\dfrac1{1+3b}=\dfrac1{1+a}+\dfrac1{1+\dfrac3a}=\dfrac{a^2+2a+3}{(a+1)(a+3)}=\dfrac{a^2+2a+3}{a^2+2a+3+2a}$，}
+\step{因为 $a^2+2a+3=(a+1)^2+2>0$，所以 $a^2+2a+3\ne0$，}
+\step{所以 $M=\dfrac1{1+\dfrac{2a}{a^2+2a+3}}$，}
+\step{令 $N=\dfrac{2a}{a^2+2a+3}$，因为 $a>0$，所以 $N=\dfrac2{a+\dfrac3a+2}$，}
+\step{因为 $a+\dfrac3a\geqslant2\sqrt3$，当且仅当 $a=\dfrac3a$，即 $a=\sqrt3$ 时取等号，}
+\step{所以 $a+\dfrac3a+2\geqslant2\sqrt3+2$，所以 $N+1\leqslant\dfrac{\sqrt3-1}2+1=\dfrac{\sqrt3+1}2$，}% $N+1$ 原卷如此，放大 09 页确认，照录，见头注 ⑤ 5
+\step{所以 $\dfrac1{1+N}\geqslant\dfrac1{\dfrac{\sqrt3+1}2}=\sqrt3-1$，即 $M$ 的最小值为 $\sqrt3-1$.}
+\solend
+\fi
+
+\end{enumerate}
+
+\end{document}
