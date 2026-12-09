@@ -1,0 +1,68 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{xeCJK}
+\usepackage{fontspec}
+\usepackage{xcolor}
+\usepackage{geometry}
+\usepackage[protrusion=true]{microtype}
+\geometry{margin=1.8cm,top=1.9cm}
+\linespread{1.25}
+
+\setmainfont{Baskerville}
+\setCJKmainfont{Songti SC}
+
+\definecolor{tipblue}{RGB}{0,95,160}
+\definecolor{rulegray}{RGB}{190,190,190}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+% 极长的英文单句（如第 135 期第 3 条）偶尔会差 <1pt 排不进一行、
+% 且落在 \hangindent 悬挂段落里（\emergencystretch 对悬挂缩进无效）。
+% \hfuzz 只抑制 <1pt 的、视觉不可见的水平溢出警告，不改变任何排版。
+\hfuzz=1pt
+\newcommand{\num}[1]{\makebox[1.9em][r]{#1.}\hspace{0.3em}}
+\newcommand{\wline}{\noindent\rule{\linewidth}{0.4pt}}
+% 中文题干：宋体粗体；提示词：蓝色小字；英文句子：Baskerville 正体
+\newcommand{\prompt}[1]{\emph{\textcolor{tipblue}{\small（#1）}}}
+
+\begin{document}
+\pagestyle{plain}
+\begin{center}
+{\LARGE\bfseries 上海高考高分翻译背诵 \quad 139}\\[0.25em]
+{\large 24二模　2026-12-06 \quad\ 中英对照（背诵 · 答案）}\\[0.35em]
+{\footnotesize 来源：微信公众号「发现之旅 速来记单词」· 2026-12-06 · 赵文瀚}
+\end{center}
+
+\vspace{0.4em}
+\noindent\begin{tabular}{@{}p{0.33\textwidth}@{}p{0.34\textwidth}@{}p{0.33\textwidth}@{}}
+姓名：\underline{\hspace{2.0cm}} & 日期：\underline{\hspace{2.0cm}} & 得分：\underline{\hspace{1.4cm}}\,/\enspace 4 \\
+\end{tabular}
+
+\vspace{0.5em}
+\noindent{\small 中 $\to$ 英默写卷的参考答案；亦可直接用于背诵与回译自查。}
+
+\vspace{0.8em}
+\num{1}\textbf{短暂接触辐射一般对人体无害。}\prompt{exposure}
+
+\vspace{0.15em}
+
+\noindent\hangindent=2.2em\hangafter=1\hspace{2.2em}Brief exposure to radiation is generally harmless to humans.
+
+\num{2}\textbf{我刚才一不小心点了“提交申请”，还有可能撤回吗?}\prompt{there be}
+
+\vspace{0.15em}
+
+\noindent\hangindent=2.2em\hangafter=1\hspace{2.2em}I accidentally clicked ‘Submit Application’. Is there any possibility to withdraw it?
+
+\num{3}\textbf{收到居民意见后的第一时间，委员们就着手制定合理的改进计划。}\prompt{hardly}
+
+\vspace{0.15em}
+
+\noindent\hangindent=2.2em\hangafter=1\hspace{2.2em}Hardly had the commissioners received the residents’ feedback when they proceeded to formulate a reasonable improvement plan.
+
+\num{4}\textbf{老一辈艺术家们纷纷呼吁传统戏曲要博采众长，使之惠及更多年轻观众。}\prompt{accessible}
+
+\vspace{0.15em}
+
+\noindent\hangindent=2.2em\hangafter=1\hspace{2.2em}Senior artists are calling for traditional opera to draw on the strengths of diverse art forms, making it accessible to a wider young audience.
+
+\end{document}
