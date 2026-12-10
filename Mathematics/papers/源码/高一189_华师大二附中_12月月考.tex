@@ -1,0 +1,523 @@
+% 高一189_华师大二附中_12月月考.tex
+%   —— 高一上数学"2026-2027 年华师大二附中高一上 12 月月考"（讲评版；试卷版/答案版/紧凑版）
+% 试卷版：xelatex 高一189_华师大二附中_12月月考.tex
+% 答案版：xelatex "\def\isanswer{1}\input{高一189_华师大二附中_12月月考.tex}"
+% 紧凑版：xelatex "\def\iscompact{1}\input{高一189_华师大二附中_12月月考.tex}"
+%
+% ① 原始材料：微信公众号"魔都数学加油站"文章，连载"27学年高一189"，作者破晓，
+% 原文标题"27学年高一189——2026-2027年上海市华师大二附中高一上12月月考"，
+% 原文链接 https://mp.weixin.qq.com/s/srLVcR4Z_wwYSFqmFLaUMA，发布 2026-12-10。
+% 原卷卷面标题"2026-2027 年华师大二附中高一上 12 月月考"（公众号标题中的"上海市"
+% 卷面标题行没有，本稿照卷面），年份区间按全稿惯例排 en dash；卷面未印副标题、未印连载号。
+% 正文为 12 张 PNG 页：01—09、11 页 4762×6735，10、12 页 2560×3620（同一篇各页
+% 分辨率混排，逐页按各自分辨率放大核对）。12 页全为试卷正文页：01 页页顶为卷首标题，
+% 12 页上半为 Q21 解析收尾 2 行、下半仅粉红斜水印，仍是试卷页、解析照录；无封面页、
+% 目录页、二维码或宣传页。卷面粉红色斜水印"魔都数学加油站"及公众号页脚未录入。
+% 体例：2026-2027 学年高一上讲评版，填空自第 3 题起（第 1、2 题未在该文中发布）；
+% 填空 3—12（10 题，01 页"一、填空题"自 Q3 起）、选择 13—16（4 题，03 页下部
+% "二、选择题"自 Q13 起）、解答 17—21（5 题，04 页下部"三、解答题"自 Q17 起），
+% 共 19 题。**混合体例且以只印【答案】为主**：Q3、Q4、Q5、Q6、Q8、Q9 六题只印
+% 【答案】无【解析】；Q13、Q14、Q15 三题把答案印在题干括号内、题下无任何
+% 【答案】/【解析】段（括号内分别为 C、B、D，放大 03／04 页确认）；其余 10 题
+% （Q7、Q10、Q11、Q12、Q16、Q17、Q18、Q19、Q20、Q21）逐题印【解析】。
+% 12 页逐页放大核实，未臆断、未补造解析。
+%
+% 副标题（本份重点）：原卷未印副标题。本稿按"知识模块"口径由本卷 19 题内容
+% 逐题统计判定，标作"函数"，**不硬套**近期期中卷"集合与常用逻辑用语、不等式、函数"
+% 或同校 10 月月考"集合与常用逻辑用语、不等式"。逐题按考查主模块归类：
+%   函数 14 题（Q3、Q4、Q5、Q7、Q8、Q9、Q10、Q12、Q13、Q16、Q17、Q19、Q20、Q21）
+%     ——对数/幂/指数函数及其定义域、单调性、奇偶性、分段函数、值域与图像、
+%       换底公式、函数方程与新定义、指数/对数/二次函数应用题；
+%   不等式 3 题（Q6、Q11、Q15）——基本不等式与分式最值、不等式性质与解法；
+%   集合与常用逻辑用语 2 题（Q14、Q18）——充分必要条件、集合运算与整数元素。
+% 14+3+2=19 题。函数 14 题占 74%，另两类各 2—3 题、均远不足三分之一（19/3≈6.3），
+% 按 高一53 头注"两类均超三分之一，故并标"的口径不构成并标条件；不等式与集合逻辑
+% 在本卷仅作工具或零星出现（Q6、Q11、Q14、Q15、Q18），非独立章节，故主体为单一
+% 模块"函数"，与同校 高一102、高一122 两份函数模块卷口径一致。
+% 首页已见对数函数（Q3）、幂函数（Q4）、指数与对数（Q5、Q7）、分段函数（Q8）、
+% 基本不等式（Q6）与环保应用题（Q9），明显跨章、且已越过集合与不等式章节。
+%
+% ② 与原卷的排版差异／照录项清单：
+%   ① 原文从第 3 题起，本稿保留原题号；共 19 题三节，三节各自一个 enumerate +
+%      \setcounter{enumi}{2}/{12}/{16}（不贯穿），用 \examtitlest[3] 起手；
+%      三节节首题号 3／13／17 逐页放大确认；
+%   ② 混合体例：只印【答案】而无【解析】的 Q3、Q4、Q5、Q6、Q8、Q9 用
+%      \ifanswer → \ans{…} → \fi，不补造解析；答案印在题干括号内的 Q13、Q14、Q15
+%      按 高一169 Q13／高一114 Q14／高一175 Q13 成例，括号 \mbox{（\quad）} 留空、
+%      答案移入 \ans{…}；其余 10 题用 \ifanswer → \solbegin → \step → \solend → \fi；
+%      全卷 9 处 \ans{}（Q3、Q4、Q5、Q6、Q8、Q9、Q13、Q14、Q15）＋10 个
+%      \solbegin，答案版【答案】/【解析】标记数 = 19 = 全卷题数；
+%      Q16 解析末句"故选 $A$."不另提 \ans{}；
+%   ③ 原卷卷面未印副标题，本稿按知识模块统计口径补出"函数"（见上"副标题"段）；
+%   ④ 选择题括号一律 \mbox{（\quad）} 留空，选项段前按惯例各加 \keepwithprev；
+%      选项行数按原卷实际印刷：Q13、Q15 为 4 个横排一行，Q14、Q16 为 2×2 两行；
+%      原卷填空横线按全稿惯例排 \blankline[4.4em]（Q3—Q12）；
+%      解答题不留作答区、不加 \anspace（原卷为讲评版）；
+%   ⑤ 数集：Q8、Q10、Q12、Q15、Q16、Q17、Q18、Q19、Q20、Q21 等处原卷印
+%      正体粗体 R，归一 \R；Q18 (1) 题干与解析"$A\cap Z$"原卷印 Z，归一 \Z；
+%      绝对值排 \lvert…\rvert（Q12 题干与解析、Q19、Q21 多处），集合描述竖线排
+%      \mid（Q18、Q21 等），不等号按全稿惯例一律 \leqslant／\geqslant
+%      （禁 \le/\ge/\leq/\geq）；本卷无补集上划线、无 \varnothing 用例；
+%   ⑥ 判别式 \Delta／\triangle：Q11 解析"$\Delta=b^2-8ac\geqslant0$"与
+%      Q20 (2) 解析"$\Delta=a^2-4a\leqslant0$"两处原卷均印等腰偏高三角，
+%      放大 02／08 页并排比对（宽高比约 0.77／0.71），确认本卷两处同形、
+%      全卷无 \triangle（扁等边三角）用例，照录 \Delta、不统一、不混用（见 ⑤ 4）；
+%   ⑦ "图像"／"图象"：逐页扫描 12 页，全卷只用"图像"（Q12 解析
+%      "作出 $y=\lvert f(x)\rvert$ 的图像"、Q19 题干 3 处"的图像"、
+%      Q19 解析 2 处），无"图象"用例，逐处照录、未统一（见 ⑤ 5）；
+%      中文弯引号照录：Q14"$a>2$""$\lg x\geqslant0$ 对任意 $x\in(a,+\infty)$ 恒成立"、
+%      Q16"优区间"多处、Q21"对数控制函数""对数控制界"多处；
+%      全角冒号"明确目标：""满足：""证明：""定义域 $D$，若区间 $[m,n]\subseteq D$ 满足："
+%      照录；注释里一律 ASCII 引号；
+%   ⑧ 半角逗号在并列数学式组之间逐处照录（Q11"$\max\{a,b,c\}$ 表示 $a,b,c$"、
+%      Q19"$g(x)=Ax^2+Bx+C(A<0,B,C\in\R),x\in[0,6]$"、
+%      Q20"$h(t)=\dfrac t{t^2-2},t\in[2,+\infty)$"、
+%      Q21"对任意 $x,y\in(0,+\infty),\lvert f(x)-f(y)\rvert=0$"、
+%      Q21"$x_0=\dfrac{4M}{\lvert a\rvert},y_0=\dfrac{2M}{\lvert a\rvert}$"、
+%      Q21"$g(x)=\dfrac{x^2+tx+1}{x^2},h(x)=x^2(x^2+tx+1)$"、
+%      Q21"$u=\dfrac1x\in\left[\dfrac14,1\right],k(u)=u^2+tu+1$"、
+%      Q21"$x^3,x+t,x^2$"）；中文叙述里的全角逗号／顿号照录
+%      （Q9"到 2030 年，该地二氧化硫的年排放总量"、Q16"$a$、$b$"、
+%      Q21"$a$、$b$ 的式子表示"）；行末西文句点 ASCII `.`；
+%      中文与半角数字间空一格照录（Q9"到 2030 年""850 千吨以内""15%."
+%      "2029 年"、Q16"$n-m=2026$"、Q19"长为 10km""不能超过 1km"）；
+%   ⑨ 复杂式照录别简化：Q6 $\frac1a+\frac2b$、Q7 换底公式展开
+%      $\frac{\log_3 2+\log_3 5}{\log_3 3+2\log_3 2}=\frac{a+b}{1+2b}$、
+%      Q8 cases 分段函数与答案 $\left[\frac43,2\right]$、
+%      Q11 令 $t=\frac ba\in(0,1]$ 却仍写 $0<8\frac ba+\left(\frac ba\right)^2\leqslant9$、
+%      Q12 两组 cases 并排、Q19 $\log_a\left(\frac74-\frac x8\right)$ 与
+%      $\left[\log_a\frac12+\frac34,\frac34\right]$、Q20 $h(t)=\frac t{t^2-2}=\frac1{t-\frac2t}$、
+%      Q21 连串分式与 $\left\lvert\frac{\log_2 x}{\log_2 e}-\frac{\log_2 y}{\log_2 e}\right\rvert$；
+%      \left…\right 不得拆到不同 $…$ 组；cases／方程组块整体算一个印刷行；
+%   ⑩ 子题标号 (1)(2)(3) 半角（Q17—Q21 题干与解析）；Q16 命题①②、
+%      Q16 四选项、Q21 无圈数字题干，圈数字 ①② 为印刷字符、文本模式照录、
+%      不塞进数学模式；
+%   ⑪ 一条 \step = 原卷解析的一个印刷行；别并折行、别拆行；跨页续印按题合并
+%      （Q11 的 02—03 页、Q12 的 03 页、Q16 的 04 页、Q17 的 04—05 页、
+%      Q18 的 05—06 页、Q19 的 06—07 页、Q20 的 07—09 页、Q21 的 09—12 页）；
+%   ⑫ 插图清单（逐页放大通读 12 页确认）：**除 06 页 Q19 坐标图外全卷无插图**。
+%      01—05、07—12 页逐页放大（1600px 整页预览＋各页上下半页 2200px 裁片，
+%      10、12 页按 2560×3620 单独放大）确认无题目配图、无解析内配图、无表格图、
+%      无"如图"处配图：03／04／05／07／11 页的 $\max\{\}$ 分式链、cases 大括号、
+%      不等式组与连串分式均为排版数学式；01 页 Q8 cases、03 页 Q12 cases、
+%      05 页 Q17 cases、05 页 Q18 不等式组、10／11 页 Q21 分式链同理。
+%      06 页 Q19 题干右侧有一幅**真插图**（平面直角坐标系中的曲线段 OMN、
+%      虚线 y=1、x=4／x=6、点 P(10,0)、轴标 y/km 与 x/km），
+%      裁存 figures/gao189_q19.png（裁框 x 3530–4680、y 1995–2790，
+%      原图 06 页 4762×6735；去粉色水印、去色、2× LANCZOS 放大到 2300×1590），
+%      \includegraphics[width=0.40\textwidth] 居中排在题干之后、子问之前，
+%      \item 前加 \needvspace{8\baselineskip} 守卫；三版都出。
+%
+% ③ 行数复核：一条 \step = 原卷解析的一个印刷行，cases／方程组块整体算一个印刷行。
+%   逐题数（逐页核对定稿）：Q7：1；Q10：3；Q11：8；Q12：11；Q16：5；
+%   Q17：7；Q18：6；Q19：16；Q20：24；Q21：38。
+%   合计 119 行（119 条 \step ＋ 0 条 \stepm），与原卷逐题印刷行相等。
+%   全卷 19 题：9 处 \ans{}（Q3、Q4、Q5、Q6、Q8、Q9 六题只印【答案】；
+%   Q13、Q14、Q15 三题答案原印在题干括号内）＋10 题设 \solbegin…\solend
+%   （Q7、Q10、Q11、Q12、Q16、Q17、Q18、Q19、Q20、Q21），
+%   答案版【答案】/【解析】标记数 = 19 = 全卷题数。
+%
+% ④ 页码分布（供回原图复核）：
+%   01 页：卷首标题＋"一、填空题"＋Q3—Q9 共 7 题全部题干与其【答案】/【解析】
+%      （Q3—Q6、Q8、Q9 各一行【答案】，Q7 一行【解析】，全页完毕）；
+%   02 页：Q10 题干＋解析 3 行＋Q11 题干＋解析前 7 行（含 $\max$ 分式链与
+%      等号成立 cases 块）；
+%   03 页：Q11 解析末行＋Q12 题干＋解析 11 行（含并排两组 cases）＋
+%      "二、选择题"＋Q13 题干（括号内印 C）；
+%   04 页：Q13 四选项＋Q14 题干（括号内印 B）＋四选项＋Q15 题干（括号内印 D）
+%      ＋四选项＋Q16 题干（含命题①②）＋四选项＋解析 5 行＋"三、解答题"
+%      ＋Q17 题干首行；
+%   05 页：Q17 (1)(2) 两问＋解析 7 行（含三段 cases 分段函数）＋Q18 题干
+%      ＋(1)(2) 两问＋解析前 4 行；
+%   06 页：Q18 解析后 2 行＋Q19 题干（含右侧坐标插图）＋(1)(2) 两问＋解析前 8 行；
+%   07 页：Q19 解析后 8 行（情况一／情况二）＋Q20 题干＋(1)(2)(3) 三问＋
+%      解析前 2 行；
+%   08 页：Q20 解析 (2) 全段与 (3) 前半共 16 行（含 $\Delta=a^2-4a\leqslant0$）；
+%   09 页：Q20 解析末 5 行＋Q21 题干＋(1)(2)(3) 三问＋解析 (1) 5 行；
+%   10 页：Q21 解析 (2) 全段（红字小标题）＋(3) 前半共 17 行；
+%   11 页：Q21 解析 (3) 续 14 行（含 $g(x)$、$h(x)$、$k(u)$ 各段）；
+%   12 页：Q21 解析收尾 2 行＋粉红斜水印，下半仅水印、无正文。
+%   本稿按题连排，不丢行、不并折行；全卷末题为第 21 题，无附加题节。
+%
+% ⑤ 存疑照录（放大原图确认，照录未改、正文对应处另有 % 注）：
+%   1. Q12 解析第 5 行"此时 $\lvert f(x)\rvert$ 在 $(-\infty,0]$ 上是上格减函数."，
+%      "上格"按文意应为"严格"；放大 03 页该行逐字确认原卷印"上格减函数"，
+%      照录未改、未订正；
+%   2. Q21 解析 (2)"这说明 $\lvert f(y_0)-f(y_0)\rvert>M\left\lvert\log_2 x_0-
+%      \log_2 y_0\right\rvert$"，左侧两处均印 $y_0$，按文意应为
+%      $\lvert f(x_0)-f(y_0)\rvert$；放大 10 页确认原卷如此，照录未改；
+%   3. Q19 题干"(休闲小道的任意处与观光公路的距离不能超过 1km)"无空格、
+%      Q19 解析"不超过 1km"无空格、"不超过 1 km"有空格，同题内不一，
+%      放大 06 页逐处确认，分别照录、未统一；
+%   4. 判别式三角：Q11 解析"因此 $\Delta=b^2-8ac\geqslant0$"与 Q20 (2) 解析
+%      "因此只需 $\Delta=a^2-4a\leqslant0$"两处原卷均印等腰偏高三角，
+%      放大 02／08 页局部并与 高一170 扁等边 $\triangle$ 并排比对
+%      （本卷两处宽高比约 0.77／0.71，高一170 $\triangle$ 约 1.04／1.11），
+%      确认本卷用 \Delta、全卷无 \triangle 用例，不统一为 \triangle；
+%   5. "图像"／"图象"：12 页逐页放大核对，全卷只用"图像"（Q12 解析 1 处、
+%      Q19 题干 3 处、Q19 解析 2 处），无"图象"用例，照录未统一；
+%   6. 红字小标题：10 页 Q21 解析 (2)"(2) 先证充分性.""再证必要性."
+%      "充要条件是 $a=0$."三处原卷印红色（"再证必要性. 用反证法证明."中
+%      仅前半红、后半黑）；全库无红色排字先例，本稿按全稿解析口径把文字
+%      照录进 \step、未改色、未另设红字定义，注明于此；
+%   7. 数集符号 Q8、Q10、Q12、Q15、Q16、Q17、Q18、Q19、Q20、Q21 等处
+%      原卷印正体粗体 R，按全稿惯例归一 \R；Q18"$A\cap Z$"原卷印 Z，归一 \Z；
+%   8. 半角逗号在并列数学式组之间是原卷印法、逐处照录（见 ② ⑧），
+%      中文叙述用全角逗号"，"，放大 10／11 页对比确认两者不同，分别照录；
+%   9. Q11 解析"令 $t=\frac ba\in(0,1]$"后仍写 $8\frac ba+\left(\frac ba\right)^2$
+%      而未换用 $t$、Q16 解析"取 $a=\sqrt[2026]{2025}$ 即可"、Q20 解析
+%      "$f(x)=e^x+e^{-x}$ 为偶函数"逐字照录，未发现其它需订正的原卷笔误。
+%   10. 括号内答案题逐题复核：放大 03 页下部与 04 页上部，Q13 题干括号内印
+%      "C"、Q14 印"B"、Q15 印"D"，三题题下均无任何【答案】/【解析】段
+%      （03 页 Q13 题干后直接接 04 页四选项与 Q14 题干；04 页 Q14 四选项后
+%      直接 Q15 题干、Q15 四选项后直接 Q16 题干）；按 高一175 Q13 成例
+%      括号留空、答案移入 \ans{}，未补造解析、未改字母。Q16 题干括号内
+%      原卷本就空白、其结论印在解析末句"故选 $A$."，照录、不另提 \ans{}。
+%   全卷除此 10 类外未发现其它笔误／自相矛盾处。
+%
+\documentclass[a4paper,11pt]{article}
+\usepackage{common}
+
+\begin{document}
+
+\examtitlest[3]{2026--2027 年华师大二附中高一上 12 月月考}{函数}
+
+\bigsec{一、填空题}
+
+\begin{enumerate}
+\setcounter{enumi}{2}
+
+% === Q3 === 对数函数定义域；只印【答案】，无【解析】
+\item 函数 $f(x)=\ln\dfrac1{x+1}$ 的定义域为\blankline[4.4em].
+
+\ifanswer
+\ans{$(-1,+\infty)$}
+\fi
+
+% === Q4 === 幂函数；只印【答案】，无【解析】
+\item 已知 $f(x)=(m-1)x^a$ 是幂函数，且 $f(3)=27$，则 $f(m)=$\blankline[4.4em].
+
+\ifanswer
+\ans{$8$}
+\fi
+
+% === Q5 === 指数与对数不等式；只印【答案】，无【解析】
+\item 不等式 $2^x+\log_2 x>5$ 的解集为\blankline[4.4em].
+
+\ifanswer
+\ans{$(2,+\infty)$}
+\fi
+
+% === Q6 === 基本不等式；只印【答案】，无【解析】
+\item 已知正数 $a,b$ 满足 $a+b=1$，则 $\dfrac1a+\dfrac2b$ 的最小值为\blankline[4.4em].
+
+\ifanswer
+\ans{$3+2\sqrt2$}
+\fi
+
+% === Q7 === 换底公式；本卷首页唯一印【解析】的填空题；解析 1 行
+\item 已知 $3^a=5$，$\log_3 2=b$，则 $\log_{12}10=$\blankline[4.4em]（答案用含有 $a$、$b$ 的式子表示）.
+
+\ifanswer
+\solbegin
+\step{$\log_{12}10=\dfrac{\log_3 2+\log_3 5}{\log_3 3+2\log_3 2}=\dfrac{a+b}{1+2b}$.}
+\solend
+\fi
+
+% === Q8 === cases 分段函数单调性；\R；只印【答案】$\left[\frac43,2\right]$，无【解析】
+\item 设 $a\in\R$，若函数 $f(x)=\begin{cases}(2-a)\cdot4^x,x<1\\ \log_a x+2a,x\geqslant1\end{cases}$ 是 $\R$ 上的单调函数，则实数 $a$ 的取值范围是\blankline[4.4em].
+
+\ifanswer
+\ans{$\left[\dfrac43,2\right]$}
+\fi
+
+% === Q9 === 二氧化硫排放总量应用题；"答案四舍五入精确到整数"；只印【答案】878，无【解析】
+\item 为统筹推进生态环境保护与高质量发展，持续改善区域环境空气质量，某地提出明确目标：到 2030 年，该地二氧化硫的年排放总量要控制在 850 千吨以内，比 2025 年下降 15%. 假设在此期间每一年二氧化硫的排放总量下降的百分比都相等，则 2029 年该地的二氧化硫排放总量要控制在\blankline[4.4em]千吨以内（答案四舍五入精确到整数）.
+
+\ifanswer
+\ans{$878$}
+\fi
+
+% === Q10 === 奇函数与周期；\R；解析 3 行
+\item 已知函数 $f(x)$ 的定义域为 $\R$，且对任意 $x\in\R$，成立 $f(-x)=-f(x)$，$f(x)=f(2-x)$. 若 $f(1)=2027$，则 $f(2027)=$\blankline[4.4em].
+
+\ifanswer
+\solbegin
+\step{由题意得 $f(x)=f(2-x)=-f(x-2)=-f(2-(x-2))=-f(4-x)$}
+\step{$=f(x-4)$，所以 $f(x)$ 的周期为 4.}
+\step{又因为 $f(1)=2027$，因此 $f(2027)=f(-1)=-f(1)=-2027$.}
+\solend
+\fi
+
+% === Q11 === $\max$ 分式最小值；\Delta 等腰偏高（见 ⑤ 4）；解析 8 行，跨 02—03 页
+\item 记 $\max\{a,b,c\}$ 表示 $a,b,c$ 三个数中的最大数. 若函数 $f(x)=\ln(ax^2-bx+2c)(a\geqslant b\geqslant c>0)$ 的值域为 $\R$，则 $\max\left\{\dfrac a{b+c},\dfrac b{c+a},\dfrac c{a+b}\right\}$ 的最小值为\blankline[4.4em].
+
+\ifanswer
+\solbegin
+\step{若函数 $f(x)=\ln(ax^2-bx+2c)$ 的值域为 $\R$，因此 $\Delta=b^2-8ac\geqslant0$.}% \Delta 等腰偏高三角，放大 02 页确认，见头注 ⑤ 4
+\step{由 $a\geqslant b\geqslant c>0$，所以 $\dfrac a{b+c}\geqslant\dfrac b{c+a}\geqslant\dfrac c{a+b}$，}
+\step{故 $\max\left\{\dfrac a{b+c},\dfrac b{c+a},\dfrac c{a+b}\right\}=\dfrac a{b+c}$.}
+\step{因为 $0<c\leqslant\dfrac{b^2}{8a}$，所以 $\dfrac a{b+c}\geqslant\dfrac a{b+\dfrac{b^2}{8a}}=\dfrac{8a^2}{8ab+b^2}=\dfrac8{8\dfrac ba+\left(\dfrac ba\right)^2}$，}
+\step{令 $t=\dfrac ba\in(0,1]$，则 $0<8\dfrac ba+\left(\dfrac ba\right)^2\leqslant9$，}
+\step{因此 $\dfrac a{b+c}\geqslant\dfrac a{b+\dfrac{b^2}{8a}}=\dfrac8{8\dfrac ba+\left(\dfrac ba\right)^2}\geqslant\dfrac89$，}
+\step{等号成立当且仅当 $\begin{cases}a=b\\c=\dfrac{b^2}{8a}\end{cases}$，即 $a=b=8c>0$.}
+\step{故 $\max\left\{\dfrac a{b+c},\dfrac b{c+a},\dfrac c{a+b}\right\}$ 的最小值为 $\dfrac89$.}
+\solend
+\fi
+
+% === Q12 === cases 分段函数方程根；"图像""上格减函数"照录（见 ⑤ 1、5）；解析 11 行
+\item 设 $a\in\R$，函数 $f(x)=\begin{cases}2^x-3a,&x\leqslant0\\ \ln x+1,&x>0\end{cases}$，若关于 $x$ 的方程 $[f(x)]^2=2a\lvert f(x)\rvert-a^2+\dfrac19$ 有且仅有 5 个不同的实数根，则实数 $a$ 的取值范围是\blankline[4.4em].
+
+\ifanswer
+\solbegin
+\step{方程等价于 $(\lvert f(x)\rvert-a)^2=\dfrac19$，即 $\lvert f(x)\rvert=a+\dfrac13$ 或 $a-\dfrac13$.}
+\step{作出 $y=\lvert f(x)\rvert$ 的图像，}
+\step{无论 $a$ 如何取值，它与一条水平直线至多有四个交点.}
+\step{因此 $\lvert f(x)\rvert=a+\dfrac13$ 和 $\lvert f(x)\rvert=a-\dfrac13$ 中的每个方程至少有一个实数根，}
+\step{因此 $a-\dfrac13\geqslant0$，即 $a\geqslant\dfrac13$，此时 $\lvert f(x)\rvert$ 在 $(-\infty,0]$ 上是上格减函数.}% 原卷如此，"上格"按文意应为"严格"，照录，见头注 ⑤ 1
+\step{当 $a=\dfrac13$ 时，方程化为 $\lvert f(x)\rvert=0$ 或 $\dfrac23$，}
+\step{$\lvert f(x)\rvert=0$ 有 2 个不同的实数根，$\lvert f(x)\rvert=\dfrac23$ 有 3 个不同的实数根，符合题意；}
+\step{当 $a>\dfrac13$ 时，$\lvert f(x)\rvert=a+\dfrac13$ 或 $a-\dfrac13$ 在 $x>0$ 的部分一定有 4 个不同的实数根，}
+\step{因此 $\lvert f(x)\rvert=a+\dfrac13$ 或 $a-\dfrac13$ 在 $x\leqslant0$ 的部分一定有且仅有 1 个实数根.}
+\step{因此 $\begin{cases}a-\dfrac13<3a-1\\3a-1\leqslant a+\dfrac13<3a\end{cases}$ 或 $\begin{cases}3a-1\leqslant a-\dfrac13<3a\\a+\dfrac13>3a\end{cases}$，解得 $a\in\left(\dfrac13,\dfrac23\right]$.}
+\step{综上所述，实数 $a$ 的取值范围是 $\left[\dfrac13,\dfrac23\right]$.}
+\solend
+\fi
+
+\end{enumerate}
+
+\bigsec{二、选择题}
+
+\begin{enumerate}
+\setcounter{enumi}{12}
+
+% === Q13 === 幂函数奇偶性与单调性；原卷答案 C 印在题干括号内、题下无任何标记
+%     按 高一175 Q13 成例括号留空、答案移入 \ans{}（见头注 ② ②）
+\item 下列幂函数中，是偶函数且在 $(0,+\infty)$ 上是增函数的是\mbox{（\quad）}
+
+\keepwithprev
+A. $y=x^{\frac35}$\qquad B. $y=x^{-\frac35}$\qquad C. $y=x^{\frac45}$\qquad D. $y=x^{-\frac45}$
+
+\ifanswer
+\ans{$C$}
+\fi
+
+% === Q14 === 充分必要条件；中文弯引号；原卷答案 B 印在题干括号内、题下无标记（见头注 ⑤ 10）
+\item “$a>2$”是“$\lg x\geqslant0$ 对任意 $x\in(a,+\infty)$ 恒成立”的\mbox{（\quad）}
+
+\keepwithprev
+A. 充要条件\qquad B. 充分非必要条件
+
+C. 必要非充分条件\qquad D. 既非充分又非必要条件
+
+\ifanswer
+\ans{$B$}
+\fi
+
+% === Q15 === 不等式性质；\R；原卷答案 D 印在题干括号内、题下无标记（见头注 ⑤ 10）
+\item 若 $a>b$，且 $c\in\R$，则下列不等式不可能成立的是\mbox{（\quad）}
+
+\keepwithprev
+A. $ac<bc$\qquad B. $a+c>b+c$\qquad C. $\dfrac1a>\dfrac1b$\qquad D. $\left(\dfrac23\right)^a>\left(\dfrac23\right)^b$
+
+\ifanswer
+\ans{$D$}
+\fi
+
+% === Q16 === "优区间"新定义两命题；圈数字 ①② 文本模式；解析 5 行，故选 $A$
+\item 设函数 $y=f(x)$ 的定义域为 $D$，若区间 $[m,n]\subseteq D$ 满足：对任意 $x\in[m,n]$，都有 $f(x)\in[m,n]$，则称区间 $[m,n]$ 为函数 $f(x)$ 的“优区间”. 已知 $a>0$ 且 $a\ne1$，$f(x)=a^x+1$，定义域 $D=[0,+\infty)$. 给出以下两个命题：
+
+命题①：对任意 $a\in(0,1)$，函数 $f(x)$ 都有无穷多个“优区间”；
+
+命题②：存在 $a\in(1,+\infty)$，使得函数 $f(x)$ 存在“优区间”$[m,n]$ 且区间长度 $n-m=2026$；
+
+则下列选项中正确的是\mbox{（\quad）}
+
+\keepwithprev
+A. ①、②均为真命题\qquad B. ①为真命题，②为假命题
+
+C. ①为假命题，②为真命题\qquad D. ①、②均为假命题
+
+\ifanswer
+\solbegin
+\step{①为真命题：当 $T>2$ 时，$[0,T]$ 都是 $f(x)=a^x+1$ 的“优区间”；}
+\step{②为真命题：为使 $[0,2026]$ 是 $f(x)=a^x+1$ 的“优区间”，}
+\step{由于当 $x\in[0,2026]$ 时，$f(x)$ 的取值范围为 $[2,a^{2026}+1]\subseteq[0,2026]$，}
+\step{只需 $a^{2026}+1\leqslant2026$，即 $1<a\leqslant\sqrt[2026]{2025}$，取 $a=\sqrt[2026]{2025}$ 即可；}
+\step{故选 $A$.}
+\solend
+\fi
+
+\end{enumerate}
+
+\bigsec{三、解答题}
+
+\begin{enumerate}
+\setcounter{enumi}{16}
+
+% === Q17 === 奇函数解析式与分式不等式；cases 三段整体算一个印刷行；解析 7 行
+\item 已知奇函数 $f(x)$ 的定义域为 $\R$，且当 $x>0$ 时 $f(x)=2^x-4$.
+
+(1) 求 $f(x)$ 的解析式；
+
+(2) 求不等式 $\dfrac{f(x)}x>0$ 的解集.
+
+\ifanswer
+\solbegin
+\step{(1) 当 $x>0$ 时，$f(x)=2^x-4$；}
+\step{当 $x=0$ 时，因为 $f(x)$ 为奇函数，所以 $f(0)=0$；}
+\step{当 $x<0$ 时，$-x>0$，因此 $f(x)=-f(-x)=-(2^{-x}-4)=-2^{-x}+4$；}
+\step{综上所述，$f(x)=\begin{cases}-2^{-x}+4,&x<0\\0,&x=0\\2^x-4,&x>0\end{cases}$；}
+\step{(2) 显然有 $x\ne0$. 当 $x>0$ 时，$f(x)=2^x-4>0$，解得 $x\in(2,+\infty)$.}
+\step{当 $x<0$ 时，$f(x)=-2^{-x}+4>0$，解得 $x<-2$，因此 $x\in(-\infty,-2)$.}
+\step{综上所述，不等式 $\dfrac{f(x)}x>0$ 的解集为 $(-\infty,-2)\cup(2,+\infty)$.}
+\solend
+\fi
+
+% === Q18 === 对数不等式定义的集合与整数元素；\Z；解析 6 行，跨 05—06 页
+\item 设集合 $A=\{x\mid\log_4(-x^2+x+6)\leqslant1\}$，集合 $B=\{x\mid-2a-4<x<a+1\}$，其中 $a\in\R$.
+
+(1) 求 $A\cap\Z$；
+
+(2) 若 $A\cap B$ 中恰好含有一个整数，求实数 $a$ 的取值范围.
+
+\ifanswer
+\solbegin
+\step{(1) 先求集合 $A$，$\begin{cases}-x^2+x+6>0\\-x^2+x+6\leqslant4\end{cases}$，解得 $\begin{cases}x\in(-2,3)\\x\in(-\infty,-1]\cup[2,+\infty)\end{cases}$，}
+\step{因此 $A=(-2,-1]\cup[2,3)$，从而有 $A\cap\Z=\{-1,2\}$.}
+\step{(2) 由于集合 $A$ 中只有两个整数 $-1$ 和 2，所以分两种情况讨论.}
+\step{若 $A\cap B$ 中含有的整数为 $-1$，则 $\begin{cases}-2a-4<-1\\-1<a+1\leqslant2\end{cases}$，解得 $a\in\left(-\dfrac32,1\right]$.}
+\step{若 $A\cap B$ 中含有的整数为 2，则 $\begin{cases}-1\leqslant-2a-4<2\\a+1>2\end{cases}$，该不等式组无解.}
+\step{综上所述，实数 $a$ 的取值范围为 $\left(-\dfrac32,1\right]$.}
+\solend
+\fi
+
+% === Q19 === 休闲小道坐标图应用题；真插图 figures/gao189_q19.png（见头注 ② ⑫）；
+%     "图像"照录、1km／1 km 空格不一（见 ⑤ 3）；解析 16 行，跨 06—07 页
+\needvspace{8\baselineskip}
+\item 某城市拟在直线观光公路 $OP$ 旁修建一条休闲小道，其平面示意图如下，并建立如图所示的平面直角坐标系. 观光公路 $OP$ 的长为 10km，休闲小道的第一段为如图所示的曲线段 $OMN$，它是二次函数 $g(x)=Ax^2+Bx+C(A<0,B,C\in\R),x\in[0,6]$ 的图像，其中 $M$ 是二次函数图像的顶点. 休闲小道的第二段为曲线段 $NQ$，它是函数 $h(x)=\log_a\left(\dfrac74-\dfrac x8\right)+b(a>0$ 且 $a\ne1,b\in\R),x\in[6,10]$ 的图像.
+
+\begin{center}
+% 平面直角坐标系曲线图取 06 页右侧，去粉色水印、去色、2× LANCZOS 放大；三版都出
+\includegraphics[width=0.40\textwidth]{figures/gao189_q19.png}
+\end{center}
+
+(1) 求休闲小道上的点 $N$ 到直线观光公路 $OP$ 的距离；
+
+(2) 为使休闲小道不穿过观光公路，同时不能偏离直线观光公路过远（休闲小道的任意处与观光公路的距离不能超过 1km），求实数 $a$ 的取值范围.
+
+\ifanswer
+\solbegin
+\step{(1) 当 $x\in[0,6]$ 时，$g(x)=A(x-4)^2+1$，}
+\step{因为 $g(x)$ 的图像经过 $(0,0)$，因此 $g(0)=\dfrac1{16}A+1=0$，解得 $A=-\dfrac1{16}$.}
+\step{$g(x)=-\dfrac1{16}(x-4)^2+1$，易得 $g(6)=\dfrac34$，所以点 $N$ 的坐标为 $\left(6,\dfrac34\right)$，}
+\step{即点 $N$ 与直线观光公路的距离为 $\dfrac34$km.}
+\step{(2) 因为 $N\left(6,\dfrac34\right)$ 在函数 $h(x)=\log_a\left(\dfrac74-\dfrac x8\right)+b$ 的图像上，}
+\step{所以 $h(6)=b=\dfrac34$.}
+\step{因为休闲小道 $OMN$ 段任意处与观光公路距离不超过 1km，}
+\step{因此只需休闲小道 $NQ$ 段任意处与观光公路距离不超过 1 km，}% 原卷此处"1 km"带空格，题干"1km"不带，照录，见头注 ⑤ 3
+\step{即函数 $h(x)=\log_a\left(\dfrac74-\dfrac x8\right)+\dfrac34$ 满足：}
+\step{对任意 $x\in[6,10]$，都有 $0\leqslant h(x)\leqslant1$.}
+\step{当 $x\in[6,10]$ 时，$\dfrac74-\dfrac x8\in\left[\dfrac12,1\right]$.}
+\step{情况一：当 $a>1$ 时，$h(x)$ 的取值范围是 $\left[\log_a\dfrac12+\dfrac34,\dfrac34\right]$，}
+\step{故 $\log_a\dfrac12\geqslant-\dfrac34$，即 $a^{\frac34}\geqslant2$，因此 $a\geqslant\sqrt[3]{16}$；}
+\step{情况二：当 $0<a<1$ 时，$h(x)$ 的取值范围是 $\left[\dfrac34,\log_a\dfrac12+\dfrac34\right]$，}
+\step{故 $\log_a\dfrac12\leqslant\dfrac14$，即 $a^{\frac14}\leqslant\dfrac12$，因此 $0<a\leqslant\dfrac1{16}$；}
+\step{综上所述，实数 $a$ 的取值范围为 $\left(0,\dfrac1{16}\right]\cup[\sqrt[3]{16},+\infty)$.}
+\solend
+\fi
+
+% === Q20 === $ae^{-x}+e^x$ 三问；\Delta 等腰偏高（见 ⑤ 4）；半角逗号照录；解析 24 行，跨 07—09 页
+\item 已知函数 $f(x)=ae^{-x}+e^x$，其中 $a\in\R$.
+
+(1) 若函数 $f(x)$ 为偶函数，求实数 $a$ 的值；
+
+(2) 若 $f(x)\geqslant a$ 对任意 $x\in\R$ 恒成立，求实数 $a$ 的取值范围；
+
+(3) 设 $g(x)=e^x[f(-x)-e^{-x}-1]$，若方程 $g(-x)=-g(x)$ 无实数根，求实数 $a$ 的取值范围.
+
+\ifanswer
+\solbegin
+\step{(1) 因为函数 $f(x)=ae^{-x}+e^x$ 的定义域为 $\R$，且该函数为偶函数，}
+\step{所以 $f(-1)=f(1)$，即 $ea+\dfrac1e=\dfrac ae+e$，解得 $a=1$.}
+\step{检验：此时 $f(x)=e^{-x}+e^x$，对任意的 $x\in\R$，都有 $-x\in\R$，}
+\step{并且 $f(-x)=e^x+e^{-x}=f(x)$，即函数 $f(x)=e^x+e^{-x}$ 为偶函数.}
+\step{综上所述，$a=1$.}
+\step{(2) 令 $u=e^x$，则 $u$ 的取值范围为 $(0,+\infty)$.}
+\step{由题意得 $u+\dfrac au\geqslant a$ 对任意 $u\in(0,+\infty)$ 成立，}
+\step{即 $u^2-au+a\geqslant0$ 对任意 $u\in(0,+\infty)$ 成立.}
+\step{当 $\dfrac a2\leqslant0$ 时，$u^2-au+a$ 关于 $u$ 在 $(0,+\infty)$ 上是严格增函数，}
+\step{为使 $u^2-au+a\geqslant0$ 对任意 $u\in(0,+\infty)$ 成立，只需 $a\geqslant0$，因此 $a=0$.}
+\step{当 $\dfrac a2>0$ 时，$u^2-au+a$ 关于 $u$ 在 $\left[0,\dfrac a2\right]$ 上是严格减函数，}
+\step{在 $\left[\dfrac a2,+\infty\right)$ 上是严格增函数，因此只需 $\Delta=a^2-4a\leqslant0$，即 $0<a\leqslant4$.}% \Delta 等腰偏高三角，放大 08 页确认，见头注 ⑤ 4
+\step{综上所述，实数 $a$ 的取值范围为 $[0,4]$.}
+\step{(3) 先考虑方程 $g(-x)=-g(x)$ 有实根的情形.}
+\step{因为 $g(x)=e^x[f(-x)-e^{-x}-1]=e^x(ae^x+e^{-x}-e^{-x}-1)=ae^{2x}-e^x$，}
+\step{由 $g(-x)=-g(x)$ 得 $ae^{-2x}-e^{-x}=e^x-ae^{2x}$，得 $a(e^{2x}+e^{-2x})=e^x+e^{-x}$，}
+\step{令 $t=e^x+e^{-x}$，则 $t\in[2,+\infty)$，且 $e^{2x}+e^{-2x}=t^2-2>0$，得 $a=\dfrac t{t^2-2}$.}
+\step{构造函数 $h(t)=\dfrac t{t^2-2},t\in[2,+\infty)$，}% 半角逗号照录，见头注 ② ⑧
+\step{注意到 $t-\dfrac2t$ 在 $[2,+\infty)$ 上恒正且为严格增函数，}
+\step{因此当 $t\in[2,+\infty)$ 时，$t-\dfrac2t$ 的取值范围为 $[1,+\infty)$，}
+\step{所以 $h(t)=\dfrac t{t^2-2}=\dfrac1{t-\dfrac2t}$ 在 $[2,+\infty)$ 上的值域为 $(0,1]$，}
+\step{故方程 $g(-x)=-g(x)$ 有实根时，实数 $a$ 的取值范围是 $(0,1]$.}
+\step{因此方程 $g(-x)=-g(x)$ 无实根时，}
+\step{实数 $a$ 的取值范围是 $(-\infty,0]\cup(1,+\infty)$.}
+\solend
+\fi
+
+% === Q21 === "对数控制函数"三问；中文弯引号；红字小标题（见 ⑤ 6）；
+%     原卷笔误 $\lvert f(y_0)-f(y_0)\rvert$ 照录（见 ⑤ 2）；解析 38 行，跨 09—12 页
+\item 设非空集合 $D\subseteq(0,+\infty)$，函数 $f(x)$ 在集合 $D$ 上有定义. 若存在正实数 $M$，使得对任意 $x,y\in D$，总成立 $\lvert f(x)-f(y)\rvert\leqslant M\left\lvert\log_2 x-\log_2 y\right\rvert$，则称函数 $f(x)$ 是 $D$ 上的“对数控制函数”，并称正实数 $M$ 是函数 $f(x)$ 在 $D$ 上的“对数控制界”.
+
+(1) 设函数 $f(x)=\ln x$，证明：$f(x)$ 是 $(0,+\infty)$ 上的“对数控制函数”；
+
+(2) 设 $a,b\in\R$. 证明：函数 $f(x)=ax+b$ 是 $(0,+\infty)$ 上的“对数控制函数”的充要条件是 $a=0$；
+
+(3) 设 $t\in\R$，函数 $f(x)=\log_2(x^2+tx+1)$. 若 $f(x)$ 是 $[1,4]$ 上的“对数控制函数”，且 2 是 $f(x)$ 在 $[1,4]$ 上的一个“对数控制界”，求实数 $t$ 的取值范围.
+
+\ifanswer
+\solbegin
+\step{(1) 由于 $\lvert f(x)-f(y)\rvert=\lvert\ln x-\ln y\rvert=\left\lvert\dfrac{\log_2 x}{\log_2 e}-\dfrac{\log_2 y}{\log_2 e}\right\rvert$}
+\step{$=\ln 2\cdot\left\lvert\log_2 x-\log_2 y\right\rvert$，}
+\step{因此存在正实数 $M=\ln 2$，使得对任意 $x,y\in(0,+\infty)$，}
+\step{总成立 $\lvert f(x)-f(y)\rvert\leqslant M\left\lvert\log_2 x-\log_2 y\right\rvert$，}
+\step{因此 $f(x)$ 是 $(0,+\infty)$ 上的“对数控制函数”.}
+\step{(2) 先证充分性.}% 原卷此行印红色，照录文字、未改色，见头注 ⑤ 6
+\step{当 $a=0$ 时，对任意 $x,y\in(0,+\infty),\lvert f(x)-f(y)\rvert=0\leqslant\left\lvert\log_2 x-\log_2 y\right\rvert$，}% 半角逗号照录
+\step{因此函数 $f(x)=ax+b$ 是 $(0,+\infty)$ 上的“对数控制函数”；}
+\step{再证必要性. 用反证法证明.}% 原卷"再证必要性."印红色、后半黑色，照录文字，见头注 ⑤ 6
+\step{假设 $a\ne0$. 对任意正实数 $M>0$，总存在 $x_0=\dfrac{4M}{\lvert a\rvert},y_0=\dfrac{2M}{\lvert a\rvert}$，}% 半角逗号照录
+\step{此时 $\lvert f(x_0)-f(y_0)\rvert=\left\lvert a\dfrac{4M}{\lvert a\rvert}+b-a\dfrac{2M}{\lvert a\rvert}-b\right\rvert=2M$，}
+\step{但 $M\left\lvert\log_2 x_0-\log_2 y_0\right\rvert=M\left\lvert\log_2\dfrac{4M}{\lvert a\rvert}-\log_2\dfrac{2M}{\lvert a\rvert}\right\rvert=M$，}
+\step{这说明 $\lvert f(y_0)-f(y_0)\rvert>M\left\lvert\log_2 x_0-\log_2 y_0\right\rvert$，}% 原卷如此，左侧按文意应为 |f(x_0)-f(y_0)|，照录，见头注 ⑤ 2
+\step{与 $f(x)$ 是 $(0,+\infty)$ 上的“对数控制函数”矛盾，从而假设不成立.}
+\step{因此 $a=0$.}
+\step{综上所述，函数 $f(x)=ax+b$ 是 $(0,+\infty)$ 上的“对数控制函数”的}
+\step{充要条件是 $a=0$.}% 原卷此行印红色，照录文字、未改色，见头注 ⑤ 6
+\step{(3) 由于 $f(x)$ 是 $[1,4]$ 上的“对数控制函数”}
+\step{且 2 是 $f(x)$ 的一个“对数控制界”，考虑到 $\log_2 x$ 在 $[1,4]$ 上是严格增函数，}
+\step{因此对任意 $x,y\in D$，当 $x<y$ 时，}
+\step{总成立 $\lvert f(x)-f(y)\rvert=\left\lvert\log_2\dfrac{x^2+tx+1}{y^2+ty+1}\right\rvert\leqslant2(\log_2 y-\log_2 x)=\log_2\left(\dfrac yx\right)^2$，}
+\step{这说明 $\log_2\left(\dfrac xy\right)^2\leqslant\log_2\dfrac{x^2+tx+1}{y^2+ty+1}\leqslant\log_2\left(\dfrac yx\right)^2$，}
+\step{因为 $\log_2 x$ 是 $(0,+\infty)$ 上的严格增函数，}
+\step{这意味着 $\left(\dfrac xy\right)^2\leqslant\dfrac{x^2+tx+1}{y^2+ty+1}\leqslant\left(\dfrac yx\right)^2$.}
+\step{由 $\left(\dfrac xy\right)^2\leqslant\dfrac{x^2+tx+1}{y^2+ty+1}$ 得 $\dfrac{x^2+tx+1}{x^2}\geqslant\dfrac{y^2+ty+1}{y^2}$，}
+\step{由 $\dfrac{x^2+tx+1}{y^2+ty+1}\leqslant\left(\dfrac yx\right)^2$ 得 $x^2(x^2+tx+1)\leqslant y^2(y^2+ty+1)$.}
+\step{令 $g(x)=\dfrac{x^2+tx+1}{x^2},h(x)=x^2(x^2+tx+1)$，}% 半角逗号照录
+\step{则 $g(x)$ 是 $[1,4]$ 上的严格减函数，$h(x)$ 是 $[1,4]$ 上的严格增函数.}
+\step{由于 $g(x)=\dfrac{x^2+tx+1}{x^2}=\left(\dfrac1x\right)^2+t\dfrac1x+1$，}
+\step{令 $u=\dfrac1x\in\left[\dfrac14,1\right],k(u)=u^2+tu+1$ 是 $\left[\dfrac14,1\right]$ 上的增函数，因此 $-\dfrac t2\leqslant\dfrac14$，}% 半角逗号照录
+\step{解得 $t\in\left[-\dfrac12,+\infty\right)$.}
+\step{下证当 $t\in\left[-\dfrac12,+\infty\right)$ 时，$h(x)=x^2(x^2+tx+1)$ 是 $[1,4]$ 上的严格增函数.}
+\step{因为 $h(x)=x^3(x+t)+x^2$，}
+\step{在 $[1,4]$ 上，$x^3,x+t,x^2$ 都恒为正数且为严格增函数，}% 数学式内半角逗号照录
+\step{因此 $h(x)=x^2(x^2+tx+1)$ 是 $[1,4]$ 上的严格增函数.}
+\step{经检验，当 $t\in\left[-\dfrac12,+\infty\right)$ 时，$x^2+tx+1>0$ 对 $x\in[1,4]$ 上恒成立，}
+\step{因此函数 $f(x)=\log_2(x^2+tx+1)$ 在 $[1,4]$ 上有定义.}
+\step{综上所述，实数 $t$ 的取值范围为 $\left[-\dfrac12,+\infty\right)$.}
+\solend
+\fi
+
+\end{enumerate}
+
+\end{document}

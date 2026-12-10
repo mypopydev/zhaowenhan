@@ -1,0 +1,576 @@
+% 高一194_上大市北附_期中.tex
+%   —— 高一上数学"2026-2027 年上大市北附高一上期中"（试卷版/答案版/紧凑版）
+% 试卷版：xelatex 高一194_上大市北附_期中.tex
+% 答案版：xelatex "\def\isanswer{1}\input{高一194_上大市北附_期中.tex}"
+% 紧凑版：xelatex "\def\iscompact{1}\input{高一194_上大市北附_期中.tex}"
+%
+% ① 原始材料：微信公众号"魔都数学加油站"连载"27学年高一194"（连载号 194，
+% 本地编号 194），原文标题"27学年高一194——2026-2027年上海市上大市北附高一上期中"，
+% 原文链接 https://mp.weixin.qq.com/s/EpIRnyNxIeKbyyXuqDSH7Q ，公众号"魔都数学加油站"、
+% 作者"破晓"，发布 2026-12-10。原卷卷面标题"2026-2027 年上大市北附高一上期中"
+% （卷面未印副标题、未印连载号）。正文为 10 张 PNG 页，同一篇分辨率混排、
+% 逐页按各自分辨率核对：01/04/05/08/10 页为 2560×3620，02/03/06/07/09 页为
+% 4762×6735；10 页为收尾页（Q21 解析 (3) 末 2 行）＋粉红水印，仍是试卷页、
+% 必须入库、解析照录，10 页下半仅水印无正文。
+% 体例：讲评版——一、填空题 3—12（10 题，01 页"一、填空题"自 Q3 起）、
+% 二、选择题 13—16（4 题，04 页"二、选择题"自 Q13 起）、
+% 三、解答题 17—21（5 题，06 页中部"三、解答题"自 Q17 起），共 19 题，
+% 自第 3 题起编（1、2 未印在本篇）。三节题号范围与 \setcounter 起点
+% （3/13/17、2/12/16）逐页放大核对，未硬套别卷题数（如 高一192 为 17 题）。
+% **混合体例**（10 页逐页放大核实，见 ② ②、⑤ 1—3）：
+%   · Q3 只印【答案】$x>1$ 且 $y>1$、无【解析】；
+%   · Q14 把答案"D"直接印在题干半角括号内"( D )"、题下无【答案】/【解析】；
+%   · 其余 17 题（Q4—Q13、Q15—Q21）逐题印【解析】。
+% 有解析的选择题答案在解析末句"故选 $B$"（Q13）、"故选 $D$"（Q15）、
+% "故选 $D$"（Q16）；题目、答案、解析均据原图转录；
+% 卷面粉红色斜水印"魔都数学加油站"及公众号页脚未录入。
+% 全卷插图清单（逐页放大通读 10 页确认）：**8 幅，分属 3 题**——
+%   · Q15 题目配图（四幅圆形／十字坐标图，04 页中部 2×2 排布，各带 A./B./C./D.
+%     标签与 x/y 轴、O），一题多图按规范拆 _a/_b/_c/_d，三版都出，裁
+%     figures/gao194_q15_a.png … gao194_q15_d.png；
+%   · Q11 解析内配图（02 页右侧：奇函数 $y=f(x)$ 两段直线、空心点、刻度 -2/2、O），
+%     仅答案版出，裁 figures/gao194_q11.png；
+%   · Q16 解析内配图 3 幅（05 页右侧：① 构造函数的梯形＋双支曲线图、
+%     ② 构造函数的折线＋曲线图、④ 构造函数的水平段＋抛物线图），
+%     仅答案版出，裁 figures/gao194_q16_a.png／_b.png／_c.png。
+%   其余各页逐页确认无题目配图、无解析内配图、无表格、无需 tabular 重排的表格图：
+%   01 页 Q5／Q7 解析的 cases 大括号与 $\sqrt{4-x}$ 分式线、02 页 Q8 解析两组
+%   cases、03 页 Q12 解析的 $\left[\frac43,4\right]$ 大括号与多层分式、
+%   05 页 Q16 解析三处三行 cases（构造函数）、07 页 Q20 题干与 08 页 Q20 解析的
+%   cases、09 页 Q21 解析的连不等式、10 页 Q21 (3) 的方程组大括号，
+%   均为**排版数学式、非插图**（缩略总览疑似的"03 页底部坐标小图""06 页右侧小图"
+%   逐页放大与暗像素分布复核：03 页底部 y>6000 无正文、06 页右侧各段暗像素均为
+%   长行文字而非图形，见 ⑤ 10）；04 页 Q13／Q16 的四选项为文字选项，非插图。
+%   8 图均取自原卷截图，去粉色水印、二值化、4× LANCZOS 放大。
+%
+% 卷首标题：原卷印作"2026-2027 年上大市北附高一上期中"，年份区间按全稿惯例排 en dash；
+% 原卷卷面未印副标题，本稿按同期中卷知识模块口径补出"集合与常用逻辑用语、不等式、函数"。
+%
+% ② 与原卷的排版差异／照录项清单：
+%   ① 原文从第 3 题起，本稿保留原题号；共 19 题三节，解答题 5 题到 21；
+%      三节各自一个 enumerate + \setcounter{enumi}{2}/{12}/{16}（不贯穿），
+%      用 \examtitlest[3] 起手；三节节首题号 3／13／17 逐页放大确认；
+%   ② 讲评版**混合体例**：Q3 只印【答案】、Q14 把答案印在题干括号内且无
+%      【解析】，两题按规范／高一175 Q13／高一179 Q13 成例把答案移入答案版、
+%      提 \ans{}（Q3 用 \ans{$x>1$ 且 $y>1$}、Q14 用 \ans{$D$}），不补造解析；
+%      其余 17 题用 \ifanswer → \solbegin → \step → \solend → \fi；
+%      四道选择题括号 \mbox{（\quad）} 一律留空（Q14 原卷括号内印 D，
+%      试卷版／紧凑版留空、答案版由 \ans{} 给出，见 ⑤ 2）；
+%      解析末句"故选 $B$""故选 $D$""故选 $D$"不另提 \ans{}；
+%      答案版【答案】/【解析】标记数 = 2 个 \ans ＋ 17 个 \solbegin = 19 = 全卷题数；
+%   ③ 原卷卷面未印副标题，本稿按知识模块口径补出；
+%   ④ 原卷填空横线按全稿惯例排 \blankline[4.4em]（Q3—Q12）；选择题选项
+%      段前按惯例各加 \keepwithprev；选项行数按原卷实际印刷：Q13 为
+%      2×2 两行，Q14／Q16 为 4 个横排一行，Q15 为 4 幅图象 2×2 两行
+%      （每幅自带 A./B./C./D. 标签，故不另排 A.…D. 文字选项）；
+%      解答题不留作答区、不加 \anspace（原卷为讲评版）；
+%   ⑤ 数集：Q10"$x\in R$"、Q12"$t\in R$"（题干与解析两处）、
+%      Q16"定义在 $R$ 上的函数""在 $R$ 上是减函数"及解析"任意 $x\in R$"
+%      "故 $M=R$""若 $y=f(x)$ 在 $R$ 上是减函数""不存在 $R$ 上的减函数"、
+%      Q18 解析"其定义域为 $R$"、Q21 (1) 题干与解析"$<0$ 在 $R$ 上有解"
+%      原卷印正体粗体 R／斜体 R 混排，按全稿惯例归一 \R；本卷无 \N／\Z 用例；
+%      绝对值排 \lvert…\rvert（Q10 题干与解析、Q16 解析多处、Q17 题干与解析），
+%      集合描述竖线排 \mid（Q8、Q10、Q11、Q13、Q16、Q17、Q20、Q21 等），
+%      补集照原卷上划线排 \overline{A}、\overline{B}（Q17 (2) 题干与解析）；
+%      不等号按全稿惯例一律 \leqslant／\geqslant（禁 \le/\ge/\leq/\geq）；
+%   ⑥ 子集／父集符号：Q13 解析"$\{x\mid x>1\}\supset\{x\mid x\ge2\}$"
+%      放大 04 页确认为开口朝左的**单线 \supset**（非 \supseteq／\supsetneq），
+%      照录 \supset（见 ⑤ 7）；本卷无 \subseteq／\subsetneq 用例；
+%   ⑦ 判别式 \triangle／\Delta：Q12 解析"故 $\triangle=x^2-4[(x-1)^2-(2+sx)]\leqslant0$"
+%      与 Q21 (1) 解析"所以 $\triangle=(-2a)^2-4\times5>0$"两处原卷均印
+%      **扁等边三角**，逐点放大测宽高比同为 1.127（与 高一170 \triangle 约
+%      1.04／1.11 一致，高一162 \Delta 约 0.82、高一179 \Delta 约 0.88），
+%      确认本卷无 \Delta／\triangle 混用，照录 \triangle、不统一为 \Delta
+%      （详见 ⑤ 1）；全卷无几何三角形记号；
+%   ⑧ 红字：逐页扫描 10 页，粉红斜水印与黑字交界的抗锯齿橙像素不构成
+%      红色加粗小标题，全卷无红色小标题，故无 \stepm、无红字定义；
+%   ⑨ "图像"／"图象"：逐页扫描 10 页，全卷 8 处均印"图象"（象，无亻）——
+%      Q12 解析首行、Q15 题干两处、Q16 解析两处"作函数 $f(x)$ 的图象"、
+%      Q18 题干与解析首行、Q21 (2)/(3) 解析两处，放大 03／04／05／06／09 页
+%      逐处确认、照录未统一，本卷无"图像"用例（详见 ⑤ 6）；
+%      中文弯引号照录：Q3""若 $x+y\leqslant2$，则 $x\leqslant1$ 或
+%      $y\leqslant1$""、Q12""$YL$ 函数""多处；注释里一律 ASCII 引号；
+%      全角冒号"根据定义证明："（Q19 (1)）、"理由如下："（Q18 解析）照录；
+%   ⑩ 半角逗号在并列数学式组之间逐处照录（Q9"$\lg2=a$,$\lg3=b$"、
+%      Q12"$h(x)_{min}=h\left(\frac43\right)$,$h(x)_{max}=h(4)$"与
+%      "$p(x)=\frac34x-\frac1x-2$,$\left(\frac43\le x\le4\right)$"、
+%      Q19"$x\in[2,6]$"、Q16 解析"$-2,\left(\frac43\le x\le4\right)$"类印法）；
+%      中文叙述里的全角逗号／顿号照录（Q6"$x>0$，$y>0$"、Q9"（用 $a$、$b$ 表示）"、
+%      Q11"$x_1$、$x_2$"、Q21"$m$、$n$"）；两者不可互相统一（详见 ⑤ 5）；
+%      行末西文句点 ASCII `.`（Q4—Q8、Q12、Q16、Q18—Q21 各解析末句），
+%      中文与半角数字间空一格照录（Q8"2 和 3 是方程"、Q20"200 万元"
+%      "1 万元""90（千台）""5200 万元"、Q19"当 $x=2$ 时"等）；
+%   ⑪ 复杂式照录别简化：Q5 $\dfrac{\sqrt{4-x}}{x-2}$ 与 cases
+%      $\begin{cases}4-x\geqslant0\\x-2\ne0\end{cases}$、$(-\infty,2)\cup(2,4]$；
+%      Q6 均值不等式 $6=x+y\geqslant2\sqrt{xy}$ 与等号条件 $x=y=3$；
+%      Q7 等价链两组 cases 与 $\dfrac a3>3$、$(9,+\infty)$；
+%      Q8 两组 cases 与 $-\dfrac12\leqslant x\leqslant-\dfrac13$；
+%      Q9 $\dfrac{\lg15}{\lg2}=\dfrac{\lg3+\lg5}{\lg2}=\dfrac{a+b}{1-b}$；
+%      Q12 $\dfrac1{h\left(\frac43\right)}$、$\left(\dfrac43-a\right)^2(4-a)^2=1$
+%      与 $p(x)=\dfrac34x-\dfrac1x-2$；Q16 三处三行 cases 与 $M=\{x_0\mid\cdots\}$；
+%      Q20 $R(x)$ 与 $W(x)$ 两处 cases、$7000-2\sqrt{810000}=5200$；
+%      Q21 (3) $\begin{cases}f(m)=m^2-4m+5=n\\f(n)=n^2-4n+5=m\end{cases}$；
+%      \left…\right 不得拆到不同 $…$ 组；cases／方程组块整体算一个印刷行；
+%   ⑫ 子题标号 (1)(2)(3) 半角括号（Q17—Q21，解析内 (1)(2)(3) 同）；
+%      公式编号无 (1)(2)(3)(4) 及其引用用例；Q16 四命题与解析、
+%      Q21 (2) 解析的圈数字 ①②③④ 为印刷字符、文本模式照录、不塞进数学模式；
+%      Q9"（用 $a$、$b$ 表示）"、Q20"（利润＝销售额－成本）""（千台）"、
+%      Q21"（舍去）"为全角括号印刷原样；Q18"($a$ 为常数)"、
+%      Q21 (3)"$n(m<n)$"为半角括号，逐处照录未统一（详见 ⑤ 8）；
+%   ⑬ 一条 \step = 原卷解析的一个印刷行；别并折行、别拆行；跨页续印
+%      按题合并（Q8 的 01—02 页、Q12 的 02—03 页、Q16 的 04—06 页、
+%      Q18 的 06—07 页、Q20 的 07—08 页、Q21 的 08—10 页）；Q16 解析
+%      三处三行 cases、Q20 解析两处 cases、Q21 (3) 方程组均按一个印刷行计；
+%      跨半页重叠行（各 hi 裁片上下半页交界处重复出现的行）只算一个印刷行；
+%   ⑭ 配图：Q15 四幅选项图（三版都出）放 \item 内题干之后 \begin{center}，
+%      2×2 两行、各图自带 A./B./C./D. 标签，大图块前加 \needvspace{8cm} 守卫
+%      （守卫放 \item 之前，见 高一179 Q15、高一150 Q11/Q14 成例）；
+%      Q11 解析内配图与 Q16 三幅解析内配图仅答案版出，放 \ifanswer 内
+%      \solbegin…\solend 的 \step 之间 \begin{center}…\end{center}
+%      （见 高一150 Q12、高一149 Q12_a—c、高一171 Q10 成例）；
+%      全卷无 \ans{} 之外的答案版专用图。
+%
+% ③ 行数复核：一条 \step = 原卷解析的一个印刷行，cases 块作一个印刷行计。
+%   逐题数（逐页核对定稿）：Q3：0（只印【答案】、提 \ans{}）；
+%   Q4：1；Q5：2；Q6：2；Q7：2；Q8：5；Q9：1；Q10：3；Q11：3；
+%   Q12：15；Q13：1；Q14：0（答案印括号内、提 \ans{}）；Q15：2；
+%   Q16：19；Q17：6；Q18：6；Q19：7；Q20：11；Q21：18。
+%   合计 104 行（104 条 \step ＋ 0 条 \stepm），与原卷逐题印刷行相等。
+%   全卷 19 题：2 处 \ans{}（Q3、Q14）＋ 17 题设 \solbegin…\solend，
+%   答案版【答案】/【解析】标记数 = 2 + 17 = 19 = 全卷题数。
+%
+% ④ 页码分布（供回原图复核）：
+%   卷首标题＋"一、填空题"＋Q3 题干＋【答案】＋Q4 题干＋解析 1 行＋
+%   Q5 题干＋解析 2 行＋Q6 题干＋解析 2 行＋Q7 题干＋解析 2 行＋
+%   Q8 题干（跨两行"解／集____"）在 01 页；
+%   Q8 解析 5 行＋Q9 题干＋解析 1 行＋Q10 题干在 02 页上半；
+%   Q10 解析 3 行＋Q11 题干＋解析 3 行＋Q11 解析内配图＋Q12 题干首行
+%   在 02 页下半；
+%   Q12 题干续 3 行＋解析前 6 行在 03 页上半；Q12 解析后 9 行在 03 页下半，
+%   03 页底部空白（无坐标小图）；
+%   "二、选择题"＋Q13 题干＋四选项＋解析 1 行＋Q14 题干（括号内印 D）＋
+%   四选项＋Q15 题干＋四幅配图（2×2）＋解析 2 行＋Q16 题干＋四命题＋
+%   四选项在 04 页；
+%   Q16 解析前 16 行（① 构造与偶函数验证、② 构造与最小值验证、③、
+%   ④ 构造）＋三幅解析内配图在 05 页；
+%   Q16 解析后 3 行＋"三、解答题"＋Q17 题干＋(1)(2) 两问＋解析 6 行＋
+%   Q18 题干＋(1)(2) 两问＋解析前 3 行在 06 页（右侧各段为长行文字，无小图）；
+%   Q18 解析后 3 行＋Q19 题干＋(1)(2) 两问＋解析 7 行＋Q20 题干
+%   （含 $R(x)$ 的 cases）在 07 页；
+%   Q20 (1)(2) 两问＋解析 11 行＋Q21 题干＋(1)(2)(3) 三问首段在 08 页；
+%   Q21 (3) 续行（"且在 $[m,n]$ 上的值域为…"）＋解析前 16 行在 09 页；
+%   Q21 解析 (3) 末 2 行（"所以 $m<n\leqslant2$，且 …"与"解得 $m=1$，$n=2$，…"）
+%   在 10 页上半；10 页下半仅粉红水印、无正文。
+%   本稿按题连排，不丢行、不并折行；全卷末题为第 21 题，无附加题节。
+%
+% ⑤ 存疑照录（放大原图确认，照录未改、正文对应处另有 % 注）：
+%   1. 判别式三角：Q12 解析"故 $\triangle=x^2-4[(x-1)^2-(2+sx)]\leqslant0$"
+%      与 Q21 (1) 解析"所以 $\triangle=(-2a)^2-4\times5>0$"两处原卷均印
+%      扁等边三角，放大 03／09 页测得两字形宽高同为 71×63（比 1.127），
+%      与 高一170 \triangle 同形、与 高一162／高一179 等腰偏高 \Delta 不同，
+%      确认本卷两处同形、无 \Delta／\triangle 混用，照录 \triangle、
+%      不统一为 \Delta；
+%   2. Q14 答案"( D )"原卷印在题干半角括号内、题下无【答案】/【解析】，
+%      放大 04 页 /tmp/gao194/z04_q14.png 确认；按 高一175 Q13／高一179 Q13
+%      成例括号 \mbox{（\quad）} 留空、答案移入 \ans{$D$}，不补造解析；
+%      Q3 只印【答案】$x>1$ 且 $y>1$、无【解析】，放大 01 页确认，
+%      提 \ans{} 后未补造解析；
+%   3. Q12 题干与解析首段"在定义 $\left[\frac43,4\right]$ 上为"，
+%      疑脱"域"字（应为"在定义域 … 上"），放大 02／03 页确认原卷
+%      两处均如此，照录未改、未补字；
+%   4. Q16 题干"集合 $M=\{x_0\mid$ 对任意的 $x>x_0$，有
+%      $f(x)\leqslant f(x_0)\}$. 对于所有使得…"，集合描述结束后印
+%      **西文句点** "." 再接中文"对于"，放大 04 页
+%      /tmp/gao194/z04_q16dot.png 确认为基线小圆点（非句号"。"），照录；
+%   5. 半角／全角逗号逐处照录、未统一：Q9 题干"$\lg2=a$,$\lg3=b$，"前一处
+%      为半角逗号、后一处为全角逗号（放大 02 页 /tmp/gao194/z02_q9b.png
+%      确认）；Q12"$h(x)_{min}=h\left(\frac43\right)$,$h(x)_{max}=h(4)$，"
+%      与"$-2$,$\left(\frac43\le x\le4\right)$"同为半角逗号＋全角收尾；
+%      Q6"已知 $x>0$，$y>0$，$x+y=6$"、Q9"（用 $a$、$b$ 表示）"
+%      为中文叙述全角逗号与顿号；Q19"$x\in[2,6]$"为半角逗号；
+%   6. "图像"／"图象"：全卷 8 处均印"图象"（象，无亻），逐处放大确认
+%      （Q12 解析首行、Q15 题干两处、Q16 解析两处、Q18 题干与解析首行、
+%      Q21 (2)/(3) 解析），本卷无"图像"用例，故不存在两种字形混用、
+%      照录未统一为"图像"；
+%   7. Q13 解析"$\{x\mid x>1\}\supset\{x\mid x\ge2\}$"为开口朝左的单线
+%      \supset（无下划线、非 \supsetneq），放大 04 页
+%      /tmp/gao194/z04_q13sol.png 确认，照录 \supset（参照 高一187 Q5 成例）；
+%   8. 括号全半角逐处照录：Q18 题干与解析首行"($a$ 为常数)"、
+%      Q21 (3)"$n(m<n)$"、Q21 (3) 解析"$\left(\frac43\le x\le4\right)$"
+%      为半角括号；Q9"（用 $a$、$b$ 表示）"、Q20 (1)"（万元）""（千台）"
+%      "（利润＝销售额－成本）"、Q20 解析"90（千台）"、Q21
+%      "（舍去）"为全角括号；子题标号 (1)(2)(3) 半角；
+%      Q20 (1)"（利润＝销售额－成本）"内全角等号"＝"与全角减号"－"
+%      为印刷字符、文本模式照录（参照 高一101、高一181 Q19 成例）；
+%   9. Q19 解析 (2)"由 (1) 得函数 $y=\dfrac2{x-1}$ 在区间的两个端点上
+%      分别取得最大值与最小值"中"在区间"后疑脱区间 $[2,6]$，放大 07 页
+%      /tmp/gao194/z07_q19step6.png 确认原卷无该区间，照录未改、未补字；
+%   10. 缩略总览疑似"03 页底部多个坐标小图""06 页右侧小图"逐页放大
+%      复核为误判：03 页底部（原图 y>6000）无正文、03 页的
+%      $\left[\frac43,4\right]$ 大括号与多层分式为排版数学式；06 页右侧
+%      暗像素集中在 Q16 解析收尾长行、Q17 解析长行、Q18 解析长行，
+%      均为文字无图形；真插图仅 02 页 Q11 解析内、04 页 Q15 四选项、
+%      05 页 Q16 解析内三处，共 8 幅（见 ① ②④）；
+%   11. 数集 R 原卷正体粗体与斜体混排（Q10"$x\in\R$"、Q12"$t\in R$"、
+%      Q16"$R$ 上"、Q18"定义域为 $R$"、Q21"在 $R$ 上有解"等），
+%      按全稿惯例归一 \R；本卷无 \N／\Z 用例；
+%   12. Q21 (2) 解析"解得 $a=\sqrt2$ 或 $a=-\sqrt2$（舍去）"与
+%      "解得 $a=\dfrac32$（舍去）"两处"（舍去）"括号及"舍去"字样
+%      放大 09 页确认，照录未改；"解得 $a=-\dfrac32$；"处无"舍去"，
+%      逐处照录未统一；
+%   13. Q20 解析"$\leqslant7000-2\sqrt{810000}=5200$"、Q12 解析
+%      "$p(x)\in\left[-\dfrac74,\dfrac34\right]$"、Q21 解析
+%      "$a<-\sqrt5$ 或 $a>\sqrt5$"等数值逐字照录，未发现需订正的
+%      其它原卷笔误。
+%   全卷除此 13 类外未发现其它笔误／自相矛盾处。
+%
+\documentclass[a4paper,11pt]{article}
+\usepackage{common}
+
+\begin{document}
+
+\examtitlest[3]{2026--2027 年上大市北附高一上期中}{集合与常用逻辑用语、不等式、函数}
+
+\bigsec{一、填空题}
+
+\begin{enumerate}
+\setcounter{enumi}{2}
+
+% === Q3 === 反证法假设；只印【答案】、无【解析】；\ans{}（见 ⑤ 2）
+\item 用反证法证明：“若 $x+y\leqslant2$，则 $x\leqslant1$ 或 $y\leqslant1$”时，需假设\blankline[4.4em].
+
+\ifanswer
+\ans{$x>1$ 且 $y>1$}
+\fi
+
+% === Q4 === 对数方程；解析 1 行
+\item 若 $\log_3 x=2$，则 $x=$\blankline[4.4em].
+
+\ifanswer
+\solbegin
+\step{由 $\log_3 x=2$，得 $x=3^2=9$.}
+\solend
+\fi
+
+% === Q5 === 定义域；cases 与 $(-\infty,2)\cup(2,4]$；解析 2 行
+\item 函数 $g(x)=\dfrac{\sqrt{4-x}}{x-2}$ 的定义域是\blankline[4.4em].
+
+\ifanswer
+\solbegin
+\step{要使函数 $g(x)=\dfrac{\sqrt{4-x}}{x-2}$ 有意义，则 $\begin{cases}4-x\geqslant0\\x-2\ne0\end{cases}$，解得 $x\leqslant4$ 且 $x\ne2$，}
+\step{则函数的定义域为 $(-\infty,2)\cup(2,4]$.}
+\solend
+\fi
+
+% === Q6 === 均值不等式与等号条件；解析 2 行
+\item 已知 $x>0$，$y>0$，$x+y=6$，则 $xy$ 的最大值为\blankline[4.4em].
+
+\ifanswer
+\solbegin
+\step{因为 $x>0$，$y>0$，所以 $6=x+y\geqslant2\sqrt{xy}$，解得 $xy\leqslant9$，}
+\step{当且仅当 $x=y=3$ 时取等号，则 $xy$ 的最大值为 9.}
+\solend
+\fi
+
+% === Q7 === 等价链与 $(9,+\infty)$；两组 cases 整体算一个印刷行；解析 2 行
+\item 若 $\begin{cases}2x>6\\3x\leqslant a\end{cases}$ 有解，则 $a$ 的取值范围为\blankline[4.4em].
+
+\ifanswer
+\solbegin
+\step{$\begin{cases}2x>6\\3x\leqslant a\end{cases}\Rightarrow\begin{cases}x>3\\x\leqslant\dfrac a3\end{cases}$，不等式组有解，则 $\dfrac a3>3$，解得 $a>9$，}
+\step{故 $a$ 的取值范围为 $(9,+\infty)$.}
+\solend
+\fi
+
+% === Q8 === 不等式解集反求参数；两组 cases；解析 5 行，跨 01—02 页
+\item 若不等式 $x^2-ax-b<0$ 的解集是 $\{x\mid2<x<3\}$，求不等式 $bx^2-ax-1\geqslant0$ 的解集\blankline[4.4em].
+
+\ifanswer
+\solbegin
+\step{因为不等式 $x^2-ax-b<0$ 的解集是 $\{x\mid2<x<3\}$，}
+\step{所以 2 和 3 是方程 $x^2-ax-b=0$ 的两根，}
+\step{由根与系数的关系得 $\begin{cases}2+3=a\\2\times3=-b\end{cases}$，即 $\begin{cases}a=5\\b=-6\end{cases}$，}
+\step{所以 $bx^2-ax-1\geqslant0$ 为 $-6x^2-5x-1\geqslant0$，即 $6x^2+5x+1\leqslant0$，}
+\step{解得 $-\dfrac12\leqslant x\leqslant-\dfrac13$，所以不等式的解集为 $\left\{x\mid-\dfrac12\leqslant x\leqslant-\dfrac13\right\}$.}
+\solend
+\fi
+
+% === Q9 === 对数换底；半角逗号"$\lg2=a$,$\lg3=b$"照录（见 ⑤ 5）；解析 1 行
+\item 已知 $\lg2=a$,$\lg3=b$，$10^b=5$，则 $\log_2 15=$\blankline[4.4em]（用 $a$、$b$ 表示）.
+
+\ifanswer
+\solbegin
+\step{$\log_2 15=\dfrac{\lg15}{\lg2}=\dfrac{\lg3+\lg5}{\lg2}=\dfrac{a+b}{1-b}$.}
+\solend
+\fi
+
+% === Q10 === 绝对值等式解集；\lvert…\rvert；解析 3 行
+\item 设 $x\in\R$，方程 $\lvert x-1\rvert+\lvert2x-1\rvert=\lvert3x-2\rvert$ 的解集为\blankline[4.4em].
+
+\ifanswer
+\solbegin
+\step{因为 $\lvert x-1\rvert+\lvert2x-1\rvert\geqslant\lvert(x-1)+(2x-1)\rvert=\lvert3x-2\rvert$，}
+\step{当且仅当 $(x-1)(2x-1)\geqslant0$，解得 $x\leqslant\dfrac12$ 或 $x\geqslant1$，}
+\step{故方程 $\lvert x-1\rvert+\lvert2x-1\rvert=\lvert3x-2\rvert$ 的解集为 $\left(-\infty,\dfrac12\right]\cup[1,+\infty)$.}
+\solend
+\fi
+
+% === Q11 === 奇函数单调性；解析内配图（仅答案版出）；解析 3 行
+\item 已知奇函数 $f(x)$ 在 $(-\infty,0)$ 上是减函数，若 $f(-2)=0$，则满足 $f(x)<0$ 的 $x$ 的取值范围是\blankline[4.4em].
+
+\ifanswer
+\solbegin
+\step{由题意得，奇函数 $f(x)$ 在 $(-\infty,0)$ 单调递减，$f(-2)=0$，}
+\step{所以函数 $f(x)$ 在 $(0,+\infty)$ 单调递减，且 $f(2)=0$，}
+\begin{center}
+% 奇函数 y=f(x) 两段直线图取 02 页右侧，去粉色水印、二值化、4× LANCZOS 放大；仅答案版出
+\includegraphics[width=0.34\textwidth]{figures/gao194_q11.png}
+\end{center}
+\step{$f(x)<0$ 的解集为 $\{x\mid-2<x<0$ 或 $x>2\}$.}
+\solend
+\fi
+
+% === Q12 === "YL 函数" 新定义；"在定义 [4/3,4] 上"照录（见 ⑤ 3）；\triangle（见 ⑤ 1）；解析 15 行，跨 02—03 页
+\item 若函数 $y=T(x)$ 对定义域内的每一个值 $x_1$，在其定义域内都存在唯一的 $x_2$，使 $T(x_1)T(x_2)=1$ 成立，则称该函数为“$YL$ 函数”. 已知函数 $h(x)=(x-a)^2(a\leqslant4)$ 在定义 $\left[\dfrac43,4\right]$ 上为“$YL$ 函数”，若存在实数 $x\in\left[\dfrac43,4\right]$，使得对任意的 $t\in\R$，不等式 $h(x)\geqslant-t^2+(s-t)x+2$ 都成立，则实数 $s$ 的最大值为\blankline[4.4em].
+
+\ifanswer
+\solbegin
+\step{由于函数 $h(x)=(x-a)^2$ 图象的对称轴为 $x=a$，且 $h(a)=0$，}
+\step{故当 $h(x)=(x-a)^2(a\leqslant4)$ 在定义 $\left[\dfrac43,4\right]$ 上为“$YL$ 函数”时，必有 $a<\dfrac43$，}
+\step{此时 $h(x)=(x-a)^2(a\leqslant4)$ 在 $\left[\dfrac43,4\right]$ 上严格增，且 $h(x)>0$，}
+\step{由于 $h(x)_{min}=h\left(\dfrac43\right)$,$h(x)_{max}=h(4)$，}% 半角逗号照录，见头注 ⑤ 5
+\step{由“$YL$ 函数”定义得函数 $y=T(x)$ 对定义域内的每一个值 $x_1$，}
+\step{在其定义域内都存在唯一的 $x_2$，使 $T(x_1)T(x_2)=1$ 成立，}
+\step{得 $h(x)_{min}=h\left(\dfrac43\right)$，则 $\dfrac1{h\left(\dfrac43\right)}$ 必为 $\left[\dfrac43,4\right]$ 上函数的最大值，即 $\dfrac1{h\left(\dfrac43\right)}=h(4)$，}
+\step{即 $h\left(\dfrac43\right)h(4)=1$，所以 $\left(\dfrac43-a\right)^2(4-a)^2=1\left(a<\dfrac43\right)$，得 $a=1$，}
+\step{由于对任意的 $t\in\R$，不等式 $h(x)\geqslant-t^2+(s-t)x+2$ 都成立，}
+\step{即 $t^2+xt+(x-1)^2-(2+sx)\geqslant0$ 恒成立，故 $\triangle=x^2-4[(x-1)^2-(2+sx)]\leqslant0$，}% \triangle 扁等边三角，放大 03 页确认，见头注 ⑤ 1
+\step{得 $s\leqslant\dfrac34x-\dfrac1x-2$，}
+\step{令 $p(x)=\dfrac34x-\dfrac1x-2$,$\left(\dfrac43\leqslant x\leqslant4\right)$，该函数 $\left[\dfrac43,4\right]$ 上严格增，}% 半角逗号照录，见头注 ⑤ 5
+\step{故 $p(x)\in\left[-\dfrac74,\dfrac34\right]$，}
+\step{由于存在实数 $x\in\left[\dfrac43,4\right]$，使得 $s\leqslant p(x)=\dfrac34x-\dfrac1x-2$ 成立，}
+\step{故 $s\leqslant p(x)_{max}=\dfrac34$，即实数 $s$ 的最大值为 $\dfrac34$.}
+\solend
+\fi
+
+\end{enumerate}
+
+\bigsec{二、选择题}
+
+\begin{enumerate}
+\setcounter{enumi}{12}
+
+% === Q13 === 充分/必要条件；\supset 单线父集（见 ⑤ 7）；2×2 选项；解析 1 行，故选 $B$
+\item 已知条件 $p:x>1$，条件 $q:x\geqslant2$，则 $p$ 是 $q$ 的\mbox{（\quad）}
+
+\keepwithprev
+A. 充分不必要条件\qquad B. 必要不充分条件
+
+C. 充要条件\qquad D. 既不充分也不必要条件
+
+\ifanswer
+\solbegin
+\step{因为 $\{x\mid x>1\}\supset\{x\mid x\geqslant2\}$，所以 $p$ 是 $q$ 的必要不充分条件，故选 $B$.}
+\solend
+\fi
+
+% === Q14 === 答案"( D )"印在题干半角括号内、题下无【答案】/【解析】；\ans{$D$}（见 ⑤ 2）；四选项一行
+\item 已知 $a>b$，则下列不等式一定成立的是\mbox{（\quad）}
+
+\keepwithprev
+A. $a^2>b^2$\qquad B. $\lvert a\rvert>\lvert b\rvert$\qquad C. $\dfrac1a<\dfrac1b$\qquad D. $2^a>2^b$
+
+\ifanswer
+\ans{$D$}
+\fi
+
+% === Q15 === 四幅圆形/十字坐标图（2×2 配图，三版都出）；\needvspace 守卫；"图象"照录；解析 2 行，故选 $D$
+\needvspace{8cm}
+\item 下列平面直角坐标系中图象，可以表示函数图象的是\mbox{（\quad）}
+
+\keepwithprev
+\begin{center}
+% 四幅图象取 04 页中部 2×2，各带 A./B./C./D. 标签，去粉色水印、二值化、4× LANCZOS 放大；三版都出
+\includegraphics[width=0.32\textwidth]{figures/gao194_q15_a.png}\qquad
+\includegraphics[width=0.32\textwidth]{figures/gao194_q15_b.png}\\[0.5em]
+\includegraphics[width=0.32\textwidth]{figures/gao194_q15_c.png}\qquad
+\includegraphics[width=0.32\textwidth]{figures/gao194_q15_d.png}
+\end{center}
+
+\ifanswer
+\solbegin
+\step{由函数的概念得，对于定义域内的 $x$ 的每一个取值，}
+\step{$y$ 都有唯一确定的值与之对应，故选 $D$.}
+\solend
+\fi
+
+% === Q16 === 集合 M 新定义四命题；圈数字 ①②③④ 文本模式；三幅解析内配图（仅答案版出）；
+%      三处三行 cases；西文句点 "." 后接中文"对于"（见 ⑤ 4）；解析 19 行，跨 04—06 页，故选 $D$
+\item 定义在 $\R$ 上的函数 $y=f(x)$，集合 $M=\{x_0\mid$ 对任意的 $x>x_0$，有 $f(x)\leqslant f(x_0)\}$. 对于所有使得 $M=[-1,2]$ 的函数 $y=f(x)$，以下说法正确的个数是\mbox{（\quad）}
+
+①存在 $y=f(x)$ 是偶函数；②存在 $y=f(x)$ 在 $x=-2$ 处取到最小值；
+
+③存在 $y=f(x)$ 在 $\R$ 上是减函数；④存在 $y=f(x)$ 在 $x=2$ 处取到最大值.
+
+\keepwithprev
+A. 0 个\qquad B. 1 个\qquad C. 2 个\qquad D. 3 个
+
+\ifanswer
+\solbegin
+\step{对于①，构造函数 $\begin{cases}\dfrac1{x+2},x<-2\\4-\lvert x+1\rvert-\lvert x-1\rvert,-2\leqslant x\leqslant2\\-\dfrac1{x-2},x>2\end{cases}$.}
+\step{当 $x<-2$ 时，$-x>2$，则 $f(-x)=-\dfrac1{-x-2}=\dfrac1{x+2}=f(x)$；}
+\step{当 $-2\leqslant x\leqslant2$ 时，$-2\leqslant-x\leqslant2$，}
+\step{则 $f(-x)=4-\lvert-x+1\rvert-\lvert-x-1\rvert=4-\lvert x+1\rvert-\lvert x-1\rvert=f(x)$；}
+\step{当 $x>2$ 时，$-x<-2$，则 $f(-x)=\dfrac1{-x+2}=-\dfrac1{x-2}=f(x)$.}
+\step{综上，任意 $x\in\R$，$f(-x)=f(x)$，故 $f(x)$ 是偶函数，①正确.}
+\step{如图，作函数 $f(x)$ 的图象；}
+\begin{center}
+% ① 构造函数梯形＋双支曲线图取 05 页右侧，去粉色水印、二值化、4× LANCZOS 放大；仅答案版出
+\includegraphics[width=0.40\textwidth]{figures/gao194_q16_a.png}
+\end{center}
+\step{对于②，构造函数 $f(x)=\begin{cases}-\dfrac1{(x+2)^2+1},x<-1\\-x+3,-1\leqslant x\leqslant2\\1-\dfrac1x,x>2\end{cases}$，如图，}
+\begin{center}
+% ② 构造函数折线＋曲线图取 05 页右侧，去粉色水印、二值化、4× LANCZOS 放大；仅答案版出
+\includegraphics[width=0.44\textwidth]{figures/gao194_q16_b.png}
+\end{center}
+\step{$y=f(x)$ 在 $x=-2$ 处取到最小值为 $-1$，}
+\step{且 $M=\{x_0\mid$ 对任意的 $x>x_0$，有 $f(x)\leqslant f(x_0)\}=[-1,2]$，}
+\step{故存在函数 $y=f(x)$ 在 $x=-2$ 处取到最小值，满足题意，即②正确；}
+\step{对于③，若 $y=f(x)$ 在 $\R$ 上是减函数，则对任意的 $x>x_0$，有 $f(x)\leqslant f(x_0)$，}
+\step{故 $M=\R$，这与 $M=[-1,2]$ 矛盾，}
+\step{故不存在 $\R$ 上的减函数 $y=f(x)$ 满足题意，③错误；}
+\step{对于④，构造函数 $f(x)=\begin{cases}-(x+2)^2,x<-1\\3,-1\leqslant x\leqslant2\\1-\dfrac1x,x>2\end{cases}$，}
+\step{如图，作函数 $f(x)$ 的图象，}
+\begin{center}
+% ④ 构造函数水平段＋抛物线图取 05 页右侧，去粉色水印、二值化、4× LANCZOS 放大；仅答案版出
+\includegraphics[width=0.40\textwidth]{figures/gao194_q16_c.png}
+\end{center}
+\step{当 $x=2$ 时取得最大值 3，且 $M=\{x_0\mid$ 对任意的 $x>x_0$，有 $f(x)\leqslant f(x_0)\}=[-1,2]$，}
+\step{故存在函数 $y=f(x)$ 在 $x=2$ 处取到最大值，满足题意，④正确.}
+\step{综上所述，①②④正确. 故选 $D$.}
+\solend
+\fi
+
+\end{enumerate}
+
+\bigsec{三、解答题}
+
+\begin{enumerate}
+\setcounter{enumi}{16}
+
+% === Q17 === 集合运算与补集上划线 \overline{A}/\overline{B}；\lvert…\rvert；解析 6 行
+\item 已知集合 $A=\{x\mid\lvert x-1\rvert\leqslant3\}$，$B=\left\{x\mid\dfrac{x+1}{x-5}>0\right\}$.
+
+(1) 求 $A\cap B$ 和 $A\cup B$；
+
+(2) 求 $\overline{A}\cap\overline{B}$.
+
+\ifanswer
+\solbegin
+\step{(1) $\lvert x-1\rvert\leqslant3\Leftrightarrow-3\leqslant x-1\leqslant3$，解得 $-2\leqslant x\leqslant4$，即 $A=\{x\mid-2\leqslant x\leqslant4\}$.}
+\step{分式不等式 $\dfrac{x+1}{x-5}>0$ 等价于 $(x+1)(x-5)>0$，解得 $x<-1$ 或 $x>5$，}
+\step{即 $B=\{x\mid x<-1$ 或 $x>5\}$.}
+\step{因此 $A\cap B=\{x\mid-2\leqslant x<-1\}$，$A\cup B=\{x\mid x\leqslant4$ 或 $x>5\}$；}
+\step{(2) $\overline{A}=\{x\mid x<-2$ 或 $x>4\}$，$\overline{B}=\{x\mid-1\leqslant x\leqslant5\}$，}
+\step{故 $\overline{A}\cap\overline{B}=\{x\mid4<x\leqslant5\}$.}
+\solend
+\fi
+
+% === Q18 === 二次函数奇偶性；"($a$ 为常数)"半角括号（见 ⑤ 8）；"图象"照录；解析 6 行，跨 06—07 页
+\item 已知函数 $f(x)=x^2+ax+2$($a$ 为常数) 的图象过点 $(1,3)$.
+
+(1) 求 $a$ 的值，判断 $f(x)$ 的奇偶性，并说明理由；
+
+(2) 求不等式 $f(x)>3x$ 的解集.
+
+\ifanswer
+\solbegin
+\step{(1) 函数 $f(x)=x^2+ax+2$($a$ 为常数) 的图象过点 $(1,3)$，}
+\step{则有 $3=1+a+2$，则有 $a=0$，此时 $f(x)=x^2+2$，该函数为偶函数，}
+\step{理由如下：$f(x)=x^2+2$，其定义域为 $\R$，}
+\step{有 $f(-x)=(-x)^2+2=x^2+2=f(x)$，即 $f(x)$ 为偶函数；}
+\step{(2) $f(x)=x^2+2$，$f(x)>3x$，即 $x^2+2>3x$，变形得 $x^2-3x+2>0$，}
+\step{解得 $x>2$ 或 $x<1$，即不等式的解集为 $(-\infty,1)\cup(2,+\infty)$.}
+\solend
+\fi
+
+% === Q19 === 严格减函数定义证明；"在区间 的两个端点上"疑脱 [2,6] 照录（见 ⑤ 9）；
+%      $x\in[2,6]$ 半角逗号；解析 7 行
+\item 已知函数 $f(x)=\dfrac2{x-1}$，$x\in[2,6]$
+
+(1) 根据定义证明：函数 $f(x)$ 在区间 $[2,6]$ 上是严格减函数；
+
+(2) 求函数 $f(x)$ 在区间 $[2,6]$ 内的最大值与最小值.
+
+\ifanswer
+\solbegin
+\step{(1) 设 $x_1$、$x_2$ 是区间 $[2,6]$ 上的任意两个实数，且 $x_1<x_2$，}
+\step{则 $f(x_1)-f(x_2)=\dfrac2{x_1-1}-\dfrac2{x_2-1}=\dfrac{2(x_2-x_1)}{(x_1-1)(x_2-1)}$，}
+\step{由 $2<x_1<x_2<6$，得 $x_2-x_1>0$，$(x_1-1)(x_2-1)>0$，}
+\step{于是 $f(x_1)-f(x_2)>0$，即 $f(x_1)>f(x_2)$.}
+\step{所以函数 $y=\dfrac2{x-1}$ 在区间 $[2,6]$ 上是严格减函数；}
+\step{(2) 由 (1) 得函数 $y=\dfrac2{x-1}$ 在区间的两个端点上分别取得最大值与最小值，}% 原卷"在区间"后无 [2,6]，照录，见头注 ⑤ 9
+\step{即当 $x=2$ 时，$y_{max}=2$；当 $x=6$ 时，$y_{min}=\dfrac25$.}
+\solend
+\fi
+
+% === Q20 === 高科技设备利润应用题；$R(x)$/$W(x)$ 两处 cases；全角等号与减号（见 ⑤ 8）；解析 11 行，跨 07—08 页
+\item 我国某一企业为了进一步增加市场竞争力，计划利用新技术生产某款高科技设备. 通过市场分析，生产此款设备全年需投入固定成本 200 万元，假设该企业一年生产 $x$ 千台设备，且每生产一千台设备，需另投入成本 $R(x)$ 万元，
+
+$R(x)=\begin{cases}2x+800,0<x<60,\\1010+\dfrac{81000}{x^2}-\dfrac{7200}{x},x\geqslant60\end{cases}$，由市场调研知，该设备每台售价 1 万元，且全年内生产的设备当年能全部销售完.
+
+(1) 求该企业一年的利润 $W(x)$（万元）关于年产量 $x$（千台）的函数关系式（利润＝销售额－成本）；
+
+(2) 当年产量为多少（千台）时，企业所获利润最大？最大利润是多少？
+
+\ifanswer
+\solbegin
+\step{(1) 当 $0<x<60$ 时，}
+\step{$W(x)=1000x-(2x+800)x-200=-2x^2+200x-200$，}
+\step{当 $x\geqslant60$ 时，$W(x)=1000x-\left(1010+\dfrac{81000}{x^2}-\dfrac{7200}{x}\right)x-200$}
+\step{$=-\left(10x+\dfrac{81000}{x}\right)+7000$，}
+\step{所以 $W(x)=\begin{cases}-2x^2+200x-200,0<x<60\\-\left(10x+\dfrac{81000}{x}\right)+7000,x\geqslant60\end{cases}$.}
+\step{(2) 若 $0<x<60$，$W(x)=-2(x-50)^2+4800$，}
+\step{当 $x=50$ 时，$W(x)_{max}=4800$ 万元；}
+\step{若 $x\geqslant60$，$W(x)=-\left(10x+\dfrac{81000}{x}\right)+7000\leqslant7000-2\sqrt{810000}=5200$，}
+\step{当且仅当 $10x=\dfrac{81000}{x}$ 时，即 $x=90$ 时取等号，$W(x)_{max}=5200$ 万元；}
+\step{因为 $4800<5200$，所以年产量为 90（千台）时，企业所获利润最大，}
+\step{最大利润是 5200 万元.}
+\solend
+\fi
+
+% === Q21 === 二次函数三问；\triangle（见 ⑤ 1）；圈数字 ①②③；"图象"照录；解析 18 行，跨 08—10 页
+\item 已知函数 $f(x)=x^2-2ax+5$，
+
+(1) 若 $f(x)<0$ 在 $\R$ 上有解，求实数 $a$ 的取值范围；
+
+(2) 若 $f(x)$ 在区间 $[-1,2]$ 的最小值为 3，求实数 $a$ 的取值；
+
+(3) 若 $a=2$，是否存在实数 $m$、$n(m<n)$，使得 $f(x)$ 在区间 $[m,n]$ 上是严格减函数，且在 $[m,n]$ 上的值域为 $[m,n]$，若存在，求出 $m$、$n$ 的值，若不存在，说明理由.
+
+\ifanswer
+\solbegin
+\step{(1) 因为 $f(x)=x^2-2ax+5<0$ 在 $\R$ 上有解，}
+\step{所以 $\triangle=(-2a)^2-4\times5>0$，解得 $a<-\sqrt5$ 或 $a>\sqrt5$，}% \triangle 扁等边三角，放大 09 页确认，见头注 ⑤ 1
+\step{所以实数 $a$ 的取值范围是 $(-\infty,-\sqrt5)\cup(\sqrt5,+\infty)$.}
+\step{(2) 因为 $f(x)$ 在区间 $[-1,2]$ 的最小值为 3，}
+\step{且函数 $f(x)$ 的图象开口向上，对称轴为 $x=a$，}
+\step{①当 $-1<a<2$ 时，}
+\step{$f(x)$ 在区间 $[-1,a]$ 上严格减，$f(x)$ 在区间 $[a,2]$ 上严格增，}
+\step{则 $f(x)_{min}=f(a)=-a^2+5=3$，解得 $a=\sqrt2$ 或 $a=-\sqrt2$（舍去），}
+\step{所以 $a=\sqrt2$；}
+\step{②当 $a\leqslant-1$ 时，$f(x)$ 在区间 $[-1,2]$ 上严格增，}
+\step{则 $f(x)_{min}=f(-1)=2a+6=3$，解得 $a=-\dfrac32$；}
+\step{③当 $a\geqslant2$ 时，$f(x)$ 在区间 $[-1,2]$ 上严格减，}
+\step{则 $f(x)_{min}=f(2)=-4a+9=3$，解得 $a=\dfrac32$（舍去）；}
+\step{综上所述，$a=-\dfrac32$ 或 $a=\sqrt2$.}
+\step{(3) 若 $a=2$，则 $f(x)=x^2-4x+5$ 的图象开口向上，对称轴为 $x=2$，}
+\step{因为 $f(x)$ 在区间 $[m,n]$ 上严格减，且 $f(x)$ 在 $[m,n]$ 上值域为 $[m,n]$，}
+\step{所以 $m<n\leqslant2$，且 $\begin{cases}f(m)=m^2-4m+5=n\\f(n)=n^2-4n+5=m\end{cases}$，得 $m+n=3$，}
+\step{解得 $m=1$，$n=2$，所以存在实数 $m$、$n$ 满足题意，$m=1$，$n=2$.}
+\solend
+\fi
+
+\end{enumerate}
+
+\end{document}

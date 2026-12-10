@@ -56,7 +56,8 @@ README 的“目录结构”“试卷清单”“答案版为什么这样排”�
     恰恰反过来——它必须看**带注释的原文行**（按行跳过注释、再找下一非注释行），不能改走 `body()`。
   · **改完把五条反向测试重跑一遍**（各改一处、跑完还原）：① 把 README 某个数改错 →
     应报“N 项不一致”；② 摘掉源码里一枚 `\keepwithprev` → 应报计数 + 配对、点名到卷；
-    ③ 让某卷丢掉头部 ② → 应报份数 + 缺 ② 名单；④ 去掉某卷标题的“年／学年度”→ 应报标题异常；
+    ③ 让某卷丢掉头部 ② → 应报份数 + 缺 ② 名单；④ 去掉某卷标题的“年／学年度”→
+    应报「无“年”字份数／名单」不符（高一195 是唯一照卷面无“年”字的例外）；
     ⑤ 改写 README 措辞 → 应报“找不到这处断言”并把失配正则打出来。五条都要**报错并点名**。
 
 退出码：全部一致 0，有任一不一致 1（经 `make docs` 调用时为 2，那是 make 的惯例，判成败只看非 0）。
@@ -668,7 +669,7 @@ def _nohit_batch(key):
         return 'H'
     n = int(vol)
     if n == 1:
-        return 'Z'   # 高一01（连载 159 补录、按用户指定编号为 01），与 69—188 批次同
+        return 'Z'   # 高一01（连载 159 补录、按用户指定编号为 01），与 69—195 批次同
     if 2 <= n <= 9:
         return 'A'
     if 10 <= n <= 15:
@@ -717,7 +718,7 @@ def _nohit_batch(key):
         return 'X'
     if n == 68:
         return 'Y'
-    if 69 <= n <= 188:
+    if 69 <= n <= 195:
         return 'Z'
     return None
 
@@ -952,10 +953,11 @@ def check_fujia(md):
 def check_source(md):
     raws = [(f, load(f)) for f in srcs()]      # 每个文件只读一次，后文都从这份文本上算
     n_tex = len(raws)
-    n_mbox = n_circ = n_circ_files = n_xue = n_nian = 0
+    n_mbox = n_circ = n_circ_files = n_xue = n_nian = n_noyear = 0
     n_sub_std = n_diff = 0
     n_ans_full = 0
     no_diff = []
+    no_year = []
     bad_sub = []
     no_circ, no_choice, no_fig, tikz, refans = [], [], [], [], []
 
@@ -986,7 +988,10 @@ def check_source(md):
         elif '年' in t.group(1):
             n_nian += 1
         else:
-            raise AssertionError(f'标题既无“学年度”也无“年”：{f}')
+            # 高一195 卷面标题印作“2026-2027 上戏附中高一上期中”，年份后无“年”字；
+            # 按“标题行照卷面”口径照录，单列第三类并在 README 断言份数与名单。
+            n_noyear += 1
+            no_year.append(bn)
         # 副标题：高一14／高一24 是原卷自印、照录；其余按本卷实际内容补出，且只许由“知识模块”
         # 一节里的模块名以“、”连接（不许自造名、不许重复）——见 README“说明”的“标题行”节。
         st = SUBTITLE.search(raw)
@@ -1042,6 +1047,9 @@ def check_source(md):
         n_keep['命题段'])
     add('标题前缀学年度份数', claim(md, r'作“学年度”的 (\d+) 份', '学年度'), n_xue)
     add('标题前缀年份数', claim(md, r'作“年”的 (\d+) 份', '年'), n_nian)
+    add('标题无“年”字份数', claim(md, r'无“年”字的 (\d+) 份', '无年份字'), n_noyear)
+    # 连名单一起断言：只核份数的话，“少了两份、总份数恰好没变”这类错会漏过去。
+    add('无“年”字卷（README 点名高一195）', '高一195', '、'.join(sorted(no_year)) or '（无）')
     add('副标题（本稿补出）份数', claim(md, r'标题的 (\d+) 份都是本稿补出', '副标题份数'), n_sub_std)
     add('副标题只用“知识模块”名', 0, len(bad_sub),
         '违规：' + '、'.join(bad_sub) if bad_sub else '全部合规（原卷自印副标题：高一14／24／49／50）')

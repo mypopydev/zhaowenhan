@@ -1,0 +1,494 @@
+% 高一193_民立中学_期中.tex
+%   —— 高一上数学"2026-2027 年民立中学高一上期中"（试卷版/答案版/紧凑版）
+% 试卷版：xelatex 高一193_民立中学_期中.tex
+% 答案版：xelatex "\def\isanswer{1}\input{高一193_民立中学_期中.tex}"
+% 紧凑版：xelatex "\def\iscompact{1}\input{高一193_民立中学_期中.tex}"
+%
+% ① 原始材料：微信公众号"魔都数学加油站"文章，连载"27学年高一193"，
+% 原文标题"27学年高一193——2026-2027年上海市民立中学高一上期中"，
+% 原文链接 https://mp.weixin.qq.com/s/TonnXK6oiUXBFichjbv_PQ ，公众号
+% "魔都数学加油站"，作者破晓，发布 2026-12-10。原卷卷面标题
+% "2026-2027 年民立中学高一上期中"（卷面未印副标题、未印连载号），
+% 年份区间按全稿惯例排 en dash。
+% 正文为 8 张 PNG 页：01/04/08 为 2560×3620，02/03/05/06/07 为 4762×6735，
+% 同一篇各页分辨率混排，逐页按各自分辨率放大核对、别按预览比例换算裁框。
+% 08 页上半仅 Q21 解析 (3) 收尾两行、下半仅粉红水印，仍是试卷页、要入库、
+% 解析照录。
+% 体例：讲评版混合体例——填空 3—12（10 题，01 页"一、填空题"自 Q3 起）、
+% 选择 13—16（4 题，03 页下部"二、选择题"自 Q13 起）、
+% 解答 17—21（5 题，04 页下部"三、解答题"自 Q17 起），共 19 题，
+% 自第 3 题起编（1、2 未印在本篇）。Q3、Q4、Q7、Q8 印【解析】；
+% Q5、Q6 只印【答案】、题下无【解析】；Q9—Q21 逐题印【解析】。
+% 逐页排查 9—21 题（全卷实际末题为 21）：无第三道只印【答案】的题、
+% 无把答案印在题干括号内的题（四道选择题括号均为空、答案在解析末句
+% "故选 X"），详见 ② ②、③、⑤ 1。
+% 题目、答案、解析均据原图转录；卷面粉红色斜水印"魔都数学加油站"及
+% 公众号页脚未录入。
+% 全卷插图清单（逐页放大通读 8 页确认）：3 幅——
+%   · Q6 题目配图（幂函数坐标曲线图，01 页右侧：y 轴、x 轴、y 轴刻度 1、
+%     x 轴刻度 1、过 (1,1) 的递减曲线、两侧上翘），题干"如图所示"处，
+%     三版都出，裁 figures/gao193_q6.png；守卫 \needvspace{8cm} 放
+%     \item 之前（高一150 Q11/Q14、高一148 Q20 成例）；
+%   · Q16 解析内配图（04 页右侧：y 轴、t 轴、t=1 虚线、三条对数曲线
+%     y'=g(t)／y'=h(t)／y'=f(t)、点 O、A、B、C），解析"作出…的图像"行之后，
+%     仅答案版出，裁 figures/gao193_q16.png（高一150 Q12 成例）；
+%   · Q20 题目配图（矩形蔬菜温室示意图，06 页右侧：外框大矩形＋内框
+%     "蔬菜种植面积"＋上下箭头 2／4、左右箭头 2／2＋下方"长"），
+%     题干处，三版都出，裁 figures/gao193_q20.png（与 高一148 Q20 同图重裁）。
+%   三图均去粉色水印（裁框内本无水印叠加）、去色、4× LANCZOS 放大。
+%   缩略总览疑似处逐页放大复核：05 页 Q19 解析 (1) 的 \left[\frac32,2\right]
+%     是区间方括号、Q18 的集合大括号与 \overline A 上划线、Q12 的两个 cases
+%     不等式组、Q10 的 cases 块、Q6 的集合大括号、Q14 的选项分式线，
+%     均为排版数学式（或可用 cases／tabular 重排），非插图；04 页右侧的
+%     小坐标系图确是 Q16 解析内真插图（含虚线 t=1 与三条曲线标注），
+%     06 页右侧的框状图确是 Q20 温室示意图，其余各页无图形横竖线／大色块。
+%     全卷无可用 tabular 重排的表格、无其它题目配图、无其它解析内配图。
+%
+% 卷首标题：原卷印作"2026-2027 年民立中学高一上期中"，年份区间按全稿惯例
+% 排 en dash；原卷卷面未印副标题，本稿按同期中卷知识模块口径补出
+% "集合与常用逻辑用语、不等式、函数"。
+%
+% ② 与原卷的排版差异／照录项清单：
+%   ① 原文从第 3 题起，本稿保留原题号；共 19 题三节，解答题 5 题到 21；
+%      三节各自一个 enumerate + \setcounter{enumi}{2}/{12}/{16}（不贯穿），
+%      用 \examtitlest[3] 起手；三节节首题号 3／13／17 逐页放大确认；
+%   ② 讲评版混合体例：Q5 只印【答案】$1+\frac1a$、Q6 只印【答案】
+%      $-\frac23$，两题题下无【解析】，用 \ifanswer → \ans{…} → \fi、
+%      **不补造解析**（Q5 原卷未印换底过程、Q6 原卷未印图像判定过程）；
+%      Q3、Q4、Q7—Q21 共 17 题逐题印【解析】，用 \ifanswer → \solbegin →
+%      \step → \solend → \fi；四道选择题括号 \mbox{（\quad）} 一律留空，
+%      答案在解析末句"故选 $B$"（Q13）、"故选 $D$"（Q14、Q15）、
+%      "故选 $C$"（Q16），不另提 \ans{}、不把答案印进括号；
+%      全卷 2 处 \ans{} ＋ 17 处 \solbegin…\solend，答案版【答案】/【解析】
+%      标记数 = 19 = 全卷题数（详见 ③、⑤ 1）；
+%   ③ 原卷卷面未印副标题，本稿按同期中卷知识模块口径补出；
+%   ④ 原卷填空横线按全稿惯例排 \blankline[4.4em]（Q3—Q12）；选择题选项
+%      段前按惯例各加 \keepwithprev；选项行数按原卷实际印刷：Q13／Q14
+%      为 2×2 两行，Q15／Q16 为 4 个横排一行；解答题不留作答区、
+%      不加 \anspace（原卷为讲评版）；
+%   ⑤ 数集：Q8"$x\in R$"、Q10"$x\in R$"、Q13"$a\in R$"、Q18"$U=R$"
+%      题干与解析、Q19 (1)"$x\in R$"、Q21 题干"$a\in R$"及解析 (2)
+%      多处"$x\in R$"，原卷正体粗体 R 与斜体 R 混排，按全稿惯例归一 \R；
+%      绝对值排 \lvert…\rvert（Q8、Q17、Q19 等），集合描述竖线排 \mid
+%      （Q12、Q18 等），补集上划线照原卷排 \overline{A}（Q18 题干 1 处＋
+%      解析 2 处），子集 \subseteq（Q18 解析"$B\subseteq C$"带下划线），
+%      不等号按全稿惯例一律 \leqslant／\geqslant（禁 \le/\ge/\leq/\geq）；
+%      空集 \varnothing 全卷无用例；
+%   ⑥ 判别式：全卷仅 Q21 解析 (2)"即 $\Delta=a^2+8a<0$"一处，放大 07 页
+%      确认印等腰偏高三角（高>宽），照录 \Delta；Q10 解析的不等式组
+%      $(m-1)^2-4(m-1)\times(-1)<0$ 未印三角符号，本卷无 \triangle 用例
+%      （详见 ⑤ 2）；
+%   ⑦ 单位：Q20 题干与解析的 m／m² 原卷印正体，照 高一148 Q20 成例排
+%      \mathrm{m}／\mathrm{m}^2；"2m""4m""20m""30m""600m²""384m²"照录；
+%   ⑧ "图像"／"图象"：逐处放大 01／04／07 页确认全卷 6 处均印"图像"
+%      （像，带亻）——Q6 题干"大致图像如图所示"、Q16 解析"作出…的图像"
+%      "…的图像""观察图像得"、Q21 解析②"的图像抛物线开口向上"、
+%      解析③"的图像抛物线开口向下"，未见"图象"，逐处照录未统一改动
+%      （详见 ⑤ 3）；
+%   ⑨ 中文弯引号照录：Q13 题干""$a^2>a$"是"$a>1$"的"与解析
+%      ""$a<0$ 或 $a>1$"不能推出"$a>1$"""等，正文一律弯引号
+%      （U+201C/U+201D）；注释里一律 ASCII 引号；全角冒号 Q12"定义："
+%      、Q17"求下列不等式的解集："照录；
+%   ⑩ 半角逗号在并列数学式组之间逐处照录（Q8 题干"$x\in\R,|x+1|$"、
+%      Q12 题干"$\{y\mid y=f(x),x\in D\}$"、Q14 解析"$a<b,c<d$"、
+%      Q16 题干"$x,y,z$"及解析"$x=\log_2(t-1),y=\log_3 t,z=\log_5 t,t>1$"
+%      "$f(t)=\log_2(t-1),g(t)=\log_3 t,h(t)=\log_5 t,t>1$"
+%      "$y=f(t),y=g(t),y=h(t),t>1$""$x_1,C$"、"$y>x>z$，"、
+%      Q19 (2)"$54^x=3,6^y=3$"、Q21 解析 (3)"$\frac52,1\leqslant$"）；
+%      中文叙述里的全角逗号／顿号照录（Q9"$x$、$y$"、Q14"$a$、$b$、$c$、$d$"、
+%      Q11"自然界中，"、Q20"沿左、右两侧"）；行末西文句点 ASCII `.`；
+%      中文与半角数字间空一格照录（Q11"起始个体数量的 2 倍""若 $N(4)=200$"、
+%      Q20"各保留 $2\mathrm{m}$ 宽"）；
+%   ⑪ 复杂式照录别简化：Q3 cases 不等式组与"解得 $1\leqslant m\leqslant2$"、
+%      Q4 解集 $(-\infty,0)\cup(1,+\infty)$、Q7 $a\cdot a^{-\frac32}=a^{-\frac12}$、
+%      Q8 绝对值三角不等式整行、Q9 $\frac12(5+\frac{2x}y+\frac{2y}x)$ 与
+%      $\sqrt{\frac{2x}y\times\frac{2y}x}$、Q11 $N_0e^{10r}=N_0e^{9r+r}=(e^{3r})^3N_0e^r$
+%      $=8e^rN_0=800$、Q12 两个 cases 块与 $\left(-\frac14,+\infty\right)$、
+%      Q17 $\frac{x+3}{x-2}<0\Leftrightarrow\frac5{x-2}<0$、Q18 $\overline A\cap B$、
+%      Q19 $\log_3 54-\log_3 6$、Q20 $624-\left(6x+\frac{2400}{x}\right)$ 的推导、
+%      Q21 (3) $\frac47\leqslant\frac4{x^2-x+1}\leqslant4$ 与 $\left(x-\frac12\right)^2+\frac34$；
+%      \left…\right 不得拆到不同 $…$ 组；cases／方程组块整体算一个印刷行；
+%   ⑫ 子题标号 (1)(2)(3) 半角（Q17—Q21）；圈数字 ①②③ 在 Q21 解析 (2)
+%      与"综上由①②③得"走文本模式、不塞进数学模式；
+%   ⑬ 一条 \step = 原卷解析的一个印刷行；别并折行、别拆行；跨页续印
+%      按题合并（Q11 的 02—03 页、Q19 的 05—06 页、Q21 的 06—08 页）；
+%      跨段放大裁片上下重叠的重复行只算一个印刷行；
+%   ⑭ 配图：3 幅——Q6／Q20 题目配图三版都出（\needvspace{8cm} 守卫
+%      放 \item 之前），Q16 解析内配图仅答案版出（放解析"作出…的图像"
+%      \step 之后 \begin{center}）；其余各页无 \includegraphics；
+%   ⑮ 红字：逐页扫描 8 页，粉红斜水印与黑字交界的抗锯齿橙像素不构成
+%      红色加粗小标题，全卷无红色小标题，故无 \stepm、无红字定义。
+%
+% ③ 行数复核：一条 \step = 原卷解析的一个印刷行，cases 块作一个印刷行计。
+%   逐题数（逐页核对定稿）：Q3：1；Q4：2；Q5：0（\ans{}）；Q6：0（\ans{}）；
+%   Q7：1；Q8：2；Q9：4；Q10：4；Q11：4；Q12：5；Q13：4；Q14：1；
+%   Q15：2；Q16：7；Q17：6；Q18：4；Q19：2；Q20：10；Q21：16。
+%   合计 75 行（75 条 \step ＋ 0 条 \stepm），与原卷逐题印刷行相等。
+%   全卷 19 题：2 处 \ans{}（Q5、Q6）＋ 17 题设 \solbegin…\solend，
+%   答案版【答案】/【解析】标记数 = 19 = 全卷题数。
+%   逐页排查 9—21 题的混合体例结论（② ②、⑤ 1）：Q9—Q21 共 13 题
+%   逐题印【解析】，其中 Q13—Q16 四道选择题括号均留空、答案在解析末句
+%   "故选 X"，无只印【答案】者、无答案印括号内者；故 \ans{} 全卷仅
+%   Q5、Q6 两处。
+%
+% ④ 页码分布（供回原图复核）：
+%   卷首标题＋"一、填空题"＋Q3 题干＋解析 1 行＋Q4 题干＋解析 2 行＋
+%   Q5 题干＋【答案】＋Q6 题干＋配图＋【答案】＋Q7 题干＋解析 1 行＋
+%   Q8 题干＋解析首行在 01 页；Q8 解析末行在 01 页下半收尾；
+%   Q9 题干＋解析 4 行＋Q10 题干＋解析 4 行＋Q11 题干（长段）＋
+%   解析前 3 行在 02 页；
+%   Q11 解析末行＋Q12 题干＋解析 5 行＋"二、选择题"＋Q13 题干＋
+%   四选项＋解析 4 行在 03 页；
+%   Q14 题干＋四选项＋解析 1 行＋Q15 题干＋四选项＋解析 2 行＋
+%   Q16 题干＋四选项＋解析首行＋"作出…的图像"行＋解析内配图＋
+%   解析后 5 行＋"三、解答题"＋Q17 题干在 04 页；
+%   Q17 两问＋解析 6 行＋Q18 题干＋两问＋解析 4 行＋Q19 两问＋
+%   解析 (1) 1 行在 05 页；
+%   Q19 解析 (2) 1 行＋Q20 题干＋配图＋两问＋解析 10 行＋
+%   Q21 题干在 06 页；
+%   Q21 三问＋解析 (1) 1 行＋(2) 8 行＋(3) 前 5 行在 07 页；
+%   Q21 解析 (3) 末 2 行（"当 $x=1$ 时…""即实数 $a$ 的取值范围为
+%   $(-\infty,4)$."）在 08 页上半，下半仅粉红水印、无正文。
+%   本稿按题连排，不丢行、不并折行；全卷末题为第 21 题，无附加题节。
+%
+% ⑤ 存疑照录（放大原图确认，照录未改、正文对应处另有 % 注）：
+%   1. 混合体例：Q5 只印【答案】$1+\frac1a$、无换底过程，Q6 只印【答案】
+%      $-\frac23$、无图像判定过程，放大 01 页与 01_q6_zoom 确认原卷如此，
+%      按规范提 \ans{}、不补造解析；Q5 答案未写"换底"字样，Q6 题干
+%      "如图所示"的图另裁入库；
+%   2. 判别式三角：Q21 解析 (2)"即 $\Delta=a^2+8a<0$"原卷印等腰偏高
+%      三角（高>宽、粗线），放大 07 页 07_delta.png 与 高一162 等腰偏高
+%      $\Delta$ 及 高一170 扁等边 $\triangle$ 并排比对确认，照录 \Delta；
+%      全卷仅此 1 处三角符号、无 \triangle／\Delta 混用；
+%   3. "图像"／"图象"：逐处放大 01／04／07 页，全卷 6 处均印"图像"
+%      （像，带亻），未见"图象"，照录未改、未统一（任务描述提示"逐处
+%      照录不统一"，本卷实际未出现"图象"用例）；
+%   4. Q6 集合元素：任务描述曾列 $\{-\frac23,-\frac13,\frac12,2,3\}$
+%      5 个元素；放大 01 页 01_q6_zoom.png 确认原卷印
+%      $\left\{-\frac23,-\frac13,2,3\right\}$ 共 4 个元素、无 $\frac12$，
+%      照录原卷 4 元素，未订正、未补元素；
+%   5. Q17 解析 (1) 首行印"(1) $\frac{x+3}{x-2}<0\Leftrightarrow\frac5{x-2}<0$"，
+%      由 $\frac{x+3}{x-2}<1$ 到该式原卷直接写出（未印移项过程），
+%      放大 05 页确认如此，照录未简化、未订正；
+%   6. Q21 解析 (3) 首行印"(3) 最大值 $g(x)<-a+4$，即 $a(x^2-x+1)<4$，"
+%      （"最大值"三字后直接接不等式、无"由"字），放大 07 页确认原卷如此，
+%      照录未改、未补字；
+%   7. Q9 解析第一行"因为 $x>0$，$y>0$ 且 $2x+y=2$，"与 Q16 解析
+%      "$x,y,z$""$f(t)=\log_2(t-1),g(t)=\log_3 t,h(t)=\log_5 t,t>1$"
+%      的半角逗号／全角逗号逐处放大对比确认两者不同，分别照录；
+%      Q11 解析末行"$8e^rN_0=800$"因式顺序、Q12 解析"$a=1$（舍）"
+%      括注、Q16 图上"$y'=g(t)$"等带撇标注均照录未统一；
+%   8. 数集符号 Q13／Q18／Q19／Q21 的斜体 R 与 Q8／Q10／Q21 题干的
+%      正体粗体 R 混排，按全稿惯例归一 \R；Q20 单位 m／m² 原卷印正体，
+%      归一 \mathrm{m}／\mathrm{m}^2（同 高一148 Q20 口径）；
+%   9. Q3 题干"则实数 $m$ 的取值范围"与原卷分两行排版（"是___."在次行），
+%      本稿按题连排为一行；Q11 题干长段跨 4 个印刷行，亦按题连排，
+%      不丢字、不改标点。
+%   全卷除此 9 类外未发现其它笔误／自相矛盾处。
+%
+\documentclass[a4paper,11pt]{article}
+\usepackage{common}
+
+\begin{document}
+
+\examtitlest[3]{2026--2027 年民立中学高一上期中}{集合与常用逻辑用语、不等式、函数}
+
+\bigsec{一、填空题}
+
+\begin{enumerate}
+\setcounter{enumi}{2}
+
+% === Q3 === 充分条件与 cases 不等式组；解析 1 行
+\item 设 $\alpha:3\leqslant x\leqslant5$，$\beta:2m-1\leqslant x\leqslant m+4$，若 $\alpha$ 是 $\beta$ 的充分条件，则实数 $m$ 的取值范围是\blankline[4.4em].
+
+\ifanswer
+\solbegin
+\step{若 $\alpha$ 是 $\beta$ 的充分条件，则 $\begin{cases}2m-1\leqslant3\\m+4\geqslant5\end{cases}$，解得 $1\leqslant m\leqslant2$.}
+\solend
+\fi
+
+% === Q4 === 分式不等式；解析 2 行
+\item 不等式 $\dfrac{x}{x-1}>0$ 的解集为\blankline[4.4em].
+
+\ifanswer
+\solbegin
+\step{原不等式等价于 $x(x-1)>0$，解得 $x<0$ 或 $x>1$，}
+\step{所以原不等式的解集为 $(-\infty,0)\cup(1,+\infty)$.}
+\solend
+\fi
+
+% === Q5 === 对数换底；只印【答案】、无【解析】，用 \ans{}（见 ⑤ 1）
+\item 已知 $\log_2 5=a$，则 $\log_5 10=$\blankline[4.4em]（用含 $a$ 的代数式表示）.
+
+\ifanswer
+\ans{$1+\dfrac1a$}
+\fi
+
+% === Q6 === 题目配图（幂函数坐标曲线图，三版都出）；守卫 \needvspace{8cm} 放 \item 之前；只印【答案】、无【解析】
+\needvspace{8cm}
+\item 已知 $a\in\left\{-\dfrac23,-\dfrac13,2,3\right\}$，幂函数 $y=x^a$ 的大致图像如图所示，则 $a=$\blankline[4.4em].
+
+\begin{center}
+% 幂函数坐标曲线图取 01 页右侧，去粉色水印、去色、4× LANCZOS 放大；三版都出
+\includegraphics[width=0.40\textwidth]{figures/gao193_q6.png}
+\end{center}
+
+\ifanswer
+\ans{$-\dfrac23$}
+\fi
+
+% === Q7 === 根式化指数幂；解析 1 行
+\item 将 $a\cdot\sqrt{a^{-3}}(a>0)$ 化简为指数幂的形式为\blankline[4.4em].
+
+\ifanswer
+\solbegin
+\step{$a\cdot\sqrt{a^{-3}}(a>0)=a\cdot a^{-\frac32}=a^{-\frac12}$.}
+\solend
+\fi
+
+% === Q8 === 绝对值三角不等式；题干半角逗号照录；\R 归一；解析 2 行
+\item 若 $x\in\R,\lvert x+1\rvert+\lvert x-3\rvert$ 的最小值是\blankline[4.4em].
+
+\ifanswer
+\solbegin
+\step{$\lvert x+1\rvert+\lvert x-3\rvert\geqslant\lvert x+1-(x-3)\rvert=4$，当且仅当 $x-3\leqslant0\leqslant x+1$ 成立，}
+\step{即 $-1\leqslant x\leqslant3$，故 $\lvert x+1\rvert+\lvert x-3\rvert$ 的最小值为 4.}
+\solend
+\fi
+
+% === Q9 === 基本不等式；cases 块整体算一个印刷行；解析 4 行
+\item 若正实数 $x$、$y$ 满足 $2x+y=2$，则 $\dfrac{x+2y}{xy}$ 的最小值为\blankline[4.4em].
+
+\ifanswer
+\solbegin
+\step{因为 $x>0$，$y>0$ 且 $2x+y=2$，}
+\step{所以 $\dfrac{x+2y}{xy}=\dfrac1y+\dfrac2x=\dfrac12\left(\dfrac1y+\dfrac2x\right)(2x+y)$}
+\step{$=\dfrac12\left(5+\dfrac{2x}y+\dfrac{2y}x\right)\geqslant\dfrac12\left(5+2\sqrt{\dfrac{2x}y\times\dfrac{2y}x}\right)=\dfrac92$.}
+\step{当且仅当 $\begin{cases}\dfrac{2x}y=\dfrac{2y}x\\2x+y=2\end{cases}$，即 $x=y=\dfrac23$ 时取等号，故最小值为 $\dfrac92$.}
+\solend
+\fi
+
+% === Q10 === 二次不等式恒成立；\R 归一；cases 块与 \times 照录；解析 4 行
+\item 若对任意 $x\in\R$ 都有 $(m-1)x^2-(m-1)x-1<0$，则实数 $m$ 的取值范围是\blankline[4.4em].
+
+\ifanswer
+\solbegin
+\step{当 $m-1=0$ 时，即当 $m=1$ 时，此时不等式为 $-1<0$ 恒成立，符合题意；}
+\step{当 $m-1\ne0$，即 $m\ne1$ 时，则有 $\begin{cases}m-1<0\\(m-1)^2-4(m-1)\times(-1)<0\end{cases}$，}
+\step{解得 $-3<m<1$.}
+\step{综上所述，实数 $m$ 的取值范围是 $-3<m\leqslant1$.}
+\solend
+\fi
+
+% === Q11 === 指数增长模型应用题；长题干按题连排；解析 4 行，跨 02—03 页
+\item 自然界中，大多数生物存在着世代重叠现象，它们生活史中会持续不断地繁殖后代，且有时不同的世代能在同一时间进行繁殖. 假定某类生物的生长发育不受密度制约时，其增长符合模型：$N(t)=N_0e^{rt}$，其中 $N_0$ 为种群起始个体数量，$r$ 为增长系数，$N(t)$ 为 $t$ 时刻的种群个体数量. 当 $t=3$ 时，种群个体数量是起始个体数量的 2 倍. 若 $N(4)=200$，则 $N(10)=$\blankline[4.4em].
+
+\ifanswer
+\solbegin
+\step{当 $t=3$ 时，种群个体数量是起始个体数量的 2 倍，}
+\step{则 $N(3)=2N_0$，即 $N_0e^{3r}=2N_0$，所以 $e^{3r}=2$，}
+\step{又 $N(4)=200$，即 $N(4)=N_0e^{4r}=N_0e^{3r}e^r=2N_0e^r=200$，}
+\step{所以 $N_0e^r=100$，则 $N(10)=N_0e^{10r}=N_0e^{9r+r}=(e^{3r})^3N_0e^r=8e^rN_0=800$.}
+\solend
+\fi
+
+% === Q12 === 值域新定义；\mid、半角逗号、两个 cases 块照录；解析 5 行
+\item 定义：所有函数值组成的集合 $\{y\mid y=f(x),x\in D\}$（其中 $D$ 为函数的定义域）称为这个函数的值域. 已知二次函数 $y=ax^2+x+a$ 的值域为 $\left(-\infty,\dfrac34\right]$，则函数 $y=e^x+a$ 的值域为\blankline[4.4em].
+
+\ifanswer
+\solbegin
+\step{由二次函数 $f(x)=ax^2+x+a$ 的值域为 $\left(-\infty,\dfrac34\right]$，}
+\step{得 $\begin{cases}a<0\\f\left(-\dfrac1{2a}\right)=\dfrac34\end{cases}\Rightarrow\begin{cases}a<0\\a\times\left(-\dfrac1{2a}\right)^2+\left(-\dfrac1{2a}\right)+a=\dfrac34\end{cases}$，}
+\step{解得 $a=-\dfrac14$ 或 $a=1$（舍），}
+\step{所以 $g(x)=e^x-\dfrac14$，$e^x>0\Rightarrow e^x-\dfrac14>-\dfrac14\Rightarrow g(x)>-\dfrac14$，}
+\step{所以函数 $g(x)$ 的值域为 $\left(-\dfrac14,+\infty\right)$.}
+\solend
+\fi
+
+\end{enumerate}
+
+\bigsec{二、选择题}
+
+\begin{enumerate}
+\setcounter{enumi}{12}
+
+% === Q13 === 充分非必要条件；中文弯引号；选项 2×2 两行；解析 4 行，故选 $B$
+\item 若 $a\in\R$，则 “$a^2>a$” 是 “$a>1$” 的\mbox{（\quad）}
+
+\keepwithprev
+A. 充分非必要条件\qquad B. 必要非充分条件
+
+C. 充要条件\qquad D. 既非充分又非必要条件
+
+\ifanswer
+\solbegin
+\step{已知 $a^2>a$，则 $a(a-1)>0$，即 $a<0$ 或 $a>1$，}
+\step{由 “$a<0$ 或 $a>1$” 不能推出 “$a>1$”；}
+\step{由 “$a>1$” 可以推出 “$a<0$ 或 $a>1$”，即 “$a>1$” 可以推出 “$a^2>a$”；}
+\step{所以 “$a^2>a$” 是 “$a>1$” 的必要非充分条件. 故选 $B$.}
+\solend
+\fi
+
+% === Q14 === 不等式性质；选项 2×2 两行；半角逗号照录；解析 1 行，故选 $D$
+\item 对于任意实数 $a$、$b$、$c$、$d$，下列命题是真命题的是\mbox{（\quad）}
+
+\keepwithprev
+A. 若 $a^2<b^2$，则 $a<b$\qquad B. 若 $a<b$，则 $ac<bc$
+
+C. 若 $a<b,c<d$，则 $ac<bd$\qquad D. 若 $a<b,c<d$，则 $a+c<b+d$
+
+\ifanswer
+\solbegin
+\step{由不等式的同向可加性得若 $a<b,c<d$，则 $a+c<b+d$，故选 $D$.}
+\solend
+\fi
+
+% === Q15 === 根式与零次幂；选项 4 个横排一行；解析 2 行，故选 $D$
+\item 下列各式正确的是\mbox{（\quad）}
+
+\keepwithprev
+A. $\sqrt[8]{a^8}=a$\qquad B. $0^0=1$\qquad C. $\sqrt[4]{(-4)^4}=-4$\qquad D. $\sqrt[5]{(-\pi)^5}=-\pi$
+
+\ifanswer
+\solbegin
+\step{当 $a<0$ 时，$\sqrt[8]{a^8}=a$ 显然错误；$0^0$ 没有意义，错误；$\sqrt[4]{(-4)^4}=4$，错误；}
+\step{$\sqrt[5]{(-\pi)^5}=-\pi$，正确. 故选 $D$.}
+\solend
+\fi
+
+% === Q16 === 对数函数图像比较；选项 4 个横排一行；解析内配图仅答案版出；半角逗号照录；解析 7 行，故选 $C$
+\item 若实数 $x,y,z$ 满足 $1+2^x=3^y=5^z$，则 $x,y,z$ 的大小关系不可能是\mbox{（\quad）}
+
+\keepwithprev
+A. $x>y>z$\qquad B. $y>z>x$\qquad C. $x>z>y$\qquad D. $y>x>z$
+
+\ifanswer
+\solbegin
+\step{令 $1+2^x=3^y=5^z=t$，得 $x=\log_2(t-1),y=\log_3 t,z=\log_5 t,t>1$}
+\step{作出 $f(t)=\log_2(t-1),g(t)=\log_3 t,h(t)=\log_5 t,t>1$ 的图像，}
+\begin{center}
+% 三条对数曲线坐标系图取 04 页右侧，去粉色水印、去色、4× LANCZOS 放大；仅答案版出
+\includegraphics[width=0.45\textwidth]{figures/gao193_q16.png}
+\end{center}
+\step{则 $x,y,z$ 分别是函数 $y=f(t),y=g(t),y=h(t),t>1$ 的图像}
+\step{与直线 $t=a(a>1)$ 交点的纵坐标，}
+\step{设 $B$ 点的横坐标为 $x_1,C$ 点的横坐标为 $x_2$，}
+\step{观察图像得当 $1<a<x_1$ 时，$y>z>x$，当 $x_1<a<x_2$ 时，$y>x>z$，}
+\step{当 $a>x_2$ 时，$x>y>z$，所以 ABD 是可能的，C 不可能. 故选 $C$.}
+\solend
+\fi
+
+\end{enumerate}
+
+\bigsec{三、解答题}
+
+\begin{enumerate}
+\setcounter{enumi}{16}
+
+% === Q17 === 分式与绝对值不等式；解析 (1) 首行原式照录（见 ⑤ 5）；解析 6 行
+\item 求下列不等式的解集：
+
+(1) $\dfrac{x+3}{x-2}<1$；
+
+(2) $\lvert3x-4\rvert\geqslant x+2$.
+
+\ifanswer
+\solbegin
+\step{(1) $\dfrac{x+3}{x-2}<0\Leftrightarrow\dfrac5{x-2}<0$，解得 $x<2$，}
+\step{所以不等式 $\dfrac{x+3}{x-2}<1$ 的解集是 $(-\infty,2)$.}
+\step{(2) 由 $\lvert3x-4\rvert\geqslant x+2$ 得 $3x-4\geqslant x+2$ 或 $3x-4\leqslant-(x+2)$，}
+\step{由 $3x-4\geqslant x+2$ 得 $2x\geqslant6$，即 $x\geqslant3$；}
+\step{由 $3x-4\leqslant-(x+2)$ 得 $4x\leqslant2$，即 $x\leqslant\dfrac12$；}
+\step{所以不等式 $\lvert3x-4\rvert\geqslant x+2$ 的解集为 $\left(-\infty,\dfrac12\right]\cup[3,+\infty)$.}
+\solend
+\fi
+
+% === Q18 === 集合运算与补集；\overline{A}、\subseteq、\mid 照录；\R 归一；解析 4 行
+\item 设全集 $U=\R$，集合 $A=\{x\mid2\leqslant x<4\}$，$B=\{x\mid3x-7>8-2x\}$.
+
+(1) 求 $A\cup B$，$\overline A\cap B$；
+
+(2) 若集合 $C=\{x\mid2x+a>0\}$，且 $B\cup C=C$，求 $a$ 的取值范围.
+
+\ifanswer
+\solbegin
+\step{(1) 全集 $U=\R$，集合 $A=\{x\mid2\leqslant x<4\}$，$B=\{x\mid3x-7>8-2x\}=\{x\mid x>3\}$，}
+\step{所以 $A\cup B=\{x\mid x\geqslant2\}$，$\overline A=\{x\mid x<2$ 或 $x\geqslant4\}$，$\overline A\cap B=\{x\mid x\geqslant4\}$；}
+\step{(2) 集合 $C=\{x\mid2x+a>0\}=\left\{x\mid x>-\dfrac a2\right\}$，且 $B\cup C=C$，}
+\step{所以 $B\subseteq C$，所以 $-\dfrac a2\leqslant3$，解得 $a\geqslant-6$，所以 $a$ 的取值范围是 $[-6,+\infty)$.}
+\solend
+\fi
+
+% === Q19 === 绝对值方程与对数换底；半角逗号照录；解析 2 行，跨 05—06 页
+\item (1) 设 $x\in\R$，求 $\lvert x-2\rvert+\lvert2x-3\rvert=\lvert x-1\rvert$ 的解集；
+
+(2) 已知 $54^x=3,6^y=3$，求 $\dfrac1x-\dfrac1y$ 的值.
+
+\ifanswer
+\solbegin
+\step{(1) $(x-2)(2x-3)\leqslant0$，解集为 $\left[\dfrac32,2\right]$；}
+\step{(2) $\dfrac1x-\dfrac1y=\log_3 54-\log_3 6=\log_3 9=2$.}
+\solend
+\fi
+
+% === Q20 === 题目配图（矩形蔬菜温室，三版都出），守卫放 \item 之前；单位 \mathrm{m}／\mathrm{m}^2；解析 10 行
+\needvspace{8cm}
+\item 某村计划建造一个室内面积为 $600\mathrm{m}^2$ 的矩形蔬菜温室，在室内，沿左、右两侧与后侧内墙各保留 $2\mathrm{m}$ 宽的通道，沿前侧内墙保留 $4\mathrm{m}$ 宽的空地.
+
+\begin{center}
+% 矩形蔬菜温室示意图取 06 页右侧，去粉色水印、去色、4× LANCZOS 放大；三版都出
+\includegraphics[width=0.45\textwidth]{figures/gao193_q20.png}
+\end{center}
+
+(1) 写出蔬菜的种植面积关于矩形温室的长之间的关系式.
+
+(2) 当矩形温室的边长各为多少时，蔬菜的种植面积最大？最大种植面积是多少？
+
+\ifanswer
+\solbegin
+\step{(1) 设蔬菜的种植面积为 $y\mathrm{m}^2$，矩形温室的长为 $x\mathrm{m}$，}
+\step{则矩形温室的宽为 $\dfrac{600}{x}\mathrm{m}$，}
+\step{种植蔬菜矩形的长为 $(x-4)\mathrm{m}$，宽为 $\left(\dfrac{600}{x}-6\right)\mathrm{m}$，}
+\step{所以 $y=(x-4)\left(\dfrac{600}{x}-6\right)(4<x<100)$；}
+\step{(2) 因为 $y=(x-4)\left(\dfrac{600}{x}-6\right)=624-\left(6x+\dfrac{2400}{x}\right)$，}
+\step{因为 $6x+\dfrac{2400}{x}\geqslant2\sqrt{6x\cdot\dfrac{2400}{x}}=240$，}
+\step{当且仅当 $6x=\dfrac{2400}{x}$，即 $x=20$ 时取等号，}
+\step{所以 $y=624-\left(6x+\dfrac{2400}{x}\right)\leqslant624-240=384$.}
+\step{即当矩形温室的一边长为 $20\mathrm{m}$，另一边长为 $30\mathrm{m}$ 时，}
+\step{蔬菜的种植面积最大，最大为 $384\mathrm{m}^2$.}
+\solend
+\fi
+
+% === Q21 === 幂函数与二次函数三问；cases 块、圈数字文本模式、\Delta 等腰偏高；解析 16 行，跨 06—08 页
+\item 已知幂函数 $f(x)=(m^2+m-1)x^{-2m^2+m+3}$ 在 $(0,+\infty)$ 上为严格增函数，函数 $g(x)=af(x)-ax(a\in\R)$.
+
+(1) 求 $f(x)$ 的解析式；
+
+(2) 若 $g(x)<2$ 对任意 $x\in\R$ 恒成立，求实数 $a$ 的取值范围.
+
+(3) 若存在 $x\in[1,3]$，使得 $g(x)<-a+4$ 成立，求 $a$ 的取值范围.
+
+\ifanswer
+\solbegin
+\step{(1) 由题意得 $\begin{cases}m^2+m-1=1\\-2m^2+m+3>0\end{cases}$，解得 $m=1$，所以 $f(x)=x^2$.}
+\step{(2) $g(x)<2$ 对任意 $x\in\R$ 恒成立，即 $ax^2-ax-2<0$ 对任意 $x\in\R$ 恒成立，}
+\step{①当 $a=0$，则 $-2<0$ 对任意 $x\in\R$ 恒成立，即 $a=0$ 满足题意；}
+\step{②当 $a>0$ 时，函数 $h(x)=ax^2-ax-2$ 的图像抛物线开口向上，}
+\step{$ax^2-ax-2<0$ 对任意 $x\in\R$ 不恒成立，所以不满足题意；}
+\step{③当 $a<0$，函数 $h(x)=ax^2-ax-2$ 的图像抛物线开口向下，}
+\step{要使得 $ax^2-ax-2<0$ 对任意 $x\in\R$ 恒成立，即 $\Delta=a^2+8a<0$，}% 判别式原卷印等腰偏高三角 $\Delta$，放大 07 页确认（见 ⑤ 2）
+\step{解得 $-8<a<0$.}
+\step{综上由①②③得 $a$ 的取值范围为 $(-8,0]$.}
+\step{(3) 最大值 $g(x)<-a+4$，即 $a(x^2-x+1)<4$，}% 原卷印"最大值 $g(x)<-a+4$"，照录未补字，见 ⑤ 6
+\step{因为 $x^2-x+1=\left(x-\dfrac12\right)^2+\dfrac34>0$，}
+\step{所以存在 $x\in[1,3]$ 使得 $a<\dfrac4{x^2-x+1}$ 成立，}
+\step{当 $x\in[1,3]$ 时，$\dfrac12\leqslant x-\dfrac12\leqslant\dfrac52,1\leqslant\left(x-\dfrac12\right)^2+\dfrac34\leqslant7$，}
+\step{得 $\dfrac47\leqslant\dfrac4{x^2-x+1}\leqslant4$，}
+\step{当 $x=1$ 时，$\dfrac4{x^2-x+1}$ 有最大值 4，则有 $a<4$，}
+\step{即实数 $a$ 的取值范围为 $(-\infty,4)$.}
+\solend
+\fi
+
+\end{enumerate}
+
+\end{document}
