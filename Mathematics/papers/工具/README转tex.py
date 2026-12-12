@@ -429,7 +429,12 @@ def table_tex(header, aligns, data, index):
         return out
 
     L = [r'\newcommand{%s}{\rowcolor{white} %s \\}' % (mac, ' & '.join(htex))]
-    CH = 350
+    # 行数分块之外还要按**字符数**再细分：逐题核对表每行 1.5KB 上下、190 行就 350KB，
+    # 远不到 350 行的阈值，但单个 xltabular 已把 XeTeX 的 5000000 字 main_memory 吃满
+    # （2026-12-11 并入高一d 时踩到：PDF 只出 14 页、\LT@start 报 TeX capacity exceeded）。
+    # 其余表（最不济的“机判无命中”台账每块 84KB）维持 350 行不变，避免全库分页大改。
+    total = sum(len(c) for r in rows for c in r)
+    CH = 60 if total > 150000 else 350
     for k in range(0, max(len(rows), 1), CH):
         L += _tab(rows[k:k + CH])
     # 4 列及以上的表降到 \small：少折两行，宽表不至于长得看不到头

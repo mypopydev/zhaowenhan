@@ -1,0 +1,595 @@
+% 高一d_田家炳中学_期中.tex
+%   —— 高一上数学"2026--2027 年田家炳中学高一上期中"（试卷版/答案版/紧凑版）
+% 试卷版：xelatex 高一d_田家炳中学_期中.tex
+% 答案版：xelatex "\def\isanswer{1}\input{高一d_田家炳中学_期中.tex}"
+% 紧凑版：xelatex "\def\iscompact{1}\input{高一d_田家炳中学_期中.tex}"
+%
+% ① 原始材料：微信公众号"魔都数学加油站"连载试卷，原文
+% https://mp.weixin.qq.com/s/TtaMXBFYFfODQRTfFGGUfQ
+% 标题"27学年高一190——2026-2027年上海市田家炳中学高一上期中"，作者破晓，
+% 发布 2026-12-11。**编号特殊**：原卷连载号 190 与上一批已入库的
+% 高一190_华东模范_期中（连载 190）撞号，按用户指定改用字母号 高一d，
+% basename 全程 高一d_田家炳中学_期中（原图目录、.tex、三版 PDF、figures
+% 前缀一律 gaod_）。这是既有三份家长拍照卷（高一a／b／c）之外的第四份
+% 字母卷、且是唯一有连载号的字母卷。原卷卷面标题"2026-2027 年田家炳中学
+% 高一上期中"（卷面未印副标题、未印连载号），年份区间按全稿惯例排 en dash。
+% 正文为 11 张 PNG 页：01／02／03／05／06／07／08／09 为 4762×6735，
+% 04／10／11 为 2560×3620（同一篇各页分辨率混排，逐页按各自分辨率放大核对、
+% 别按预览比例换算裁框）。11 页为收尾页＋粉红水印，仍是试卷页、必须入库、
+% 解析照录。
+% 体例：讲评版混合体例——填空 3—12（10 题，01 页"一、填空题"自 Q3 起）、
+% 选择 13—16（4 题，04 页中部"二、选择题"自 Q13 起）、
+% 解答 17—21（5 题，06 页下部"三、解答题"自 Q17 起），共 19 题，
+% 自第 3 题起编（1、2 未印在本篇）；Q3、Q6、Q7 只印【答案】而无【解析】，
+% Q13 只把答案"$D$"印在题干括号内、题下无【答案】/【解析】段，
+% 其余 15 题逐题印【解析】（11 页逐页放大核实，见 ② ②、⑤ 2／3）。
+% 题目、答案、解析均据原图转录；卷面粉红色斜水印"魔都数学加油站"及
+% 公众号页脚未录入。全卷末题为第 21 题，无附加题节。
+% 全卷插图清单（逐页放大通读 11 页确认）：1 幅——
+%   · Q19 题目配图（长方体形无盖贮水池砖砌立体示意图，08 页右侧：正面
+%     与右侧面的砖块网格、敞口加厚池沿），"如图所示"处、三版都出，
+%     裁 figures/gaod_q19.png；去粉色水印、去色、二值化、4× LANCZOS 放大。
+% 缩略总览疑似处逐页放大复核：08 页的"表格／卡片状区域"即上列 Q19 真插图
+%   （砖块网格，非可用 tabular 重排的表格）；03／05／09 页的"分式链与方框"
+%   分别是 Q12 的长分式链与 cases 大括号、Q16 题干与解析的 cases 定义块、
+%   Q20 解析的 cases 不等式组与长分式，均为排版数学式、非插图；对 11 页
+%   全分辨率做黑像素长直线段扫描（缩至 1000px 宽）：仅 08 页有 12 段
+%   >60px 的图形横线（最长 156px）与 3 段 >60px 竖线，03／04 页的
+%   3／1 段 110px 横线分别是长分式线与长根号横杠，其余各页为 0，
+%   确认全卷无其它题目配图、无解析内配图、无表格。
+%
+% 卷首标题：原卷印作"2026-2027 年田家炳中学高一上期中"，照录并按全稿惯例
+% 排 en dash；原卷卷面未印副标题，本稿按同期中卷知识模块口径补出
+% "集合与常用逻辑用语、不等式、函数"。
+%
+% ② 与原卷的排版差异／照录项清单：
+%   ① 原文从第 3 题起，本稿保留原题号；共 19 题三节，解答题 5 题到 21；
+%      三节各自一个 enumerate + \setcounter{enumi}{2}/{12}/{16}（不贯穿），
+%      用 \examtitlest[3] 起手；三节节首题号 3／13／17 逐页放大确认
+%      （04 页"二、选择题"、06 页"三、解答题"）；全卷题数按原卷三节实际
+%      题号范围 3—12／13—16／17—21 核对为 19，未硬套别卷；
+%   ② 讲评版混合体例：15 题逐题印【解析】，用 \ifanswer → \solbegin →
+%      \step → \solend → \fi；Q3、Q6、Q7 只印【答案】、无【解析】，用
+%      \ifanswer → \ans{…} → \fi，未补造解析；Q13 原卷把答案"$D$"直接印在
+%      题干括号内、题下无【答案】/【解析】段，按 高一175 Q13／高一169 Q13／
+%      高一114 Q14 成例：试卷版括号 \mbox{（\quad）} 留空、答案版另提
+%      \ans{$D$}（不计入 \step 账）。逐页排查 9—21 题结果：Q9、Q10、
+%      Q11、Q12、Q14、Q15、Q16、Q17、Q18、Q19、Q20、Q21 十二题题下
+%      均印【解析】且不含只印【答案】的题；选择题括号内除 Q13 印"$D$"
+%      外，Q14／Q15／Q16 括号内原卷均空白、题下另印【解析】；解答题
+%      无答案印括号内的题。连同首页已确认的 Q4、Q5、Q8 共 15 题设解析。
+%      全卷 4 处 \ans{} ＋ 15 处 \solbegin…\solend，
+%      答案版【答案】/【解析】标记数 = 19 = 全卷题数；
+%      三道选择题（Q14／Q15／Q16）答案在解析末句"故选 $B$""故选 $A$"
+%      "故选 $B$"，不另提 \ans{}；
+%   ③ 原卷卷面未印副标题，本稿按知识模块口径补出
+%      "集合与常用逻辑用语、不等式、函数"；
+%   ④ 原卷填空横线按全稿惯例排 \blankline[4.4em]（Q3—Q12）；选择题括号
+%      \mbox{（\quad）} 一律留空，选项段前按惯例各加 \keepwithprev；选项行数
+%      按原卷实际印刷：Q13 为 2×2 两行，Q14 为 4 个横排一行，
+%      Q15 为 2×2 两行，Q16 为 4 个横排一行；解答题不留作答区、
+%      不加 \anspace（原卷为讲评版）；Q14 四命题、Q15 引号内命题式照录；
+%   ⑤ 数集正体粗体逐处归一：Q9"对任意 $x\in R$"及解析、Q12 题干
+%      "$x\in R$""$t\in R$"及解析、Q15"$x,y,z\in\R$"（原卷印正体粗体 R）、
+%      Q18"$U=R$"、Q21 (1) 解析"$a\in R$" 原卷印 R，归一 \R；
+%      Q10"$\in N,x\in Z$"原卷印 N／Z，归一 \N／\Z；Q17"$m\in Z$"、
+%      Q17 (1) cases 内"$m\in Z$""$-m^2+3m\in Z$"归一 \Z；
+%      绝对值排 \lvert…\rvert（Q9 题干与解析、Q11"$B=\{x\mid\lvert x-a\rvert\leqslant1\}$"），
+%      集合描述竖线排 \mid（Q8、Q9、Q10、Q11、Q16、Q18、Q20、Q21 等），
+%      空集 \varnothing（Q8、Q18、Q21 多处），不等号按全稿惯例一律
+%      \leqslant／\geqslant（禁 \le/\ge/\leq/\geq）；Q18 补集上划线 \overline{B}；
+%      Q9 解析"$(\lvert x-1\rvert+\lvert x+2\rvert)_{min}$"下标原卷排斜体，
+%      按 高一96／高一102 成例改正体 \min；
+%   ⑥ 子集符号混排照录：Q8 题干"$N\subset M$"与解析首行"$N\subset M$"
+%      原卷印单线 ⊂（无下划线，中文惯例即真子集），放大 01 页确认，
+%      按 高一104／高一113 成例照录 \subset、不改成 \subseteq／\subsetneq；
+%      Q18 (2) 解析"所以 $B\subseteq A$"、Q20 (3) 解析"由条件得 $A\subseteq B$"
+%      原卷印带下划线的 ⊆，照录 \subseteq；两类符号逐处区分、未统一；
+%   ⑦ 判别式 \Delta／\triangle 逐处放大核对、不混用、不统一：
+%      Q12 解析 cases 内"$\Delta=b^2-4ac\leqslant0$"（03 页）印等腰偏高，
+%      排 \Delta；Q12 解析"当 $\triangle=(1+2y)^2-3(1-y)=4y^2+7y-2
+%      =(4y-1)(y+2)=0$"（03 页）与"…>0"（04 页）、Q16 解析
+%      "$\triangle=a^2-8=0$"（06 页）、Q21 (1) 解析"$\triangle=1+4a=0$"
+%      （10 页）四处原卷均印扁等边三角（宽高比约 1.5，与 03 页等腰偏高
+%      $\Delta$ 的约 1.0 并排比对确认），排 \triangle；
+%      全卷 1 处 \Delta ＋ 4 处 \triangle，无其它三角形记号（详见 ⑤ 4）；
+%   ⑧ 红字：逐页扫描 11 页，粉红斜水印与黑字交界的抗锯齿橙像素不构成
+%      红色加粗小标题，全卷无"法一／法二"类红字小标题，故无 \stepm、
+%      无红字定义；解析内小问标号按全稿惯例用 \step 以 (1)(2)(3) 起首；
+%   ⑨ "图像"／"图象"：逐页扫描 11 页，全卷统一作"图象"——Q17 题干
+%      "且图象关于 $y$ 轴对称"、Q17 (1) 解析"由幂函数 $f(x)$ 的图象关于
+%      $y$ 轴对称"、Q20 题干"的图象经过点"，无"图像"用例，逐处照录未统一；
+%      中文弯引号照录：Q3"若 $x+y>4$，则 $x>2$ 或 $y>2$"、
+%      Q11"跨度"、Q15"$a^x>a^y>a^z>1$""$xz>yz$"、
+%      Q15 解析末句"$a^x>a^y>a^z>1$"是"$xz>yz$"，正文一律弯引号
+%      （U+201C/U+201D）；注释里一律 ASCII 引号；
+%   ⑩ 半角逗号在并列数学式组之间逐处照录（Q10"$M=\{x\mid\dfrac8{3-x}\in\N,
+%      x\in\Z\}$"、Q11 题干"$A=\{x\mid x^2-5x+6\leqslant0\}$,$B=\{x\mid
+%      \lvert x-a\rvert\leqslant1\}$"、Q11 解析首行"$A=\{x\mid2\leqslant
+%      x\leqslant3\}$,$B=\{x\mid a-1\leqslant x\leqslant a+1\}$"、
+%      Q13"$x>0,y>0$"、Q15"$x,y,z\in\R,a>0$"与"$x=2,y=z=1$"、
+%      Q16 题干与解析 cases"$C(A)-C(B),C(A)\geqslant C(B)$"、
+%      Q12"令 $\dfrac ba=m$，$m<0$"的全角逗号另见 ⑤ 8、
+%      Q21 (3) 解析"$a=1>\dfrac34$,$b=2>1$"）；中文叙述里的全角逗号／顿号
+%      照录（Q14"$a$、$b$、$c$、$d$ 均为实数"、Q19"$x$、$y>0$"、
+%      Q20"$a$、$b$ 均为常数"、Q21"$a>0$，$b>1$ 时"）；行末西文句点
+%      ASCII `.`（Q4"解得 $a=3$."、Q12"所以 $t$ 的最小值为 $\dfrac14$."
+%      等）；中文与半角数字间空一格照录（Q19"150 元""120 元"、
+%      "297600 元"、Q21"任意正数 $t$"）；
+%   ⑪ 复杂式照录别简化：Q4 cases 方程组 $\begin{cases}a^2=2a+3\\a^2\ne1\end{cases}$、
+%      Q5 换底链"由 $\log_2 5=b$，得 $2^b=5$，又 $2^a=3$，所以
+%      $2^{2a}=(2^a)^2=9$，得 $2^{2a+b}=2^{2a}\cdot2^b=9\times5=45$"、
+%      Q8 集合分类讨论与圈数字、Q10 $\dfrac8{3-x}$ 与 $2^4-1=15$、
+%      Q11 四个 $A\cup B$ 情形、Q12 长分式链与 $\dfrac34$ 分母的 cases、
+%      Q16 cases 定义块与 $\pm2\sqrt2$、Q17 cases 三行、
+%      Q19 $z=1600\times150+2\times(3x+3y)\times120$ 与
+%      $\left(x+\dfrac{1600}{x}\right)\times720\geqslant240000+720\times2\sqrt{1600}$、
+%      Q20 (2) cases 与 $g(x)=(t-2)^2-4$、Q21 (3) 连分式与
+%      $\dfrac52-\dfrac12\left(\dfrac ba+\dfrac{4a}b\right)$ 的推导；
+%      \left…\right 不得拆到不同 $…$ 组；cases／方程组块整体算一个印刷行；
+%   ⑫ 子题标号 (1)(2)(3) 半角括号（Q17—Q21 题干与解析，原卷印宽括号、
+%      按全稿惯例排半角）；Q12 解析的星号编号"$0(*)$"及"方程 $(*)$ 即为"
+%      "由 (*) 得"式引用照录（同 高一123／高一191 成例）；
+%      Q8、Q11、Q14、Q16 的圈数字 ①②③④ 为印刷字符、文本模式照录、
+%      不塞进数学模式；
+%   ⑬ 一条 \step = 原卷解析的一个印刷行；别并折行、别拆行；跨页续印
+%      按题合并（Q8 的 01—02 页、Q11 的 02—03 页、Q12 的 03—04 页、
+%      Q14 的 04—05 页、Q15 的 05 页、Q16 的 05—06 页、Q17 的 06—07 页、
+%      Q18 的 07—08 页、Q20 的 08—09 页、Q21 的 09—11 页）；跨半页重叠行
+%      （各 hi 裁片上下半页交界处重复出现的行，如 Q5 解析两行、Q10 题干、
+%      Q12"所以 $\begin{cases}…\end{cases}$"行、Q16"若 $C(B)=3$"行、
+%      Q20"令 $2^x=t$"行）只算一个印刷行；
+%   ⑭ 配图：1 组题目配图（见 ①），三版都出，\needvspace{6cm} 守卫放
+%      \item 之前把"题干＋图"整块推走，\includegraphics 放题干之后、
+%      \ifanswer 之前；本卷无解析内配图、无答案版专用图。
+%
+% ③ 行数复核：一条 \step = 原卷解析的一个印刷行，cases 块作一个印刷行计。
+%   逐题数（逐页核对定稿）：Q3：0（\ans）；Q4：2；Q5：2；Q6：0（\ans）；
+%   Q7：0（\ans）；Q8：6；Q9：4；Q10：3；Q11：10；Q12：20；
+%   Q13：0（\ans）；Q14：6；Q15：5；Q16：14；Q17：7；Q18：8；
+%   Q19：12；Q20：12；Q21：21。
+%   合计 132 行（132 条 \step ＋ 0 条 \stepm），与原卷逐题印刷行相等。
+%   全卷 19 题：4 处 \ans{}（Q3、Q6、Q7、Q13）＋ 15 题设 \solbegin…\solend，
+%   答案版【答案】/【解析】标记数 = 19 = 全卷题数。
+%
+% ④ 页码分布（供回原图复核）：
+%   卷首标题＋"一、填空题"＋Q3 题干＋【答案】＋Q4 题干＋解析 2 行＋
+%   Q5 题干＋解析 2 行＋Q6 题干＋【答案】＋Q7 题干＋【答案】＋
+%   Q8 题干＋解析前 3 行（含①）在 01 页（4762×6735）；
+%   Q8 解析 ②③ 与综上共 3 行＋Q9 题干＋解析 4 行＋Q10 题干＋
+%   解析 3 行＋Q11 题干＋解析前 4 行（含①）在 02 页（4762×6735）；
+%   Q11 解析 ②—综上共 9 行＋Q12 题干＋解析首行＋cases 行＋
+%   "又因为存在 $t\in\R$"行＋长分式行＋"则有 $y=$"行＋
+%   "即 $\dfrac34m^2$"行＋"当 $\triangle=…=0$"行＋"即 $y=\dfrac14$"行＋
+%   "当 $y=\dfrac14$ 时"行＋"满足方程"行＋"当 $y=-2$ 时"行
+%   在 03 页（4762×6735）；
+%   Q12 解析收尾（"不满足方程"行起共 9 行）＋"二、选择题"＋Q13 题干＋
+%   四选项＋Q14 题干＋四命题在 04 页（2560×3620）；
+%   Q14 四选项＋解析 6 行＋Q15 题干＋四选项＋解析 5 行＋Q16 题干＋
+%   四选项在 05 页（4762×6735）；
+%   Q16 解析 14 行＋"三、解答题"＋Q17 题干＋(1)(2) 两问
+%   在 06 页（4762×6735）；
+%   Q17 解析 7 行＋Q18 题干＋(1)(2) 两问＋解析 7 行
+%   在 07 页（4762×6735）；
+%   Q18 解析末行（"综上，$m$ 的取值范围"）＋Q19 题干＋(1)(2) 两问＋
+%   砖砌立体示意图＋解析 12 行＋Q20 题干＋(1)(2)(3) 三问
+%   在 08 页（4762×6735）；
+%   Q20 解析 12 行＋Q21 题干＋(1)(2)(3) 三问在 09 页（4762×6735）；
+%   Q21 解析 (1) 5 行＋(2) 5 行＋(3) 前 9 行（末行
+%   "所以 $\dfrac1a-\dfrac1b=…$"）在 10 页（2560×3620）；
+%   Q21 解析 (3) 末 2 行（"$\leqslant\dfrac52-\sqrt{\dfrac ba\cdot\dfrac{4a}b}
+%   =\dfrac12$"行与"故 $\dfrac1a-\dfrac1b$ 的最大值为 $\dfrac12$."行）
+%   在 11 页（2560×3620）；11 页下半仅粉红水印、无正文。
+%   本稿按题连排，不丢行、不并折行；11 页为收尾页，仍入库、解析照录。
+%
+% ⑤ 存疑照录（放大原图确认，照录未改、正文对应处另有 % 注）：
+%   1. 撞号改字母号：原卷连载号 190 与 高一190_华东模范_期中 撞号，
+%      按用户指定改用字母号 高一d（第四份字母卷、唯一有连载号的字母卷），
+%      如实记入 ①，未改卷面标题；卷面标题"2026-2027 年田家炳中学高一上期中"
+%      与原文标题"2026-2027年上海市田家炳中学高一上期中"用字不同，照卷面；
+%   2. Q13 题干括号内原卷印答案"$D$"（04 页"恒等的是（ D ）"），题下无
+%      【答案】/【解析】段，按 高一175 Q13 成例括号留空、另提 \ans{$D$}，
+%      未补造解析、未把答案写进试卷版括号；
+%   3. Q3、Q6、Q7 三题原卷只印【答案】、无【解析】（01 页逐处放大确认），
+%      只用 \ans{}、未补造解析；Q3【答案】"$x\leqslant2$ 且 $y\leqslant2$"、
+%      Q6【答案】"$(1,+\infty)$"、Q7【答案】"$1+\dfrac1a$"照录；
+%   4. 判别式三角：Q12 cases 内 $\Delta=b^2-4ac\leqslant0$ 印等腰偏高，
+%      Q12 两处"当 $\triangle=(1+2y)^2-3(1-y)=4y^2+7y-2=(4y-1)(y+2)$"
+%      （=0 与 >0）、Q16 $\triangle=a^2-8=0$、Q21 (1) $\triangle=1+4a=0$
+%      印扁等边；放大 03／04／06／10 页并排比对确认两形不同，分别照录
+%      \Delta／\triangle、不统一（预扫易混，按放大结果定稿）；
+%   5. Q8 单线 \subset 与 Q18／Q20 \subseteq 混排（放大 01／07／09 页确认），
+%      是原卷印法、照录未统一；Q8 解析"所以集合 $N$ 可分为 $\{-3\}$、
+%      $\{2\}$ 或 $\varnothing$."及①"即方程 $ax+2=0$ 无实根，所以 $a=0$"
+%      逐字照录；
+%   6. Q12 解析的星号编号"$\dfrac34m^2+(1+2y)m+1-y=0(*)$"及
+%      "方程 $(*)$ 即为"引用照录；"令 $\dfrac ba=m$，$m<0$"中用全角逗号、
+%      同解析"所以 $y-2my=1+m+\dfrac34m^2$"句末用半角逗号，逐处照录；
+%   7. Q17 (1) 解析"若 $m=1$，则 $f(x)=x^2$"与"若 $m=2$，则 $f(x)=x^2$"
+%      两行结果相同，放大 07 页确认原卷如此（$-m^2+3m$ 在 $m=1,2$ 均为 2），
+%      照录未改；"综上，$m=1$ 或 2，$f(x)=x^2$."照录；
+%   8. Q19 (2) 解析"所以，将水池的地面设计为边长为 $40m$ 的正方形时总造价最低"
+%      中"地面"疑为"底面"，放大 08 页确认原卷印"地面"，照录未订正；
+%      "最低总造价为 297600 元."照录；
+%   9. Q21 (3) 解析"故 $Q\ne\varnothing$，$y=f(x)=ax^2+x-b>0$ 且 $a>0$，$b>1$"
+%      与"故 $f(x)$ 开口向上且 $f(0)=-b<0$"、"且 $\forall t\in(0,+\infty)$"
+%      等表述逐字照录；"$\leqslant\dfrac52-\sqrt{\dfrac ba\cdot\dfrac{4a}b}
+%      =\dfrac12$，当且仅当 $b=2a$，即 $a=1>\dfrac34$,$b=2>1$ 时取等号"
+%      中的半角逗号照录；
+%  10. "图像"／"图象"逐页扫描 11 页，全卷统一作"图象"（Q17 题干、Q17 (1)
+%      解析、Q20 题干），无"图像"用例、无需统一，逐处照录；
+%  11. 数集符号 Q10"$N$""$Z$"、Q17"$Z$"、Q9／Q12／Q18／Q21"$R$"、
+%      Q15 正体粗体 $\R$ 按全稿惯例归一 \R／\N／\Z；Q9 解析斜体下标
+%      $min$ 按 高一96 成例改正体 \min，均记于此；
+%  12. 半角逗号在并列数学式组之间逐处照录（见 ② ⑩）；中文叙述里的
+%      全角逗号／顿号照录，两者分别照录、未互相统一。
+%   全卷除此 12 类外未发现其它笔误／自相矛盾处；无红色小标题、
+%   无补集上划线以外的补集记号用例。
+%
+\documentclass[a4paper,11pt]{article}
+\usepackage{common}
+
+\begin{document}
+
+\examtitlest[3]{2026--2027 年田家炳中学高一上期中}{集合与常用逻辑用语、不等式、函数}
+
+\bigsec{一、填空题}
+
+\begin{enumerate}
+\setcounter{enumi}{2}
+
+% === Q3 === 反证法假设；只印【答案】、无【解析】，见 ⑤ 3
+\item 用反证法证明命题：“若 $x+y>4$，则 $x>2$ 或 $y>2$”时，第一步应假设\blankline[4.4em].
+
+\ifanswer
+\ans{$x\leqslant2$ 且 $y\leqslant2$}
+\fi
+
+% === Q4 === 集合互异性与 cases 方程组；解析 2 行
+\item 已知集合 $A=\{1,2a+3\}$，集合 $B=\{1,a^2\}$，若 $A=B$，则实数 $a$ 等于\blankline[4.4em].
+
+\ifanswer
+\solbegin
+\step{因为集合 $A=\{1,2a+3\}$，集合 $B=\{1,a^2\}$，且 $A=B$，所以 $\begin{cases}a^2=2a+3\\a^2\ne1\end{cases}$，}
+\step{解得 $a=3$.}
+\solend
+\fi
+
+% === Q5 === 指数对数换底链；\cdot 与 \times；解析 2 行
+\item 已知 $2^a=3$，$\log_2 5=b$，则 $2^{2a+b}$ 的值为\blankline[4.4em].
+
+\ifanswer
+\solbegin
+\step{由 $\log_2 5=b$，得 $2^b=5$，又 $2^a=3$，所以 $2^{2a}=(2^a)^2=9$，}
+\step{得 $2^{2a+b}=2^{2a}\cdot2^b=9\times5=45$.}
+\solend
+\fi
+
+% === Q6 === 对数函数；只印【答案】、无【解析】，见 ⑤ 3
+\item 若对数函数 $f(x)=\log_a x$ 在区间 $(0,1)$ 满足 $f(x)<0$，则 $a$ 的取值范围是\blankline[4.4em].
+
+\ifanswer
+\ans{$(1,+\infty)$}
+\fi
+
+% === Q7 === 换底；只印【答案】、无【解析】，见 ⑤ 3
+\item 已知 $\log_2 5=a$，则 $\log_5 10=$\blankline[4.4em]（用含 $a$ 的代数式表示）.
+
+\ifanswer
+\ans{$1+\dfrac1a$}
+\fi
+
+% === Q8 === 集合分类讨论；单线 \subset 照录（见 ⑤ 5）；圈数字文本模式；解析 6 行，跨 01—02 页
+\item 已知集合 $M=\{x\mid x^2+x-6=0\}$，$N=\{x\mid ax+2=0\}$，若 $N\subset M$，则实数 $a$ 的值为\blankline[4.4em].
+
+\ifanswer
+\solbegin
+\step{$M=\{x\mid x^2+x-6=0\}=\{-3,2\}$，$N\subset M$，}% 原卷印单线 \subset，照录，见 ⑤ 5
+\step{所以集合 $N$ 可分为 $\{-3\}$、$\{2\}$ 或 $\varnothing$.}
+\step{①当 $N=\varnothing$ 时，即方程 $ax+2=0$ 无实根，所以 $a=0$，符合题意；}
+\step{②当 $N=\{-3\}$ 时，有 $-3$ 是方程 $ax+2=0$ 的根，所以 $a=\dfrac23$，符合题意；}
+\step{③当 $N=\{2\}$ 时，有 2 是方程 $ax+2=0$ 的根，所以 $a=-1$，符合题意；}
+\step{综上，$a=0$ 或 $a=\dfrac23$ 或 $a=-1$.}
+\solend
+\fi
+
+% === Q9 === 绝对值不等式恒成立；\lvert…\rvert、\min；解析 4 行
+\item 对任意 $x\in\R$，不等式 $\lvert x-1\rvert+\lvert x+2\rvert\geqslant m$ 恒成立，则实数 $m$ 的取值范围是\blankline[4.4em].
+
+\ifanswer
+\solbegin
+\step{因为 $\lvert x-1\rvert+\lvert x+2\rvert\geqslant\lvert(x-1)-(x+2)\rvert=3$，当且仅当 $(x-1)(x+2)\leqslant0$，}
+\step{即 $-2\leqslant x\leqslant1$ 时取等号，所以 $(\lvert x-1\rvert+\lvert x+2\rvert)_{\min}=3$，}
+\step{又对任意 $x\in\R$，不等式 $\lvert x-1\rvert+\lvert x+2\rvert\geqslant m$ 恒成立，所以 $m\leqslant3$，}
+\step{即实数 $m$ 的取值范围是 $(-\infty,3]$.}
+\solend
+\fi
+
+% === Q10 === 真子集个数；\N／\Z 归一、半角逗号照录；解析 3 行
+\item 已知集合 $M=\left\{x\mid\dfrac8{3-x}\in\N,x\in\Z\right\}$，则 $M$ 的真子集的个数为\blankline[4.4em].
+
+\ifanswer
+\solbegin
+\step{由 $M=\left\{x\mid\dfrac8{3-x}\in\N,x\in\Z\right\}$，得 $3-x=1$ 或 $3-x=2$ 或 $3-x=4$ 或 $3-x=8$，}
+\step{得 $M=\{-5,-1,1,2\}$，集合 $M$ 中有 4 个元素，}
+\step{所以集合 $M=\left\{x\mid\dfrac8{3-x}\in\N,x\in\Z\right\}$ 的真子集的个数为 $2^4-1=15$.}
+\solend
+\fi
+
+% === Q11 === "跨度" 新定义；中文弯引号、半角逗号照录；圈数字文本模式；解析 10 行，跨 02—03 页
+\item 定义非空数集 $A$ 的“跨度”为 $L(A)=\max A-\min A$，即数集中的最大值与最小值的差. 已知集合 $A=\{x\mid x^2-5x+6\leqslant0\}$,$B=\{x\mid\lvert x-a\rvert\leqslant1\}$，若 $L(A\cup B)=5$，则实数 $a=$\blankline[4.4em].
+
+\ifanswer
+\solbegin
+\step{$A=\{x\mid2\leqslant x\leqslant3\}$,$B=\{x\mid a-1\leqslant x\leqslant a+1\}$，}
+\step{因为 $a-1<a+1$ 恒成立，所以集合 $B\ne\varnothing$，}
+\step{由 $L(A\cup B)=5$，即 $A\cup B$ 的最大值与最小值的差为 5，则 $A\cup B\ne\varnothing$，}
+\step{①若 $A\cup B=\{x\mid2\leqslant x\leqslant3\}$ 时，$3-2=1\ne5$ 不满足题意；}
+\step{②若 $A\cup B=\{x\mid a-1\leqslant x\leqslant a+1\}$ 时，则 $(a+1)-(a-1)=2$ 不满足题意；}
+\step{③若 $A\cup B=\{x\mid a-1\leqslant x\leqslant3\}$ 时，需满足 $a+1\leqslant3$，即 $a\leqslant2$，}
+\step{此时最大值为 3，最小值为 $a-1$，则 $3-(a-1)=5$，解得 $a=-1$ 满足题意；}
+\step{④若 $A\cup B=\{x\mid2\leqslant x\leqslant a+1\}$ 时，需满足 $a-1\geqslant2$，即 $a\geqslant3$，}
+\step{此时最大值为 $a+1$，最小值为 2，则 $(a+1)-2=5$，解得 $a=6$ 满足题意；}
+\step{综上，$a=-1$ 或 $a=6$.}
+\solend
+\fi
+
+% === Q12 === 恒成立＋存在性；\Delta（cases 内）与 \triangle 逐处照录（见 ⑤ 4）；
+%     长分式链与 (*) 星号编号；解析 20 行，跨 03—04 页
+\item 已知对任意 $x\in\R$，均有不等式 $ax^2+bx+c\geqslant0$ 成立，其中 $b<0$. 若存在 $t\in\R$ 使得 $(1-t)a+(1+2t)b+3c=0$ 成立，则 $t$ 的最小值为\blankline[4.4em].
+
+\ifanswer
+\solbegin
+\step{因为对任意 $x\in\R$，均有不等式 $ax^2+bx+c\geqslant0$ 成立，}
+\step{所以 $\begin{cases}a>0\\\Delta=b^2-4ac\leqslant0\end{cases}$，所以 $c\geqslant\dfrac{b^2}{4a}$，}% \Delta 等腰偏高，放大 03 页确认，见 ⑤ 4
+\step{又因为存在 $t\in\R$ 使得 $(1-t)a+(1+2t)b+3c=0$ 成立，}
+\step{所以 $t=\dfrac{a+b+3c}{a-2b}\geqslant\dfrac{a+b+\dfrac{3b^2}{4a}}{a-2b}=\dfrac{1+\dfrac ba+\dfrac34\left(\dfrac ba\right)^2}{1-2\cdot\dfrac ba}$ 成立，令 $\dfrac ba=m$，$m<0$，}
+\step{则有 $y=\dfrac{1+m+\dfrac34m^2}{1-2m}$，所以 $y-2my=1+m+\dfrac34m^2$，}
+\step{即 $\dfrac34m^2+(1+2y)m+1-y=0(*)$，所以此方程在 $(-\infty,0)$ 上有解，}
+\step{当 $\triangle=(1+2y)^2-3(1-y)=4y^2+7y-2=(4y-1)(y+2)=0$，}% \triangle 扁等边，见 ⑤ 4
+\step{即 $y=\dfrac14$ 或 $y=-2$ 时，}
+\step{当 $y=\dfrac14$ 时，方程 $(*)$ 即为 $\dfrac34(m^2+2m+1)=0$，解得 $m=-1$，}
+\step{满足方程在 $(-\infty,0)$ 上有解；}
+\step{当 $y=-2$ 时，方程 $(*)$ 即为 $3\left(\dfrac14m^2-m+1\right)=0$，解得 $m=2$，}
+\step{不满足方程在 $(-\infty,0)$ 上有解；}
+\step{当 $\triangle=(1+2y)^2-3(1-y)=4y^2+7y-2=(4y-1)(y+2)>0$，}
+\step{即 $y>\dfrac14$ 或 $y<-2$ 时，要使方程在 $(-\infty,0)$ 上有解，}
+\step{则必有 $\begin{cases}-\dfrac{1+2y}{\dfrac34}<0\\\dfrac{1-y}{\dfrac34}\geqslant0\end{cases}$（两根均为负或一个负根一个零根），}
+\step{或 $\dfrac{1-y}{\dfrac34}\leqslant0$（一个正（零）根一个负根），}
+\step{解得 $-\dfrac12<y<1$ 或 $y\geqslant1$，所以 $y>-\dfrac12$，}
+\step{又因为 $y>\dfrac14$ 或 $y<-2$，所以 $y>\dfrac14$，}
+\step{综上所述，当方程 $\dfrac34m^2+(1+2y)m+1-y=0$ 在 $(-\infty,0)$ 上有解时，$y\geqslant\dfrac14$，}
+\step{所以函数 $y=\dfrac{1+\dfrac ba+\dfrac34\left(\dfrac ba\right)^2}{1-2\cdot\dfrac ba}$ 的最小值为 $\dfrac14$，即 $t\geqslant\dfrac14$，所以 $t$ 的最小值为 $\dfrac14$.}
+\solend
+\fi
+
+\end{enumerate}
+
+\bigsec{二、选择题}
+
+\begin{enumerate}
+\setcounter{enumi}{12}
+
+% === Q13 === 对数恒等式；原卷把答案 $D$ 印在题干括号内、题下无【答案】/【解析】段，
+%     按 高一175 Q13 成例括号留空、另提 \ans{$D$}（见 ⑤ 2）；2×2 选项；半角逗号照录
+\item 若 $x>0,y>0$，则下列各式中，恒等的是\mbox{（\quad）}% 原卷把答案"$D$"印在题干括号内、无【答案】/【解析】
+
+\keepwithprev
+A. $\lg x+\lg y=\lg(x+y)$\qquad B. $(\lg x)^2=2\lg x$
+
+C. $\dfrac{\lg x}{n}=\lg\dfrac xn$\qquad D. $\lg x^{\frac1n}=\dfrac{\lg x}{n}$
+
+\ifanswer
+\ans{$D$}
+\fi
+
+% === Q14 === 不等式性质四命题；圈数字文本模式；4 个横排一行；解析 6 行，跨 04—05 页，故选 $B$
+\item 已知 $a$、$b$、$c$、$d$ 均为实数，下列说法正确的个数为\mbox{（\quad）}个.
+
+①若 $a>b$，则 $ac^2>bc^2$；②若 $a<b<0$，则 $a^2>ab>b^2$；
+
+③若 $a>b$，$c>d$，则 $ac>bd$；④若 $a>b$，且 $\dfrac1a>\dfrac1b$，则 $ab<0$.
+
+\keepwithprev
+A. 1\qquad B. 2\qquad C. 3\qquad D. 4
+
+\ifanswer
+\solbegin
+\step{对于①，若 $a>b$，当 $c=0$，则 $ac^2=bc^2=0$，所以①错误；}
+\step{对于②，若 $a<b<0$，则 $a^2>ab$，且 $ab>b^2$，所以②正确；}
+\step{对于③，令 $a=3$，$b=1$，$c=-1$，$d=-2$，则 $ac<bd$，所以③错误；}
+\step{对于④，由 $\dfrac1a>\dfrac1b$ 得 $\dfrac1a-\dfrac1b>0\Rightarrow\dfrac{b-a}{ab}>0$，若 $a>b$，则 $b-a<0$，}
+\step{所以 $ab<0$，④正确.}
+\step{则说法正确有②④，共 2 个. 故选 $B$.}
+\solend
+\fi
+
+% === Q15 === 指数式与充分不必要条件；\R、中文弯引号、半角逗号照录；2×2 选项；
+%     解析 5 行，跨 05 页，故选 $A$
+\item 若 $x,y,z\in\R,a>0$ 且 $a\ne1$，则“$a^x>a^y>a^z>1$”是“$xz>yz$”的\mbox{（\quad）}
+
+\keepwithprev
+A. 充分不必要条件\qquad B. 必要不充分条件
+
+C. 充要条件\qquad D. 既不充分也不必要条件
+
+\ifanswer
+\solbegin
+\step{若 $a^x>a^y>a^z>1$，}
+\step{当 $0<a<1$ 时，$x<y<z<0$，得 $xz>yz$；}
+\step{当 $a>1$ 时，$x>y>z>0$，得 $xz>yz$，故充分性满足；}
+\step{若 $xz>yz$，取 $x=2,y=z=1$，得 $a^x>a^y>a^z>1$ 不成立，故必要性不满足，}
+\step{所以“$a^x>a^y>a^z>1$”是“$xz>yz$”的充分不必要条件，故选 $A$.}
+\solend
+\fi
+
+% === Q16 === C(A) 与 A*B 定义；cases 定义块、半角逗号、\triangle 扁等边（见 ⑤ 4）；
+%     4 个横排一行；解析 14 行，跨 05—06 页，故选 $B$
+\item 用 $C(A)$ 表示非空集合 $A$ 中的元素个数，定义 $A*B=\begin{cases}C(A)-C(B),C(A)\geqslant C(B)\\C(B)-C(A),C(A)<C(B)\end{cases}$ 若 $A=\{1,2\}$，$B=\{x\mid(x^2+ax)\cdot(x^2+ax+2)=0\}$，且 $A*B=1$，设实数 $a$ 的所有可能取值组成的集合是 $S$，则 $C(S)$ 等于\mbox{（\quad）}
+
+\keepwithprev
+A. 1\qquad B. 3\qquad C. 5\qquad D. 7
+
+\ifanswer
+\solbegin
+\step{由题意得 $C(A)=2$，因为 $A*B=1$，$A*B=\begin{cases}C(A)-C(B),C(A)\geqslant C(B)\\C(B)-C(A),C(A)<C(B)\end{cases}$，}
+\step{所以 $C(B)=1$ 或 $C(B)=3$，}
+\step{即方程 $(x^2+ax)\cdot(x^2+ax+2)=0$ 有 1 个根或 3 个根，}
+\step{若 $(x^2+ax)\cdot(x^2+ax+2)=0$，则 $x^2+ax=0$ 或 $x^2+ax+2=0$，}
+\step{若 $x^2+ax=0$，则 $x=0$ 或 $x+a=0$，}
+\step{当 $a=0$ 时，$B=\{0\}$，$C(B)=1$，符合题意；}
+\step{当 $a\ne0$ 时，$x^2+ax=0$ 对应的根为 0 和 $-a$，}
+\step{若 $C(B)=3$，则有以下两种情况，}
+\step{①当 $x^2+ax+2=0$ 有两个相等的实数根时，$\triangle=a^2-8=0$，解得 $a=\pm2\sqrt2$，}% \triangle 扁等边，放大 06 页确认，见 ⑤ 4
+\step{当 $a=2\sqrt2$ 时，$B=\{0,-\sqrt2,-2\sqrt2\}$，$C(B)=3$，符合题意；}
+\step{当 $a=-2\sqrt2$ 时，$B=\{0,\sqrt2,2\sqrt2\}$，$C(B)=3$，符合题意；}
+\step{②当 $x^2+ax+2=0$ 有两个不相等的实数根时，}
+\step{则 $-a$ 是 $x^2+ax+2=0$ 的一个根，即 $(-a)^2+a\cdot(-a)+2=0$，无解；}
+\step{综上所述，$S=\{0,2\sqrt2,-2\sqrt2\}$；故 $C(S)=3$，故选 $B$.}
+\solend
+\fi
+
+\end{enumerate}
+
+\bigsec{三、解答题}
+
+\begin{enumerate}
+\setcounter{enumi}{16}
+
+% === Q17 === 幂函数；\Z 归一、"图象"照录、cases 三行块；解析 7 行，跨 06—07 页
+\item 已知幂函数 $f(x)=x^{-m^2+3m}(m\in\Z)$ 在区间 $(0,+\infty)$ 上严格增，且图象关于 $y$ 轴对称.
+
+(1) 求 $m$ 的值；
+
+(2) 求满足不等式 $f(2a-1)<f(a+1)$ 的实数 $a$ 的取值范围.
+
+\ifanswer
+\solbegin
+\step{(1) 由幂函数 $f(x)$ 的图象关于 $y$ 轴对称，且在 $(0,+\infty)$ 上严格增，}
+\step{故有 $\begin{cases}-m^2+3m>0\\m\in\Z\\-m^2+3m\in\Z\end{cases}$，解得 $m=1$ 或 2.}
+\step{若 $m=1$，则 $f(x)=x^2$，此时 $f(x)$ 为偶函数，符合题意；}% 与下一行结果相同，原卷如此，见 ⑤ 7
+\step{若 $m=2$，则 $f(x)=x^2$，此时 $f(x)$ 为偶函数，符合题意.}
+\step{综上，$m=1$ 或 2，$f(x)=x^2$.}
+\step{(2) 由 $f(2a-1)<f(a+1)$，得 $(2a-1)^2<(a+1)^2$，整理得 $3a(a-2)<0$，}
+\step{解得 $0<a<2$，即 $a$ 的范围为 $(0,2)$.}
+\solend
+\fi
+
+% === Q18 === 全集与补集；\R 归一、\overline{B}、\subseteq 带下划线照录（见 ⑤ 5）；
+%     cases 块整体算一个印刷行；解析 8 行，跨 07—08 页
+\item 已知全集 $U=\R$，集合 $A=\{x\mid-3\leqslant x\leqslant4\}$，$B=\{x\mid2m-1\leqslant x\leqslant4m-2\}$.
+
+(1) 若 $m=2$，求 $A\cap B$ 和 $A\cup\overline{B}$；
+
+(2) 若 $A\cup B=A$，求 $m$ 的取值范围.
+
+\ifanswer
+\solbegin
+\step{(1) 当 $m=2$ 时，集合 $B=\{x\mid3\leqslant x\leqslant6\}$，}
+\step{又 $A=\{x\mid-3\leqslant x\leqslant4\}$，所以 $A\cap B=\{x\mid3\leqslant x\leqslant4\}$，}
+\step{$\overline{B}=\{x\mid x<3$ 或 $x>6\}$，所以 $A\cup\overline{B}=\{x\mid x\leqslant4$ 或 $x>6\}$.}
+\step{(2) 因为 $A\cup B=A$，所以 $B\subseteq A$.}% 带下划线 ⊆，照录 \subseteq，见 ⑤ 5
+\step{当 $B=\varnothing$ 时，$2m-1>4m-2$，解得 $m<\dfrac12$，符合题意；}
+\step{当 $B\ne\varnothing$ 时，需 $2m-1\leqslant4m-2$，即 $m\geqslant\dfrac12$，且 $\begin{cases}2m-1\geqslant-3\\4m-2\leqslant4\end{cases}$，}
+\step{解得 $-1\leqslant m\leqslant\dfrac32$，所以 $\dfrac12\leqslant m\leqslant\dfrac32$.}
+\step{综上，$m$ 的取值范围是 $\{m\mid m\leqslant\dfrac32\}$.}
+\solend
+\fi
+
+% === Q19 === 无盖贮水池；题目配图（gaod_q19.png）三版都出；\times 乘号、
+%     "地面"照录（见 ⑤ 8）；解析 12 行，全在 08 页
+\needvspace{6cm}
+\item 如图所示，某工厂要建造一个长方体形无盖贮水池，其容积为 $4800m^3$，深为 $3m$.
+
+(1) 若水池的长比宽至少多 $60m$，求水池宽的最大值；
+
+(2) 若池底每平方米的造价为 150 元，池壁每平方米的造价为 120 元，那么怎样设计水池能使总造价最低？最低总造价是多少？
+
+\begin{center}
+% 长方体无盖贮水池砖砌立体示意图取 08 页右侧，去粉色水印、去色、二值化、4× LANCZOS 放大；三版都出
+\includegraphics[width=0.40\textwidth]{figures/gaod_q19.png}
+\end{center}
+
+\ifanswer
+\solbegin
+\step{(1) 设水池的长、宽分别为 $xm$、$ym$，}
+\step{则 $x-y\geqslant60$，且 $x$、$y>0$，}
+\step{由题意得 $3xy=4800$，即 $x=\dfrac{1600}y$，所以 $\dfrac{1600}y-y\geqslant60$，}
+\step{因为 $y>0$，所以 $1600-y^2\geqslant60y$，即 $y^2+60y-1600\leqslant0$，}
+\step{即 $(y+80)(y-20)\leqslant0$，解得 $-80\leqslant y\leqslant20$，}
+\step{又 $y>0$，所以 $0<y\leqslant20$，所以水池的宽的最大值为 $20m$；}
+\step{(2) 设水池总造价为 $z$ 元，则 $z=1600\times150+2\times(3x+3y)\times120$}
+\step{$=240000+\left(x+\dfrac{1600}{x}\right)\times720\geqslant240000+720\times2\sqrt{1600}$}
+\step{$=240000+57600=297600$，}
+\step{当且仅当 $x=\dfrac{1600}{x}$，即 $x=y=40$ 时取等号，}
+\step{所以，将水池的地面设计为边长为 $40m$ 的正方形时总造价最低，}% 原卷印"地面"，照录未订正，见 ⑤ 8
+\step{最低总造价为 297600 元.}
+\solend
+\fi
+
+% === Q20 === 对数函数与值域；"图象"照录、cases 不等式组、\subseteq 带下划线；
+%     解析 12 行，跨 08—09 页
+\item 已知函数 $f(x)=\log_a x+b$（其中 $a$、$b$ 均为常数，$a>0$ 且 $a\ne1$）的图象经过点 $(2,5)$ 与点 $(8,7)$.
+
+(1) 求 $a$、$b$ 的值；
+
+(2) 求不等式 $f(4^x-2^x)<5$ 的解集；
+
+(3) 设函数 $g(x)=b^x-a^{x+2}$，若对任意的 $x_1\in[1,4]$，存在 $x_2\in[0,\log_2 5]$，使得 $f(x_1)=g(x_2)+m$ 成立，求实数 $m$ 的取值范围.
+
+\ifanswer
+\solbegin
+\step{(1) 由已知得 $\begin{cases}\log_a 2+b=5\\\log_a 8+b=7\end{cases}$，消去 $b$ 得 $\log_a 8-\log_a 2=\log_a 4=2$，}
+\step{即 $a^2=4$，又 $a>0$，$a\ne1$，解得 $a=2$，$b=4$；}
+\step{(2) 由 (1) 得函数 $f(x)$ 的解析式为 $f(x)=\log_2 x+4$，}
+\step{$f(4^x-2^x)<5$ 即为 $0<4^x-2^x<2$，即有 $\begin{cases}2^x>1\\-1<2^x<2\end{cases}$，解得 $0<x<1$，}
+\step{所以原不等式的解集为 $(0,1)$；}
+\step{(3) $g(x)=4^x-2^{x+2}$，}
+\step{当 $x\in[1,4]$ 时，函数 $f(x)=\log_2 x+4$ 严格增，其值域为 $A=[4,6]$；}
+\step{令 $2^x=t$，当 $x\in[0,\log_2 5]$ 时，$t\in[1,5]$，}
+\step{于是 $g(x)=4^x-2^{x+2}=t^2-4t=(t-2)^2-4\in[-4,5]$.}
+\step{设函数 $h(x)=g(x)+m$，则函数 $h(x)$ 的值域为 $B=[-4+m,5+m]$，}
+\step{由条件得 $A\subseteq B$，于是 $\begin{cases}5+m\geqslant6\\-4+m\leqslant4\end{cases}$，解得 $1\leqslant m\leqslant8$，}
+\step{所以实数 $m$ 的取值范围为 $[1,8]$.}
+\solend
+\fi
+
+% === Q21 === 二次函数与集合 P/Q；\R 归一、\triangle 扁等边（见 ⑤ 4）、
+%     \forall、半角逗号照录；解析 21 行，跨 09—11 页
+\item 设函数 $y=ax^2+x-b$.
+
+(1) 若 $b=1$，且集合 $\{x\mid y=0\}$ 中有且只有一个元素，求实数 $a$ 的取值集合；
+
+(2) 解关于 $x$ 的不等式 $y<(a-1)x^2+(b+2)x-2b$；
+
+(3) 当 $a>0$，$b>1$ 时，记不等式 $y>0$ 的解集为 $P$，集合 $Q=\{x\mid-2-t<x<-2+t\}$. 若对于任意正数 $t$，$P\cap Q\ne\varnothing$，求 $\dfrac1a-\dfrac1b$ 的最大值.
+
+\ifanswer
+\solbegin
+\step{(1) 由题设 $y=ax^2+x-1(a\in\R)$，又 $\{x\mid y=0\}$ 有且只有一个元素，}
+\step{所以 $ax^2+x-1=0$ 有且仅有一个根，}
+\step{当 $a=0$ 时，$x-1=0$，即 $x=1$，则 $\{x\mid y=0\}=\{1\}$，满足题设；}
+\step{当 $a\ne0$ 时，$\triangle=1+4a=0$，即 $a=-\dfrac14$，则 $\{x\mid y=0\}=\{2\}$，满足题设；}% \triangle 扁等边，放大 10 页确认，见 ⑤ 4
+\step{所以 $a$ 的取值集合为 $\left\{-\dfrac14,0\right\}$.}
+\step{(2) 由题设 $ax^2+x-b<(a-1)x^2+(b+2)x-2b$，}
+\step{整理得 $x^2-(b+1)x+b=(x-b)(x-1)<0$，}
+\step{当 $b<1$ 时，解集为 $\{x\mid b<x<1\}$；}
+\step{当 $b=1$ 时，解集为 $\varnothing$；}
+\step{当 $b>1$ 时，解集为 $\{x\mid1<x<b\}$；}
+\step{(3) 由 $t>0$，恒有 $t-2>-t-2$，}
+\step{故 $Q\ne\varnothing$，$y=f(x)=ax^2+x-b>0$ 且 $a>0$，$b>1$，}
+\step{故 $f(x)$ 开口向上且 $f(0)=-b<0$，}
+\step{故对应一元二次方程恒有两个不等实根，且在 $y$ 轴两侧，}
+\step{因为 $P\cap Q\ne\varnothing$，即 $f(x)>0$ 在 $(-2-t,-2+t)$ 上有解，且 $\forall t\in(0,+\infty)$，}
+\step{又区间 $(-2-t,-2+t)$ 关于 $x=-2$ 对称，且区间长度 $2t\in(0,+\infty)$，}
+\step{综上，只需保证 $f(-2)=4a-2-b=0$，则 $4a-b=2$，}
+\step{且 $b=4a-2>1$，即 $a>\dfrac34$，}
+\step{所以 $\dfrac1a-\dfrac1b=\dfrac12\left(\dfrac2a-\dfrac2b\right)=\dfrac12\left(\dfrac{4a-b}a-\dfrac{4a-b}b\right)=\dfrac52-\dfrac12\left(\dfrac ba+\dfrac{4a}b\right)$}
+\step{$\leqslant\dfrac52-\sqrt{\dfrac ba\cdot\dfrac{4a}b}=\dfrac12$，当且仅当 $b=2a$，即 $a=1>\dfrac34$,$b=2>1$ 时取等号，}
+\step{故 $\dfrac1a-\dfrac1b$ 的最大值为 $\dfrac12$.}
+\solend
+\fi
+
+\end{enumerate}
+
+\end{document}

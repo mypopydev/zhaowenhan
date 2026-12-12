@@ -239,7 +239,7 @@ def add(name, expected, actual, note=''):
 # 当时已是假的（摘要写 48 个题位、表逐行数是 50）。故这里按表全量复算，再与三处声明互校。
 ZHENTI_HEAD = '| 本库题目 | 出处 | 关系 |'
 # 表首格里的“本库题位”形态：高一06 第 9 题 / 高一15 附加 17 题 / 高一a 附加题第 2 题
-ZHENTI_SLOT = re.compile(r'(高一[0-9a-c]+)\s*(附加)?\s*(?:题)?\s*(?:第)?\s*(\d+)\s*题')
+ZHENTI_SLOT = re.compile(r'(高一[0-9a-d]+)\s*(附加)?\s*(?:题)?\s*(?:第)?\s*(\d+)\s*题')
 
 
 def zhenti_key(s):
@@ -570,12 +570,12 @@ def check_liuzhuan(md, n_tex):
     # 连载号那一格有的行带加粗标记（表里 **10** 那一行），要先去 `*` 再判是不是数字
     num = [r for r in rows if r[0].strip().strip('*').strip().isdigit()]
     let = [r for r in rows if not r[0].strip().strip('*').strip().isdigit()]
-    letters = sorted(re.search(r'高一([0-9a-c]+)', r[3]).group(1) for r in let)
+    letters = sorted(re.search(r'高一([0-9a-d]+)', r[3]).group(1) for r in let)
     n_num = n_tex - len(letters)          # 数字编号份数（字母卷不占连载号）
     add('材料流转：连载表行数 ↔ 数字编号份数', len(num), n_num,
         f'{n_tex} 个 .tex − {len(letters)} 份字母卷')
-    add('材料流转：字母卷名单', ['a', 'b', 'c'], letters,
-        '三份家长拍照卷都要在表里各有一行（2026-10-02 查出 高一b 整整漏了一行）')
+    add('材料流转：字母卷名单', ['a', 'b', 'c', 'd'], letters,
+        '四份字母卷都要在表里各有一行（2026-10-02 查出 高一b 整整漏了一行；高一d 为撞号卷）')
     for name, pat in (('“N 篇已收录连载原文”', r'(\d+) 篇已收录连载原文'),
                       ('“连载 a—b 共 N 篇”', r'连载 \d+—\d+ 共 (\d+) 篇'),
                       ('“数字编号现有…共 N 份”', r'数字编号现有 \*\*\d+—\d+ 共 (\d+) 份\*\*')):
@@ -654,18 +654,18 @@ NOTIN_HEAD = '| 机判报过的题位 | 机判出处 | 为什么不计入 |'
 NOHIT_LEDGER_HEADING = '### 机判无命中题位人工复核'
 NOHIT_LEDGER_HEAD = '| 题位 key | 批次 | 人工状态 | 核查摘要/证据 | 正式出处表定位 |'
 NOHIT_STATUSES = ('待核', '已确认-高考', '已确认-非高考', '已核查-暂未确证来源')
-NOHIT_KEY = re.compile(r'^高一(?:\d{2,3}|[abc])#(?:\d+|附加\d+)$')
+NOHIT_KEY = re.compile(r'^高一(?:\d{2,3}|[abcd])#(?:\d+|附加\d+)$')
 NOHIT_PLACEHOLDERS = {'', '—', '-', '待核', '无', '暂无'}
 NON_GAOKAO_HEAD = '| 题 | 考据结果 |'
 FUJIA_TRACE_HEAD = '| 卷·题 | 内容 | 考据结果 |'
 
 
 def _nohit_batch(key):
-    m = re.match(r'^高一(\d{2,3}|[abc])#', key)
+    m = re.match(r'^高一(\d{2,3}|[abcd])#', key)
     if not m:
         return None
     vol = m.group(1)
-    if vol in ('a', 'b', 'c'):
+    if vol in ('a', 'b', 'c', 'd'):
         return 'H'
     n = int(vol)
     if n == 1:
@@ -943,7 +943,7 @@ def check_fujia(md):
     if not m2:
         raise AssertionError('README 里找不到这处断言：附加题专查那节的“五份、合计 N 道”')
     sent = md[m2.end():md.index('。', m2.end())]
-    names = re.findall(r'`(高一[0-9a-c]+)`', sent)
+    names = re.findall(r'`(高一[0-9a-d]+)`', sent)
     add('附加题：该节点名的卷都真有附加题', [], [n for n in names if n not in counts])
     add('附加题：该节五份的题数（↔ 源码）', int(m2.group(1)),
         sum(counts[n] for n in names if n in counts), '、'.join(names))
@@ -1083,21 +1083,21 @@ def check_source(md):
     m = re.search(r'没用圈数字的 (\d+) 份\*\*是 ([^。]+)', md)
     if not m:
         raise AssertionError('README 里找不到这处断言：“没用圈数字的 N 份是…”')
-    add('圈数字：没用的份数与名单', (int(m.group(1)), sorted(re.findall(r'高一[0-9a-c]+', m.group(2)))),
+    add('圈数字：没用的份数与名单', (int(m.group(1)), sorted(re.findall(r'高一[0-9a-d]+', m.group(2)))),
         (len(no_circ), sorted(no_circ)),
         '2026-10-02 前这里写“只有高一06 一份没用”，实为 4 份（40／43／46 入库后没用圈数字）')
     m = re.search(r'份全卷无选择题', md)
     if not m:
         raise AssertionError('README 里找不到这处断言：“…份全卷无选择题”')
     seg = md[md.rindex('——', 0, m.start()):m.end()]
-    add('全卷无选择题的卷名单', sorted(re.findall(r'高一[0-9a-c]+', seg)), sorted(no_choice),
+    add('全卷无选择题的卷名单', sorted(re.findall(r'高一[0-9a-d]+', seg)), sorted(no_choice),
         '“无选择题”＝源码正文里没有以 A. 开头的选项段（2026-10-02 前这里只写了 高一27／34 两份）')
     add('全卷无插图的份数', claim(md, r'等\*\*(\d+) 份\*\*全卷无插图', '无插图份数'), len(no_fig),
         '“无插图”＝既无 `\\includegraphics`、也无 tikzpicture')
     m = re.search(r'另 \d+ 份——(.+?)——用 TikZ 重绘', md)
     if not m:
         raise AssertionError('README 里找不到这处断言：“另 2 份——…——用 TikZ 重绘”')
-    add('用 TikZ 重绘的卷', sorted(re.findall(r'高一[0-9a-c]+', m.group(1))), sorted(tikz),
+    add('用 TikZ 重绘的卷', sorted(re.findall(r'高一[0-9a-d]+', m.group(1))), sorted(tikz),
         '全稿只有这几份的图是 TikZ 重绘、不是原卷截图')
     add('“参考答案”块只在 高一06', '高一06', '、'.join(sorted(refans)) or '（无）',
         '高一06 是唯一把解析集中在文末“参考答案”块的一份')
@@ -1171,7 +1171,7 @@ def check_hedui(md):
     # 同一族数在“高一19—21 专记”里还以另一种措辞写了一遍（“**高一20**（N 题答案逐一验算一致”）——
     # 2026-10-02 这两处与表一样写着 20／16（实为 19／12），是**同一处错写了两遍**
     n_ti = []
-    for vol, t in re.findall(r'\*\*(高一[0-9a-c]+)\*\*（(\d+) 题答案', md):
+    for vol, t in re.findall(r'\*\*(高一[0-9a-d]+)\*\*（(\d+) 题答案', md):
         if int(t) != stems.get(COPY_OF.get(vol, vol)):
             n_ti.append(f'{vol}（README {t} 题 / 实测 {stems.get(COPY_OF.get(vol, vol))} 题）')
     add('专记里“N 题答案逐一验算”的题数', [], n_ti, '↔ 源码一级题干数')
@@ -1206,7 +1206,7 @@ def check_yuantu(md, zhuti_vols):
     m = re.search(r'不在那一轮内\s*（(.*?)——这些均为', sec, re.S)
     if not m:
         raise AssertionError('README 里找不到这处断言：回原图“其余…份不在那一轮内（…）”那段名单')
-    rest = re.findall(r'(高一[0-9a-c]+)\s+\S+\s+(\d+)\s*张', m.group(1))
+    rest = re.findall(r'(高一[0-9a-d]+)\s+\S+\s+(\d+)\s*张', m.group(1))
     if not rest:
         raise AssertionError('回原图那段名单里一个“高一NN … N 张”都读不出来（解析失效？）')
     n_rest, z_rest = len(rest), sum(int(x[1]) for x in rest)
@@ -1215,7 +1215,7 @@ def check_yuantu(md, zhuti_vols):
             if 'mp.weixin' in r[5] and r[0] not in COPY_NAMES]
     add('回原图：有原文链接的份数/张数', (sm_n, sm_z),
         (len(link), sum(yuantu_n(v) for v in link)),
-        '不含 高一a／b／c 三份拍照卷，也不含两份对号副本')
+        '不含 高一a／b／c／d 四份字母卷，也不含两份对号副本')
     add('回原图：两批之和 = 总数', (e_n + n_rest, e_z + z_rest), (sm_n, sm_z),
         f'最早一批 {e_n} 份 {e_z} 张 ＋ 其余 {n_rest} 份 {z_rest} 张')
     add('回原图：“其余”名单都在有链接的份里', [],
