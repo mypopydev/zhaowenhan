@@ -1,0 +1,485 @@
+% 高一e_上海中学_周练4.tex
+%   —— 高一上数学"2026--2027 年上海中学高一上周练 4"（试卷版/答案版/紧凑版）
+% 试卷版：xelatex 高一e_上海中学_周练4.tex
+% 答案版：xelatex "\def\isanswer{1}\input{高一e_上海中学_周练4.tex}"
+% 紧凑版：xelatex "\def\iscompact{1}\input{高一e_上海中学_周练4.tex}"
+%
+% ① 原始材料：微信公众号"魔都数学加油站"连载试卷，原文
+% https://mp.weixin.qq.com/s/zvay-iVS0QJkNCUBkW-5dA
+% 标题"27学年高一191——2026-2027年上海市上海中学高一上周练4"，发布 2026-12-12 21:21。
+% **编号特殊**：原卷连载号 191 与本库已入库的 高一191（久隆模范 高一上期中）
+% 撞号，学校与卷子完全不同，按用户指定改用字母号 高一e，
+% basename 全程 高一e_上海中学_周练4（原图目录、.tex、三版 PDF、figures
+% 前缀一律 gaoe_）。这是继 高一d（田家炳，连载 190 撞号）之后第五份字母卷。
+% 原卷卷面标题"2026-2027 年上海中学高一上周练 4"（01 页照录；卷面年份后有"年"字、
+% 未印副标题、未印连载号），年份区间按全稿惯例排 en dash。
+% 正文为 8 张 PNG 页：01／02／05／06 为 4762×6735，03／04／07／08 为 2560×3620
+% （同一篇各页分辨率混排，逐页按各自分辨率放大核对、别按预览比例换算裁框）。
+% 08 页为解析收尾页＋粉红水印，仍是试卷页、必须入库、解析照录。
+% 体例：讲评版——填空 3—13（11 题，01 页"一、填空题"自 Q3 起）、
+% 选择 14—17（4 题，04 页下部"二、选择题"自 Q14 起）、
+% 解答 18—19（2 题，06 页末"三、解答题"节首、Q18 题干在 07 页），共 17 题，
+% 自第 3 题起编（1、2 未印在本篇）。全 17 题逐题印【解析】
+% （8 页逐页放大核实，见 ② ②、③、⑤ 2），无只印【答案】的题、
+% 无把答案印在题干括号内的题；四道选择题答案均在解析末句"故选 $C$"
+% "故选 $D$""故选 $B$""故选 $B$"。题目、答案、解析均据原图转录；
+% 卷面粉红色斜水印"魔都数学加油站"及公众号页脚未录入。
+% 全卷末题为第 19 题，无附加题节。
+% 全卷插图清单（逐页放大通读 8 页确认）：全卷无插图——无坐标图、Venn 图、
+% 表格图、示意图；08 页下半仅粉红水印。逐页放大依据见 ② ⑪ 与 ④；
+% 对 8 页全分辨率缩至 1000px 宽做黑像素长直线段扫描：>60px 横线共 14 段
+% （01 页 1、02 页 2、04 页 3、05 页 2、06 页 1、08 页 5，最长 124px），
+% >60px 竖线 0 段；逐段回原图核对均为长分式线与长根号横杠
+% （01 页 Q5 解析 $\left(\dfrac{3+p_1+p_2+p_3}{3}\right)^3$ 的分子横线、
+% 05 页 Q15 解析 C. 的 $\dfrac2{\sqrt{a+2}+\sqrt a}$ 分母横线、
+% 08 页 Q19 (2) 解析的连分式横线），无图形边框线、无坐标轴；
+% 04 页 Q13 题干的 cases 大括号、03 页 Q9 与 07 页 Q18／08 页 Q19 的长分式链
+% 均为排版数学式，非插图、非可用 tabular 重排的表格。
+%
+% 副标题（\examtitlest 第二个参数）：卷面未印副标题，按知识模块逐题统计后定"不等式"。
+%   依据（17 题逐题归类，按 2026-09-26 起"只用本卷实际内容的模块名"口径、
+%   同 高一37／高一33／高一34 判法）：Q3 不等式放缩求取值范围、Q4 指数幂位数
+%   估计（指数不等式）、Q5 基本不等式与年平均增长率、Q6 绝对值不等式与多元式
+%   取值范围、Q7 判别式与取值集合（集合语言给出但结论为区间）、Q8 绝对值函数
+%   方程（函数工具）、Q9 分式不等式与最值、Q10 基本不等式最值、Q11 多项式
+%   不等式恒成立、Q12 条件最值与基本不等式、Q13 新定义 M 与配方最值、
+%   Q14 二次函数与不等式（根的分布）、Q15 不等式恒成立、Q16 二次型最值与
+%   不等式、Q17 判别式与不等式、Q18 不等式证明（比较法／基本不等式）、
+%   Q19 不等式恒成立＋方程实根＋配方最值——17/17 题的结论都是不等式
+%   （解不等式、恒成立、基本不等式与最值、不等式证明），函数与方程只是工具；
+%   全卷无一道纯集合或常用逻辑用语题，也无幂／指／对函数性质题。
+%   故副标题定作"不等式"，不硬套同期中卷"集合与常用逻辑用语、不等式、函数"、
+%   也不并标"函数"（本卷为周练卷，非期中卷）。
+%
+% ② 与原卷的排版差异／照录项清单：
+%   ① 原文从第 3 题起，本稿保留原题号；共 17 题三节，三节节首题号 3／14／18
+%      逐页放大确认（04 页"二、选择题"、06 页"三、解答题"、07 页 Q18 题干）；
+%      三节各自一个 enumerate + \setcounter{enumi}{2}/{13}/{17}（不贯穿），
+%      用 \examtitlest[3] 起手；全卷题数按三节实际题号范围 3—13／14—17／
+%      18—19 核对为 17，未硬套别卷 19 题；
+%   ② 讲评版混合体例排查（逐题、逐页）：全 17 题（Q3—Q19）题下均印【解析】，
+%      用 \ifanswer → \solbegin → \step → \solend → \fi（Q18 两处红字标签用
+%      \stepm，见 ② ⑧）；无只印【答案】而无【解析】的题，故 0 处 \ans{}；
+%      四道选择题题干括号原卷均空白（未把答案印在括号内），本稿一律排
+%      \mbox{（\quad）} 留空，答案在解析末句"故选 $C$""故选 $D$""故选 $B$"
+%      "故选 $B$"，不另提 \ans{}；全卷 17 处 \solbegin…\solend，
+%      答案版【答案】/【解析】标记数 = 17 = 全卷题数；
+%   ③ 原卷卷面未印副标题，本稿按知识模块逐题统计后补出"不等式"（依据见上）；
+%   ④ 原卷填空横线按全稿惯例排 \blankline[4.4em]（Q3—Q13）；选择题括号
+%      \mbox{（\quad）} 一律留空，选项段前按惯例各加 \keepwithprev；选项行数
+%      按原卷实际印刷：Q14 为 4 个横排一行，Q15／Q16／Q17 均为 2×2 两行；
+%      解答题不留作答区、不加 \ansspace（原卷为讲评版）；Q13 cases 定义块与
+%      Q18 括号内两种证法要求照录；
+%   ⑤ 数集正体粗体 R 逐处归一 \R：Q11 题干"$a,b\in\R$"、Q13 题干
+%      "$(x,y\in\R)$"、Q19 (2) 题干"$a,b\in\R$"；全卷无斜体 R／N／Z
+%      数集用例、无 \N／\Z 归一；绝对值排 \lvert…\rvert（Q6 题干与解析、
+%      Q8 题干与解析、Q15 选项 A／D 与解析 A／D），\cup 照录（Q7、Q8 解析），
+%      不等号按全稿惯例一律 \leqslant／\geqslant（禁 \le/\ge/\leq/\geq）；
+%      \ne（Q7、Q11、Q19）、\Rightarrow（Q14、Q17）、\pm（Q16、Q19）、
+%      \sqrt[3]{b}（Q11）、\max（Q17）照常；全卷无子集 \subset／\subseteq、
+%      无空集 \varnothing、无补集上划线、无集合描述竖线 \mid 的用例；
+%   ⑥ 判别式：Q7 解析"实根存在当且仅当 $\Delta=2-s^2\geqslant0$"、
+%      Q17 解析"由 $\Delta=b^2-4ac\geqslant0$"与"则 $\Delta=0$"共 3 处，
+%      放大 02／06 页并排比对确认均印等腰偏高三角（宽高比约 0.8），
+%      一律排 \Delta；全卷无扁等边三角，故 0 处 \triangle、无两形混用；
+%   ⑦ 红字：07 页 Q18 解析"法一（比较法）：""法二（基本不等式）："两处标签
+%      原卷排红色加粗（放大 07 页逐字确认），按 高一191／高一63／高一68
+%      成例排 \stepm{法一（比较法）：}{…}／\stepm{法二（基本不等式）：}{…}
+%      （加粗着色、不引红色定义、不改 common.sty），各占 1 个印刷行；
+%      对 8 页缩至 1400px 宽的原始色彩预览做红像素横排密度扫描，仅 07 页
+%      两行命中（351—370、634—653 行段），其余各页粉红像素均为斜水印
+%      与黑字交界的抗锯齿，
+%      不构成红色小标题；
+%   ⑧ 半角逗号在并列数学式组之间逐处照录：Q9 解析
+%      "$\dfrac3a+\dfrac1b\leqslant2$,$\dfrac3b+\dfrac1c\leqslant3$,
+%      $\dfrac1a+\dfrac3c\leqslant4$"与"当 $a=\dfrac{28}{13}$,$b=\dfrac{28}{17}$,
+%      $c=\dfrac{28}{33}$"、Q12 题干"$2a+3b=1$,$c+d=1$"、Q13 题干
+%      "$a=x^2+xy+x$,$b=4y^2+xy+2y$"与解析"$y=-\dfrac16$,$x+y=-\dfrac12$"、
+%      Q13 cases 内"$x,x\geqslant y$""$y,x<y$"、Q14 题干"$f(c)>0$,$f(d)<0$"、
+%      Q15 解析 D."$a=1$,$b=2$,$c=3$"、Q17 解析"$a=b=4$,$c=1$"、
+%      Q18 解析"$a^2+b^2\geqslant2ab$,$a+b\geqslant2\sqrt{ab}$"、
+%      Q19 (1) 解析"正实数 $x,y$"、Q19 (2) 解析"$t^2+at+b-2=0$,
+%      $t^2-4=…$"与"$t^2=4$,$a=…$,$b=…$"；中文叙述里的全角逗号／顿号
+%      照录（Q19 (1) 题干"正实数 $x$、$y$"、Q16 与 Q17 解析"C、D 正确"
+%      "A、C、D 均不成立"、Q12 解析"当 $a=\dfrac14$，$b=\dfrac16$"），
+%      两类分别照录、未互相统一（Q12、Q19 同卷混用见 ⑤ 6／11）；
+%   ⑨ 中文与标点：全卷无中文弯引号用例、无圈数字 ①②③④ 用例；
+%      行末西文句点用 ASCII `.`（Q3"因此取值范围为 $(-4,5]$."、
+%      Q4"得 $m+n=2027$." 等）；中文与半角数字间空一格照录
+%      （Q4"均不是 10 的整数次幂"）；
+%   ⑩ 复杂式照录别简化：Q5 $(1+p)^3$ 的均值不等式链与
+%      $\left(1+\dfrac m3\right)^3$、Q7 $\dfrac{xy}{x+y-1}=\dfrac{s^2-1}{2(s-1)}$
+%      与区间并集、Q8 $\left[\dfrac{1-\sqrt{13}}2,\dfrac{1-\sqrt5}2\right]\cup\{1,3\}$、
+%      Q9 三个分式条件与 $\dfrac{28}{13}$／$\dfrac{28}{17}$／$\dfrac{28}{33}$、
+%      Q10 两个括号的基本不等式块、Q11 $\sqrt[3]{b}$ 与四次因式分解、
+%      Q12 长分式链 $26+\dfrac{24d}c+\dfrac{2c}d$ 与 $2\sqrt{48}=26+8\sqrt3$、
+%      Q13 cases 块与 $\dfrac12\left(x+y+\dfrac12\right)^2+\dfrac32\left(y+\dfrac16\right)^2$、
+%      Q16 $1\pm\sqrt2(ab+bc)=\left(a\pm\dfrac b{\sqrt2}\right)^2+
+%      \left(c\pm\dfrac b{\sqrt2}\right)^2$、Q18 两种证法的因式与配方链、
+%      Q19 (2) $(t^2+1)\left(a+\dfrac{t(t^2-2)}{t^2+1}\right)^2+
+%      \dfrac{(t^2-2)^2}{t^2+1}$ 与 $\dfrac45+\dfrac{(t^2-4)(5t^2-4)}{5(t^2+1)}$；
+%      \left…\right 不得拆到不同 $…$ 组；cases 块整体算一个印刷行；
+%   ⑪ 全卷无插图：逐页放大（各页 1700px 去粉红水印预览＋原图局部 2000px 裁片）
+%      通读 8 页，Q13 题干的 cases 大括号、Q5／Q9／Q12／Q15／Q16／Q18／Q19
+%      的长分式与根号横杠均为排版数学式，08 页为解析收尾＋粉红水印；
+%      黑像素长直线段扫描结果见 ①；故本稿不含 \includegraphics、
+%      无 figures/gaoe_qXX.png、无解析内配图、无表格；
+%   ⑫ 一条 \step = 原卷解析的一个印刷行；别并折行、别拆行；跨页续印
+%      按题合并（Q6 的 01—02 页、Q11 的 03—04 页、Q14 的 04—05 页、
+%      Q16 的 05—06 页、Q19 的 07—08 页）；Q18 两处红字标签随该印刷行
+%      计入 \stepm；子题标号 (1)(2) 半角括号（Q19 题干与解析，原卷印宽括号、
+%      按全稿惯例排半角）；
+%
+% ③ 行数复核：一条 \step = 原卷解析的一个印刷行，cases 块作一个印刷行计，
+%    红字标签用 \stepm 各占一个印刷行。
+%    逐题数（逐页核对定稿）：Q3：3；Q4：4；Q5：3；Q6：3；Q7：4；Q8：6；
+%    Q9：3；Q10：4；Q11：6；Q12：5；Q13：3；Q14：2；Q15：7；Q16：8；
+%    Q17：5；Q18：7（5 条 \step ＋ 2 条 \stepm）；Q19：12。
+%    合计 85 行（83 条 \step ＋ 2 条 \stepm），与原卷逐题印刷行相等。
+%    全卷 17 题：0 处 \ans{} ＋ 17 处 \solbegin…\solend，
+%    答案版【答案】/【解析】标记数 = 17 = 全卷题数。
+%
+% ④ 页码分布（供回原图复核）：
+%    卷首标题＋"一、填空题"＋Q3 题干＋解析 3 行＋Q4 题干＋解析 4 行＋
+%    Q5 题干＋解析 3 行＋Q6 题干＋解析首行（"$\lvert a\rvert+\lvert4-a\rvert
+%    \geqslant4$"行）在 01 页（4762×6735）；
+%    Q6 解析后 2 行＋Q7 题干＋解析 4 行＋Q8 题干＋解析 6 行
+%    在 02 页（4762×6735）；
+%    Q9 题干＋解析 3 行＋Q10 题干＋解析 4 行＋Q11 题干＋解析前 5 行
+%    在 03 页（2560×3620）；
+%    Q11 解析末行（"$(x^2-1)^2-(x^4-x^3-x+1)=x(x-1)^2\geqslant0$"行）＋
+%    Q12 题干＋解析 5 行＋Q13 题干＋解析 3 行＋"二、选择题"＋
+%    Q14 题干＋四选项在 04 页（2560×3620）；
+%    Q14 解析 2 行＋Q15 题干＋四选项＋解析 7 行＋Q16 题干＋四选项＋
+%    解析首行（"设 $S=ab+bc+ca$"行）在 05 页（4762×6735）；
+%    Q16 解析后 7 行＋Q17 题干＋四选项＋解析 5 行＋"三、解答题"节首
+%    在 06 页（4762×6735）；
+%    Q18 题干＋括号内证法要求＋解析 7 行（含"法一（比较法）："
+%    "法二（基本不等式）："两处红字标签）＋Q19 (1)(2) 两问题干＋
+%    解析 (1) 3 行＋(2) 前 2 行在 07 页（2560×3620）；
+%    Q19 (2) 解析末 7 行在 08 页（2560×3620）；08 页下半仅粉红水印、无正文。
+%    本稿按题连排，不丢行、不并折行；08 页为收尾页，仍入库、解析照录。
+%
+% ⑤ 存疑照录（放大原图确认，照录未改、正文对应处另有 % 注）：
+%   1. 撞号改字母号：原卷连载号 191 与 高一191（久隆模范 高一上期中）撞号，
+%      按用户指定改用字母号 高一e（第五份字母卷），如实记入 ①，未改卷面标题；
+%      卷面标题"2026-2027 年上海中学高一上周练 4"与原文标题
+%      "2026-2027年上海市上海中学高一上周练4"用字不同，照卷面；
+%   2. 全 17 题逐题印【解析】（8 页逐页放大排查），无【答案】段、无答案印在
+%      题干括号内的题；四道选择题括号原卷均空白，按 \mbox{（\quad）} 留空、
+%      不另提 \ans{}；未补造解析（混合体例在本卷体现为"全解析"）；
+%   3. 判别式三角：Q7 解析 $\Delta=2-s^2\geqslant0$、Q17 解析
+%      $\Delta=b^2-4ac\geqslant0$ 与 $\Delta=0$ 共 3 处原卷均印等腰偏高
+%      （放大 02／06 页并排比对，宽高比约 0.8），一律照录 \Delta；
+%      全卷无扁等边 \triangle 用例（详见 ② ⑥）；
+%   4. Q19 (2) 题干"若关于 $x$ 的方程 $x^4+ax^3+bx^2+ax+1=0$ 有实数解. 求
+%      $a^2+b^2$ 的最小值"中"有实数解"后原卷印 ASCII 句点". "而非逗号，
+%      放大 07 页确认，照录未订正；
+%   5. Q18 题干括号内"证法一用比较法证明；证法二利用基本不等式证明. ）"
+%      以句点收尾、圆括号与句点间留空隙，分号用全角"；"，放大 07 页确认、
+%      照录未改；解析内"法一（比较法）：""法二（基本不等式）："两处红色加粗
+%      标签按 高一191 成例排 \stepm、未改色（见 ② ⑦）；
+%   6. Q12 题干"$2a+3b=1$,$c+d=1$"两式之间印半角逗号，而 Q12 解析
+%      "当 $a=\dfrac14$，$b=\dfrac16$，$c=\dfrac{2\sqrt3}{1+2\sqrt3}$，
+%      $d=\dfrac1{1+2\sqrt3}$ 时"各量之间印全角逗号；Q19 (2) 解析亦
+%      半角／全角逗号混用（"$t^2=4$,$a=…$,$b=…$"与
+%      "当 $t=2$ 时，$a=-\dfrac45$，$b=-\dfrac25$"），逐处照录未统一；
+%   7. Q13 题干"$a=x^2+xy+x$,$b=4y^2+xy+2y$ ($x,y\in\R$)"的
+%      ($x,y\in\R$) 原卷印半角括号、逗号半角、R 印正体粗体；cases 内
+%      "$x,x\geqslant y$""$y,x<y$"用半角逗号，均照录，仅 R 归一 \R；
+%   8. Q16 解析"所以 $-\dfrac{\sqrt2}2\leqslant ab+bc\leqslant\dfrac{\sqrt2}2$.
+%      当 $a=c=\dfrac12$，$b=\pm\dfrac1{\sqrt2}$ 时分别取到上下界"句中
+%      原卷印 ASCII 句点". "、非全角句号，放大 06 页确认、照录未改；
+%      "A 正确，B 错误.""C、D 正确." 中正体字母与顿号照录；
+%   9. Q17 解析"因此 $M\geqslant\dfrac49(a+b+c)$，B 正确."与
+%      "A、C、D 均不成立." 中选项字母为正体、顿号连接，照录未改；
+%      Q15 解析以"A. ""B. ""C. ""D. "逐项起首，同样照录；
+%  10. Q19 (1) 题干"对于任意正实数 $x$、$y$ 成立"用顿号，而 Q19 (1)
+%      解析"因此，对任意正实数 $x,y$，均有"用半角逗号；同题两处口径不同，
+%      放大 07 页确认，逐处照录未统一（见 ② ⑧）；
+%  11. Q14 题干"那么，一定有（  ）"原卷印半角括号留空，本稿按全稿惯例
+%      排 \mbox{（\quad）}；Q15／Q16／Q17 题干括号同样空白；
+%  12. "图像"／"图象"逐页扫描 8 页，全卷无图像／图象用例；中文弯引号
+%      无用例；圈数字 ①②③④ 无用例；无补集记号、无子集符号用例；
+%  13. Q3 解析首行"$2y-3x>2y-3y=-y\geqslant-4$，且 $2y-3x\leqslant
+%      2\cdot4-3\cdot1=5$." 严格不等号与\geqslant 混用、\cdot 乘号，
+%      放大 01 页确认原卷如此，照录未改。
+%   全卷除此 13 类外未发现其它笔误／自相矛盾处；无红色小标题以外的
+%   彩色正文、无装饰图。
+%
+\documentclass[a4paper,11pt]{article}
+\usepackage{common}
+
+\begin{document}
+
+\examtitlest[3]{2026--2027 年上海中学高一上周练 4}{不等式}
+
+\bigsec{一、填空题}
+
+\begin{enumerate}
+\setcounter{enumi}{2}
+
+% === Q3 === 不等式放缩求取值范围；解析 3 行，全在 01 页
+\item 若实数 $x,y$ 满足 $1\leqslant x<y\leqslant4$，则 $2y-3x$ 取值范围为\blankline[4.4em].
+
+\ifanswer
+\solbegin
+\step{$2y-3x>2y-3y=-y\geqslant-4$，且 $2y-3x\leqslant2\cdot4-3\cdot1=5$.}% 严格 > 与 \geqslant 混用，照录，见 ⑤ 13
+\step{当 $y=4$，$x\in[1,4)$ 时，$2y-3x=8-3x$ 可取遍 $(-4,5]$，}
+\step{因此取值范围为 $(-4,5]$.}
+\solend
+\fi
+
+% === Q4 === 指数幂位数估计；解析 4 行，全在 01 页
+\item 设 $2^{2026}$ 是 $m$ 位正整数，$5^{2026}$ 是 $n$ 位正整数，则 $m+n=$\blankline[4.4em].
+
+\ifanswer
+\solbegin
+\step{$2^{2026}$、$5^{2026}$ 均不是 10 的整数次幂，}
+\step{所以 $10^{m-1}<2^{2026}<10^m$，$10^{n-1}<5^{2026}<10^n$.}
+\step{两式相乘得 $10^{m+n-2}<10^{2026}<10^{m+n}$，即 $m+n-2<2026<m+n$.}
+\step{$m+n$ 为整数，得 $m+n=2027$.}
+\solend
+\fi
+
+% === Q5 === 基本不等式与年平均增长率；解析 3 行（含长 display 一行），全在 01 页
+\item 某工厂年产值第二年比第一年增长百分率为 $p_1$，第三年比第二年增长的百分率为 $p_2$，第四年比第三年增长的百分率为 $p_3$，若 $p_1+p_2+p_3=m$（$m$ 为常数），则年平均增长率 $p$ 的最大值为\blankline[4.4em].
+
+\ifanswer
+\solbegin
+\step{由各年产值为正及基本不等式，}
+\step{$(1+p)^3=(1+p_1)(1+p_2)(1+p_3)\leqslant\left(\dfrac{3+p_1+p_2+p_3}{3}\right)^3=\left(1+\dfrac m3\right)^3$，}
+\step{因此 $p\leqslant\dfrac m3$，当且仅当 $p_1=p_2=p_3=\dfrac m3$ 时取等号，最大值为 $\dfrac m3$.}
+\solend
+\fi
+
+% === Q6 === 绝对值不等式与多元式取值范围；解析 3 行，跨 01—02 页
+\item 设实数 $a,b$ 满足 $\lvert a\rvert+\lvert4-a\rvert+\lvert b\rvert+\lvert1-b\rvert\leqslant5$，则 $3a-2b+ab$ 取值范围是\blankline[4.4em].
+
+\ifanswer
+\solbegin
+\step{$\lvert a\rvert+\lvert4-a\rvert\geqslant4$，$\lvert b\rvert+\lvert1-b\rvert\geqslant1$，原条件等价于 $0\leqslant a\leqslant4$，$0\leqslant b\leqslant1$.}
+\step{$-2\leqslant-2b\leqslant a(3+b)-2b\leqslant4(3+b)-2b=12+2b\leqslant14$，}
+\step{取 $b=1$，当 $a$ 取遍 $[0,4]$ 时，$3a-2b+ab=4a-2$ 取遍 $[-2,14]$.}
+\solend
+\fi
+
+% === Q7 === 判别式与取值集合；\Delta 等腰偏高（见 ⑤ 3）；解析 4 行，全在 02 页
+\item 实数 $x,y$ 满足 $x^2+y^2=1$，则 $\dfrac{xy}{x+y-1}$ 的取值构成的集合是\blankline[4.4em].
+
+\ifanswer
+\solbegin
+\step{设 $s=x+y\ne1$，则 $xy=\dfrac{s^2-1}2$.}
+\step{$x,y$ 是方程 $t^2-st+\dfrac{s^2-1}2=0$ 的两实根，实根存在当且仅当 $\Delta=2-s^2\geqslant0$，}% \Delta 等腰偏高，放大 02 页确认，见 ⑤ 3
+\step{因此 $-\sqrt2\leqslant s\leqslant\sqrt2$，且 $s\ne1$.}
+\step{$\dfrac{xy}{x+y-1}=\dfrac{s^2-1}{2(s-1)}=\dfrac{s+1}2$，所求集合为 $\left[\dfrac{1-\sqrt2}2,1\right)\cup\left(1,\dfrac{1+\sqrt2}2\right]$.}
+\solend
+\fi
+
+% === Q8 === 绝对值函数与方程；解析 6 行，全在 02 页
+\item 已知函数 $f(x)=\lvert x-1\rvert+\lvert x+1\rvert$，若 $f(a^2-a-2)=f(a+1)$，则实数 $a$ 的取值范围是\blankline[4.4em].
+
+\ifanswer
+\solbegin
+\step{当 $\lvert x\rvert\leqslant1$ 时，$f(x)=2$；当 $\lvert x\rvert>1$ 时，$f(x)=2\lvert x\rvert$.}
+\step{若 $\lvert a+1\rvert\leqslant1$，原式等价于 $-2\leqslant a\leqslant0$ 且 $-1\leqslant a^2-a-2\leqslant1$，}
+\step{解得 $a\in\left[\dfrac{1-\sqrt{13}}2,\dfrac{1-\sqrt5}2\right]$.}
+\step{若 $\lvert a+1\rvert>1$，则 $a<-2$ 或 $a>0$，原式等价于 $a^2-a-2=\pm(a+1)$，}
+\step{解得 $a\in\{-1,1,3\}$，结合范围得 $a=1$ 或 $a=3$.}
+\step{综上，实数 $a$ 的取值范围是 $\left[\dfrac{1-\sqrt{13}}2,\dfrac{1-\sqrt5}2\right]\cup\{1,3\}$.}
+\solend
+\fi
+
+% === Q9 === 分式不等式与最值；并列数学式组间半角逗号逐处照录（见 ⑤ 6）；解析 3 行，全在 03 页
+\item 已知 $a,b,c>0$，且 $\dfrac{ab}{a+3b}\geqslant\dfrac12$，$\dfrac{bc}{b+3c}\geqslant\dfrac13$，$\dfrac{ac}{c+3a}\geqslant\dfrac14$，那么 $\dfrac1a+\dfrac1b+\dfrac1c$ 的最大值为\blankline[4.4em].
+
+\ifanswer
+\solbegin
+\step{由 $a,b,c>0$，三个条件分别等价于 $\dfrac3a+\dfrac1b\leqslant2$,$\dfrac3b+\dfrac1c\leqslant3$,$\dfrac1a+\dfrac3c\leqslant4$，}
+\step{相加得 $4\left(\dfrac1a+\dfrac1b+\dfrac1c\right)\leqslant9$.}
+\step{当 $a=\dfrac{28}{13}$,$b=\dfrac{28}{17}$,$c=\dfrac{28}{33}$ 时，三个等号同时成立，最大值为 $\dfrac94$.}
+\solend
+\fi
+
+% === Q10 === 基本不等式最值；解析 4 行，全在 03 页
+\item 已知 $a>b>0$，则 $a+\dfrac4{a+b}+\dfrac1{a-b}$ 的最小值是\blankline[4.4em].
+
+\ifanswer
+\solbegin
+\step{因为 $a+b>0$，$a-b>0$，}
+\step{所以 $a+\dfrac4{a+b}+\dfrac1{a-b}=\left(\dfrac{a+b}2+\dfrac4{a+b}\right)+\left(\dfrac{a-b}2+\dfrac1{a-b}\right)\geqslant2\sqrt2+\sqrt2=3\sqrt2$，}
+\step{等号成立当且仅当 $a+b=2\sqrt2$ 且 $a-b=\sqrt2$，即 $a=\dfrac{3\sqrt2}2$，$b=\dfrac{\sqrt2}2$，}
+\step{满足 $a>b>0$，因此最小值为 $3\sqrt2$.}
+\solend
+\fi
+
+% === Q11 === 多项式不等式恒成立；\R 归一、\sqrt[3]{b}；解析 6 行，跨 03—04 页
+\item 设 $a,b\in\R$，若 $x\geqslant0$ 时恒有 $0\leqslant x^4-x^3+ax+b\leqslant(x^2-1)^2$，则 $ab=$\blankline[4.4em].
+
+\ifanswer
+\solbegin
+\step{取 $x=0$，得 $0\leqslant b\leqslant1$；}
+\step{取 $x=1$，得 $a+b=0$，于是 $x^4-x^3+ax+b=(x-1)(x^3-b)$.}
+\step{若 $b<1$，取 $x=\dfrac{1+\sqrt[3]{b}}2$，则 $0\leqslant\sqrt[3]{b}<x<1$，从而 $(x-1)(x^3-b)<0$，矛盾，}
+\step{因此 $b=1$，$a=-1$，}
+\step{此时，对任意 $x\geqslant0$，$x^4-x^3-x+1=(x-1)^2(x^2+x+1)\geqslant0$，}
+\step{$(x^2-1)^2-(x^4-x^3-x+1)=x(x-1)^2\geqslant0$，两侧不等式均成立，故 $ab=-1$.}
+\solend
+\fi
+
+% === Q12 === 条件最值；题干半角逗号、解析全角逗号混用（见 ⑤ 6）；解析 5 行，全在 04 页
+\item 已知 $a,b,c,d>0$，且满足 $2a+3b=1$,$c+d=1$，则 $\dfrac{2abc+d}{abcd}$ 的最小值是\blankline[4.4em].
+
+\ifanswer
+\solbegin
+\step{$1=(2a+3b)^2\geqslant4\cdot2a\cdot3b=24ab$，当且仅当 $2a=3b$ 时取等号.}
+\step{$\dfrac{2abc+d}{abcd}=\dfrac1{abc}+\dfrac2d\geqslant\dfrac{24}c+\dfrac2d=\left(\dfrac{24}c+\dfrac2d\right)(c+d)=26+\dfrac{24d}c+\dfrac{2c}d$}
+\step{$\geqslant26+2\sqrt{48}=26+8\sqrt3$，}
+\step{当 $a=\dfrac14$，$b=\dfrac16$，$c=\dfrac{2\sqrt3}{1+2\sqrt3}$，$d=\dfrac1{1+2\sqrt3}$ 时，两处等号同时成立，}
+\step{最小值为 $26+8\sqrt3$.}
+\solend
+\fi
+
+% === Q13 === 新定义 M 与配方最值；cases 块、\R 归一、半角括号与半角逗号（见 ⑤ 7）；
+%     解析 3 行，全在 04 页
+\item 定义 $M(x,y)=\begin{cases}x,x\geqslant y\\y,x<y\end{cases}$，设 $a=x^2+xy+x$,$b=4y^2+xy+2y$ ($x,y\in\R$)，则当 $M(a,b)$ 取到最小值时，$(x,y)=$\blankline[4.4em].
+
+\ifanswer
+\solbegin
+\step{$M(a,b)\geqslant\dfrac{a+b}2=\dfrac12\left(x+y+\dfrac12\right)^2+\dfrac32\left(y+\dfrac16\right)^2-\dfrac16\geqslant-\dfrac16$，}
+\step{末个等号成立当且仅当 $y=-\dfrac16$,$x+y=-\dfrac12$，即 $(x,y)=\left(-\dfrac13,-\dfrac16\right)$，}
+\step{此时 $a=b=-\dfrac16$，两处等号同时成立，所以所求为 $\left(-\dfrac13,-\dfrac16\right)$.}
+\solend
+\fi
+
+\end{enumerate}
+
+\bigsec{二、选择题}
+
+\begin{enumerate}
+\setcounter{enumi}{13}
+
+% === Q14 === 二次函数与不等式；括号原卷空白、4 个横排一行；解析 2 行，跨 04—05 页，故选 $C$
+\item 函数 $f(x)=(x-a)(x-b)$，其中 $a<b$，若 $c<d$，并有 $f(c)>0$,$f(d)<0$，那么，一定有\mbox{（\quad）}
+
+\keepwithprev
+A. $c<a<b<d$\qquad B. $a<c<b<d$\qquad C. $c<a<d<b$\qquad D. $a<c<d<b$
+
+\ifanswer
+\solbegin
+\step{$f(d)=(d-a)(d-b)<0\Rightarrow a<d<b$，$f(c)>0\Rightarrow c<a$ 或 $c>b$，}
+\step{而 $c<d<b$，只能有 $c<a$，因此 $c<a<d<b$，故选 $C$.}
+\solend
+\fi
+
+% === Q15 === 不等式恒成立；2×2 选项；解析 7 行，全在 05 页，故选 $D$
+\item 设 $a,b,c$ 是互不相等的正数，则下列不等式中不恒成立的是\mbox{（\quad）}
+
+\keepwithprev
+A. $\lvert a-b\rvert\leqslant\lvert a-c\rvert+\lvert b-c\rvert$\qquad B. $a^2+\dfrac1{a^2}\geqslant a+\dfrac1a$
+
+C. $\sqrt{a+3}-\sqrt{a+1}<\sqrt{a+2}-\sqrt a$\qquad D. $\lvert a-b\rvert+\dfrac1{a-b}\geqslant2$
+
+\ifanswer
+\solbegin
+\step{A. $\lvert a-b\rvert=\lvert(a-c)+(c-b)\rvert\leqslant\lvert a-c\rvert+\lvert b-c\rvert$，恒成立.}
+\step{B. 令 $t=a+\dfrac1a\geqslant2$，当且仅当 $a=1$ 时取等号，}
+\step{则 $a^2+\dfrac1{a^2}-a-\dfrac1a=t^2-t-2=(t-2)(t+1)\geqslant0$ 恒成立.}
+\step{C. 因为 $a>0$，所以 $\sqrt{a+3}-\sqrt{a+1}=\dfrac2{\sqrt{a+3}+\sqrt{a+1}}<\dfrac2{\sqrt{a+2}+\sqrt a}$}
+\step{$=\sqrt{a+2}-\sqrt a$ 恒成立.}
+\step{D. 取 $a=1$,$b=2$,$c=3$，则 $\lvert a-b\rvert+\dfrac1{a-b}=1-1=0<2$，不恒成立.}
+\step{故选 $D$.}
+\solend
+\fi
+
+% === Q16 === 二次型最值与不等式；2×2 选项；解析 8 行，跨 05—06 页，故选 $B$
+\item 已知 $a^2+b^2+c^2=1$，则下列说法中错误的是\mbox{（\quad）}
+
+\keepwithprev
+A. $ab+bc+ca$ 的最大值为 1\qquad B. $ab+bc+ca$ 的最小值为 $-1$
+
+C. $ab+bc$ 的最大值为 $\dfrac{\sqrt2}2$\qquad D. $ab+bc$ 的最小值为 $-\dfrac{\sqrt2}2$
+
+\ifanswer
+\solbegin
+\step{设 $S=ab+bc+ca$，则 $1+2S=(a+b+c)^2\geqslant0$，}
+\step{$2(1-S)=(a-b)^2+(b-c)^2+(c-a)^2\geqslant0$，所以 $-\dfrac12\leqslant S\leqslant1$.}
+\step{当 $(a,b,c)=\left(\dfrac1{\sqrt2},-\dfrac1{\sqrt2},0\right)$ 时取下界；当 $a=b=c=\dfrac1{\sqrt3}$ 时取上界.}
+\step{A 正确，B 错误.}
+\step{又 $1\pm\sqrt2(ab+bc)=\left(a\pm\dfrac b{\sqrt2}\right)^2+\left(c\pm\dfrac b{\sqrt2}\right)^2\geqslant0$，}
+\step{所以 $-\dfrac{\sqrt2}2\leqslant ab+bc\leqslant\dfrac{\sqrt2}2$. 当 $a=c=\dfrac12$，$b=\pm\dfrac1{\sqrt2}$ 时分别取到上下界，}% 原卷此处印 ASCII 句点，照录，见 ⑤ 8
+\step{C、D 正确.}
+\step{故选 $B$.}
+\solend
+\fi
+
+% === Q17 === 判别式与不等式；\Delta 等腰偏高 2 处（见 ⑤ 3）；2×2 选项；
+%     解析 5 行，全在 06 页，故选 $B$
+\item 设 $a,b,c$ 均为正数，若一元二次方程 $ax^2+bx+c=0$ 有实根，则\mbox{（\quad）}
+
+\keepwithprev
+A. $\max\{a,b,c\}\geqslant\dfrac12(a+b+c)$\qquad B. $\max\{a,b,c\}\geqslant\dfrac49(a+b+c)$
+
+C. $\max\{a,b,c\}\leqslant\dfrac14(a+b+c)$\qquad D. $\max\{a,b,c\}\leqslant\dfrac13(a+b+c)$
+
+\ifanswer
+\solbegin
+\step{设 $M=\max\{a,b,c\}>0$，由 $\Delta=b^2-4ac\geqslant0$，得 $ac\leqslant\dfrac{b^2}4\leqslant\dfrac{M^2}4$.}% \Delta 等腰偏高，见 ⑤ 3
+\step{由 $(M-a)(M-c)\geqslant0$，得 $M(a+c)\leqslant M^2+ac\leqslant\dfrac54M^2$}
+\step{$\Rightarrow a+b+c\leqslant\dfrac54M+M=\dfrac94M$，因此 $M\geqslant\dfrac49(a+b+c)$，B 正确.}
+\step{取 $a=b=4$,$c=1$，则 $\Delta=0$，且 $\dfrac{M}{a+b+c}=\dfrac49$，A、C、D 均不成立.}
+\step{故选 $B$.}
+\solend
+\fi
+
+\end{enumerate}
+
+\bigsec{三、解答题}
+
+\begin{enumerate}
+\setcounter{enumi}{17}
+
+% === Q18 === 不等式证明两法；红字"法一（比较法）：""法二（基本不等式）："排 \stepm（见 ⑤ 5）；
+%     解析 7 行（5 \step ＋ 2 \stepm），全在 07 页
+\item 已知 $a,b$ 都是非负实数，试按以下要求用两种方法求证：$a^3+b^3\geqslant\sqrt{ab}(a^2+b^2)$.
+
+（证法一用比较法证明；证法二利用基本不等式证明. ）
+
+\ifanswer
+\solbegin
+\stepm{法一（比较法）：}{不妨设 $a\geqslant b\geqslant0$，则 $\sqrt a\geqslant\sqrt b$，$a^2\sqrt a\geqslant b^2\sqrt b$.}% 原卷红字标签，按 高一191 成例排 \stepm
+\step{$a^3+b^3-\sqrt{ab}(a^2+b^2)=(\sqrt a-\sqrt b)(a^2\sqrt a-b^2\sqrt b)\geqslant0$，}
+\step{因此 $a^3+b^3\geqslant\sqrt{ab}(a^2+b^2)$，等号当且仅当 $a=b$ 时成立.}
+\stepm{法二（基本不等式）：}{由基本不等式得 $a^2+b^2\geqslant2ab$,$a+b\geqslant2\sqrt{ab}$，}% 原卷红字标签；半角逗号照录
+\step{两式均当且仅当 $a=b$ 时取等号，}
+\step{因而 $a^3+b^3=(a+b)(a^2+b^2-ab)\geqslant\dfrac12(a+b)(a^2+b^2)\geqslant\sqrt{ab}(a^2+b^2)$，}
+\step{等号当且仅当 $a=b$ 时成立.}
+\solend
+\fi
+
+% === Q19 === 不等式恒成立＋方程实根＋配方最值；题干"有实数解. 求"照录（见 ⑤ 4）；
+%     解析 12 行（(1) 3 行＋(2) 9 行），跨 07—08 页
+\item (1) 若不等式 $\sqrt x+\sqrt y\leqslant k\sqrt{3x+y}$ 对于任意正实数 $x$、$y$ 成立，求 $k$ 的最小值.
+
+(2) 设 $a,b\in\R$，若关于 $x$ 的方程 $x^4+ax^3+bx^2+ax+1=0$ 有实数解. 求 $a^2+b^2$ 的最小值，并求此时 $a,b$ 的值.
+
+\ifanswer
+\solbegin
+\step{(1) 配方得 $\dfrac43(3x+y)-(\sqrt x+\sqrt y)^2=\dfrac13(3\sqrt x-\sqrt y)^2\geqslant0$，}
+\step{因此，对任意正实数 $x,y$，均有 $\sqrt x+\sqrt y\leqslant\dfrac{2\sqrt3}3\sqrt{3x+y}$，}% 半角逗号，题干用顿号，逐处照录，见 ⑤ 10
+\step{当 $y=9x$ 时取等号，此时原不等式要求 $k\geqslant\dfrac{2\sqrt3}3$，所以 $k$ 的最小值为 $\dfrac{2\sqrt3}3$.}
+\step{(2) 设原方程的一个实根为 $x_0$，则 $x_0\ne0$.}
+\step{两边除以 $x_0^2$，令 $t=x_0+\dfrac1{x_0}$，}
+\step{得 $t^2+at+b-2=0$,$t^2-4=\left(x_0-\dfrac1{x_0}\right)^2\geqslant0$，于是 $b=2-t^2-at$，}
+\step{配方得 $a^2+b^2=a^2+(at+t^2-2)^2=(t^2+1)\left(a+\dfrac{t(t^2-2)}{t^2+1}\right)^2+\dfrac{(t^2-2)^2}{t^2+1}$}
+\step{$\geqslant\dfrac{(t^2-2)^2}{t^2+1}=\dfrac45+\dfrac{(t^2-4)(5t^2-4)}{5(t^2+1)}\geqslant\dfrac45$，}
+\step{等号成立当且仅当 $t^2=4$,$a=-\dfrac{t(t^2-2)}{t^2+1}=-\dfrac{2t}5$,$b=-\dfrac25$，}
+\step{当 $t=2$ 时，$a=-\dfrac45$，$b=-\dfrac25$，原方程有实根 $x=1$；}
+\step{当 $t=-2$ 时，$a=\dfrac45$，$b=-\dfrac25$，原方程有实根 $x=-1$；}
+\step{因此 $a^2+b^2$ 的最小值为 $\dfrac45$，此时 $a=\pm\dfrac45$，$b=-\dfrac25$.}
+\solend
+\fi
+
+\end{enumerate}
+
+\end{document}
