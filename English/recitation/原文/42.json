@@ -48,12 +48,13 @@
   },
   {
    "no": 7,
-   "zh": "7 因准备不充分，投资项目中意外不断，旧的问题还没来得及妥善处置，新的问题就纷至沓来。",
+   "zh": "因准备不充分，投资项目中意外不断，旧的问题还没来得及妥善处置，新的问题就纷至沓来。",
    "hint": null,
    "en": "Due to inadequate preparation, unexpected issues kept emerging in the investment program, so the new problems poured in one after another before the old ones could be properly addressed.",
    "alt": []
   }
  ],
  "proverb": null,
- "warns": []
+ "warns": [],
+ "note": "第 7 题中文句首的 7 是题号，已从题干移除；原文 HTML 保留。"
 }
