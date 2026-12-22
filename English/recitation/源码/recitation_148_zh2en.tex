@@ -1,0 +1,72 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{xeCJK}
+\usepackage{fontspec}
+\usepackage{xcolor}
+\usepackage{geometry}
+\usepackage[protrusion=true]{microtype}
+\geometry{margin=1.8cm,top=1.9cm}
+\linespread{1.25}
+
+\setmainfont{Baskerville}
+\setCJKmainfont{Songti SC}
+
+\definecolor{tipblue}{RGB}{0,95,160}
+\definecolor{rulegray}{RGB}{190,190,190}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+% 极长的英文单句（如第 135 期第 3 条）偶尔会差 <1pt 排不进一行、
+% 且落在 \hangindent 悬挂段落里（\emergencystretch 对悬挂缩进无效）。
+% \hfuzz 只抑制 <1pt 的、视觉不可见的水平溢出警告，不改变任何排版。
+\hfuzz=1pt
+\newcommand{\num}[1]{\makebox[1.9em][r]{#1.}\hspace{0.3em}}
+\newcommand{\wline}{\noindent\rule{\linewidth}{0.4pt}}
+% 中文题干：宋体粗体；提示词：蓝色小字；英文句子：Baskerville 正体
+\newcommand{\prompt}[1]{\emph{\textcolor{tipblue}{\small（#1）}}}
+
+\begin{document}
+\pagestyle{plain}
+\begin{center}
+{\LARGE\bfseries 上海高考高分翻译背诵 \quad 148}\\[0.25em]
+{\large 24二模-黄浦　2026-12-22 \quad\ 默写（中 $\to$ 英）}\\[0.35em]
+{\footnotesize 来源：微信公众号「发现之旅 速来记单词」· 2026-12-22 · 赵文瀚}
+\end{center}
+
+\vspace{0.4em}
+\noindent\begin{tabular}{@{}p{0.33\textwidth}@{}p{0.34\textwidth}@{}p{0.33\textwidth}@{}}
+姓名：\underline{\hspace{2.0cm}} & 日期：\underline{\hspace{2.0cm}} & 得分：\underline{\hspace{1.4cm}}\,/\enspace 4 \\
+\end{tabular}
+
+\vspace{0.5em}
+\noindent{\small 根据中文句子与提示词写出英文翻译，题号沿用原文。}
+
+\vspace{0.8em}
+\num{1}\textbf{点击此处可获取更多信息。}\prompt{find}
+
+\vspace{0.3em}
+
+\wline\vspace{0.3em}
+\wline
+
+\num{2}\textbf{禁止汽车进入市中心的计划得到了当地居民的坚定支持。}\prompt{plan}
+
+\vspace{0.3em}
+
+\wline\vspace{0.3em}
+\wline
+
+\num{3}\textbf{我们不确定这种新药是否有效，但这项新研究确实增加了证明其效果的可能性。}\prompt{work}
+
+\vspace{0.3em}
+
+\wline\vspace{0.3em}
+\wline
+
+\num{4}\textbf{受到优秀运动员们为梦想和荣誉全力以赴的可贵精神的影响，很多年轻人喜欢上了看乒乓球比赛，并开始学习打乒乓。}\prompt{fond}
+
+\vspace{0.3em}
+
+\wline\vspace{0.3em}
+\wline
+
+\end{document}
