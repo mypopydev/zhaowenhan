@@ -1,0 +1,430 @@
+% 高一i_复旦附中_12月阶段检测.tex
+%   —— 高一上数学"2026--2027 年复旦附中高一上 12 月阶段练习"（讲评版；试卷版/答案版/紧凑版）
+% 试卷版：xelatex 高一i_复旦附中_12月阶段检测.tex
+% 答案版：xelatex "\def\isanswer{1}\input{高一i_复旦附中_12月阶段检测.tex}"
+% 紧凑版：xelatex "\def\iscompact{1}\input{高一i_复旦附中_12月阶段检测.tex}"
+%
+% ① 原始材料：微信公众号"魔都数学加油站"连载试卷，原文
+% https://mp.weixin.qq.com/s/Y3f8-tVXZJpXgvBsKXatNw
+% 标题"27学年高一195——2026-2027年上海市复旦附中高一上12月阶段检测"，
+% 发布 2026-12-22。**编号特殊**：原卷连载号 195 与已入库的
+% 高一195_上戏附中_期中（连载 195）撞号，但学校与卷子完全不同，
+% 按用户指定改用字母号 高一i，basename 全程 高一i_复旦附中_12月阶段检测
+% （原图目录、.tex、三版 PDF、figures 前缀一律 gaoi_）。这是继
+% 高一d—高一h 之后的第九份字母卷，数字号段完整留给未来正牌连载卷；
+% 材料流转表连载号一格记"—"。原卷卷面标题"2026-2027 年复旦附中
+% 高一上 12 月阶段练习"（公众号标题作"12月阶段检测"，卷面印"12 月阶段练习"，
+% 按"标题行照卷面"口径照录；卷面未印副标题、未印连载号；年份后印"年"字，
+% 年份区间按全稿惯例排 en dash）。
+% 正文为 11 张 PNG 页：01、04、05、07、09、11 页 2560×3620，
+% 02、03、06、08、10 页 4762×6735（同一篇各页分辨率混排，逐页按
+% 各自分辨率放大核对）。11 页全为试卷正文页：01 页页顶为卷首标题，
+% 11 页上半为 Q18 (3) 解析收尾 1 行、下半仅粉红斜水印，仍是试卷页、
+% 解析照录；无封面页、目录页、二维码或宣传页，本批无装饰图。
+% 体例：2026-2027 学年高一上讲评版，填空自第 3 题起（第 1、2 题未在该文中发布）；
+% 填空 3—10（8 题，01 页"一、填空题"自 Q3 起）、选择 11—14（4 题，
+% 04 页中部"二、选择题"自 Q11 起）、解答 15—18（4 题，
+% 06 页下部"三、解答题"自 Q15 起），共 16 题。**16 题逐题都印【解析】**，
+% 无只印【答案】而无【解析】的题、无把答案印在题干括号内的题
+% （Q11—Q14 题干括号内均留空，答案在解析末句"故选"），
+% 故答案版【解析】标记数 = 16 = 全卷题数；11 页逐页放大核实，未臆断、未补造解析。
+% 题目、答案、解析均据原图转录；卷面粉红色斜水印"魔都数学加油站"及
+% 公众号页脚未录入。全卷末题为第 18 题，无附加题节。
+%
+% 副标题（本份重点）：原卷未印副标题。本稿按"知识模块"口径由本卷 16 题内容
+% 逐题统计判定，标作"函数"，**不硬套**近期期中卷"集合与常用逻辑用语、不等式、函数"
+% 或 10 月月考"集合与常用逻辑用语、不等式"。逐题按考查主模块归类：
+%   函数 16 题（Q3—Q18）——分段函数与递推、指数/对数/幂函数及其图像与
+%     单调性、换底公式与常用对数、奇偶性与严格单调性、零点个数、
+%     新定义函数与函数方程、集合型函数 S_t 等，全部落在函数章节及其性质应用；
+%   Q6 基本不等式型最值、Q13 科学记数法与常用对数、Q18 集合 S_t 与
+%   严格单调性证明，均为函数性质的工具或载体，非独立的集合／不等式章节。
+% 按 高一53 头注"两类均超三分之一，故并标"的口径不构成并标条件，
+% 与同校 高一115（10 月阶段练习）、高一189（12 月月考）等函数模块卷口径一致。
+%
+% ② 与原卷的排版差异／照录项清单：
+%   ① 原文从第 3 题起，本稿保留原题号；共 16 题三节，三节各自一个 enumerate +
+%      \setcounter{enumi}{2}/{10}/{14}（不贯穿），用 \examtitlest[3] 起手；
+%      三节节首题号 3／11／15 逐页放大确认；
+%   ② 全卷 16 题一律 \ifanswer → \solbegin → \step → \solend → \fi，
+%      无 \ans{}、无括号印答案的题；Q11—Q14 解析末句"故选 $B$/$D$/$D$/$C$"
+%      不另提 \ans{}；125 条 \step 与原卷印刷行相等（跨页解析按印刷行接排）；
+%   ③ 原卷卷面未印副标题，本稿按知识模块统计口径补出"函数"（见上"副标题"段）；
+%   ④ 选择题括号一律 \mbox{（\quad）} 留空，选项段前按惯例各加 \keepwithprev；
+%      选项行数按原卷实际印刷：Q11、Q13 为 4 个横排一行，
+%      Q14 为 2×2 两行；Q12 四个选项为**四幅坐标图**（05 页上部），
+%      裁 figures/gaoi_q12.png 作题目配图、三版都出；
+%      原卷填空横线按全稿惯例排 \blankline[4.4em]（Q3—Q10）；
+%      解答题不留作答区、不加 \anspace（原卷为讲评版）；
+%   ⑤ 数集：Q6、Q7、Q9、Q11、Q16、Q17 等处原卷印正体粗体 R，归一 \R；
+%      Q7"$k\in\Q$"原卷印粗体 Q，归一 \Q；Q13"$n\in Z$"归一 \Z；
+%      绝对值排 \lvert…\rvert（Q10、Q12、Q11 解析的 $y=\lvert x\rvert$），
+%      集合描述竖线排 \mid（Q18"$S_t=\{x\mid f(x)\geqslant f(t)\}$"），
+%      不等号按全稿惯例一律 \leqslant／\geqslant（禁 \le/\ge/\leq/\geq）；
+%      本卷无补集上划线、无 \varnothing 用例；Q18 (2)"$S_{t_1}\subseteq S_{t_2}$"
+%      与原卷真子集符号按 \subseteq 照录（原卷印带下划线的 ⊆）；
+%   ⑥ 判别式 \Delta／\triangle：全卷无判别式用例，也无 cases 内的等腰偏高
+%      三角与扁等边三角混用问题；
+%   ⑦ "图像"／"图象"：逐页扫描 11 页，全卷只用"图像"（Q7 解析
+%      "$f(x)$ 的图像关于原点对称或者关于 $y$ 轴对称"／"当 $f(x)$ 的图像关于
+%      $y$ 轴对称时"、Q12 题干"的图像大致为"、Q15 题干"且其图像关于 $y$ 轴对称"
+%      与解析"图像不关于 $y$ 轴对称"），无"图象"用例，逐处照录、未统一；
+%      中文弯引号照录：Q16"$R$ 上的"局部奇函数""多处、Q18"$A$ 是对称集"；
+%      圈数字①②③在 Q14 条件与 Q16 解析按文本模式照录；
+%   ⑧ 半角逗号在并列数学式组之间逐处照录（Q5"$\log_{15}3=a,15^b=2$"、
+%      Q7"$k\in\Q,0<a<b$"、"$f(x)=x^k,\ x\in[-b,-a]\cup[a,b]$"、
+%      Q8"$P(t)=(t-r)L(t)$" 前后的 "$1-r,2-r$"、Q9"$f(x)=x+c,\ g(x)=x^2+c$"、
+%      Q10"$a,b$"、"$b-M\leqslant0,\ b+M\geqslant1$"、"$a=2,\ b=\dfrac12$"、
+%      Q14"$x_1\geqslant0,\ x_2\geqslant0,\ x_1+x_2\leqslant1$"、
+%      Q17"$a=3^m>0$，$u=3^x+3^{-x}$" 等）；中文叙述里的全角逗号／顿号照录
+%      （Q13"17 世纪初，约翰·纳皮尔发明了对数，大大简化了运算."、
+%      Q14"定义域为 $[0,1]$ 上的函数"、Q17"取正整数 $n$ 使"、
+%      Q18"设 $m\in\R$，$f(x)=$"）；行末西文句点 ASCII `.`；
+%      中文与半角数字间空一格照录（Q13"17 世纪初""任何一个正实数"）；
+%   ⑨ 复杂式照录别简化：Q3 cases 分段递推与 $2027=4\times507-1$ 的
+%      "$f(2027)=\cdots=f(3)=f(-1)=\log_3 1=0$"、Q5 换底公式连等
+%      $\dfrac{\log_{15}4+\log_{15}9}{\log_{15}15-\log_{15}3}
+%      =\dfrac{2\log_{15}2+2\log_{15}3}{1-\log_{15}3}=\dfrac{2b+2a}{1-a}$、
+%      Q8"$P(t)=(t-r)L(t)$" 与 $-k(4-9k)\leqslant0$、
+%      Q10"$-\log_4(2^t-1)>0$" 与 $\dfrac{M+\lvert b\rvert+2}{\lvert 2-a\rvert}$、
+%      Q17"$t=\dfrac{u+\sqrt{u^2-4}}2$" 与 $2\cdot3^n(5\cdot3^n-4\cdot3^m)$、
+%      Q18"$Q(u)-Q(v)=(v-u)(2m-u-v)>0$" 与 $m+\sqrt{m^2+8}$；
+%   ⑩ 存疑照录（未订正）：Q8 解析"$4-2^x$ 在 $[1,+\infty)$ 上严格递减、
+%      值域为 $(-\infty,2]$"按原卷照录；Q10 原不等式两处原卷印
+%      "$\leqslant M$" 的 $M$ 未声明正负，照录；Q14 解析"所以 $p$ 为假命题"
+%      前一句"$[0,1)$ 上恒为 0"照录；Q17 (2)"由 $(3^x-1)^2\geqslant0$ 得 $u\geqslant2$"
+%      与 (3)"题设不等式等价于 $h(f(n+1))\geqslant h(-f(n))$" 均照录未改；
+%      Q18 (2)"若 $m<1$，则 $m,1\in D$ 且 $m<1$"、Q18 (3)"任取 $t\in D$ 和
+%      $x\in S_t$" 均照录；中文标点半角／全角逐处照录、未统一。
+%
+% 全卷插图清单（逐页放大通读 11 页确认）：**1 幅插图**——Q12 四选项坐标曲线图
+% （05 页上部，四幅 $y=x/\lvert x^2-2\rvert$ 候选图像 A—D，各含虚线渐近线、
+% 坐标轴与原点标记），题目配图三版都出，裁 figures/gaoi_q12.png；
+% 其余 10 页逐页放大确认无插图、无表格图、无示意图。
+
+\documentclass[11pt,a4paper]{article}
+\usepackage{common}
+
+\begin{document}
+
+\examtitlest[3]{2026--2027 年复旦附中高一上 12 月阶段练习}{函数}
+
+\bigsec{一、填空题}
+
+\begin{enumerate}
+\setcounter{enumi}{2}
+
+% === Q3 === cases 分段函数递推；解析 1 行
+\item 已知 $f(x)=\begin{cases}f(x-4),&x\geqslant0\\ \log_3(-x),&x<0\end{cases}$，则 $f(2027)$ 的值为\blankline[4.4em].
+
+\ifanswer
+\solbegin
+\step{$2027=4\times507-1$，得 $f(2027)=\cdots=f(3)=f(-1)=\log_3 1=0$.}
+\solend
+\fi
+
+% === Q4 === 指数与幂函数单调性解不等式；解析 2 行
+\item 不等式 $x^5+5^x>6$ 的解集为\blankline[4.4em].
+
+\ifanswer
+\solbegin
+\step{函数 $x^5$ 和 $5^x$ 在 $\R$ 上都严格递增，且 $1^5+5^1=6$，所以原不等式等价于 $x>1$，}
+\step{解集为 $(1,+\infty)$.}
+\solend
+\fi
+
+% === Q5 === 换底公式；解析 1 行（连等长式）
+\item 若 $\log_{15}3=a,15^b=2$，用 $a$、$b$ 表示 $\log_5 36=$\blankline[4.4em].
+
+\ifanswer
+\solbegin
+\step{$\log_5 36=\dfrac{\log_{15}36}{\log_{15}5}=\dfrac{\log_{15}4+\log_{15}9}{\log_{15}15-\log_{15}3}=\dfrac{2\log_{15}2+2\log_{15}3}{1-\log_{15}3}=\dfrac{2b+2a}{1-a}$.}
+\solend
+\fi
+
+% === Q6 === 奇函数与待定常数；解析 2 行
+\item 已知 $y=f(x)$ 是定义在 $\R$ 上的奇函数，且当 $x\leqslant0$ 时，$f(x)=2^x-x+b$（其中 $b$ 为给定的常数），则 $f(2)=$\blankline[4.4em].
+
+\ifanswer
+\solbegin
+\step{由奇函数性质得 $f(0)=0$，故 $1+b=0$，即 $b=-1$，}
+\step{因此 $f(2)=-f(-2)=-\left(\dfrac14+2-1\right)=-\dfrac54$.}
+\solend
+\fi
+
+% === Q7 === 幂函数对称性；\Q；解析 12 行，跨 01—02 页
+\item 已知 $k\in\Q,0<a<b$，函数 $y=x^k-2$ 的定义域为 $[-b,-a]\cup[a,b]$. 若函数 $y=x^k-2$ 在区间 $[a,b]$ 上的最大值为 5，最小值为 2，则函数 $y=x^k-2$ 在区间 $[-b,-a]$ 上的最大值与最小值的和为\blankline[4.4em].
+
+\ifanswer
+\solbegin
+\step{令 $f(x)=x^k,\ x\in[-b,-a]\cup[a,b]$，}
+\step{由幂函数的性质，得 $f(x)$ 的图像关于原点对称或者关于 $y$ 轴对称，}
+\step{又因为函数 $y=f(x)-2$ 在区间 $[a,b]$ 上的最大值为 5，最小值为 2，}
+\step{所以，当 $f(x)$ 的图像关于原点对称时，}
+\step{$f(x)$ 在区间 $[a,b]$ 上的最大值为 7，最小值为 4，}
+\step{$f(x)$ 在区间 $[-b,-a]$ 上的最大值为 $-4$，最小值为 $-7$，}
+\step{于是 $y=f(x)-2$ 在区间 $[-b,-a]$ 上的最大值为 $-6$，最小值为 $-9$，}
+\step{所以 $y=x^k-2$ 在区间 $[-b,-a]$ 上的最大值与最小值的和为 $-6-9=-15$；}
+\step{同理可得，当 $f(x)$ 的图像关于 $y$ 轴对称时，}
+\step{$y=f(x)-2$ 在区间 $[-b,-a]$ 上的最大值为 5，最小值为 2，}
+\step{所以 $y=x^k-2$ 在区间 $[-b,-a]$ 上的最大值与最小值的和为 $2+5=7$；}
+\step{因此，$y=x^k-2$ 在区间 $[-b,-a]$ 上的最大值与最小值的和为 7 或 $-15$.}
+\solend
+\fi
+
+% === Q8 === 分段函数零点个数与参数；解析 11 行，跨 02—03 页
+\item 设 $f(x)=\begin{cases}x^2,&x<1\\ -2^x+4,&x\geqslant1\end{cases}$ 且函数 $y=(2-3k)f^2(x)+(k-2)f(x)+k$ 有 5 个零点，则实数 $k$ 的取值范围是\blankline[4.4em].
+
+\ifanswer
+\solbegin
+\step{设 $t=f(x)$，记 $P(t)=(2-3k)t^2+(k-2)t+k$.}
+\step{由 $x^2=t$ 中满足 $x<1$ 的根的个数，以及 $4-2^x$ 在 $[1,+\infty)$ 上严格递减、}
+\step{值域为 $(-\infty,2]$，得 $f(x)=t$ 在 $0<t<1$ 时有 3 个解，}
+\step{在 $t=0$ 或 $1\leqslant t\leqslant2$ 时有 2 个解，其余情形有 1 个解.}
+\step{当 $k=0$ 时，$P(t)=2t(t-1)$，两根 $0,1$ 各对应 2 个零点，共 4 个.}
+\step{当 $k\ne0$ 时，$P(0)=k$ 与 $P(1)=-k$ 异号，且 $P$ 在 $[0,1]$ 上连续.}
+\step{由零点存在定理，$P(t)$ 在 $(0,1)$ 内有一根 $r$，对应 3 个零点.}
+\step{$0,1$ 均非 $P(t)$ 的根，恰有 5 个零点等价于 $P(t)$ 的另一根在 $(1,2]$ 内.}
+\step{写成 $P(t)=(t-r)L(t)$，其中 $L(t)$ 为一次式或非零常数.}
+\step{$1-r,2-r$ 均为正，且 $P(1)\ne0$，另一根在 $(1,2]$ 内等价于 $L(1)L(2)\leqslant0$，}
+\step{即 $P(1)P(2)=-k(4-9k)\leqslant0$. 结合 $k\ne0$，得 $k\in\left(0,\dfrac49\right]$.}
+\solend
+\fi
+
+% === Q9 === 严格单调函数与函数方程；解析 4 行
+\item 已知 $y=f(x)$ 为定义在 $\R$ 上的严格单调函数，且对任意 $x\in\R$，都有 $f(f(x)-x)=1$ 且 $f(g(x)-x^2)=1$ 成立，则 $f(1)+g(1)=$\blankline[4.4em].
+
+\ifanswer
+\solbegin
+\step{令 $c=f(0)$，则 $f(c)=1$.}
+\step{由 $f$ 严格单调，函数值相同的两个自变量必相等，因此对任意 $x$，}
+\step{有 $f(x)-x=g(x)-x^2=c$，于是 $f(x)=x+c,\ g(x)=x^2+c$，}
+\step{由 $f(c)=2c=1$ 得 $c=\dfrac12$，所以 $f(1)+g(1)=2+2c=3$.}
+\solend
+\fi
+
+% === Q10 === 对数型函数一致有界与最小 M；\lvert…\rvert；解析 10 行，跨 03—04 页
+\item 已知存在实数 $a,b$，使得对任意的 $x>0$，不等式 $\left\lvert\log_2(4^x+1)-ax-b\right\rvert\leqslant M$ 恒成立，则实数 $M$ 的最小值为\blankline[4.4em].
+
+\ifanswer
+\solbegin
+\step{令 $h(x)=\log_2(1+4^{-x})$，则 $0<h(x)<1$，}
+\step{原不等式化为 $\left\lvert(2-a)x+h(x)-b\right\rvert\leqslant M$.}
+\step{因此 $\lvert 2-a\rvert x\leqslant M+\lvert b\rvert+1$ 对所有 $x>0$ 成立.}
+\step{若 $a\ne2$，取 $x=\dfrac{M+\lvert b\rvert+2}{\lvert 2-a\rvert}$ 即得矛盾，故 $a=2$.}
+\step{任取 $t\in(0,1)$，令 $x=-\log_4(2^t-1)>0$，即有 $h(x)=t$，}
+\step{所以 $h(x)$ 的值域为 $(0,1)$.}
+\step{由 $\lvert h(x)-b\rvert\leqslant M$，得 $(0,1)\subseteq[b-M,b+M]$，从而 $b-M\leqslant0,\ b+M\geqslant1$，}
+\step{故 $2M\geqslant1$.}
+\step{取 $a=2,\ b=\dfrac12$，$0<h(x)<1$，原不等式在 $M=\dfrac12$ 时恒成立，}
+\step{故最小值为 $\dfrac12$.}
+\solend
+\fi
+
+\end{enumerate}
+
+\bigsec{二、选择题}
+
+\begin{enumerate}
+\setcounter{enumi}{10}
+
+% === Q11 === 相同函数判定；四选项横排一行；解析 3 行，故选 $B$
+\item 下列函数中，与函数 $y=x$ 是相同函数的是\mbox{（\quad）}
+
+\keepwithprev
+A. $y=2^{\log_2 x}$\qquad B. $y=\log_2 2^x$\qquad C. $y=\sqrt[4]{x^4}$\qquad D. $y=\dfrac{x^2}{x}$
+
+\ifanswer
+\solbegin
+\step{$B$ 的定义域为 $\R$，且 $\log_2 2^x=x$.}
+\step{$A$ 只在 $x>0$ 时有定义，$D$ 只在 $x\ne0$ 时有定义，$C$ 的解析式化简为 $y=\lvert x\rvert$.}
+\step{故选 $B$.}
+\solend
+\fi
+
+% === Q12 === 题目配图（四幅候选坐标图，三版都出）；解析 3 行，故选 $D$
+\needvspace{8cm}
+\item 函数 $y=\dfrac{x}{\left\lvert x^2-2\right\rvert}$ 的图像大致为\mbox{（\quad）}
+
+\keepwithprev
+\begin{center}
+% 四选项坐标图取 05 页上部，去粉色水印、去色、对比拉伸、2× LANCZOS 放大；三版都出
+\includegraphics[width=0.92\textwidth]{figures/gaoi_q12.png}
+\end{center}
+
+\ifanswer
+\solbegin
+\step{$x=0$ 时 $y=0$，图像经过原点.}
+\step{当 $0<x<\sqrt2$ 时，分子、分母均为正，故原点右侧的中间支位于 $x$ 轴上方.}
+\step{故选 $D$.}
+\solend
+\fi
+
+% === Q13 === 常用对数与科学记数法估 5^1000 最高位；\Z；解析 3 行，故选 $D$
+\item 17 世纪初，约翰·纳皮尔发明了对数，大大简化了运算. 根据科学记数法，任何一个正实数 $N$ 都可以表示成 $N=a\times10^n(1\leqslant a<10,n\in\Z)$ 的形式，若两边取常用对数，则有 $\lg N=n+\lg a$. 由此，可以估计 $5^{1000}$ 的最高位的数值为\mbox{（\quad）}
+
+\keepwithprev
+A. 6\qquad B. 7\qquad C. 8\qquad D. 9
+
+\ifanswer
+\solbegin
+\step{设 $5^{1000}=a\times10^n(1\leqslant a<10,n\in\Z)$，则 $\lg 5^{1000}=n+\lg a$，}
+\step{因为 $\lg 5^{1000}=1000\lg 5\approx698.97=698+0.97$，所以 $\lg a\approx0.97$，}
+\step{故 $9<a<10$，所以 $5^{1000}$ 的最高位的数值为 9. 故选 $D$.}
+\solend
+\fi
+
+% === Q14 === 三条件函数与两命题；圈数字 ①②③ 文本模式；2×2 选项；解析 12 行，故选 $C$
+\item 定义域为 $[0,1]$ 上的函数 $y=f(x)$ 满足以下三个条件：① $f(1)=1$；②对任意 $x\in[0,1]$，$f(x)\geqslant0$ 成立；③当 $x_1\geqslant0,\ x_2\geqslant0,\ x_1+x_2\leqslant1$ 时，总有 $f(x_1)+f(x_2)\leqslant f(x_1+x_2)$ 成立. 有下列两个命题：
+
+命题 $p$：函数 $y=f(x)$ 在定义域 $[0,1]$ 上是严格增函数；
+
+命题 $q$：对任意 $x\in[0,1]$，都有 $f(x)\leqslant2x$ 成立.
+
+则下列说法正确的是\mbox{（\quad）}
+
+\keepwithprev
+A. $p$ 为真命题，$q$ 为真命题\qquad B. $p$ 为真命题，$q$ 为假命题
+
+C. $p$ 为假命题，$q$ 为真命题\qquad D. $p$ 为假命题，$q$ 为假命题
+
+\ifanswer
+\solbegin
+\step{取 $f(x)=0\ (0\leqslant x<1),\ f(1)=1$.}
+\step{当 $x_1+x_2<1$ 时，③两端均为 0.}
+\step{当 $x_1+x_2=1$ 时，③右端为 1，左端至多为 1.}
+\step{该函数满足①②③，在 $[0,1)$ 上恒为 0，所以 $p$ 为假命题.}
+\step{对任意满足①②③的 $f$，}
+\step{取 $x_1=x_2=0$，得 $0\leqslant f(0)\leqslant2f(0)\leqslant f(0)$，}
+\step{且由 $2f(0)\leqslant f(0)$ 得 $f(0)=0$.}
+\step{对 $0\leqslant u<v\leqslant1$，有 $f(v)\geqslant f(u)+f(v-u)\geqslant f(u)$.}
+\step{任取 $0<x\leqslant1$，取正整数 $n$ 使 $nx\leqslant1<(n+1)x$.}
+\step{反复用③得 $nf(x)\leqslant f(nx)\leqslant f(1)=1$.}
+\step{又 $1<(n+1)x\leqslant2nx$，所以 $f(x)\leqslant\dfrac1n<2x$. 因此 $q$ 为真命题.}
+\step{故选 $C$.}
+\solend
+\fi
+
+\end{enumerate}
+
+\bigsec{三、解答题}
+
+\begin{enumerate}
+\setcounter{enumi}{14}
+
+% === Q15 === 幂函数系数与偶函数、分数指数幂不等式；解析 9 行，跨 06—07 页
+\item 已知 $f(x)=(2m^2-m)x^{2m-3}$，$y=f(x)$ 是幂函数且其图像关于 $y$ 轴对称.
+
+(1) 求实数 $m$ 的值；
+
+(2) 解关于 $a$ 的不等式 $(a-1)^m<(2a-3)^m$.
+
+\ifanswer
+\solbegin
+\step{(1) 幂函数的系数为 1，所以 $2m^2-m=1$，即 $(2m+1)(m-1)=0$，}
+\step{解得 $m=-\dfrac12$ 或 $m=1$.}
+\step{当 $m=1$ 时，$f(x)=x^{-1}$，且 $f(-1)\ne f(1)$，图像不关于 $y$ 轴对称.}
+\step{当 $m=-\dfrac12$ 时，$f(x)=x^{-4}$，定义域关于原点对称，}
+\step{且 $f(-x)=(-x)^{-4}=f(x)$，满足题设.}
+\step{所以 $m=-\dfrac12$.}
+\step{(2) 两边的底数均须为正，即 $a-1>0$ 且 $2a-3>0$，得 $a>\dfrac32$.}
+\step{函数 $y=x^{-\frac12}=\dfrac1{\sqrt x}$ 在 $(0,+\infty)$ 上严格递减，}
+\step{所以原不等式等价于 $a-1>2a-3$，即 $a<2$. 因此解集为 $\left(\dfrac32,2\right)$.}
+\solend
+\fi
+
+% === Q16 === "局部奇函数"新定义；cases 两段；解析 11 行，跨 07—08 页
+\item 对于函数 $y=f(x)$，$x\in\R$，若存在 $x_0\in\R$，满足 $f(-x_0)=-f(x_0)$，则称 $y=f(x)$ 是 $\R$ 上的“局部奇函数”.
+
+(1) 设 $f(x)=x^2-5x-1$，判断函数 $y=f(x)$ 是否为 $\R$ 上的“局部奇函数”，并说明理由；
+
+(2) $f(x)=\begin{cases}\log_2(x^2-2mx),&x\geqslant2\\ -3,&x<2\end{cases}$，若函数 $y=f(x)$ 是 $\R$ 上的“局部奇函数”，求实数 $m$ 的取值范围.
+
+\ifanswer
+\solbegin
+\step{(1) $f(x)+f(-x)=2x^2-2$.}
+\step{取 $x_0=1$，有 $f(x_0)+f(-x_0)=0$，所以 $f$ 是 $\R$ 上的“局部奇函数”.}
+\step{(2) 函数在 $\R$ 上有定义，当且仅当对一切 $x\geqslant2$ 都有 $x(x-2m)>0$.}
+\step{由于 $x\geqslant2>0$，这等价于 $2-2m>0$，即 $m<1$.}
+\step{条件 $f(x)+f(-x)=0$ 关于 $x$ 与 $-x$ 对称，只需考察 $x\geqslant0$.}
+\step{当 $0\leqslant x<2$ 时，两项之和为 $-6$. 当 $x\geqslant2$ 时，$f(-x)=-3$，}
+\step{因此所求条件是方程 $\log_2(x^2-2mx)=3$ 在 $[2,+\infty)$ 上有解.}
+\step{化为 $x^2-2mx-8=0$，其唯一正根为 $m+\sqrt{m^2+8}$.}
+\step{由 $m<1$ 得 $2-m>0$，}
+\step{于是 $m+\sqrt{m^2+8}\geqslant2\Leftrightarrow m^2+8\geqslant(2-m)^2\Leftrightarrow m\geqslant-1$，}
+\step{因此 $m\in[-1,1)$，其中 $m=-1$ 时对应 $x=2$，$m=1$ 时 $f(2)$ 无定义.}
+\solend
+\fi
+
+% === Q17 === 指数函数三问；解析 20 行，跨 08—09 页
+\item 已知 $m\in\R$，$f(x)=9^x-2\cdot3^{x+m}$.
+
+(1) 当 $m=1$ 时，求不等式 $f(x)\leqslant27$ 的解集；
+
+(2) 令 $g(x)=f(x)+f(-x)$，若函数 $y=g(x)$ 在 $\R$ 上的最小值为 $-11$，求 $m$ 的值；
+
+(3) 设定义域为 $\R$ 的奇函数 $y=h(x)$ 在 $[0,+\infty)$ 上是严格增函数，且对于任意的正整数 $n$，满足 $h(f(n+1))+h(f(n))\geqslant0$，求 $m$ 的取值范围.
+
+\ifanswer
+\solbegin
+\step{(1) 当 $m=1$ 时，设 $t=3^x>0$，则 $f(x)\leqslant27$ 等价于 $(t-9)(t+3)\leqslant0$.}
+\step{由于 $t+3>0$，得 $0<t\leqslant9$，即 $x\leqslant2$. 解集为 $(-\infty,2]$.}
+\step{(2) 设 $a=3^m>0$，$u=3^x+3^{-x}$.}
+\step{由 $(3^x-1)^2\geqslant0$ 得 $u\geqslant2$，当 $x=0$ 时取等号.}
+\step{对任意 $u\geqslant2$，取 $t=\dfrac{u+\sqrt{u^2-4}}2>0$，则 $t^2-ut+1=0$，}
+\step{取 $x=\log_3 t$ 即得 $3^x+3^{-x}=u$. 因此 $u$ 的取值范围是 $[2,+\infty)$.}
+\step{$g(x)=u^2-2au-2=(u-a)^2-a^2-2$，}
+\step{当 $0<a\leqslant2$ 时，最小值在 $u=2$ 处取得，为 $2-4a\geqslant-6$.}
+\step{当 $a>2$ 时，最小值在 $u=a$ 处取得，为 $-a^2-2$.}
+\step{由 $-a^2-2=-11$ 得 $a=3$，符合 $a>2$，故 $m=1$.}
+\step{(3) 由奇函数性质得 $h(0)=0$.}
+\step{若 $u<v\leqslant0$，则 $0\leqslant-v<-u$，故 $h(-v)<h(-u)$，即 $h(u)<h(v)$.}
+\step{若 $u<0<v$，则 $h(u)<h(0)<h(v)$.}
+\step{结合 $h$ 在 $[0,+\infty)$ 上严格递增，$h$ 在 $\R$ 上严格递增.}
+\step{由奇函数和严格单调性，题设不等式等价于 $h(f(n+1))\geqslant h(-f(n))$，}
+\step{即 $f(n+1)+f(n)\geqslant0$.}
+\step{而 $f(n+1)+f(n)=2\cdot3^n(5\cdot3^n-4\cdot3^m)$，}
+\step{因此对所有正整数 $n$，均须有 $4\cdot3^m\leqslant5\cdot3^n$.}
+\step{右端在 $n=1$ 时最小，故这一条件等价于 $4\cdot3^m\leqslant15$，}
+\step{所求范围为 $\left(-\infty,\log_3\dfrac{15}4\right]$.}
+\solend
+\fi
+
+% === Q18 === 集合 S_t 新定义三问；\subseteq；解析 21 行，跨 09—11 页
+\item 已知函数 $y=f(x)$ 的定义域是 $D$，对于 $t\in D$，定义集合 $S_t=\{x\mid f(x)\geqslant f(t)\}$.
+
+(1) 若 $f(x)=\log_2 x$，求 $S_{16}$；
+
+(2) 设 $m\in\R$，$f(x)=\log_{\frac12}(x^2-2mx+3)$，已知函数 $y=f(x)$ 的定义域 $D=(-\infty,1]$，若对于任意 $t_1,t_2\in D$ 且 $t_1<t_2$，都有 $S_{t_2}\subset S_{t_1}$，求实数 $m$ 的取值范围；
+
+(3) 对于集合 $A$，若对任意 $x\in A$ 都有 $-x\in A$，则称 $A$ 是对称集. 已知 $D$ 是对称集，证明：“函数 $y=f(x)$ 是偶函数”的充要条件是“对任意 $t\in D$，$S_t$ 是对称集”.
+
+\ifanswer
+\solbegin
+\step{(1) $y=\log_2 x$ 在 $(0,+\infty)$ 上严格递增，因此 $\log_2 x\geqslant\log_2 16$ 等价于 $x\geqslant16$，}
+\step{故 $S_{16}=[16,+\infty)$.}
+\step{(2) 若 $f(t_1)<f(t_2)$，则满足 $f(x)\geqslant f(t_2)$ 的 $x$ 一定满足 $f(x)\geqslant f(t_1)$，}
+\step{且 $t_1\in S_{t_1}$、$t_1\notin S_{t_2}$，所以 $S_{t_2}$ 是 $S_{t_1}$ 的真子集.}
+\step{若 $f(t_1)\geqslant f(t_2)$，则 $S_{t_1}\subseteq S_{t_2}$，不能满足真包含要求.}
+\step{因此题设的集合条件等价于 $f$ 在 $D$ 上严格递增.}
+\step{设 $Q(x)=x^2-2mx+3$.}
+\step{因为 $y=\log_{\frac12} x$ 在 $(0,+\infty)$ 上严格递减，}
+\step{所以须有 $Q$ 在 $D$ 上恒为正且严格递减.}
+\step{若 $m<1$，则 $m,1\in D$ 且 $m<1$，而 $Q(1)-Q(m)=(1-m)^2>0$，}
+\step{不满足严格递减.}
+\step{若 $m\geqslant1$，任取 $u<v\leqslant1$，则 $Q(u)-Q(v)=(v-u)(2m-u-v)>0$，}
+\step{所以 $Q$ 在 $D$ 上严格递减.}
+\step{此时 $Q$ 在 $D$ 上的最小值为 $Q(1)=4-2m$，故恒为正等价于 $m<2$.}
+\step{因此 $m\in[1,2)$.}
+\step{(3) 若 $f$ 是偶函数，任取 $t\in D$ 和 $x\in S_t$，有 $-x\in D$ 且 $f(-x)=f(x)\geqslant f(t)$，}
+\step{所以 $-x\in S_t$，即 $S_t$ 是对称集.}
+\step{若对任意 $t\in D$，$S_t$ 都是对称集，则任取 $x\in D$，有 $-x\in D$.}
+\step{由 $x\in S_x$ 得 $-x\in S_x$，即 $f(-x)\geqslant f(x)$.}
+\step{由 $-x\in S_{-x}$ 得 $x\in S_{-x}$，即 $f(x)\geqslant f(-x)$.}
+\step{因此 $f(-x)=f(x)$，所以 $f$ 是偶函数.}
+\solend
+\fi
+
+\end{enumerate}
+
+\end{document}
