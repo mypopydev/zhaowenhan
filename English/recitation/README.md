@@ -91,6 +91,34 @@ make list     # 查看清单
 卷面另外插入编号也会报错；答案版用原译文区分题号和正文数字。
 全文和书签仍由 `make verify-bundle` 核对。
 
+### 题号提取回归基线
+
+固定样本为提交 `7b06fbf8820c87bb263b9b9c695a94cc0ed29a49` 的入库成品：110 期
+（38–149，缺 97、109），363 份 LaTeX，366 份 PDF。每版在单期、分册和合订本
+中各有 488 个题号（474 道正文题、9 个谚语块、5 个词汇块）；单期和合订本按期重置，
+分册在同一册内连续编号。PDF 用 `pdftotext -enc UTF-8 -layout` 提取，本地实测共 787 页，
+无空白提取页：单期 330 页、分册 127 页（默写 49、答案 43、回译 35）、合订本 330 页。
+
+| 环境 | 提取工具及运行时 | 回归结果 |
+|---|---|---|
+| 本地 macOS | Poppler `26.12.0`，Python `3.15.3` | 18 项通过；0 错误、0 待复核 |
+| [GitHub Actions](https://github.com/mypopydev/zhaowenhan/actions/runs/51758485754) | `ubuntu-24.04`，镜像 `ubuntu24/20261129.29`，`poppler-utils` `24.02.0-1ubuntu9.11`，镜像自带 Python `3.12.3` | 18 项通过；0 错误、0 待复核 |
+
+升级运行器、Python 或 Poppler 时，先在新环境用同一提交的文件复跑，不重编 PDF。
+从仓库根目录执行：
+
+```bash
+pdftotext -v
+python3 --version
+python3 -B -m unittest discover -s English/recitation/工具 -p 'test_核对题号.py' -v
+make -C English/recitation verify-numbers
+```
+
+放行前确认测试全通过、扫描覆盖量与基线相同、各份题号序列和分期边界无变化，且仍为
+**0 错误、0 待复核**。检查器崩溃、未完成全库扫描或新增「待复核」均不视为通过，
+即使后者不改变检查器退出码。不要用裸文本逐字相同作为跨版本门槛：空格、断行或连字
+变化本身不等于题号回归。
+
 ### 合订本（全库一份）
 
 `make bundle` 调 `工具/合并打印版.py`，把三版**单期成品 PDF** 各拼成一份
